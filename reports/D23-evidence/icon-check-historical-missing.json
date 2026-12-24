@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "task": "teenpattibjxrxcerggt6",
+  "category": "CASINO",
+  "gameId": "teen-patti",
+  "iconComposition": "object-closeup",
+  "metrics": {},
+  "launcher": {
+    "native": 5,
+    "apk": "skipped"
+  },
+  "violations": [
+    {
+      "code": "ICON_EVIDENCE_INVALID",
+      "message": "evidence/casino-icon.json is missing"
+    }
+  ],
+  "warnings": []
+}

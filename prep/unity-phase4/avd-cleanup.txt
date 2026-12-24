@@ -1,0 +1,7 @@
+DATE=2026-10-26T12:45:10Z
+COMMAND=/Users/openclaw/Library/Android/sdk/platform-tools/adb devices; pgrep -fl "emulator.*Pixel_10|qemu-system" || echo "no emulator process"
+OUTPUT:
+List of devices attached
+
+no emulator process
+RESULT=PASS (emulator stopped; no device attached; no emulator process)

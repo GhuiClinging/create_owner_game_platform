@@ -1,0 +1,44 @@
+DATE=2026-10-26T14:38:48Z
+ANDROID_HOME=/Users/openclaw/Library/Android/sdk
+ADB=/Users/openclaw/Library/Android/sdk/platform-tools/adb
+EMU=/Users/openclaw/Library/Android/sdk/emulator/emulator
+APK=output/26-10-26/gomokujp4mo3s3kjph/evidence/acceptance.apk
+APK_SIZE= 31414195
+APK_SHA256=ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73
+--- emulator list ---
+Pixel_10
+--- existing devices ---
+List of devices attached
+emulator-5554	device
+
+REUSED_SERIAL=emulator-5554
+--- waiting for device/boot ---
+SERIAL=emulator-5554
+WAIT_ITERATIONS=0
+--- device props ---
+37
+17
+arm64-v8a
+sdk_gphone16k_arm64
+--- apk badging ---
+package: name='net.app.rgomokubgza.jcgpxasktx' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'preferExternal'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+APK_PACKAGE=net.app.rgomokubgza.jcgpxasktx
+--- install ---
+Performing Streamed Install
+Success
+--- package present ---
+package:net.app.rgomokubgza.jcgpxasktx
+--- launch monkey ---
+ arg: "1"
+data="net.app.rgomokubgza.jcgpxasktx"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=312ms (0ms mobile, 0ms wifi, 312ms not connected)
+--- pid ---
+17953
+STOPPED=0 (reused existing device)

@@ -1,0 +1,4 @@
+0d4c1ef247292673d308b797f7bd56058bcdf87d8bbe468059ab317e56b956bb  output/26-11-03/d31-smoke/evidence/acceptance.apk
+603764028009889d3028dc0784477ce47ae445a9109c17a60dcf2ae8b3192c92  output/26-11-03/d31-smoke/evidence/real-acceptance.apk
+8dc6d2c40ff9590ae6647eb262a8ad12e08137469543b56639d8b6c1ed0b5109  output/26-11-03/d31-smoke/delivery-staging/bundle.zip
+ab29fdcf5918cfe2e5545bf0cdcb3559cd5c086671d05b27d92d7f22b84a0a59  output/26-11-03/d31-smoke/real-delivery-staging/bundle.zip

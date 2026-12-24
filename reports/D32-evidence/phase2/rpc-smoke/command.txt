@@ -1,0 +1,5 @@
+$ /opt/homebrew/Caskroom/miniconda/base/bin/python3 -m pi_factory.agent_runtime smoke --pi-bin bin/pi \
+    -e agent/extensions/web-search/index.ts \
+    -e pi-extensions/pi-image-gen/dist/index.js \
+    -e pi-extensions/context-guard/index.ts
+exit=0

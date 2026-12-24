@@ -1,0 +1,57 @@
+{
+  "ruleVersion": 2,
+  "productionOrdersStarted": 0,
+  "realDeliveries": [
+    {
+      "engine": "cocos",
+      "zip": "output/26-11-24/slots4lx10s803sn6/slots4lx10s803sn6.zip",
+      "apk": "output/26-11-24/slots4lx10s803sn6/evidence/acceptance.apk",
+      "defaultName": "FRUTAVIA",
+      "names": {
+        "zh": "果圩幻市",
+        "en": "FRUTAVIA"
+      },
+      "labels": [
+        "application-label:'FRUTAVIA'",
+        "application-label-zh-CN:'FRUTAVIA'",
+        "launchable-activity: name='com.cocos.game.AppActivity'  label='FRUTAVIA' icon=''"
+      ],
+      "problems": []
+    },
+    {
+      "engine": "unity",
+      "zip": "output/26-11-25/slotsuwjtx29asioy/slotsuwjtx29asioy-unity.zip",
+      "apk": "output/26-11-25/slotsuwjtx29asioy/evidence/acceptance.apk",
+      "defaultName": "Thunder Herd",
+      "names": {
+        "zh": "雷霆野牛",
+        "en": "Thunder Herd"
+      },
+      "labels": [
+        "application-label:'Thunder Herd'",
+        "launchable-activity: name='com.unity3d.player.UnityPlayerActivity'  label='' icon=''"
+      ],
+      "problems": []
+    }
+  ],
+  "negativeCases": [
+    {
+      "case": "只有 ZIP 中文名含符号",
+      "problems": [
+        "manifest.locales.zh.name：第 2 个字符 '：' 不允许"
+      ]
+    },
+    {
+      "case": "只有桌面名含符号",
+      "problems": [
+        "APK launchable-activity.label：第 6 个字符 '&' 不允许"
+      ]
+    },
+    {
+      "case": "桌面名无符号但与 ZIP 不同",
+      "problems": [
+        "APK launchable-activity.label：实际 'Gold Nine'，定名为 'Gold 7'"
+      ]
+    }
+  ]
+}

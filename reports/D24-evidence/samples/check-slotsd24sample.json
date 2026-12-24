@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "task": "slotsd24sample",
+ "category": "CASINO",
+ "gameId": "slots",
+ "iconComposition": "emblem",
+ "metrics": {
+  "goldShare": 0.1674,
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "label": {
+   "goldShare": 0.1754,
+   "plateShare": 0.7048,
+   "contrast": 16.7852,
+   "capHeightRatio": 0.1611
+  }
+ },
+ "launcher": {
+  "native": 5,
+  "apk": "missing"
+ },
+ "violations": [],
+ "warnings": [
+  {
+   "code": "ICON_APK_MISSING",
+   "message": "evidence/acceptance.apk is missing"
+  }
+ ]
+}

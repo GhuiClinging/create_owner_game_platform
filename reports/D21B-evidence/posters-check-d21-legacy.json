@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "error": "POSTERS_EVIDENCE_INVALID",
+  "violations": [
+    {
+      "code": "POSTERS_EVIDENCE_INVALID",
+      "poster": null,
+      "message": "schemaVersion must be 2, got 1"
+    }
+  ],
+  "posters": []
+}

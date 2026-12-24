@@ -1,0 +1,18 @@
+$ /opt/homebrew/Caskroom/miniconda/base/bin/python3 -m pytest -q tests/test_acceptance.py
+..........                                                               [100%]
+10 passed in 0.20s
+
+$ /opt/homebrew/Caskroom/miniconda/base/bin/python3 -m pytest tests pipeline
+=============================== warnings summary ===============================
+tests/test_fleetd.py::FleetdTest::test_bundle_endpoint
+  /Users/openclaw/workspace/pi/tests/test_fleetd.py:567: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+    archive.extractall(target)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========== 1837 passed, 74 skipped, 1 warning in 168.36s (0:02:48) ============
+
+$ .venv/bin/python -m unittest tests.test_console_app tests.test_console_fleet
+----------------------------------------------------------------------
+Ran 74 tests in 24.174s
+
+OK

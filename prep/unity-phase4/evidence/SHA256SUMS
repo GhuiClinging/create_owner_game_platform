@@ -1,0 +1,57 @@
+# SHA-256 checklist · task gomokujp4mo3s3kjph
+#
+# layer: outer-zip = the delivered archive, delivery = files inside the outer ZIP root,
+#        bundle = the inner Export Project archive, evidence = material outside the outer ZIP
+#
+outer-zip  1a17f43eb8f115f408daece5c8214f3bb748949363ed4516eb9949cdbd6df180  gomokujp4mo3s3kjph-unity.zip
+bundle     1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e  bundle.zip
+delivery   38edefcb572bdd56747e215527c5025dfe81e0bc507c262595d20c7e92ff092c  icon.png
+delivery   80eafd2cf34417304aeec262be36361437e1c3e20158fbf6668239ff3148b73d  manifest.json
+delivery   0f969551f80c935ebb2887a1d012e51ffbc4a5cbb88357fc0833e9320e7882c8  screenshots/01.png
+delivery   d6dac78ce008d10a112b76f4109e5951d86c86540618abb3282a5e98d888f31a  screenshots/02.png
+delivery   873fb93000c8c765db4c9577b98e7f3762b9869752258ccf54601f945f7d57cb  screenshots/03.png
+delivery   c6b7f78e875b812c302907af36ded779ebb7c7ab0daba2bb5886eba732321511  screenshots/04.png
+delivery   c0a7a30a31c909a6eb6322c66ca59222bc728566c39838d4c2d3ea55acfba884  screenshots/05.png
+evidence   ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73  evidence/acceptance.apk
+evidence   bfc02030de432c928a1ee2e67552664f0e9763fef38d84008472df1559d18c7a  evidence/reports/01-gameplay-and-state.md
+evidence   0149ecc1d8ad284323ce6d4d74133b81ae09d0c7ee3db9f4439f1a991fa1661c  evidence/reports/02-ui-art-animation-audio.md
+evidence   cdfd13251398a738e6c7de9548e90530dcfbcdc4dc58a05127acc021e66f74b7   evidence/reports/03-unity-android-build-runtime.md
+evidence   915e51b8a7412b9aa5e6dd0c87631683c67595ab05a3c1cb670d7733dd64000d  evidence/reports/04-delivery-structure-and-verification.md
+evidence   1bb70158b718cb1e5b5a206b4cab3216e5e6884e79bc4dc1e2dce4e5b18564fc  evidence/test-results/apk-badging.json
+evidence   e1b2da3fe95c28b91970ba6914391bb568015e56aad4d51764174c956adab5b4  evidence/test-results/apk-badging.txt
+evidence   9c4c2182730878a5aba5b274ba3632c0520e9b9f728b7a91f0c415bfd3f6f394  evidence/test-results/design-banned-name-check.json
+evidence   6eee6e686142c8f07792fe46690376f1fa723439a0a39db191449f2a56b012cb  evidence/test-results/design-consistency-check.json
+evidence   775c4f2f54549c879572b0c59bc6cd98852dc66ac2a4d17d5ed27b2565c116f3  evidence/test-results/final-package-check.json
+evidence   7703852f410bba479b3972d58169e22ea45d4141b8b4074e377b339937cd972d  evidence/test-results/font-delivery.json
+evidence   9c4a1a55aa6a149873d2091bb35bedcf1abafd5ebc734141799056c8129d406e  evidence/test-results/unity-editmode.xml
+evidence   fdb1505c542deb70de6f8df6e3b0dc5209c08f1dd2a4297457074126cae53283  evidence/store-posters/raw/01.png
+evidence   c7278c028c4b23bdfdb52a38bc283695328baba5b52ca706534e022088e9b0d8  evidence/store-posters/raw/02.png
+evidence   ad043d3ce2041c38370fc625e51f5b53a80f2c64c998568bab94673207ef0f92  evidence/store-posters/raw/03.png
+evidence   76d8a8de7dd6ebcc1bfee31eeeec3c35e6e9c33d52ca2f7adeedd02c809701a7  evidence/store-posters/raw/04.png
+evidence   7c3cc50c894488e154463ac26a7afe21d46a4ed1ebfc2dbc2694aea63e9bbc3b  evidence/store-posters/raw/05.png
+evidence   68b5762684bc011ec3669e807836915078f6d59a3d10829101aba32002f26a1e  evidence/runtime/01-lobby.png
+evidence   dd95e7024ed1d184b489ae369b7aa3a9c4d5db21932b4a95d9c2d083c77acf7a  evidence/runtime/02-silversigil-idle35s.png
+evidence   17d99fa8517f5f2cae09ff5dd5a6ea135e1e982c6ee3a2fdf2e64ca810580668  evidence/runtime/02-tap-test.png
+evidence   3f629b67352ec064160635ef3ab1a40ac7658ddd4d1bdbec0703dd01c4d0786b  evidence/runtime/03-silversigil-result.png
+evidence   0e238626964be0434a08e2252bacb704505411395212959494782c358b99de02  evidence/runtime/04-rematch-board.png
+evidence   0521e0574c20bde6e12ed703eabdb7583f92e0aa3923fc035e0d57bb9c5527db  evidence/runtime/05-silversigil-result.png
+evidence   3047d17a2bf79813cdda310726d6012d1488b9bcc02128ece4cef78d5006e4e1  evidence/runtime/06-shardblitz-board.png
+evidence   5bd40cdd788bffe5388c19af248e99d8d27020f9f314f6f85c807328386717e9  evidence/runtime/07-shardblitz-result.png
+evidence   47cce6ffda611fae54d5f459aa547d479c8285e878c928c66f3acf3a14230be4  evidence/runtime/08-latticeveil-midboard.png
+evidence   47cce6ffda611fae54d5f459aa547d479c8285e878c928c66f3acf3a14230be4  evidence/runtime/09-latticeveil-result.png
+evidence   84cd7556a9dc0979f0fd3d46ba67f9fd2de204a0a6e8466aedf9aad01cd63e48  evidence/runtime/10-latticeveil-board.png
+evidence   8b16f652b32cb996d49fb311703132fa2a29f470345ae2b52c743644a35ed072  evidence/runtime/11-latticeveil-result.png
+evidence   e4e3f22a6c19403e51d8745eac464619774d1d27844e1e0304b48b35918b3aa0  evidence/runtime/12-story-camps.png
+evidence   ae515d5ac63c8fb8252ac252db3f31814c8452393a1463bf2009dd355194a6aa  evidence/runtime/13-chapter-claim.png
+evidence   b495ae7bf1ff2298083c5eee71df6dbdc5ade8d2183a1d6a74ae013e037df9b0  evidence/runtime/14-outpost-shop.png
+evidence   7d0f4e9e81ed792de1579c7b17c2eaf40684909a16c1d911320637efe398a1e6  evidence/runtime/15-purchase.png
+evidence   ad04736a7b103a91a2fe18e39303d3d4eb84cb069d060a1d39168ff6c2634062  evidence/runtime/16-match-rimeweave.png
+evidence   ad04736a7b103a91a2fe18e39303d3d4eb84cb069d060a1d39168ff6c2634062  evidence/runtime/17-hint-used.png
+evidence   2492845e6e5f745abef564104a8d73921324b52d5ded4e4b4e57caf7e25e2c50  evidence/runtime/18-settings.png
+evidence   c7b22340e729dcda7a7ce717324b5a9a7d9986d1e0ad33cd3a87bc6867fa52cd  evidence/runtime/19-lobby-after-restart.png
+evidence   74ab03e5b31800fc543cc86f11a7154533c7eede18bcfaac66855428f81f1102  evidence/runtime/20-lobby-final.png
+evidence   dce047179d0d81222de33b39ff05e09dba21d22443dc1338de435929466452b0  evidence/runtime/21-settings-final.png
+evidence   124edf465e191cbed94fa0022cd4385da20f67f36ed468d7af865060ee620cf3  evidence/runtime/22-lobby-after-stay.png
+evidence   8b1f05c65f5b818983baf6fa346354c726ba7b283e1ecd07d8111bcb04f8a4fc  evidence/runtime/23-exit-confirm.png
+evidence   89d01487093d801cab3e20c02fbe638b61d15655a7eabded40b1a2bab7e81c29  evidence/runtime/24-exit-to-home-confirm.png
+evidence   8f7a86df3c251eb2766d5eb1c628eac83f73693a07ddac41097a018014a18f56  evidence/runtime/25-home-screen.png

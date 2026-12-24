@@ -1,0 +1,7 @@
+Executing <Task pending name='message pump PreflightGateScreen()' coro=<MessagePump._process_messages() running at /Users/openclaw/workspace/pi/.venv/lib/python3.13/site-packages/textual/message_pump.py:571> wait_for=<Future pending cb=[Task.task_wakeup()] created at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/base_events.py:459> created at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:410> took 0.110 seconds
+Executing <Task pending name='message pump NewRunDialog()' coro=<MessagePump._process_messages() running at /Users/openclaw/workspace/pi/.venv/lib/python3.13/site-packages/textual/message_pump.py:571> wait_for=<Future pending cb=[Task.task_wakeup()] created at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/base_events.py:459> created at /opt/homebrew/Caskroom/miniconda/base/lib/python3.13/asyncio/tasks.py:410> took 0.106 seconds
+----------------------------------------------------------------------
+Ran 45 tests in 19.558s
+
+OK
+exit=0

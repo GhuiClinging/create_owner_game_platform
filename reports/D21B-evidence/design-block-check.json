@@ -1,0 +1,52 @@
+{
+  "blackjack": {
+    "has_section": true,
+    "section_lines": 20,
+    "compositions_in_order": [
+      "split-half",
+      "coin-rain-front",
+      "jackpot-burst",
+      "card-fan-stack",
+      "treasure-pedestal"
+    ],
+    "has_main_visual_fragment": true,
+    "has_stripped_negative": true,
+    "negative_line": "主视觉生图负面词：avoid: glossy plastic, photoreal PBR, high-poly detail, painterly strokes; candy pink, pastel, warm beige; text, letters, numbers, currency symbols, banknotes"
+  },
+  "slots": {
+    "has_section": true,
+    "section_lines": 20,
+    "compositions_in_order": [
+      "split-half",
+      "coin-rain-front",
+      "jackpot-burst",
+      "card-fan-stack",
+      "treasure-pedestal"
+    ],
+    "has_main_visual_fragment": true,
+    "has_stripped_negative": true,
+    "negative_line": "主视觉生图负面词：avoid: glossy plastic, photoreal PBR, high-poly detail, painterly strokes; muddy olive, desaturated grey, dark wine; text, letters, numbers, currency symbols, banknotes"
+  },
+  "teen-patti": {
+    "has_section": true,
+    "section_lines": 20,
+    "compositions_in_order": [
+      "split-half",
+      "coin-rain-front",
+      "jackpot-burst",
+      "card-fan-stack",
+      "treasure-pedestal"
+    ],
+    "has_main_visual_fragment": true,
+    "has_stripped_negative": true,
+    "negative_line": "主视觉生图负面词：avoid: organic brush texture, chibi cartoon, neon glow, 3D render; cold neon, icy blue, pastel pink; text, letters, numbers, currency symbols, banknotes"
+  },
+  "gomoku": {
+    "has_section": false,
+    "section_lines": 0,
+    "compositions_in_order": [],
+    "has_main_visual_fragment": false,
+    "has_stripped_negative": false,
+    "negative_line": null
+  }
+}

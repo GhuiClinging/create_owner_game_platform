@@ -1,0 +1,8 @@
+$ bin/pi --version
+0.86.1
+exit=0
+
+# stderr (tail):
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291

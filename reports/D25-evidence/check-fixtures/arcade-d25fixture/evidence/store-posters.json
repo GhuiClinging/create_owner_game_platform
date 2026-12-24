@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 3,
+  "mode": "full-poster",
+  "taskId": "arcade-d25fixture",
+  "gameId": "gold-miner",
+  "category": "ARCADE",
+  "model": "openrouter/openai/gpt-5.4-image-2",
+  "canvas": {
+    "generated": [
+      1600,
+      784
+    ],
+    "final": [
+      1024,
+      500
+    ]
+  },
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "raw": "evidence/store-posters/raw/01.png",
+      "prompt": "evidence/store-posters/01-prompt.txt",
+      "composition": "scene-01",
+      "sourceScreenshot": "evidence/runtime/01.png",
+      "sourceSha256": "8c50e4c873f7a0cd38788cf88c8849554646259dd650ff35139d944898688a78",
+      "referenceImages": [
+        "evidence/runtime/01.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "COYOTE MESA 1849",
+      "tagline": "Seven posts on one dusty trail. Light them all.",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "raw": "evidence/store-posters/raw/02.png",
+      "prompt": "evidence/store-posters/02-prompt.txt",
+      "composition": "scene-02",
+      "sourceScreenshot": "evidence/runtime/02.png",
+      "sourceSha256": "87a033f5eb868ddbbaea948b65e521466e365b6c5e9f9a9a48f29b1c2e4956c7",
+      "referenceImages": [
+        "evidence/runtime/02.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "SWING, DROP, HAUL",
+      "tagline": "Tap to drop the hook. Heavy ore pays slow - pick your moment.",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [
+        "KEEP OUT"
+      ],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "raw": "evidence/store-posters/raw/03.png",
+      "prompt": "evidence/store-posters/03-prompt.txt",
+      "composition": "scene-03",
+      "sourceScreenshot": "evidence/runtime/03.png",
+      "sourceSha256": "25c83f126f110372311a5c7e5acb9ca6cf055c715b48b4004f6a1da173d8ebe9",
+      "referenceImages": [
+        "evidence/runtime/03.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "PROSPECTOR RUN",
+      "tagline": "Four claims, a clock on every one. Clear them all.",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "raw": "evidence/store-posters/raw/04.png",
+      "prompt": "evidence/store-posters/04-prompt.txt",
+      "composition": "scene-04",
+      "sourceScreenshot": "evidence/runtime/04.png",
+      "sourceSha256": "1fc2c3594a6670d0f9f562c69cb29499a975f2f40c1c3a0b2b0be6778ed4ec2b",
+      "referenceImages": [
+        "evidence/runtime/04.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "ASSAY BLITZ",
+      "tagline": "One bell, one shaft, double pay and a fast hook.",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [
+        "DOUBLE PAY"
+      ],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "raw": "evidence/store-posters/raw/05.png",
+      "prompt": "evidence/store-posters/05-prompt.txt",
+      "composition": "scene-05",
+      "sourceScreenshot": "evidence/runtime/05.png",
+      "sourceSha256": "be183b14880b3ebb19963b0a4cd30444ff87550aaa542e27743fce3911f12db9",
+      "referenceImages": [
+        "evidence/runtime/05.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "FIVE STANDING CAMPAIGNS",
+      "tagline": "Haul orders, supply rounds, vigils and the long survey.",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [
+        "HAUL ORDERS"
+      ],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    }
+  ],
+  "compliance": {
+    "currencySymbols": false,
+    "realMoneyCopy": false,
+    "realBrands": false,
+    "nonexistentGameplayProps": false
+  }
+}

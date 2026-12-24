@@ -1,0 +1,914 @@
+{
+  "slots": {
+    "taskId": "slotsa44xkyyes17y",
+    "apkSha256": "1b2f118b72800739a04fc8a28581c58f17ffea99c99f0d801978dc0b13e20435",
+    "installation": "1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691",
+    "originalPassed": 15,
+    "framesVerified": 10,
+    "items": {
+      "lobby.open": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "shop.buy": {
+        "status": "pending",
+        "reason": "缺本对象、规定输入或前后画面",
+        "before": {
+          "ownership": "OWNED EQUIP",
+          "balance": 1400
+        },
+        "after": {
+          "ownership": "EQUIPPED ON STAGE",
+          "balance": 1400
+        },
+        "inputs": "equip-fern",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/shop.png",
+            "sha256": "58c2d912e5ab3fefaf3df86df52c2fc693e8a207d3cb4758784169f715cf2d22",
+            "timeNs": 1796216024617676000
+          },
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/shop-equip.png",
+            "sha256": "ea7ec77bba08ef412204b1040b11a4edfe79d0f75ae987196911ac952b524bbf",
+            "timeNs": 1796216033340211000
+          }
+        ]
+      },
+      "shop.equip": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "ownership": "OWNED EQUIP",
+          "balance": 1400
+        },
+        "after": {
+          "ownership": "EQUIPPED ON STAGE",
+          "balance": 1400
+        },
+        "inputs": "equip-fern",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/shop.png",
+            "sha256": "58c2d912e5ab3fefaf3df86df52c2fc693e8a207d3cb4758784169f715cf2d22",
+            "timeNs": 1796216024617676000
+          },
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/shop-equip.png",
+            "sha256": "ea7ec77bba08ef412204b1040b11a4edfe79d0f75ae987196911ac952b524bbf",
+            "timeNs": 1796216033340211000
+          }
+        ]
+      },
+      "shop.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "settings.change": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "settings.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "app.background": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "exit.cancel": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "exit.confirm": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "modal.block": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "modal.recover": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "animation.lobby": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "animation.game": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.enter": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "mode": "Chapter Run"
+        },
+        "inputs": "0000000000000233996-0000000000000233997.jsonl",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/mode-classic.png",
+            "sha256": "620ad6c018420160acc4ca88fc900b62ad23709135307b1532f02b4e764a06a8",
+            "timeNs": 1796216073720944000
+          }
+        ]
+      },
+      "mode.1.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.settle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.restart": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.idle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.enter": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "mode": "Lantern Rush"
+        },
+        "inputs": "0000000000000233996-0000000000000233997.jsonl",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/mode-time.png",
+            "sha256": "adc7b81e8016025fa38c0e9ddfacfe9ee7665f986356791553e6ea2bf40f0531",
+            "timeNs": 1796216093975575000
+          }
+        ]
+      },
+      "mode.2.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.settle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.restart": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.enter": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "mode": "Endless Grove"
+        },
+        "inputs": "0000000000000233996-0000000000000233997.jsonl",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/mode-endless.png",
+            "sha256": "3e339cf748a997367fb148b170b1fac43f34fd4b96be22653c2a0567706f1476",
+            "timeNs": 1796216053066738000
+          }
+        ]
+      },
+      "mode.3.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.settle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.restart": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.idle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.bet": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.spin": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.lever": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.result": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.win": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.miss": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.single": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.free": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.freeSpin": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "slots.cashOut": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.activities": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "page": "Backstage"
+        },
+        "inputs": "0000000000000233996-0000000000000233997.jsonl",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/activities.png",
+            "sha256": "db7e375734f5c173ebfee91a6cc01a6b807fc9d112316a625d6dc41f18578031",
+            "timeNs": 1796216042060275000
+          }
+        ]
+      },
+      "entry.exit": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.modes": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.progress": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.settings": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.shop": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "page": "Ticket Booth"
+        },
+        "inputs": "0000000000000233996-0000000000000233997.jsonl",
+        "frames": [
+          {
+            "path": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/shop.png",
+            "sha256": "58c2d912e5ab3fefaf3df86df52c2fc693e8a207d3cb4758784169f715cf2d22",
+            "timeNs": 1796216024617676000
+          }
+        ]
+      },
+      "entry.start": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      }
+    },
+    "conflicts": [
+      {
+        "item": "Snail Caravan",
+        "reported": "0/1000",
+        "screen": "125/1000",
+        "frame": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/activities.png"
+      },
+      {
+        "item": "Lantern Hollow",
+        "reported": "0/2",
+        "screen": "1/2",
+        "frame": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/activities.png"
+      },
+      {
+        "item": "Stag King Gala",
+        "reported": "1/3",
+        "screen": "3/3",
+        "frame": "evidence/runtime/1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691/activities.png"
+      }
+    ],
+    "status": "pending"
+  },
+  "teen-patti": {
+    "taskId": "teenpattinf4wfht2swkn",
+    "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+    "installation": "b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64",
+    "originalPassed": 29,
+    "framesVerified": 36,
+    "items": {
+      "lobby.open": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "shop.buy": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "ownership": "BUY 300",
+          "balance": 3730,
+          "price": 300
+        },
+        "after": {
+          "ownership": "EQUIPPED",
+          "balance": 3430
+        },
+        "inputs": "pi-sessions:882",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/shop-open.png",
+            "sha256": "d9394a6d450f187eaee80bb7f89df7894c69d60e82a4155db1d8165f353a4ba7",
+            "timeNs": 1796217571189015000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/shop-buy.png",
+            "sha256": "c20ec246847a75fac83e18aca4093716de3bde508926841287893d1cf3c47cd3",
+            "timeNs": 1796217590371551000
+          }
+        ]
+      },
+      "shop.equip": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "ownership": "BUY 300",
+          "balance": 3730,
+          "price": 300
+        },
+        "after": {
+          "ownership": "EQUIPPED",
+          "balance": 3430
+        },
+        "inputs": "pi-sessions:882",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/shop-open.png",
+            "sha256": "d9394a6d450f187eaee80bb7f89df7894c69d60e82a4155db1d8165f353a4ba7",
+            "timeNs": 1796217571189015000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/shop-buy.png",
+            "sha256": "c20ec246847a75fac83e18aca4093716de3bde508926841287893d1cf3c47cd3",
+            "timeNs": 1796217590371551000
+          }
+        ]
+      },
+      "shop.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "settings.change": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "value": 65
+        },
+        "after": {
+          "value": 44
+        },
+        "inputs": "pi-sessions:843",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/settings-open.png",
+            "sha256": "d36caa4cb536275ecd62cc36a1c1b0b187b6e602c25ea38ace77df0d9429ff0f",
+            "timeNs": 1796216673450120000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/settings-audio.png",
+            "sha256": "700e97d5a776d63275b2896865a5c2b5d5d99af0a1a18e737ef4a958250ec14e",
+            "timeNs": 1796216699560717000
+          }
+        ]
+      },
+      "settings.persist": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "value": 44
+        },
+        "after": {
+          "value": 44
+        },
+        "inputs": "pi-sessions:884,886",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/settings-audio.png",
+            "sha256": "700e97d5a776d63275b2896865a5c2b5d5d99af0a1a18e737ef4a958250ec14e",
+            "timeNs": 1796216699560717000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/restart-lobby.png",
+            "sha256": "395ece88dc0ae172c0e0da87309124a0c64509f2597608547f44ea06a3b38874",
+            "timeNs": 1796217693142801000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/settings-persist.png",
+            "sha256": "f2b17fff1c816d707b2ab869b44d97b84d979501ad3d291195f7899d5398895e",
+            "timeNs": 1796217738343784000
+          }
+        ]
+      },
+      "app.background": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "exit.cancel": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "exit.confirm": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {},
+        "inputs": "pi-sessions:892",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/exit-confirm.png",
+            "sha256": "9d8bfc1ffbb15cb28a8211a9dbe23a1b28fb86d043b1682b1cb02f505c37ba1d",
+            "timeNs": 1796217808527120000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/exit-desktop.png",
+            "sha256": "bb119d944b7f02e979e5d246c3bcad82d818c97d02b0824dd5c72704dba52183",
+            "timeNs": 1796217870620272000
+          }
+        ]
+      },
+      "modal.block": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "modal.recover": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "animation.lobby": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "animation.game": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.enter": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.settle": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "outcome": "Hands 3 • Won 3 • Final stack 1040"
+        },
+        "inputs": "pi-sessions:831,833",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-session.png",
+            "sha256": "126cd6d791330f054ccbb1e6ea3080498b979fbd76d4753d1bfdcb1bd192ec5f",
+            "timeNs": 1796216347165364000
+          }
+        ]
+      },
+      "mode.1.restart": {
+        "status": "pending",
+        "reason": "缺本对象、规定输入或前后画面",
+        "before": {},
+        "after": {
+          "turn": null
+        },
+        "inputs": "pi-sessions:835 first tap [0.4249174917491749, 0.6685185185185185]",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-session.png",
+            "sha256": "126cd6d791330f054ccbb1e6ea3080498b979fbd76d4753d1bfdcb1bd192ec5f",
+            "timeNs": 1796216347165364000
+          }
+        ]
+      },
+      "mode.1.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.1.idle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.enter": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.2.settle": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "outcome": "Hands 1• Won 0 • Final stack 150"
+        },
+        "inputs": "pi-sessions:835,837",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/ridge-session.png",
+            "sha256": "86338e2fe9ea0931999f8e2d761538914130fb257ac08e744ef7b2bbf1e952a4",
+            "timeNs": 1796216569041138000
+          }
+        ]
+      },
+      "mode.2.restart": {
+        "status": "pending",
+        "reason": "缺本对象、规定输入或前后画面",
+        "before": {},
+        "after": {
+          "turn": null
+        },
+        "inputs": "pi-sessions:839 first tap [0.42574257425742573, 0.6685185185185185]",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/ridge-session.png",
+            "sha256": "86338e2fe9ea0931999f8e2d761538914130fb257ac08e744ef7b2bbf1e952a4",
+            "timeNs": 1796216569041138000
+          }
+        ]
+      },
+      "mode.2.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.enter": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.decision": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.illegal": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.settle": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {},
+        "after": {
+          "outcome": "Hands 1 • Won 1 • Final stack 640"
+        },
+        "inputs": "pi-sessions:876,880",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-session.png",
+            "sha256": "862c5ba6d87db0e9f14130db553806eb421c10ba0fb284f9bd1bf550d3126045",
+            "timeNs": 1796217534704221000
+          }
+        ]
+      },
+      "mode.3.restart": {
+        "status": "pending",
+        "reason": "缺本对象、规定输入或前后画面",
+        "before": {},
+        "after": {
+          "turn": null
+        },
+        "inputs": "pi-sessions:882 first tap [0.42574257425742573, 0.6685185185185185]",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-session.png",
+            "sha256": "862c5ba6d87db0e9f14130db553806eb421c10ba0fb284f9bd1bf550d3126045",
+            "timeNs": 1796217534704221000
+          }
+        ]
+      },
+      "mode.3.return": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "mode.3.idle": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.1.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.2.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.3.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.4.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.eligible": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.claim": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.repeat": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "activity.5.persist": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "teen-patti.see": {
+        "status": "pending",
+        "reason": "所报牌面与实拍不符 3♣ 9♦ K♥",
+        "before": {
+          "cards": ""
+        },
+        "after": {
+          "cards": "3♣ 9♦ K♥"
+        },
+        "inputs": "pi-sessions:829",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-seen.png",
+            "sha256": "13f95d7bc0fea29f1d8955a59056652519b1e66cdc496bf58b9dc3a69276f784",
+            "timeNs": 1796216195763642000
+          }
+        ]
+      },
+      "teen-patti.call": {
+        "status": "passed",
+        "reason": "实际操作及结果与本项判据相符",
+        "before": {
+          "stake": 60
+        },
+        "after": {
+          "stake": 420
+        },
+        "inputs": "pi-sessions:829,831,833",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-seen.png",
+            "sha256": "13f95d7bc0fea29f1d8955a59056652519b1e66cdc496bf58b9dc3a69276f784",
+            "timeNs": 1796216195763642000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-hand1.png",
+            "sha256": "7ea03747e1e659bc346c80879c7b2b32419f69898455e97b750534e3908a638f",
+            "timeNs": 1796216264991365000
+          }
+        ]
+      },
+      "teen-patti.raise": {
+        "status": "pending",
+        "reason": "缺本对象、规定输入或前后画面",
+        "before": {
+          "stake": 60
+        },
+        "after": {
+          "stake": 420
+        },
+        "inputs": "pi-sessions:829,831,833",
+        "frames": [
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-seen.png",
+            "sha256": "13f95d7bc0fea29f1d8955a59056652519b1e66cdc496bf58b9dc3a69276f784",
+            "timeNs": 1796216195763642000
+          },
+          {
+            "path": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-hand1.png",
+            "sha256": "7ea03747e1e659bc346c80879c7b2b32419f69898455e97b750534e3908a638f",
+            "timeNs": 1796216264991365000
+          }
+        ]
+      },
+      "teen-patti.fold": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.activities": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.exit": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.modes": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.progress": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.settings": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.shop": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      },
+      "entry.start": {
+        "status": "pending",
+        "reason": "原记录未提供该动作的独立前后证据"
+      }
+    },
+    "conflicts": [
+      {
+        "item": "牌面",
+        "reported": "Q/4/3",
+        "screen": "3♣ 9♦ K♥",
+        "frame": "evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/base-seen.png"
+      }
+    ],
+    "status": "pending"
+  }
+}

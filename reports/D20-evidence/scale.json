@@ -1,0 +1,6247 @@
+{
+  "coverage": {
+    "min": 8,
+    "max": 12,
+    "niche_min": 4,
+    "niche_max_count": 3
+  },
+  "games": {
+    "blackjack": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 12,
+        "storybook-handdrawn": 6,
+        "steampunk-clockwork": 11,
+        "oriental-ink": 5,
+        "retro-print-poster": 11,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 5,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 11
+      },
+      "palette_coverage": {
+        "warm-amber": 12,
+        "cold-silver": 11,
+        "neon-violet-cyan": 5,
+        "emerald-ink": 11,
+        "sunset-coral": 11,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 6,
+        "dark-wine": 11,
+        "dune-ochre": 11,
+        "aurora-teal-violet": 5,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 248,
+      "bounds": {
+        "theme": 160,
+        "style": 146,
+        "palette": 146
+      },
+      "upper_bound": 146,
+      "measured": 120,
+      "warnings": []
+    },
+    "slots": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 11,
+        "storybook-handdrawn": 7,
+        "steampunk-clockwork": 11,
+        "oriental-ink": 4,
+        "retro-print-poster": 11,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 11,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 6
+      },
+      "palette_coverage": {
+        "warm-amber": 11,
+        "cold-silver": 11,
+        "neon-violet-cyan": 5,
+        "emerald-ink": 11,
+        "sunset-coral": 11,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 6,
+        "dark-wine": 6,
+        "dune-ochre": 11,
+        "aurora-teal-violet": 11,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 252,
+      "bounds": {
+        "theme": 159,
+        "style": 146,
+        "palette": 146
+      },
+      "upper_bound": 147,
+      "measured": 125,
+      "warnings": []
+    },
+    "teen-patti": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 12,
+        "storybook-handdrawn": 12,
+        "steampunk-clockwork": 5,
+        "oriental-ink": 5,
+        "retro-print-poster": 11,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 11,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 5
+      },
+      "palette_coverage": {
+        "warm-amber": 12,
+        "cold-silver": 5,
+        "neon-violet-cyan": 12,
+        "emerald-ink": 11,
+        "sunset-coral": 11,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 11,
+        "dark-wine": 5,
+        "dune-ochre": 5,
+        "aurora-teal-violet": 11,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 253,
+      "bounds": {
+        "theme": 155,
+        "style": 140,
+        "palette": 140
+      },
+      "upper_bound": 145,
+      "measured": 119,
+      "warnings": []
+    },
+    "gold-miner": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 11,
+        "storybook-handdrawn": 6,
+        "steampunk-clockwork": 11,
+        "oriental-ink": 5,
+        "retro-print-poster": 6,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 11,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 11
+      },
+      "palette_coverage": {
+        "warm-amber": 12,
+        "cold-silver": 12,
+        "neon-violet-cyan": 5,
+        "emerald-ink": 11,
+        "sunset-coral": 5,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 5,
+        "dark-wine": 11,
+        "dune-ochre": 11,
+        "aurora-teal-violet": 11,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 250,
+      "bounds": {
+        "theme": 159,
+        "style": 146,
+        "palette": 144
+      },
+      "upper_bound": 145,
+      "measured": 118,
+      "warnings": []
+    },
+    "ludo": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 12,
+        "storybook-handdrawn": 12,
+        "steampunk-clockwork": 5,
+        "oriental-ink": 5,
+        "retro-print-poster": 11,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 11,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 5
+      },
+      "palette_coverage": {
+        "warm-amber": 12,
+        "cold-silver": 5,
+        "neon-violet-cyan": 5,
+        "emerald-ink": 12,
+        "sunset-coral": 11,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 11,
+        "dark-wine": 5,
+        "dune-ochre": 11,
+        "aurora-teal-violet": 11,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 253,
+      "bounds": {
+        "theme": 159,
+        "style": 144,
+        "palette": 144
+      },
+      "upper_bound": 145,
+      "measured": 120,
+      "warnings": []
+    },
+    "gomoku": {
+      "orientation": "landscape",
+      "L": 10,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 11,
+        "storybook-handdrawn": 11,
+        "steampunk-clockwork": 6,
+        "oriental-ink": 11,
+        "retro-print-poster": 6,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 6,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 10
+      },
+      "palette_coverage": {
+        "warm-amber": 12,
+        "cold-silver": 11,
+        "neon-violet-cyan": 11,
+        "emerald-ink": 11,
+        "sunset-coral": 5,
+        "glacier-white-cyan": 11,
+        "rose-rouge": 5,
+        "dark-wine": 6,
+        "dune-ochre": 11,
+        "aurora-teal-violet": 11,
+        "copper-teal": 11,
+        "plum-sand": 11,
+        "midnight-marigold": 11,
+        "moss-ivory": 11,
+        "crimson-slate": 11,
+        "cobalt-peach": 11
+      },
+      "pair_union": 252,
+      "bounds": {
+        "theme": 159,
+        "style": 147,
+        "palette": 145
+      },
+      "upper_bound": 146,
+      "measured": 121,
+      "warnings": []
+    },
+    "puzzle": {
+      "orientation": "portrait",
+      "L": 9,
+      "themes": 20,
+      "style_coverage": {
+        "painterly-cinematic": 11,
+        "storybook-handdrawn": 11,
+        "steampunk-clockwork": 5,
+        "oriental-ink": 11,
+        "retro-print-poster": 6,
+        "clay-toy": 11,
+        "silhouette-duotone": 11,
+        "glass-neon": 11,
+        "low-poly-stylized": 11,
+        "pixel-craft": 6,
+        "art-deco-print": 11,
+        "watercolor-wash": 11,
+        "stained-glass": 11,
+        "paper-cut-layers": 11,
+        "comic-halftone": 11,
+        "blueprint-line": 11
+      },
+      "palette_coverage": {
+        "warm-amber": 10,
+        "cold-silver": 10,
+        "neon-violet-cyan": 10,
+        "emerald-ink": 10,
+        "sunset-coral": 10,
+        "glacier-white-cyan": 10,
+        "rose-rouge": 10,
+        "dark-wine": 10,
+        "dune-ochre": 10,
+        "aurora-teal-violet": 10,
+        "copper-teal": 10,
+        "plum-sand": 10,
+        "midnight-marigold": 10,
+        "moss-ivory": 10,
+        "crimson-slate": 10,
+        "cobalt-peach": 10
+      },
+      "pair_union": 254,
+      "bounds": {
+        "theme": 160,
+        "style": 134,
+        "palette": 144
+      },
+      "upper_bound": 134,
+      "measured": 117,
+      "warnings": []
+    }
+  },
+  "interleaved": {
+    "counts": {
+      "blackjack": 124,
+      "slots": 121,
+      "teen-patti": 114,
+      "gold-miner": 119,
+      "ludo": 122,
+      "gomoku": 119,
+      "puzzle": 120
+    },
+    "sequence": [
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "neon-casino",
+        "art_style": "low-poly-stylized",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "deep-treasure",
+        "art_style": "stained-glass",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "gem-atelier",
+        "art_style": "art-deco-print",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "steam-mine-city",
+        "art_style": "steampunk-clockwork",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "pirate-route",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "ink-wuxia",
+        "art_style": "watercolor-wash",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "relic-vault",
+        "art_style": "glass-neon",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "cruise-casino",
+        "art_style": "retro-print-poster",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "candy-factory",
+        "art_style": "pixel-craft",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "rajasthan-palace",
+        "art_style": "oriental-ink",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "core-expedition",
+        "art_style": "comic-halftone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "world-tour",
+        "art_style": "storybook-handdrawn",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "star-battlefield",
+        "art_style": "blueprint-line",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "crystal-cavern",
+        "art_style": "silhouette-duotone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "oriental-gate",
+        "art_style": "painterly-cinematic",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "jungle-ruins",
+        "art_style": "stained-glass",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "bollywood-studio",
+        "art_style": "clay-toy",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "polar-drilling",
+        "art_style": "art-deco-print",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "candy-board",
+        "art_style": "watercolor-wash",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "ancient-war",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "pirate-hoard",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "west-saloon",
+        "art_style": "steampunk-clockwork",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "steam-airship",
+        "art_style": "low-poly-stylized",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "diwali-night",
+        "art_style": "glass-neon",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "space-mining",
+        "art_style": "pixel-craft",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "zoo-tour",
+        "art_style": "comic-halftone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "minimalist-garden",
+        "art_style": "oriental-ink",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "biome-mystery",
+        "art_style": "storybook-handdrawn",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "deco-nightclub",
+        "art_style": "blueprint-line",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "volcano-treasure",
+        "art_style": "silhouette-duotone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "holi-colors",
+        "art_style": "clay-toy",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "jurassic-vein",
+        "art_style": "painterly-cinematic",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "silk-road-post",
+        "art_style": "art-deco-print",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "cloud-terrace",
+        "art_style": "stained-glass",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "music-box",
+        "art_style": "watercolor-wash",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "gothic-manor",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "retro-print-poster",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "kerala-houseboat",
+        "art_style": "low-poly-stylized",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "klondike-river",
+        "art_style": "pixel-craft",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "safari-rally",
+        "art_style": "steampunk-clockwork",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "zen-temple-hall",
+        "art_style": "oriental-ink",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "garden-paths",
+        "art_style": "storybook-handdrawn",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "clay-toy",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "norse-valhalla",
+        "art_style": "comic-halftone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "maharaja-express",
+        "art_style": "blueprint-line",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "dwarven-forge",
+        "art_style": "glass-neon",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "orbital-race",
+        "art_style": "silhouette-duotone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "cyber-go-arena",
+        "art_style": "art-deco-print",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "painterly-cinematic",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "watercolor-wash",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "olympus-temple",
+        "art_style": "retro-print-poster",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "paper-cut-layers",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "atlantis-seabed",
+        "art_style": "stained-glass",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "dino-park",
+        "art_style": "low-poly-stylized",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "tang-palace",
+        "art_style": "pixel-craft",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "ancient-library",
+        "art_style": "oriental-ink",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "clay-toy",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "steampunk-clockwork",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "lotus-temple-court",
+        "art_style": "storybook-handdrawn",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "outback-opal",
+        "art_style": "comic-halftone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "coral-reef-trail",
+        "art_style": "glass-neon",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "steam-chess-hall",
+        "art_style": "blueprint-line",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "stained-cathedral",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "retro-print-poster",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "art-deco-print",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "himalaya-monastery",
+        "art_style": "painterly-cinematic",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "sky-island-mine",
+        "art_style": "watercolor-wash",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "sports-carnival",
+        "art_style": "low-poly-stylized",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "paper-cut-layers",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "abyss-lab",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "cyber-arcology",
+        "art_style": "clay-toy",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "storybook-handdrawn",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "mughal-garden",
+        "art_style": "stained-glass",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "inca-summit-vault",
+        "art_style": "oriental-ink",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "farm-harvest",
+        "art_style": "retro-print-poster",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "glass-neon",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "origami-village",
+        "art_style": "comic-halftone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "orient-express-car",
+        "art_style": "steampunk-clockwork",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "silhouette-duotone",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "cricket-night",
+        "art_style": "painterly-cinematic",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "haunted-shaft",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "toy-town",
+        "art_style": "blueprint-line",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "clay-toy",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "star-observatory",
+        "art_style": "art-deco-print",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "paper-cut-layers",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "buffalo-plains",
+        "art_style": "watercolor-wash",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "kite-rooftop",
+        "art_style": "storybook-handdrawn",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "robot-excavation",
+        "art_style": "low-poly-stylized",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ninja-dojo",
+        "art_style": "oriental-ink",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "renaissance-academy",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "tea-house-riddle",
+        "art_style": "clay-toy",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "retro-print-poster",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "midnight-carnival",
+        "art_style": "glass-neon",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "future-bengaluru",
+        "art_style": "comic-halftone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "toybox-treasure",
+        "art_style": "steampunk-clockwork",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "winter-wonderland",
+        "art_style": "silhouette-duotone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "oasis-duel",
+        "art_style": "painterly-cinematic",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "pixel-dungeon",
+        "art_style": "pixel-craft",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "paper-cut-layers",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "samurai-castle",
+        "art_style": "watercolor-wash",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "peacock-court",
+        "art_style": "art-deco-print",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "storybook-handdrawn",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "robot-factory",
+        "art_style": "blueprint-line",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "pearl-sea-board",
+        "art_style": "low-poly-stylized",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "inventor-blueprint",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "moonbase-casino",
+        "art_style": "comic-halftone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "alchemy-lab",
+        "art_style": "steampunk-clockwork",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "royal-chamber",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "roman-quarry",
+        "art_style": "stained-glass",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "nile-senet",
+        "art_style": "oriental-ink",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "wizard-academy",
+        "art_style": "silhouette-duotone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "floating-kingdom",
+        "art_style": "watercolor-wash",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "painterly-cinematic",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "mushroom-grove",
+        "art_style": "paper-cut-layers",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "mumbai-neon",
+        "art_style": "retro-print-poster",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "jinshan-cavern",
+        "art_style": "art-deco-print",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "monster-party",
+        "art_style": "glass-neon",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "manga-duel",
+        "art_style": "pixel-craft",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "desert-mirage",
+        "art_style": "blueprint-line",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "safari-lodge",
+        "art_style": "storybook-handdrawn",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "neon-heist",
+        "art_style": "low-poly-stylized",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "desert-caravan",
+        "art_style": "comic-halftone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "cyber-datamine",
+        "art_style": "steampunk-clockwork",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "vintage-airshow",
+        "art_style": "silhouette-duotone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "forest-spirit-glade",
+        "art_style": "clay-toy",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "ice-palace",
+        "art_style": "stained-glass",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "venice-masquerade",
+        "art_style": "oriental-ink",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "watercolor-wash",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "spice-bazaar",
+        "art_style": "painterly-cinematic",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "castle-dungeon-vault",
+        "art_style": "art-deco-print",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "paper-cut-layers",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "shadow-puppet-stage",
+        "art_style": "glass-neon",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "ghost-lantern-night",
+        "art_style": "blueprint-line",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "clockwork-parlor",
+        "art_style": "low-poly-stylized",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "star-colony",
+        "art_style": "pixel-craft",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "coast-resort",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "west-goldrush",
+        "art_style": "comic-halftone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "fairytale-kingdom",
+        "art_style": "clay-toy",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "bamboo-gathering",
+        "art_style": "storybook-handdrawn",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "honeycomb-kingdom",
+        "art_style": "stained-glass",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "neon-casino",
+        "art_style": "silhouette-duotone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "deep-treasure",
+        "art_style": "steampunk-clockwork",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "gem-atelier",
+        "art_style": "painterly-cinematic",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "steam-mine-city",
+        "art_style": "art-deco-print",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "pirate-route",
+        "art_style": "glass-neon",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "ink-wuxia",
+        "art_style": "paper-cut-layers",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "relic-vault",
+        "art_style": "oriental-ink",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "cruise-casino",
+        "art_style": "watercolor-wash",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "candy-factory",
+        "art_style": "retro-print-poster",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "rajasthan-palace",
+        "art_style": "low-poly-stylized",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "core-expedition",
+        "art_style": "blueprint-line",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "world-tour",
+        "art_style": "clay-toy",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "star-battlefield",
+        "art_style": "pixel-craft",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "crystal-cavern",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "oriental-gate",
+        "art_style": "comic-halftone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "jungle-ruins",
+        "art_style": "storybook-handdrawn",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "bollywood-studio",
+        "art_style": "steampunk-clockwork",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "polar-drilling",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "candy-board",
+        "art_style": "painterly-cinematic",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ancient-war",
+        "art_style": "glass-neon",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "pirate-hoard",
+        "art_style": "paper-cut-layers",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "west-saloon",
+        "art_style": "art-deco-print",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "steam-airship",
+        "art_style": "retro-print-poster",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "diwali-night",
+        "art_style": "oriental-ink",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "space-mining",
+        "art_style": "low-poly-stylized",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "zoo-tour",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "minimalist-garden",
+        "art_style": "blueprint-line",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "biome-mystery",
+        "art_style": "clay-toy",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "deco-nightclub",
+        "art_style": "stained-glass",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "volcano-treasure",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "holi-colors",
+        "art_style": "comic-halftone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "jurassic-vein",
+        "art_style": "storybook-handdrawn",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "silk-road-post",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "cloud-terrace",
+        "art_style": "steampunk-clockwork",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "music-box",
+        "art_style": "paper-cut-layers",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "gothic-manor",
+        "art_style": "painterly-cinematic",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "art-deco-print",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "kerala-houseboat",
+        "art_style": "oriental-ink",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "klondike-river",
+        "art_style": "retro-print-poster",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "safari-rally",
+        "art_style": "low-poly-stylized",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "zen-temple-hall",
+        "art_style": "watercolor-wash",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "garden-paths",
+        "art_style": "clay-toy",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "stained-glass",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "norse-valhalla",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "maharaja-express",
+        "art_style": "comic-halftone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "dwarven-forge",
+        "art_style": "pixel-craft",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "orbital-race",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "cyber-go-arena",
+        "art_style": "blueprint-line",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "steampunk-clockwork",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "paper-cut-layers",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "olympus-temple",
+        "art_style": "art-deco-print",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "storybook-handdrawn",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "atlantis-seabed",
+        "art_style": "painterly-cinematic",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "dino-park",
+        "art_style": "retro-print-poster",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "tang-palace",
+        "art_style": "oriental-ink",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "ancient-library",
+        "art_style": "silhouette-duotone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "watercolor-wash",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "clay-toy",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "lotus-temple-court",
+        "art_style": "low-poly-stylized",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "outback-opal",
+        "art_style": "paper-cut-layers",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "coral-reef-trail",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "steam-chess-hall",
+        "art_style": "comic-halftone",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "stained-cathedral",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "pixel-craft",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "storybook-handdrawn",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "himalaya-monastery",
+        "art_style": "art-deco-print",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "sky-island-mine",
+        "art_style": "blueprint-line",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "sports-carnival",
+        "art_style": "retro-print-poster",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "painterly-cinematic",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "abyss-lab",
+        "art_style": "low-poly-stylized",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "cyber-arcology",
+        "art_style": "steampunk-clockwork",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "clay-toy",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "mughal-garden",
+        "art_style": "watercolor-wash",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "inca-summit-vault",
+        "art_style": "paper-cut-layers",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "farm-harvest",
+        "art_style": "pixel-craft",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "silhouette-duotone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "origami-village",
+        "art_style": "oriental-ink",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "orient-express-car",
+        "art_style": "glass-neon",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "stained-glass",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "cricket-night",
+        "art_style": "blueprint-line",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "haunted-shaft",
+        "art_style": "comic-halftone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "toy-town",
+        "art_style": "storybook-handdrawn",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "art-deco-print",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "star-observatory",
+        "art_style": "retro-print-poster",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "steampunk-clockwork",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "buffalo-plains",
+        "art_style": "painterly-cinematic",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "kite-rooftop",
+        "art_style": "clay-toy",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "robot-excavation",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "ninja-dojo",
+        "art_style": "low-poly-stylized",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "renaissance-academy",
+        "art_style": "watercolor-wash",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "tea-house-riddle",
+        "art_style": "paper-cut-layers",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "glass-neon",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "midnight-carnival",
+        "art_style": "silhouette-duotone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "future-bengaluru",
+        "art_style": "blueprint-line",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "toybox-treasure",
+        "art_style": "comic-halftone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "winter-wonderland",
+        "art_style": "oriental-ink",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "oasis-duel",
+        "art_style": "storybook-handdrawn",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "pixel-dungeon",
+        "art_style": "low-poly-stylized",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "painterly-cinematic",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "samurai-castle",
+        "art_style": "stained-glass",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "peacock-court",
+        "art_style": "clay-toy",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "robot-factory",
+        "art_style": "art-deco-print",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "pearl-sea-board",
+        "art_style": "paper-cut-layers",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "inventor-blueprint",
+        "art_style": "steampunk-clockwork",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "moonbase-casino",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "alchemy-lab",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "royal-chamber",
+        "art_style": "storybook-handdrawn",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "roman-quarry",
+        "art_style": "silhouette-duotone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "nile-senet",
+        "art_style": "painterly-cinematic",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "wizard-academy",
+        "art_style": "comic-halftone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "floating-kingdom",
+        "art_style": "comic-halftone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "oriental-ink",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "mushroom-grove",
+        "art_style": "clay-toy",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "mumbai-neon",
+        "art_style": "pixel-craft",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "jinshan-cavern",
+        "art_style": "stained-glass",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "monster-party",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "manga-duel",
+        "art_style": "retro-print-poster",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "desert-mirage",
+        "art_style": "comic-halftone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "safari-lodge",
+        "art_style": "low-poly-stylized",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "neon-heist",
+        "art_style": "blueprint-line",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "desert-caravan",
+        "art_style": "watercolor-wash",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "cyber-datamine",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "vintage-airshow",
+        "art_style": "steampunk-clockwork",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "forest-spirit-glade",
+        "art_style": "paper-cut-layers",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "ice-palace",
+        "art_style": "storybook-handdrawn",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "venice-masquerade",
+        "art_style": "clay-toy",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "pixel-craft",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "spice-bazaar",
+        "art_style": "stained-glass",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "castle-dungeon-vault",
+        "art_style": "silhouette-duotone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "low-poly-stylized",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "shadow-puppet-stage",
+        "art_style": "art-deco-print",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "ghost-lantern-night",
+        "art_style": "pixel-craft",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "clockwork-parlor",
+        "art_style": "blueprint-line",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "star-colony",
+        "art_style": "painterly-cinematic",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "coast-resort",
+        "art_style": "watercolor-wash",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "west-goldrush",
+        "art_style": "retro-print-poster",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "fairytale-kingdom",
+        "art_style": "comic-halftone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "bamboo-gathering",
+        "art_style": "clay-toy",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "honeycomb-kingdom",
+        "art_style": "oriental-ink",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "neon-casino",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "deep-treasure",
+        "art_style": "low-poly-stylized",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "gem-atelier",
+        "art_style": "steampunk-clockwork",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "steam-mine-city",
+        "art_style": "silhouette-duotone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "pirate-route",
+        "art_style": "stained-glass",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ink-wuxia",
+        "art_style": "painterly-cinematic",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "relic-vault",
+        "art_style": "art-deco-print",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "cruise-casino",
+        "art_style": "storybook-handdrawn",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "candy-factory",
+        "art_style": "comic-halftone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "rajasthan-palace",
+        "art_style": "paper-cut-layers",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "core-expedition",
+        "art_style": "glass-neon",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "world-tour",
+        "art_style": "watercolor-wash",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "star-battlefield",
+        "art_style": "steampunk-clockwork",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "crystal-cavern",
+        "art_style": "blueprint-line",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "oriental-gate",
+        "art_style": "oriental-ink",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "jungle-ruins",
+        "art_style": "retro-print-poster",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "bollywood-studio",
+        "art_style": "pixel-craft",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "polar-drilling",
+        "art_style": "stained-glass",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "candy-board",
+        "art_style": "clay-toy",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "ancient-war",
+        "art_style": "painterly-cinematic",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "pirate-hoard",
+        "art_style": "silhouette-duotone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "west-saloon",
+        "art_style": "watercolor-wash",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "steam-airship",
+        "art_style": "comic-halftone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "diwali-night",
+        "art_style": "low-poly-stylized",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "space-mining",
+        "art_style": "glass-neon",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "zoo-tour",
+        "art_style": "paper-cut-layers",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "minimalist-garden",
+        "art_style": "art-deco-print",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "biome-mystery",
+        "art_style": "stained-glass",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "deco-nightclub",
+        "art_style": "steampunk-clockwork",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "volcano-treasure",
+        "art_style": "painterly-cinematic",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "holi-colors",
+        "art_style": "retro-print-poster",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "jurassic-vein",
+        "art_style": "clay-toy",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "silk-road-post",
+        "art_style": "storybook-handdrawn",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "cloud-terrace",
+        "art_style": "blueprint-line",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "music-box",
+        "art_style": "art-deco-print",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "gothic-manor",
+        "art_style": "silhouette-duotone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "comic-halftone",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "kerala-houseboat",
+        "art_style": "watercolor-wash",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "klondike-river",
+        "art_style": "paper-cut-layers",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "safari-rally",
+        "art_style": "painterly-cinematic",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "zen-temple-hall",
+        "art_style": "low-poly-stylized",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "garden-paths",
+        "art_style": "oriental-ink",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "art-deco-print",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "norse-valhalla",
+        "art_style": "stained-glass",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "maharaja-express",
+        "art_style": "steampunk-clockwork",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "dwarven-forge",
+        "art_style": "clay-toy",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "orbital-race",
+        "art_style": "pixel-craft",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "cyber-go-arena",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "low-poly-stylized",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "retro-print-poster",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "olympus-temple",
+        "art_style": "blueprint-line",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "silhouette-duotone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "atlantis-seabed",
+        "art_style": "watercolor-wash",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "dino-park",
+        "art_style": "storybook-handdrawn",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "tang-palace",
+        "art_style": "art-deco-print",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "ancient-library",
+        "art_style": "painterly-cinematic",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "comic-halftone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "paper-cut-layers",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "lotus-temple-court",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "outback-opal",
+        "art_style": "clay-toy",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "coral-reef-trail",
+        "art_style": "low-poly-stylized",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "steam-chess-hall",
+        "art_style": "steampunk-clockwork",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "elevator-stack",
+        "world_theme": "stained-cathedral",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "oriental-ink",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "watercolor-wash",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "himalaya-monastery",
+        "art_style": "silhouette-duotone",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "sky-island-mine",
+        "art_style": "storybook-handdrawn",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "sports-carnival",
+        "art_style": "pixel-craft",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "stained-glass",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "abyss-lab",
+        "art_style": "glass-neon",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "cyber-arcology",
+        "art_style": "blueprint-line",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "comic-halftone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "mughal-garden",
+        "art_style": "paper-cut-layers",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "inca-summit-vault",
+        "art_style": "painterly-cinematic",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "farm-harvest",
+        "art_style": "clay-toy",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "low-poly-stylized",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "swipe-card-deck",
+        "world_theme": "origami-village",
+        "art_style": "watercolor-wash",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "orient-express-car",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "oriental-ink",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "cricket-night",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "haunted-shaft",
+        "art_style": "silhouette-duotone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "toy-town",
+        "art_style": "retro-print-poster",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "comic-halftone",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "star-observatory",
+        "art_style": "steampunk-clockwork",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "glass-neon",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "buffalo-plains",
+        "art_style": "storybook-handdrawn",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "kite-rooftop",
+        "art_style": "paper-cut-layers",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "robot-excavation",
+        "art_style": "art-deco-print",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "ninja-dojo",
+        "art_style": "painterly-cinematic",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "renaissance-academy",
+        "art_style": "low-poly-stylized",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "bottom-sheet-hub",
+        "world_theme": "tea-house-riddle",
+        "art_style": "painterly-cinematic",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "blueprint-line",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "midnight-carnival",
+        "art_style": "clay-toy",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "future-bengaluru",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "toybox-treasure",
+        "art_style": "watercolor-wash",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "winter-wonderland",
+        "art_style": "stained-glass",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "oasis-duel",
+        "art_style": "oriental-ink",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "pixel-dungeon",
+        "art_style": "silhouette-duotone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "storybook-handdrawn",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "samurai-castle",
+        "art_style": "glass-neon",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "peacock-court",
+        "art_style": "pixel-craft",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "paper-cut-layers",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "robot-factory",
+        "art_style": "comic-halftone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "pearl-sea-board",
+        "art_style": "painterly-cinematic",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "inventor-blueprint",
+        "art_style": "low-poly-stylized",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "moonbase-casino",
+        "art_style": "silhouette-duotone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "alchemy-lab",
+        "art_style": "art-deco-print",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "royal-chamber",
+        "art_style": "steampunk-clockwork",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "roman-quarry",
+        "art_style": "blueprint-line",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "nile-senet",
+        "art_style": "stained-glass",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "wizard-academy",
+        "art_style": "clay-toy",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "floating-kingdom",
+        "art_style": "storybook-handdrawn",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "paper-cut-layers",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "mushroom-grove",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "mumbai-neon",
+        "art_style": "glass-neon",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "jinshan-cavern",
+        "art_style": "oriental-ink",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "monster-party",
+        "art_style": "comic-halftone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "manga-duel",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "desert-mirage",
+        "art_style": "pixel-craft",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "safari-lodge",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "neon-heist",
+        "art_style": "glass-neon",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "desert-caravan",
+        "art_style": "retro-print-poster",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "cyber-datamine",
+        "art_style": "blueprint-line",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "vintage-airshow",
+        "art_style": "comic-halftone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "forest-spirit-glade",
+        "art_style": "low-poly-stylized",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "ice-palace",
+        "art_style": "clay-toy",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "venice-masquerade",
+        "art_style": "stained-glass",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "steampunk-clockwork",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "spice-bazaar",
+        "art_style": "storybook-handdrawn",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "castle-dungeon-vault",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "watercolor-wash",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "shadow-puppet-stage",
+        "art_style": "paper-cut-layers",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "ghost-lantern-night",
+        "art_style": "oriental-ink",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "clockwork-parlor",
+        "art_style": "painterly-cinematic",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "star-colony",
+        "art_style": "blueprint-line",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "coast-resort",
+        "art_style": "comic-halftone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "west-goldrush",
+        "art_style": "clay-toy",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "fairytale-kingdom",
+        "art_style": "art-deco-print",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "bamboo-gathering",
+        "art_style": "silhouette-duotone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "honeycomb-kingdom",
+        "art_style": "storybook-handdrawn",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "neon-casino",
+        "art_style": "painterly-cinematic",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "deep-treasure",
+        "art_style": "glass-neon",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "gem-atelier",
+        "art_style": "retro-print-poster",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "steam-mine-city",
+        "art_style": "painterly-cinematic",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "pirate-route",
+        "art_style": "steampunk-clockwork",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "ink-wuxia",
+        "art_style": "stained-glass",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "relic-vault",
+        "art_style": "paper-cut-layers",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "cruise-casino",
+        "art_style": "clay-toy",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "candy-factory",
+        "art_style": "watercolor-wash",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "rajasthan-palace",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "core-expedition",
+        "art_style": "pixel-craft",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "world-tour",
+        "art_style": "oriental-ink",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "star-battlefield",
+        "art_style": "comic-halftone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "crystal-cavern",
+        "art_style": "storybook-handdrawn",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "oriental-gate",
+        "art_style": "silhouette-duotone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "jungle-ruins",
+        "art_style": "painterly-cinematic",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "bollywood-studio",
+        "art_style": "glass-neon",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "polar-drilling",
+        "art_style": "blueprint-line",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "candy-board",
+        "art_style": "retro-print-poster",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "ancient-war",
+        "art_style": "stained-glass",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "pirate-hoard",
+        "art_style": "watercolor-wash",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "west-saloon",
+        "art_style": "silhouette-duotone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "steam-airship",
+        "art_style": "art-deco-print",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "diwali-night",
+        "art_style": "paper-cut-layers",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "space-mining",
+        "art_style": "steampunk-clockwork",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "zoo-tour",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "minimalist-garden",
+        "art_style": "low-poly-stylized",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "biome-mystery",
+        "art_style": "painterly-cinematic",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "deco-nightclub",
+        "art_style": "retro-print-poster",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "volcano-treasure",
+        "art_style": "comic-halftone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "holi-colors",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "jurassic-vein",
+        "art_style": "stained-glass",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "silk-road-post",
+        "art_style": "pixel-craft",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "cloud-terrace",
+        "art_style": "storybook-handdrawn",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "music-box",
+        "art_style": "clay-toy",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "gothic-manor",
+        "art_style": "oriental-ink",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "paper-cut-layers",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "kerala-houseboat",
+        "art_style": "silhouette-duotone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "klondike-river",
+        "art_style": "watercolor-wash",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "safari-rally",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "zen-temple-hall",
+        "art_style": "storybook-handdrawn",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "garden-paths",
+        "art_style": "art-deco-print",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "norse-valhalla",
+        "art_style": "steampunk-clockwork",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "maharaja-express",
+        "art_style": "stained-glass",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "dwarven-forge",
+        "art_style": "blueprint-line",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "orbital-race",
+        "art_style": "stained-glass",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "cyber-go-arena",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "retro-print-poster",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "comic-halftone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "olympus-temple",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "low-poly-stylized",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "atlantis-seabed",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "dino-park",
+        "art_style": "clay-toy",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "tang-palace",
+        "art_style": "glass-neon",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ancient-library",
+        "art_style": "storybook-handdrawn",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "art-deco-print",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "silhouette-duotone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "lotus-temple-court",
+        "art_style": "oriental-ink",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "outback-opal",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "coral-reef-trail",
+        "art_style": "watercolor-wash",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "steam-chess-hall",
+        "art_style": "low-poly-stylized",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "stained-cathedral",
+        "art_style": "blueprint-line",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "stained-glass",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "himalaya-monastery",
+        "art_style": "paper-cut-layers",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "sky-island-mine",
+        "art_style": "oriental-ink",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "sports-carnival",
+        "art_style": "art-deco-print",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "watercolor-wash",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "abyss-lab",
+        "art_style": "steampunk-clockwork",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "cyber-arcology",
+        "art_style": "pixel-craft",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "low-poly-stylized",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "mughal-garden",
+        "art_style": "clay-toy",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "inca-summit-vault",
+        "art_style": "stained-glass",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "farm-harvest",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "paper-cut-layers",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "origami-village",
+        "art_style": "art-deco-print",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "orient-express-car",
+        "art_style": "retro-print-poster",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "watercolor-wash",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "cricket-night",
+        "art_style": "silhouette-duotone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "haunted-shaft",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "toy-town",
+        "art_style": "steampunk-clockwork",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "oriental-ink",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "star-observatory",
+        "art_style": "pixel-craft",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "comic-halftone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "buffalo-plains",
+        "art_style": "low-poly-stylized",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "kite-rooftop",
+        "art_style": "glass-neon",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "robot-excavation",
+        "art_style": "blueprint-line",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "ninja-dojo",
+        "art_style": "storybook-handdrawn",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "renaissance-academy",
+        "art_style": "steampunk-clockwork",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "tea-house-riddle",
+        "art_style": "art-deco-print",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "midnight-carnival",
+        "art_style": "steampunk-clockwork",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "future-bengaluru",
+        "art_style": "silhouette-duotone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "toybox-treasure",
+        "art_style": "clay-toy",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "winter-wonderland",
+        "art_style": "glass-neon",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "oasis-duel",
+        "art_style": "paper-cut-layers",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "pixel-dungeon",
+        "art_style": "painterly-cinematic",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "stained-glass",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "samurai-castle",
+        "art_style": "oriental-ink",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "peacock-court",
+        "art_style": "stained-glass",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "clay-toy",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "robot-factory",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "pearl-sea-board",
+        "art_style": "watercolor-wash",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "inventor-blueprint",
+        "art_style": "comic-halftone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "moonbase-casino",
+        "art_style": "blueprint-line",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "alchemy-lab",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "royal-chamber",
+        "art_style": "painterly-cinematic",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "roman-quarry",
+        "art_style": "paper-cut-layers",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "nile-senet",
+        "art_style": "art-deco-print",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "wizard-academy",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "floating-kingdom",
+        "art_style": "glass-neon",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "comic-halftone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "mushroom-grove",
+        "art_style": "storybook-handdrawn",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "mumbai-neon",
+        "art_style": "painterly-cinematic",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "jinshan-cavern",
+        "art_style": "steampunk-clockwork",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "monster-party",
+        "art_style": "stained-glass",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "manga-duel",
+        "art_style": "blueprint-line",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "desert-mirage",
+        "art_style": "watercolor-wash",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "safari-lodge",
+        "art_style": "retro-print-poster",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "neon-heist",
+        "art_style": "pixel-craft",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "desert-caravan",
+        "art_style": "silhouette-duotone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "cyber-datamine",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "vintage-airshow",
+        "art_style": "blueprint-line",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "forest-spirit-glade",
+        "art_style": "storybook-handdrawn",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ice-palace",
+        "art_style": "oriental-ink",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "venice-masquerade",
+        "art_style": "paper-cut-layers",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "paper-cut-layers",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "spice-bazaar",
+        "art_style": "glass-neon",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "castle-dungeon-vault",
+        "art_style": "storybook-handdrawn",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "clay-toy",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "shadow-puppet-stage",
+        "art_style": "pixel-craft",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "ghost-lantern-night",
+        "art_style": "comic-halftone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "clockwork-parlor",
+        "art_style": "steampunk-clockwork",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "star-colony",
+        "art_style": "steampunk-clockwork",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "coast-resort",
+        "art_style": "storybook-handdrawn",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "west-goldrush",
+        "art_style": "watercolor-wash",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "fairytale-kingdom",
+        "art_style": "stained-glass",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "bamboo-gathering",
+        "art_style": "painterly-cinematic",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "honeycomb-kingdom",
+        "art_style": "low-poly-stylized",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "neon-casino",
+        "art_style": "art-deco-print",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "deep-treasure",
+        "art_style": "blueprint-line",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "gem-atelier",
+        "art_style": "blueprint-line",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "steam-mine-city",
+        "art_style": "low-poly-stylized",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "pirate-route",
+        "art_style": "retro-print-poster",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "ink-wuxia",
+        "art_style": "silhouette-duotone",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "relic-vault",
+        "art_style": "storybook-handdrawn",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "cruise-casino",
+        "art_style": "paper-cut-layers",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "candy-factory",
+        "art_style": "clay-toy",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "rajasthan-palace",
+        "art_style": "pixel-craft",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "core-expedition",
+        "art_style": "low-poly-stylized",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "world-tour",
+        "art_style": "art-deco-print",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "star-battlefield",
+        "art_style": "silhouette-duotone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "crystal-cavern",
+        "art_style": "oriental-ink",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "oriental-gate",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "jungle-ruins",
+        "art_style": "paper-cut-layers",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "bollywood-studio",
+        "art_style": "low-poly-stylized",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "polar-drilling",
+        "art_style": "glass-neon",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "candy-board",
+        "art_style": "comic-halftone",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "ancient-war",
+        "art_style": "retro-print-poster",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "pirate-hoard",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "west-saloon",
+        "art_style": "painterly-cinematic",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "steam-airship",
+        "art_style": "blueprint-line",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "diwali-night",
+        "art_style": "stained-glass",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "space-mining",
+        "art_style": "retro-print-poster",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "zoo-tour",
+        "art_style": "stained-glass",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "minimalist-garden",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "biome-mystery",
+        "art_style": "paper-cut-layers",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "deco-nightclub",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "volcano-treasure",
+        "art_style": "steampunk-clockwork",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "holi-colors",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "jurassic-vein",
+        "art_style": "pixel-craft",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "silk-road-post",
+        "art_style": "retro-print-poster",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "cloud-terrace",
+        "art_style": "watercolor-wash",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "music-box",
+        "art_style": "blueprint-line",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "gothic-manor",
+        "art_style": "comic-halftone",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "low-poly-stylized",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "kerala-houseboat",
+        "art_style": "storybook-handdrawn",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "klondike-river",
+        "art_style": "silhouette-duotone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "safari-rally",
+        "art_style": "glass-neon",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "zen-temple-hall",
+        "art_style": "silhouette-duotone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "garden-paths",
+        "art_style": "watercolor-wash",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "painterly-cinematic",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "norse-valhalla",
+        "art_style": "art-deco-print",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "maharaja-express",
+        "art_style": "retro-print-poster",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "dwarven-forge",
+        "art_style": "steampunk-clockwork",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "orbital-race",
+        "art_style": "blueprint-line",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "cyber-go-arena",
+        "art_style": "comic-halftone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "stained-glass",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "art-deco-print",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "olympus-temple",
+        "art_style": "clay-toy",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "atlantis-seabed",
+        "art_style": "glass-neon",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "dino-park",
+        "art_style": "paper-cut-layers",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "tang-palace",
+        "art_style": "retro-print-poster",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "ancient-library",
+        "art_style": "blueprint-line",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "steampunk-clockwork",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "stained-glass",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "lotus-temple-court",
+        "art_style": "watercolor-wash",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "outback-opal",
+        "art_style": "low-poly-stylized",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "coral-reef-trail",
+        "art_style": "paper-cut-layers",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "steam-chess-hall",
+        "art_style": "silhouette-duotone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "stained-cathedral",
+        "art_style": "stained-glass",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "low-poly-stylized",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "oriental-ink",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "himalaya-monastery",
+        "art_style": "stained-glass",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "sky-island-mine",
+        "art_style": "clay-toy",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "sports-carnival",
+        "art_style": "blueprint-line",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "storybook-handdrawn",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "abyss-lab",
+        "art_style": "retro-print-poster",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "cyber-arcology",
+        "art_style": "glass-neon",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "pixel-craft",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "mughal-garden",
+        "art_style": "comic-halftone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "inca-summit-vault",
+        "art_style": "art-deco-print",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "farm-harvest",
+        "art_style": "watercolor-wash",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "storybook-handdrawn",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "origami-village",
+        "art_style": "paper-cut-layers",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "orient-express-car",
+        "art_style": "blueprint-line",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "painterly-cinematic",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "cricket-night",
+        "art_style": "glass-neon",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "haunted-shaft",
+        "art_style": "oriental-ink",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "toy-town",
+        "art_style": "pixel-craft",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "retro-print-poster",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "star-observatory",
+        "art_style": "blueprint-line",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "silhouette-duotone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "buffalo-plains",
+        "art_style": "paper-cut-layers",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "kite-rooftop",
+        "art_style": "pixel-craft",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "robot-excavation",
+        "art_style": "glass-neon",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "ninja-dojo",
+        "art_style": "silhouette-duotone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "renaissance-academy",
+        "art_style": "blueprint-line",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "tea-house-riddle",
+        "art_style": "watercolor-wash",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "steampunk-clockwork",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "midnight-carnival",
+        "art_style": "comic-halftone",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "future-bengaluru",
+        "art_style": "low-poly-stylized",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "toybox-treasure",
+        "art_style": "paper-cut-layers",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "winter-wonderland",
+        "art_style": "art-deco-print",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "oasis-duel",
+        "art_style": "comic-halftone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "pixel-dungeon",
+        "art_style": "blueprint-line",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "samurai-castle",
+        "art_style": "comic-halftone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "peacock-court",
+        "art_style": "watercolor-wash",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "stained-glass",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "robot-factory",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "pearl-sea-board",
+        "art_style": "storybook-handdrawn",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "inventor-blueprint",
+        "art_style": "painterly-cinematic",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "moonbase-casino",
+        "art_style": "low-poly-stylized",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "alchemy-lab",
+        "art_style": "blueprint-line",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "royal-chamber",
+        "art_style": "glass-neon",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "roman-quarry",
+        "art_style": "art-deco-print",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "nile-senet",
+        "art_style": "silhouette-duotone",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "wizard-academy",
+        "art_style": "storybook-handdrawn",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "floating-kingdom",
+        "art_style": "clay-toy",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "stained-glass",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "mushroom-grove",
+        "art_style": "oriental-ink",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "mumbai-neon",
+        "art_style": "blueprint-line",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "jinshan-cavern",
+        "art_style": "comic-halftone",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "monster-party",
+        "art_style": "silhouette-duotone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "manga-duel",
+        "art_style": "steampunk-clockwork",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "desert-mirage",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "safari-lodge",
+        "art_style": "painterly-cinematic",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "neon-heist",
+        "art_style": "art-deco-print",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "desert-caravan",
+        "art_style": "art-deco-print",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "cyber-datamine",
+        "art_style": "pixel-craft",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "vintage-airshow",
+        "art_style": "retro-print-poster",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "forest-spirit-glade",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "ice-palace",
+        "art_style": "watercolor-wash",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "venice-masquerade",
+        "art_style": "watercolor-wash",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "overworld-map",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "low-poly-stylized",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "spice-bazaar",
+        "art_style": "paper-cut-layers",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "castle-dungeon-vault",
+        "art_style": "blueprint-line",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "glass-neon",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "overworld-map",
+        "world_theme": "shadow-puppet-stage",
+        "art_style": "stained-glass",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "ghost-lantern-night",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "clockwork-parlor",
+        "art_style": "silhouette-duotone",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "deep-treasure",
+        "art_style": "painterly-cinematic",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "coast-resort",
+        "art_style": "low-poly-stylized",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "west-goldrush",
+        "art_style": "art-deco-print",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "pirate-route",
+        "art_style": "painterly-cinematic",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "bamboo-gathering",
+        "art_style": "watercolor-wash",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "honeycomb-kingdom",
+        "art_style": "comic-halftone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "theater-stage",
+        "world_theme": "neon-casino",
+        "art_style": "blueprint-line",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "candy-factory",
+        "art_style": "storybook-handdrawn",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "gem-atelier",
+        "art_style": "pixel-craft",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "steam-mine-city",
+        "art_style": "comic-halftone",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "world-tour",
+        "art_style": "painterly-cinematic",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "ink-wuxia",
+        "art_style": "oriental-ink",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "relic-vault",
+        "art_style": "retro-print-poster",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "cruise-casino",
+        "art_style": "art-deco-print",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "jungle-ruins",
+        "art_style": "watercolor-wash",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "rajasthan-palace",
+        "art_style": "painterly-cinematic",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "core-expedition",
+        "art_style": "painterly-cinematic",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "candy-board",
+        "art_style": "glass-neon",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "star-battlefield",
+        "art_style": "glass-neon",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "crystal-cavern",
+        "art_style": "painterly-cinematic",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "oriental-gate",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "steam-airship",
+        "art_style": "silhouette-duotone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "bollywood-studio",
+        "art_style": "art-deco-print",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "polar-drilling",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "zoo-tour",
+        "art_style": "storybook-handdrawn",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "ancient-war",
+        "art_style": "oriental-ink",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "pirate-hoard",
+        "art_style": "stained-glass",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "west-saloon",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "volcano-treasure",
+        "art_style": "glass-neon",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "diwali-night",
+        "art_style": "pixel-craft",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "jurassic-vein",
+        "art_style": "low-poly-stylized",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "overworld-map",
+        "world_theme": "silk-road-post",
+        "art_style": "watercolor-wash",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "minimalist-garden",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "biome-mystery",
+        "art_style": "glass-neon",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "deco-nightclub",
+        "art_style": "art-deco-print",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "painterly-cinematic",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "maharaja-express",
+        "art_style": "art-deco-print",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "theater-stage",
+        "world_theme": "klondike-river",
+        "art_style": "steampunk-clockwork",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "safari-rally",
+        "art_style": "paper-cut-layers",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "cloud-terrace",
+        "art_style": "glass-neon",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "garden-paths",
+        "art_style": "low-poly-stylized",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "gothic-manor",
+        "art_style": "blueprint-line",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "olympus-temple",
+        "art_style": "glass-neon",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "diorama-room",
+        "world_theme": "bengal-tiger-reserve",
+        "art_style": "clay-toy",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "dwarven-forge",
+        "art_style": "low-poly-stylized",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "deck-bands",
+        "world_theme": "orbital-race",
+        "art_style": "comic-halftone",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "zen-temple-hall",
+        "art_style": "clay-toy",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "silhouette-duotone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "diorama-room",
+        "world_theme": "riviera-yacht-club",
+        "art_style": "storybook-handdrawn",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "celtic-faerie-ring",
+        "art_style": "pixel-craft",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "mughal-garden",
+        "art_style": "art-deco-print",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "atlantis-seabed",
+        "art_style": "low-poly-stylized",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "dino-park",
+        "art_style": "watercolor-wash",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "cyber-go-arena",
+        "art_style": "steampunk-clockwork",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "ancient-library",
+        "art_style": "paper-cut-layers",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "overworld-map",
+        "world_theme": "speakeasy-jazz",
+        "art_style": "glass-neon",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "lucky-koi-pond",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "cricket-night",
+        "art_style": "comic-halftone",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "outback-opal",
+        "art_style": "retro-print-poster",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "split-roster",
+        "world_theme": "coral-reef-trail",
+        "art_style": "painterly-cinematic",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "tang-palace",
+        "art_style": "stained-glass",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "stained-cathedral",
+        "art_style": "comic-halftone",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "monte-carlo-grand",
+        "art_style": "stained-glass",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "retro-fruit-stand",
+        "art_style": "art-deco-print",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "split-roster",
+        "world_theme": "peacock-court",
+        "art_style": "paper-cut-layers",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "inca-summit-vault",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "sports-carnival",
+        "art_style": "comic-halftone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "diorama-room",
+        "world_theme": "mid-autumn-feast",
+        "art_style": "oriental-ink",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "abyss-lab",
+        "art_style": "comic-halftone",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "macau-dragon-hall",
+        "art_style": "steampunk-clockwork",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "central-altar",
+        "world_theme": "dragon-pearl-sea",
+        "art_style": "paper-cut-layers",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "central-altar",
+        "world_theme": "future-bengaluru",
+        "art_style": "steampunk-clockwork",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "haunted-shaft",
+        "art_style": "stained-glass",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "farm-harvest",
+        "art_style": "paper-cut-layers",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "lotus-pond-pavilion",
+        "art_style": "clay-toy",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "origami-village",
+        "art_style": "storybook-handdrawn",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "cyber-arcology",
+        "art_style": "comic-halftone",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "buffalo-plains",
+        "art_style": "clay-toy",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "theater-stage",
+        "world_theme": "rajasthan-palace",
+        "art_style": "storybook-handdrawn",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "robot-excavation",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "toy-town",
+        "art_style": "clay-toy",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "celestial-dragon-steps",
+        "art_style": "stained-glass",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "star-observatory",
+        "art_style": "low-poly-stylized",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "orient-express-car",
+        "art_style": "watercolor-wash",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "diorama-room",
+        "world_theme": "midnight-carnival",
+        "art_style": "retro-print-poster",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "bollywood-studio",
+        "art_style": "retro-print-poster",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "toybox-treasure",
+        "art_style": "pixel-craft",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "robot-factory",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "renaissance-academy",
+        "art_style": "comic-halftone",
+        "palette": "cold-silver"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "inventor-blueprint",
+        "art_style": "pixel-craft",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "havana-cigar-lounge",
+        "art_style": "clay-toy",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "samurai-castle",
+        "art_style": "art-deco-print",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "overworld-map",
+        "world_theme": "diwali-night",
+        "art_style": "silhouette-duotone",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "central-altar",
+        "world_theme": "fae-gem-hollow",
+        "art_style": "oriental-ink",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "nile-senet",
+        "art_style": "low-poly-stylized",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "split-roster",
+        "world_theme": "oasis-duel",
+        "art_style": "watercolor-wash",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "floating-kingdom",
+        "art_style": "low-poly-stylized",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "clay-toy",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "split-roster",
+        "world_theme": "mushroom-grove",
+        "art_style": "stained-glass",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "teen-patti",
+        "lobby_layout": "deck-bands",
+        "world_theme": "mughal-garden",
+        "art_style": "low-poly-stylized",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "roman-quarry",
+        "art_style": "painterly-cinematic",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "vintage-airshow",
+        "art_style": "painterly-cinematic",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "pearl-sea-board",
+        "art_style": "glass-neon",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "desert-mirage",
+        "art_style": "silhouette-duotone",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "alpine-chalet-casino",
+        "art_style": "low-poly-stylized",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "deck-bands",
+        "world_theme": "neon-heist",
+        "art_style": "comic-halftone",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "overworld-map",
+        "world_theme": "jinshan-cavern",
+        "art_style": "watercolor-wash",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "storybook-handdrawn",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "central-altar",
+        "world_theme": "manga-duel",
+        "art_style": "clay-toy",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "ice-palace",
+        "art_style": "glass-neon",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "deck-bands",
+        "world_theme": "moonbase-casino",
+        "art_style": "painterly-cinematic",
+        "palette": "cobalt-peach"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "aurora-tundra-lodge",
+        "art_style": "retro-print-poster",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "steam-mine-city",
+        "art_style": "retro-print-poster",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "silk-road-post",
+        "art_style": "oriental-ink",
+        "palette": "rose-rouge"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "deck-bands",
+        "world_theme": "star-battlefield",
+        "art_style": "art-deco-print",
+        "palette": "neon-violet-cyan"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "split-roster",
+        "world_theme": "pirate-hoard",
+        "art_style": "clay-toy",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "split-roster",
+        "world_theme": "mayan-gold-temple",
+        "art_style": "storybook-handdrawn",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "deep-treasure",
+        "art_style": "clay-toy",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "split-roster",
+        "world_theme": "jurassic-vein",
+        "art_style": "watercolor-wash",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "safari-rally",
+        "art_style": "silhouette-duotone",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "ancient-war",
+        "art_style": "comic-halftone",
+        "palette": "moss-ivory"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "garden-paths",
+        "art_style": "stained-glass",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "venice-masquerade",
+        "art_style": "glass-neon",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "theater-stage",
+        "world_theme": "jungle-ruins",
+        "art_style": "pixel-craft",
+        "palette": "copper-teal"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "diorama-room",
+        "world_theme": "robot-excavation",
+        "art_style": "steampunk-clockwork",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "farm-harvest",
+        "art_style": "low-poly-stylized",
+        "palette": "emerald-ink"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "theater-stage",
+        "world_theme": "zen-temple-hall",
+        "art_style": "art-deco-print",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "theater-stage",
+        "world_theme": "clock-tower-riddle",
+        "art_style": "art-deco-print",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "deco-nightclub",
+        "art_style": "glass-neon",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "panorama-squad",
+        "world_theme": "volcano-treasure",
+        "art_style": "retro-print-poster",
+        "palette": "dark-wine"
+      },
+      {
+        "game_id": "gold-miner",
+        "lobby_layout": "deck-bands",
+        "world_theme": "toybox-treasure",
+        "art_style": "storybook-handdrawn",
+        "palette": "sunset-coral"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "robot-factory",
+        "art_style": "pixel-craft",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "gomoku",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "cyber-go-arena",
+        "art_style": "silhouette-duotone",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "star-observatory",
+        "art_style": "silhouette-duotone",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "neon-casino",
+        "art_style": "pixel-craft",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "pharaoh-pyramid",
+        "art_style": "clay-toy",
+        "palette": "crimson-slate"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "theater-stage",
+        "world_theme": "nile-senet",
+        "art_style": "paper-cut-layers",
+        "palette": "warm-amber"
+      },
+      {
+        "game_id": "puzzle",
+        "lobby_layout": "central-altar",
+        "world_theme": "inventor-blueprint",
+        "art_style": "art-deco-print",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "gothic-manor",
+        "art_style": "stained-glass",
+        "palette": "glacier-white-cyan"
+      },
+      {
+        "game_id": "slots",
+        "lobby_layout": "scrolling-journey",
+        "world_theme": "mushroom-grove",
+        "art_style": "pixel-craft",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "central-altar",
+        "world_theme": "vintage-airshow",
+        "art_style": "low-poly-stylized",
+        "palette": "dune-ochre"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "central-altar",
+        "world_theme": "vegas-atomic-strip",
+        "art_style": "low-poly-stylized",
+        "palette": "midnight-marigold"
+      },
+      {
+        "game_id": "ludo",
+        "lobby_layout": "diorama-room",
+        "world_theme": "rainbow-cloudway",
+        "art_style": "pixel-craft",
+        "palette": "plum-sand"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "catalog-grid",
+        "world_theme": "moonbase-casino",
+        "art_style": "clay-toy",
+        "palette": "aurora-teal-violet"
+      },
+      {
+        "game_id": "blackjack",
+        "lobby_layout": "carousel-ring",
+        "world_theme": "venice-masquerade",
+        "art_style": "art-deco-print",
+        "palette": "plum-sand"
+      }
+    ],
+    "violations": []
+  }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>创游 · AI 小游戏创作平台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6655e9"/>
+    <path fill="white" d="M16 5Q18 17 30 19Q18 21 16 32Q14 21 3 19Q14 17 16 5Z"/>
+    <path fill="#ffdf95" d="M26 4L28 9L33 11L28 13L26 18L24 13L19 11L24 9Z"/></svg>创游</div>
+  <span class="brand-sub">AI 小游戏创作平台</span>
+  <select id="projects" aria-label="切换作品"></select>
+  <button id="new" class="primary"><span>＋</span> 新建作品</button>
+</header>
+<nav><button id="createTab">创作</button><button id="playTab">试玩</button></nav>
+<main>
+  <section class="editor">
+    <div class="tabs">
+      <button id="chat" aria-pressed="true">创意对话</button>
+      <button id="plan" aria-pressed="false">当前方案</button>
+      <span class="local" id="connection">本地草稿</span>
+    </div>
+    <div id="history" aria-live="polite"></div>
+    <div id="details" hidden></div>
+    <form id="composer">
+      <div id="modes" role="group" aria-label="创作方式">
+        <button type="button" data-mode="draft" aria-pressed="true">仅记录</button>
+        <button type="button" data-mode="discuss" aria-pressed="false">先讨论</button>
+        <button type="button" data-mode="direct" aria-pressed="false">快速原型</button>
+        <button type="button" data-mode="full" aria-pressed="false">全自动开发</button>
+      </div>
+      <div id="live" hidden>
+        <select id="intent" aria-label="跟进方式">
+          <option value="follow">跟进任务</option>
+          <option value="ask">只问问题</option>
+          <option value="discuss">改后先看</option>
+        </select>
+        <button id="pause" type="button">暂停任务</button>
+        <button id="stop" type="button">停止</button>
+      </div>
+      <div class="box">
+        <textarea id="text" rows="3" required maxlength="4000" aria-label="游戏创意" placeholder="描述想做的小游戏，或喜欢的操作手感…"></textarea>
+        <div class="controls">
+          <button type="button" id="genre" aria-expanded="false" aria-controls="picker">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+            <span id="selected">游戏类型</span>⌃</button>
+          <button type="button" id="target" aria-expanded="false" aria-controls="preferences">设备与方向</button>
+          <button type="button" id="attach" title="正式工程图片素材" aria-label="正式工程图片素材">＋图</button>
+          <input type="file" id="image" accept="image/png,image/webp,image/jpeg" hidden>
+          <button id="send" class="primary" title="保存到本地" aria-label="保存创意"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+        </div>
+        <div id="preferences" hidden>
+          <label>目标设备<select id="platform">
+            <option value="auto">自动判断</option><option value="mobile">手机优先</option>
+            <option value="desktop">PC 优先</option><option value="both">双端兼容</option>
+          </select></label>
+          <label>屏幕方向<select id="orientation">
+            <option value="auto">自动判断</option><option value="portrait">竖屏优先</option>
+            <option value="landscape">横屏优先</option><option value="adaptive">横竖自适应</option>
+          </select></label>
+          <small>随需求一起发送。仅切换试玩尺寸不会改动方案。</small>
+          <button type="button" id="applyTarget" class="primary">完成</button>
+        </div>
+        <div id="picker" hidden>
+          <div class="line"><strong>游戏大类</strong><button type="button" id="clear">清空</button></div>
+          <div id="groups"></div>
+          <div id="children"></div>
+          <small>可只选大类。分类仅供参考，以你的描述为准。</small>
+          <button type="button" id="done" class="primary">完成</button>
+        </div>
+      </div>
+      <button type="button" id="picture" hidden></button>
+      <small id="note"></small>
+    </form>
+  </section>
+  <section class="preview">
+    <div class="toolbar">
+      <h1 id="title"></h1>
+      <span id="status"></span>
+      <div class="tools">
+        <select id="versions" aria-label="切换试玩版本"></select>
+        <button id="reset" aria-label="重置游戏" title="重置游戏"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+        <button id="wide" aria-label="切换大屏" title="切换大屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      </div>
+    </div>
+    <div class="sizes">
+      <select id="device" aria-label="试玩尺寸">
+        <option value="">自适应</option>
+        <option value="1366x768">电脑 · 1366 × 768</option>
+        <option value="1920x1080">电脑 · 1920 × 1080</option>
+        <option value="360x800">手机 · 360 × 800</option>
+        <option value="375x667">手机 · 375 × 667</option>
+        <option value="390x844">手机 · 390 × 844</option>
+        <option value="412x915">手机 · 412 × 915</option>
+        <option value="430x932">手机 · 430 × 932</option>
+        <option value="768x1024">平板 · 768 × 1024</option>
+        <option value="custom">自定义</option>
+      </select>
+      <div id="custom" hidden><input id="width" type="number" aria-label="宽度" min="240" max="4096" value="390"> × <input id="height" type="number" aria-label="高度" min="240" max="4096" value="844"></div>
+      <button id="rotate" title="旋转屏幕" aria-label="旋转屏幕"><svg viewBox="0 0 24 24"><path d="M3 8a9 9 0 0 1 9-6M2 4l1 4 4-1M21 16a9 9 0 0 1-9 6m10-2-1-4-4 1"/><rect x="8" y="5" width="8" height="14" rx="2" transform="rotate(-40 12 12)"/></svg></button>
+      <label title="重新加载试玩，用鼠标模拟单指触摸"><input type="checkbox" id="touch">模拟触摸</label>
+      <small id="scale"></small>
+    </div>
+    <div class="stage">
+      <div id="empty"></div>
+      <iframe hidden sandbox="allow-scripts" title="小游戏试玩" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>
+    </div>
+    <footer>
+      <svg viewBox="0 0 24 24"><path d="M8 7h8q4 0 5 6l1 4q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-4q1-6 5-6Z"/><path d="M6 12h4m-2-2v4m7-1h.2m2-2h.2"/></svg>
+      <span id="instruction"></span>
+      <button id="promote" class="primary" hidden>确认原型，开始正式开发</button>
+      <button id="evidence">版本记录</button>
+    </footer>
+  </section>
+</main>
+<div role="alert" hidden id="error"></div>
+</body>
+</html>

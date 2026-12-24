@@ -1,0 +1,6 @@
+extension: @tian.zuo/pi-web-search@0.8.1 -> agent/extensions/web-search
+  closure=30 packages / 24 unique names, files=5121 bytes=68737628
+  optional=linkedom@0.18.13,temml@0.13.5,turndown@7.2.4
+  peers=@earendil-works/pi-ai,@earendil-works/pi-coding-agent,@earendil-works/pi-tui,@napi-rs/canvas,canvas,typebox (host-provided)
+notices: agent/THIRD-PARTY-NOTICES.md
+manifest: agent/MANIFEST.sha256 lines=7721 sha256=07236e594f634691028b8be0d1cef6c02221635cd228659eecc578c5c399d4b9

@@ -1,0 +1,42 @@
+{
+  "expiredStatus": {
+    "checkedAt": "2026-12-01T11:50:23.178761+08:00",
+    "ready": false,
+    "level": "blocked",
+    "expiresAt": "2026-11-29T17:30:12+08:00",
+    "message": "Unity 个人版离线授权已过期。请在生产用户的 Unity Hub 刷新许可证，必要时重新登录。",
+    "reminderDay": "2026-12-01",
+    "reminders": []
+  },
+  "unityAfterExpiry": {
+    "state": "queued",
+    "attempts": 0,
+    "leaseEpoch": 0
+  },
+  "enginesWhileExpired": [
+    "cocos"
+  ],
+  "cocosWhileExpired": {
+    "state": "leased",
+    "engineLane": "cocos-overflow",
+    "attempts": 1,
+    "leaseEpoch": 1
+  },
+  "realEditor": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MacOS/Unity",
+  "afterRecovery": {
+    "state": "leased",
+    "attempts": 1,
+    "leaseEpoch": 1
+  },
+  "recoveredStatus": {
+    "checkedAt": "2026-12-01T11:50:30.050216+08:00",
+    "ready": true,
+    "level": "ok",
+    "expiresAt": "2026-12-31T11:47:24+08:00",
+    "message": "Unity 授权有效至 2026-12-31 11:47",
+    "renewedAt": "2026-12-01T11:50:23.239287+08:00",
+    "reminderDay": "2026-12-01",
+    "reminders": []
+  },
+  "dispatcherStarts": 0
+}

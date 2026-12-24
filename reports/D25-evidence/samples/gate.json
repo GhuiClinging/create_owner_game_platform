@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "decision": "pass-with-caveats",
+  "structural": {
+    "generated": 15,
+    "final1024x500": 15,
+    "rawSize": "1600x784",
+    "rawToFinalFitMaeMax": 0.0,
+    "distinctSources": 15,
+    "distinctCompositions": 15
+  },
+  "fidelity": {
+    "casino": {
+      "A+B": 5,
+      "C": 0
+    },
+    "arcade": {
+      "A+B": 5,
+      "C": 0
+    },
+    "puzzle": {
+      "A+B": 5,
+      "C": 0
+    }
+  },
+  "text": {
+    "headlineReadBack": 15,
+    "taglineReadBack": 15,
+    "ocrAdvisory": "tesseract misreads stylized display type; manual read-back is authoritative",
+    "extraDiegeticText": [
+      "KEEP OUT",
+      "DOUBLE PAY",
+      "HAUL ORDERS"
+    ]
+  },
+  "casino": {
+    "firstReadCasino": 5,
+    "goldShare": [
+      0.262,
+      0.3392,
+      0.3931,
+      0.3031,
+      0.4264
+    ],
+    "goldShareMin": 0.262,
+    "recommendedThreshold": 0.2,
+    "goldStrict": [
+      0.0315,
+      0.0493,
+      0.0723,
+      0.0105,
+      0.0519
+    ]
+  },
+  "aesthetic": {
+    "casino": 5.0,
+    "arcade": 4.0,
+    "puzzle": 4.2
+  },
+  "betterThanCurrent": {
+    "casino": 5,
+    "arcade": 5,
+    "puzzle": 5
+  },
+  "caveats": [
+    "UI 是重绘而非像素原样；A/B 表示可辨认且无错模式/错按钮/错关键数值，不满足旧 MAE<=3。",
+    "ARCADE 3 张出现环境道具字 KEEP OUT / DOUBLE PAY / HAUL ORDERS，拼写正确；若严格要求零额外文字，需要重生成或修改规则。",
+    "quality='high' 参数在当前 OpenRouter 生图端点稳定触发 network error；本批全部省略 quality，模型默认质量。",
+    "非 CASINO 的源截图按同类场景选取，不是基线逐像素同源；CASINO 是严格同源。",
+    "V1 无 C，按计划未运行 V2 对照；若要求像素级 UI 保真，仍需 V2 混合方案。"
+  ]
+}

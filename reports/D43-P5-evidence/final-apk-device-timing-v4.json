@@ -1,0 +1,627 @@
+{
+  "runDate": "2026-12-03",
+  "productionDefault": 3,
+  "pilotVersion": 4,
+  "rulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+  "benchmarkTargetPercent": 15,
+  "formalMetric": "从准备清单到封包复核或签收。须同一最终包、同一安装、同一起点、同一完整清单，两组均通过。取逐对节省比例的中位数。",
+  "machineSafety": {
+    "before": "中央无在途订单，两端生产锁空闲，生产进程已检查。安卓试玩均在独立模拟器、独立 ADB 服务上进行。",
+    "after": {
+      "timeLocal": "2026-12-03T15:06:19+08:00",
+      "originalLocalDeviceReady": true,
+      "localProductionLockFree": true,
+      "localTestDeviceStopped": true,
+      "privateAdbStopped": true,
+      "activeCentralStates": {},
+      "workersCurrentJob": {
+        "linkcat-cocos-01": null,
+        "Mac-mini": null
+      },
+      "remote": {
+        "worker": "cocos-01",
+        "originalDeviceReady": true,
+        "productionLockFree": true,
+        "testDeviceStopped": true,
+        "testAgentRemoved": true,
+        "time": 1796275518.930542
+      }
+    }
+  },
+  "originalReplay": {
+    "slots": {
+      "order": "slotsa44xkyyes17y",
+      "apkSha256": "1b2f118b72800739a04fc8a28581c58f17ffea99c99f0d801978dc0b13e20435",
+      "v3Pass": 15,
+      "originalScreens": 10,
+      "v4ChecklistItems": 70,
+      "independentVerdicts": {
+        "pending": 64,
+        "passed": 6
+      }
+    },
+    "teen-patti": {
+      "order": "teenpattinf4wfht2swkn",
+      "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+      "v3Pass": 29,
+      "originalScreens": 36,
+      "v4ChecklistItems": 64,
+      "independentVerdicts": {
+        "pending": 55,
+        "passed": 9
+      }
+    }
+  },
+  "cocos": {
+    "order": "slotsa44xkyyes17y",
+    "apkSha256": "1b2f118b72800739a04fc8a28581c58f17ffea99c99f0d801978dc0b13e20435",
+    "rows": 70,
+    "sameWorkerAndCentralVerdicts": true,
+    "centralReviewSeconds": 5.714,
+    "isolatedDeviceItems": {
+      "pending": 67,
+      "failed": 1,
+      "passed": 2
+    },
+    "exit": "failed",
+    "exitFinding": "点击确认后仍在游戏界面，安卓桌面未出现",
+    "mode1Idle": "passed",
+    "reproductions": [
+      {
+        "name": "cocos-candidate",
+        "secondsUntilDiagnosticEnd": 27.98,
+        "evidence": "output/qa-d43-20261203/cocos-exit/cocos-candidate/events.json"
+      },
+      {
+        "name": "cocos-reference",
+        "secondsUntilDiagnosticEnd": 27.956,
+        "evidence": "output/qa-d43-20261203/cocos-exit/cocos-reference/events.json"
+      }
+    ],
+    "eligibleOfficialPairs": 0,
+    "officialMedianSavingPercent": null,
+    "observedReason": "两次冷启动后点击实际确认退出，前台仍为游戏。指定最终包无法完成合格验收。",
+    "workerReview": "output/qa-d43-20261203/cocos-final/worker-v4-final/slotsa44xkyyes17y/independent-review.json",
+    "centralReview": "output/qa-d43-20261203/cocos-final/central-recheck.json"
+  },
+  "unity": {
+    "order": "teenpattinf4wfht2swkn",
+    "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+    "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+    "rows": 64,
+    "method": "两组使用同一物理路线、硬件、合法开局和独立判据。旧组选用 v3 的实际采集和一次点击工具，新组采用 v4 的设备记录器，把五次领取与五次防重领作为一组发送，每步仍单独核验，并按原图指纹复用识别，均保留 Android 原件。测的是隔离设备，不含模型生产、队列等待或原单的生成美术时间。",
+    "pairs": [
+      {
+        "pair": 1,
+        "order": [
+          "candidate",
+          "legacy"
+        ],
+        "old": {
+          "phase": "reference-certified-a",
+          "method": "legacy",
+          "startLocal": "2026-12-03T14:06:28+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.452,
+            "gameplayRouteEnded": 702.035,
+            "independentlyReviewed": 711.949,
+            "sealReturned": 727.997
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 73.036,
+            "timedModeFromEnterToSettlementSeconds": 101.324,
+            "firstClaimToLastRepeatSeconds": 58.404,
+            "finalIndependentReviewSeconds": 9.913
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 168,
+          "diagnosticScreens": 141,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.217058250040282
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/reference-certified-a/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/reference-certified-a/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/reference-certified-a/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/reference-certified-a/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/reference-certified-a/seal-attempt.json"
+          }
+        },
+        "new": {
+          "phase": "candidate-certified-group-a",
+          "method": "candidate",
+          "startLocal": "2026-12-03T13:54:23+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.365,
+            "gameplayRouteEnded": 698.566,
+            "independentlyReviewed": 708.565,
+            "sealReturned": 725.248
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 72.504,
+            "timedModeFromEnterToSettlementSeconds": 99.935,
+            "firstClaimToLastRepeatSeconds": 41.57,
+            "finalIndependentReviewSeconds": 9.999
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 191,
+          "diagnosticScreens": 141,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.588989333016798
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-a/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-a/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-a/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-a/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-a/seal-attempt.json"
+          }
+        },
+        "gameplayStageSecondsSaved": 3.384,
+        "gameplayStageSavingPercent": 0.48,
+        "officialSealedPair": false,
+        "officialSavingPercent": null
+      },
+      {
+        "pair": 2,
+        "order": [
+          "legacy",
+          "candidate"
+        ],
+        "old": {
+          "phase": "reference-certified-b",
+          "method": "legacy",
+          "startLocal": "2026-12-03T14:18:36+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.456,
+            "gameplayRouteEnded": 701.369,
+            "independentlyReviewed": 711.116,
+            "sealReturned": 727.537
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 72.613,
+            "timedModeFromEnterToSettlementSeconds": 102.32,
+            "firstClaimToLastRepeatSeconds": 59.453,
+            "finalIndependentReviewSeconds": 9.747
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 168,
+          "diagnosticScreens": 141,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.43416441703448
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/reference-certified-b/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/reference-certified-b/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/reference-certified-b/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/reference-certified-b/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/reference-certified-b/seal-attempt.json"
+          }
+        },
+        "new": {
+          "phase": "candidate-certified-group-b",
+          "method": "candidate",
+          "startLocal": "2026-12-03T14:30:44+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.247,
+            "gameplayRouteEnded": 665.23,
+            "independentlyReviewed": 671.896,
+            "sealReturned": 688.57
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 72.869,
+            "timedModeFromEnterToSettlementSeconds": 100.232,
+            "firstClaimToLastRepeatSeconds": 39.768,
+            "finalIndependentReviewSeconds": 6.665
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 190,
+          "diagnosticScreens": 143,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.850044332968537
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-b/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-b/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-b/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-b/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-b/seal-attempt.json"
+          }
+        },
+        "gameplayStageSecondsSaved": 39.22,
+        "gameplayStageSavingPercent": 5.52,
+        "officialSealedPair": false,
+        "officialSavingPercent": null
+      },
+      {
+        "pair": 3,
+        "order": [
+          "candidate",
+          "legacy"
+        ],
+        "old": {
+          "phase": "reference-certified-c",
+          "method": "legacy",
+          "startLocal": "2026-12-03T14:54:12+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.5,
+            "gameplayRouteEnded": 691.769,
+            "independentlyReviewed": 701.723,
+            "sealReturned": 718.064
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 73.467,
+            "timedModeFromEnterToSettlementSeconds": 101.881,
+            "firstClaimToLastRepeatSeconds": 57.154,
+            "finalIndependentReviewSeconds": 9.954
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 165,
+          "diagnosticScreens": 142,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.338387415977195
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/reference-certified-c/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/reference-certified-c/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/reference-certified-c/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/reference-certified-c/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/reference-certified-c/seal-attempt.json"
+          }
+        },
+        "new": {
+          "phase": "candidate-certified-group-c",
+          "method": "candidate",
+          "startLocal": "2026-12-03T14:42:13+08:00",
+          "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+          "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+          "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+          "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+          "exitForeground": "com.google.android.apps.nexuslauncher",
+          "checklistItems": 64,
+          "gameVerdict": "passed",
+          "itemVerdicts": {
+            "passed": 64
+          },
+          "seconds": {
+            "checklistReady": 0.247,
+            "gameplayRouteEnded": 696.001,
+            "independentlyReviewed": 702.554,
+            "sealReturned": 719.326
+          },
+          "segments": {
+            "bothIdleEventsSeconds": 73.845,
+            "timedModeFromEnterToSettlementSeconds": 98.069,
+            "firstClaimToLastRepeatSeconds": 40.681,
+            "finalIndependentReviewSeconds": 6.552
+          },
+          "trustedSteps": 52,
+          "trustedStepTypes": {
+            "observe": 5,
+            "tap": 38,
+            "mark": 1,
+            "idle": 2,
+            "wait": 3,
+            "swipe": 1,
+            "background": 1,
+            "cold": 1
+          },
+          "uniqueCurrentInstallationImages": 193,
+          "diagnosticScreens": 141,
+          "realInputsForClaimsAndPurchase": 6,
+          "seal": {
+            "reason": "封包前试玩或截图待补",
+            "status": "refused",
+            "eligibleSources": [
+              "base-seen",
+              "base-session"
+            ],
+            "game": "passed",
+            "gameProblems": [],
+            "deliveryProblems": [
+              "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+              "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+              "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+            ],
+            "sealSeconds": 12.92527137498837
+          },
+          "officialComplete": false,
+          "evidence": {
+            "timeline": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-c/events.jsonl",
+            "checklist": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-c/checklist.json",
+            "ledger": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-c/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+            "review": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-c/review-with-materials.json",
+            "seal": "output/qa-d43-20261203/unity-pairs/candidate-certified-group-c/seal-attempt.json"
+          }
+        },
+        "gameplayStageSecondsSaved": -0.831,
+        "gameplayStageSavingPercent": -0.12,
+        "officialSealedPair": false,
+        "officialSavingPercent": null
+      }
+    ],
+    "singleStepCandidateDiagnostic": {
+      "phase": "candidate-certified-main",
+      "method": "candidate",
+      "startLocal": "2026-12-03T13:24:42+08:00",
+      "checklistSha256": "2f5a2c0d1303987265ba783abc6aa317069dbe11a8cd2fdae9074536d391f6d5",
+      "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+      "installation": "69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e",
+      "frozenRulesSha256": "040e8ba0a86d050df3a7a45aea985e486099b6b96a2fb3b8b4e7c9b1c04f4d38",
+      "exitForeground": "com.google.android.apps.nexuslauncher",
+      "checklistItems": 64,
+      "gameVerdict": "passed",
+      "itemVerdicts": {
+        "passed": 64
+      },
+      "seconds": {
+        "checklistReady": 0.482,
+        "gameplayRouteEnded": 689.461,
+        "independentlyReviewed": 696.905,
+        "sealReturned": 713.803
+      },
+      "segments": {
+        "bothIdleEventsSeconds": 72.404,
+        "timedModeFromEnterToSettlementSeconds": 97.197,
+        "firstClaimToLastRepeatSeconds": 50.862,
+        "finalIndependentReviewSeconds": 7.444
+      },
+      "trustedSteps": 52,
+      "trustedStepTypes": {
+        "observe": 5,
+        "tap": 38,
+        "mark": 1,
+        "idle": 2,
+        "wait": 3,
+        "swipe": 1,
+        "background": 1,
+        "cold": 1
+      },
+      "uniqueCurrentInstallationImages": 192,
+      "diagnosticScreens": 160,
+      "realInputsForClaimsAndPurchase": 6,
+      "seal": {
+        "reason": "封包前试玩或截图待补",
+        "status": "refused",
+        "eligibleSources": [
+          "base-seen",
+          "base-session"
+        ],
+        "game": "passed",
+        "gameProblems": [],
+        "deliveryProblems": [
+          "海报 2 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/poster-ridge.png'",
+          "海报 3 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-start.png'",
+          "海报 5 正式引用不是本次安装的设备画面 'evidence/runtime/b8996a3fe2a0b6f64be365bcadb0ce898cc5d3ccadfdaf6392c4da983c403d64/endless2-result.png'"
+        ],
+        "sealSeconds": 12.77684429200599
+      },
+      "officialComplete": false,
+      "evidence": {
+        "timeline": "output/qa-d43-20261203/unity-pairs/candidate-certified-main/events.jsonl",
+        "checklist": "output/qa-d43-20261203/unity-pairs/candidate-certified-main/checklist.json",
+        "ledger": "output/qa-d43-20261203/unity-pairs/candidate-certified-main/order/teenpattinf4wfht2swkn/evidence/test-results/device-witness/sessions/69a4bcc7c412fc59bdb7cf4b6c63b5d2bf3701fcb5fbd1d282ea211c3cc1ea5e.json",
+        "review": "output/qa-d43-20261203/unity-pairs/candidate-certified-main/review-with-materials.json",
+        "seal": "output/qa-d43-20261203/unity-pairs/candidate-certified-main/seal-attempt.json"
+      }
+    },
+    "completeGameplayPairs": 3,
+    "gameplayMedianSavingPercent": 0.48,
+    "gameplayLeastSavingPercent": -0.12,
+    "gameplayStageAtLeast15Percent": false,
+    "eligibleOfficialPairs": 0,
+    "officialMedianSavingPercent": null,
+    "posterRetake": {
+      "secondsOutsideTimedPairs": 299.914,
+      "matchedSources": [
+        "base-seen",
+        "base-session"
+      ],
+      "allOriginalSources": {
+        "base-seen": "13f95d7bc0fea29f1d8955a59056652519b1e66cdc496bf58b9dc3a69276f784",
+        "poster-ridge": "b876f6f57dbac38425729a47748974d3bb9e069d94f957ca41753a25da6d927d",
+        "endless2-start": "3cdfd92912f7b3ccc24cd9dec7c2525706bf052532f830cbe82c30a0b329c25e",
+        "base-session": "126cd6d791330f054ccbb1e6ea3080498b979fbd76d4753d1bfdcb1bd192ec5f",
+        "endless2-result": "3949f1f4ba36d0c7c9bd300bdffce2006c2b5ed7fc8954d9b34d771a650bae15"
+      },
+      "why": "在隔离安装上实际按旧路线复拍。只沿用输入原图逐字节吻合的海报。",
+      "record": "output/qa-d43-20261203/unity-poster-retake/matches.json"
+    }
+  },
+  "automatedRegression": {
+    "generalPassed": 1916,
+    "generalSkipped": 76,
+    "subtests": 590,
+    "templateClauses": 395,
+    "templateMissing": 0,
+    "consoleFinal": "217 passed in 36.14s"
+  },
+  "timingConclusion": "试点试玩耗时与完整封包耗时分别统计。Cocos、Unity 的正式端到端均无三对合格样本。",
+  "originalFileIntegrity": {
+    "slotsa44xkyyes17y": {
+      "apkSha256": "1b2f118b72800739a04fc8a28581c58f17ffea99c99f0d801978dc0b13e20435",
+      "zipSha256": "1b0977584d8e2fb1514a17c0d82937699df7f765108b38b998bed165a70d4567",
+      "originalCentralReceiptMatches": true
+    },
+    "teenpattinf4wfht2swkn": {
+      "apkSha256": "ac31b2605c4bd1e27c7c6d60b96b11d0d8b1ccd482bf28a6e5f5ef18888f4a9e",
+      "zipSha256": "41f8206e6e9f4aacfdfc6696e09550bdd448f3f9aeb6934500356292393eaa26",
+      "originalCentralReceiptMatches": true
+    }
+  }
+}

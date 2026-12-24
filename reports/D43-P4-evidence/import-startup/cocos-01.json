@@ -1,0 +1,4089 @@
+{
+  "host": "linkcat-cocos-01",
+  "software": {
+    "cpu": "arm64",
+    "macOS": "27.0",
+    "creator": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+    "editorArchive": "cf473e29ab3aa687d059f709c578814c0dec8f869e78bfeb35874555fdd76f9f",
+    "metadata": {
+      "modules/engine-extensions/extensions/engine-extends": {
+        "sha256": "81ca86068e64ee4d33e2a6ff011ac726baa3d54a7e8788d4ebcb9e450e97bbb5",
+        "version": "1.0.0",
+        "handlerDeclarations": 55,
+        "projectHandlers": [
+          {
+            "name": "*",
+            "handler": "registerUnknownHandler",
+            "extnames": [
+              "*"
+            ]
+          },
+          {
+            "name": "typescript",
+            "handler": "registerTypescriptHandler",
+            "extnames": [
+              ".ts"
+            ]
+          },
+          {
+            "name": "scene",
+            "handler": "registerSceneHandler",
+            "extnames": [
+              ".scene",
+              ".fire"
+            ]
+          }
+        ]
+      },
+      "builtin/asset-db": {
+        "sha256": "d8ae9a17a290fa3b31d5e4e79147e26adae67da7cee1cac222e9285cffc4e6c9",
+        "version": "1.0.0",
+        "handlerDeclarations": 0,
+        "projectHandlers": []
+      }
+    },
+    "seed": {
+      ".creator/default-meta.json": "b52800a6063e26378a7ed6610800cbec4261614c507e7b5a1afc0c0b696605f3",
+      ".gitignore": "6c708d9dfd3c07618a949d081ef57650ac2523eaf11f7386d21cb1d7af9e4cf9",
+      "assets/LayoutProbe.ts": "988a4e5cd66504c1296b50808f0432a4747c157abd50547aab8474b0a4a3bd69",
+      "assets/LayoutProbe.ts.meta": "9d8500e3306253b61de46ca718679d00d63b356bd0ffd03ef39dfdfd3cb43f6f",
+      "assets/Lobby.scene": "ebaa5e5a714ff82ab1d9374e5a3eb1509f916dcdd465b8eeaf2116ca45bc89fe",
+      "assets/Lobby.scene.meta": "79c5002239c09d1905bfc575f598802cfc1ed181319aad54ed16b074ab4473ed",
+      "package.json": "8e0775a0a4e7299d5d38c2f44ee8b7ef00538b806128f5ef156af0d94243c2ee",
+      "profiles/v2/packages/scene.json": "2a0bdb727ff4cdbeae0440f83d132e4847a4cdf521480950fa1c083e43486136",
+      "settings/v2/packages/engine.json": "f89dccc8dcae993628c50af6bf1ecc5858e25b4ce75f2437de69c8e9e14b10ff",
+      "tsconfig.json": "5b905d615fb49c5214cb704126fd885f1f1c1f17f23426b084f32c7881b640fc"
+    },
+    "repoPreview": "5fada599a67d2b2da78b0e0e6ab01d9f6e4b11324fc68c1c83c952a56a03d560",
+    "runtime": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+    "piWrapper": "3a091daebff3d77c6f26eb8d80197fddd3bca3db8c9fce4467e8890351f93aa2"
+  },
+  "moduleHashes": {
+    "builtin/asset-db/dist/worker": {
+      "files": 13,
+      "sha256": "26c3f7f54b300db22f3616b2a81ded3551acb52b3ddc16034fa9bd3793ae6a8d"
+    },
+    "builtin/asset-db/dist/browser": {
+      "files": 7,
+      "sha256": "318ead2180dbc42804a44d31f17a752fbf4f1ec1b494d0528b34a6e9a6b0e391"
+    },
+    "modules/engine-extensions/extensions/engine-extends/dist": {
+      "files": 230,
+      "sha256": "a6dd4ca5451dcb37ca4c9ca68289e65c1c92bbee52f3d5f511c035aaa28a3882"
+    },
+    "node_modules/@editor/asset-db/libs": {
+      "files": 13,
+      "sha256": "e44aaf8ef2a9477b2095e18603539fc8054c131c901f313ac3d33b1958d2e39f"
+    }
+  },
+  "direct": {
+    "A-passive": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "A-passive",
+      "pid": 60510,
+      "watch": 60.18,
+      "firstRequest": 60.146,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.365,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.266,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.498,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 60.146,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/A-passive/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.379   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.136 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.187 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.416 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 391,
+          "text": "0008.504 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 16-54.log",
+          "logSha256": "e058d22a9978cfac4975d42b9dee57ae0a078ba853a1b6adc6d7da5ba07f0e70",
+          "lineCount": 1630,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 16:54:38-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 12,
+              "text": "2026-11-30 16:54:38-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 59,
+              "text": "2026-11-30 16:54:38-debug: asset-db:worker-init: initPlugin (690ms)"
+            },
+            {
+              "line": 1115,
+              "text": "2026-11-30 16:54:38-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1604,
+              "text": "2026-11-30 16:54:38-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "api-reference": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "api-reference",
+      "pid": 61951,
+      "watch": 28.244,
+      "firstRequest": 14.194,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.325,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.239,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.469,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 14.194,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/api-reference/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.372   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.188 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.223 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.364 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 391,
+          "text": "0008.447 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "61985": "Worker - Assets",
+          "61984": "Packages",
+          "61983": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 410,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-05.log",
+          "logSha256": "2d27aa66bf9d718fa2b5ecff881866c1b7398dfb356c42fa3e25a96c96c7cf74",
+          "lineCount": 1683,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 13,
+              "text": "2026-11-30 17:05:53-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 14,
+              "text": "2026-11-30 17:05:53-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 57,
+              "text": "2026-11-30 17:05:53-debug: asset-db:worker-init: initPlugin (694ms)"
+            },
+            {
+              "line": 1117,
+              "text": "2026-11-30 17:05:53-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1611,
+              "text": "2026-11-30 17:05:54-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "asset-late": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "asset-late",
+      "pid": 62196,
+      "watch": 15.53,
+      "firstRequest": 12.206,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.275,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.206,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 15.055,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 15.503,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": true
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.154,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              62216
+            ],
+            [
+              5,
+              62263
+            ],
+            [
+              6,
+              62346
+            ],
+            [
+              7,
+              62353
+            ],
+            [
+              8,
+              62354
+            ]
+          ]
+        },
+        {
+          "seconds": 6.154,
+          "event": "selected",
+          "pid": 62354,
+          "hold": 2.5
+        },
+        {
+          "seconds": 8.689,
+          "event": "resumed",
+          "pid": 62354
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/asset-late/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.373   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.110 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.141 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.274 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 483,
+          "text": "0014.972 asset-db is ready!"
+        },
+        {
+          "line": 499,
+          "text": "0015.297 [Scene] Cocos Creator v3.8.8"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "62353": "Packages",
+          "62346": "Programming DevTools",
+          "62354": "Worker - Assets"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 404,
+            "count": 0,
+            "names": []
+          },
+          {
+            "msSinceExtensionLoad": 2054,
+            "count": 4,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5313,
+            "count": 5,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "typescript"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6113,
+            "count": 17,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf-mesh",
+              "image",
+              "material",
+              "particle",
+              "prefab",
+              "render-pipeline",
+              "sprite-atlas",
+              "sprite-frame",
+              "texture",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6515,
+            "count": 55,
+            "names": [
+              "*",
+              "alpha-image",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "audio-clip",
+              "auto-atlas",
+              "bitmap-font",
+              "buffer",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf",
+              "gltf-animation",
+              "gltf-embeded-image",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "gltf-skeleton",
+              "image",
+              "instantiation-animation",
+              "instantiation-material",
+              "instantiation-mesh",
+              "instantiation-skeleton",
+              "javascript",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-flow",
+              "render-pipeline",
+              "render-stage",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sign-image",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "text",
+              "texture",
+              "texture-cube",
+              "texture-cube-face",
+              "tiled-map",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-07.log",
+          "logSha256": "21ab16a9ab7dd9a32605d83f78565a4649c57cbe07757d36f41bd60010a45226",
+          "lineCount": 1934,
+          "handlerRegistrations": 55,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 17:07:31-debug: asset-db:worker-init: initPlugin (654ms)"
+            },
+            {
+              "line": 1880,
+              "text": "2026-11-30 17:07:36-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 1881,
+              "text": "2026-11-30 17:07:36-debug: lazy register asset handler scene"
+            }
+          ]
+        }
+      ]
+    },
+    "asset-repeat": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "asset-repeat",
+      "pid": 62893,
+      "watch": 15.549,
+      "firstRequest": 12.036,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.277,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.036,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 15.337,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 15.548,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": true
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.217,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              62911
+            ],
+            [
+              5,
+              62956
+            ],
+            [
+              6,
+              63036
+            ],
+            [
+              7,
+              63039
+            ],
+            [
+              8,
+              63042
+            ]
+          ]
+        },
+        {
+          "seconds": 6.218,
+          "event": "selected",
+          "pid": 63042,
+          "hold": 2.5
+        },
+        {
+          "seconds": 8.722,
+          "event": "resumed",
+          "pid": 63042
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/asset-repeat/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.375   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.151 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.186 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.336 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 486,
+          "text": "0015.119 asset-db is ready!"
+        },
+        {
+          "line": 502,
+          "text": "0015.441 [Scene] Cocos Creator v3.8.8"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "63039": "Packages",
+          "63036": "Programming DevTools",
+          "63042": "Worker - Assets"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 2081,
+            "count": 4,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5352,
+            "count": 5,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "typescript"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6091,
+            "count": 17,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf-mesh",
+              "image",
+              "material",
+              "particle",
+              "prefab",
+              "render-pipeline",
+              "sprite-atlas",
+              "sprite-frame",
+              "texture",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6565,
+            "count": 55,
+            "names": [
+              "*",
+              "alpha-image",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "audio-clip",
+              "auto-atlas",
+              "bitmap-font",
+              "buffer",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf",
+              "gltf-animation",
+              "gltf-embeded-image",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "gltf-skeleton",
+              "image",
+              "instantiation-animation",
+              "instantiation-material",
+              "instantiation-mesh",
+              "instantiation-skeleton",
+              "javascript",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-flow",
+              "render-pipeline",
+              "render-stage",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sign-image",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "text",
+              "texture",
+              "texture-cube",
+              "texture-cube-face",
+              "tiled-map",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-09.log",
+          "logSha256": "a99f96371710c56e19a4435436684f0caa5581997739863697daba647908315d",
+          "lineCount": 1931,
+          "handlerRegistrations": 55,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 17:09:49-debug: asset-db:worker-init: initPlugin (681ms)"
+            },
+            {
+              "line": 1874,
+              "text": "2026-11-30 17:09:54-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 1875,
+              "text": "2026-11-30 17:09:54-debug: lazy register asset handler scene"
+            }
+          ]
+        }
+      ]
+    },
+    "asset-restore": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "asset-restore",
+      "pid": 62436,
+      "watch": 15.273,
+      "firstRequest": 12.164,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.289,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.205,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.432,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.164,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.207,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              62452
+            ],
+            [
+              5,
+              62509
+            ],
+            [
+              6,
+              62585
+            ],
+            [
+              7,
+              62589
+            ],
+            [
+              8,
+              62592
+            ]
+          ]
+        },
+        {
+          "seconds": 6.207,
+          "event": "selected",
+          "pid": 62592,
+          "hold": 0.0
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/asset-restore/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.380   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.124 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.156 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.288 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 374,
+          "text": "0008.242 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "62592": "Worker - Assets",
+          "62589": "Packages",
+          "62585": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 412,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-07.log",
+          "logSha256": "eec28aef1ce61468083f19493290cc28269b28d1bbaed7bb9dd1afcaaa6762e1",
+          "lineCount": 2151,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "directory": 92,
+            "effect-header": 160,
+            "effect": 82,
+            "typescript": 7,
+            "image": 47,
+            "video-clip": 1,
+            "fbx": 1,
+            "material": 32,
+            "prefab": 44,
+            "render-pipeline": 4,
+            "particle": 2,
+            "physics-material": 2,
+            "json": 1,
+            "animation-clip": 1,
+            "animation-graph": 1,
+            "animation-graph-variant": 1,
+            "animation-mask": 1,
+            "auto-atlas": 1,
+            "label-atlas": 1,
+            "render-texture": 1,
+            "scene": 4,
+            "terrain": 1,
+            "bitmap-font": 4,
+            "ttf-font": 4
+          },
+          "lines": [
+            {
+              "line": 12,
+              "text": "2026-11-30 17:07:45-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 55,
+              "text": "2026-11-30 17:07:45-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 57,
+              "text": "2026-11-30 17:07:45-debug: asset-db:worker-init: initPlugin (696ms)"
+            },
+            {
+              "line": 1434,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1438,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1439,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1446,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1450,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1454,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1462,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1869,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1873,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1877,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 2103,
+              "text": "2026-11-30 17:07:45-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "clean-home-A": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "clean-home-A",
+      "pid": 61716,
+      "watch": 20.398,
+      "firstRequest": 10.2,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.362,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.283,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.514,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 10.2,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/clean-home-A/Project",
+        "--home",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/empty-editor-home"
+      ],
+      "editorLog": [
+        {
+          "line": 5,
+          "text": "0000.374   home: /Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/empty-editor-home"
+        },
+        {
+          "line": 38,
+          "text": "0006.262 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 39,
+          "text": "0006.296 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 121,
+          "text": "0007.424 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 337,
+          "text": "0008.390 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": false,
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-04.log",
+          "logSha256": "75b325cf583492b9fdce31e5c11f9eed379f9f62f014b5ca2d4578cab0e05c91",
+          "lineCount": 1634,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 15,
+              "text": "2026-11-30 17:04:08-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 17,
+              "text": "2026-11-30 17:04:08-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 79,
+              "text": "2026-11-30 17:04:08-debug: asset-db:worker-init: initPlugin (728ms)"
+            },
+            {
+              "line": 1120,
+              "text": "2026-11-30 17:04:08-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1608,
+              "text": "2026-11-30 17:04:08-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "main-late": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "main-late",
+      "pid": 62667,
+      "watch": 17.973,
+      "firstRequest": 12.044,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.841,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 10.763,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.044,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.126,
+          "event": "selected",
+          "pid": 62667,
+          "hold": 2.5
+        },
+        {
+          "seconds": 8.655,
+          "event": "resumed",
+          "pid": 62667
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/main-late/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.378   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.126 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0008.689 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0009.856 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 333,
+          "text": "0010.771 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "62708": "Worker - Assets",
+          "62707": "Packages",
+          "62706": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 403,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-08.log",
+          "logSha256": "b140d2fd41dd5380594d27df707f26a373cd3a18a97a9315b225a2c6cf70d1ca",
+          "lineCount": 1654,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 17,
+              "text": "2026-11-30 17:08:03-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 18,
+              "text": "2026-11-30 17:08:03-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 59,
+              "text": "2026-11-30 17:08:03-debug: asset-db:worker-init: initPlugin (730ms)"
+            },
+            {
+              "line": 1118,
+              "text": "2026-11-30 17:08:03-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1609,
+              "text": "2026-11-30 17:08:03-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "official-A": {
+      "host": "linkcat-cocos-01",
+      "fixture": "official",
+      "case": "official-A",
+      "pid": 60853,
+      "watch": 60.087,
+      "firstRequest": 60.02,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.324,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.231,
+          "importers": [
+            "*",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 60.02,
+          "importers": [
+            "*",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/official-A/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.383   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 33,
+          "text": "0006.106 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 34,
+          "text": "0006.144 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 116,
+          "text": "0007.294 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 333,
+          "text": "0008.235 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 16-56.log",
+          "logSha256": "86486fb93377c410779d785b604c449be7ee876eceef36e41250749c4a4af153",
+          "lineCount": 1751,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "directory": 6,
+            "material": 8,
+            "scene": 1,
+            "image": 8,
+            "fbx": 4,
+            "prefab": 5
+          },
+          "lines": [
+            {
+              "line": 15,
+              "text": "2026-11-30 16:56:54-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 55,
+              "text": "2026-11-30 16:56:54-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 57,
+              "text": "2026-11-30 16:56:54-debug: asset-db:worker-init: initPlugin (672ms)"
+            },
+            {
+              "line": 1651,
+              "text": "2026-11-30 16:56:54-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "official-timed": {
+      "host": "linkcat-cocos-01",
+      "fixture": "official",
+      "case": "official-timed",
+      "pid": 63887,
+      "watch": 15.298,
+      "firstRequest": 12.024,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.278,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.024,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 14.881,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 15.295,
+          "importers": [
+            "scene",
+            null
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": true
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.202,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              63905
+            ],
+            [
+              5,
+              63964
+            ],
+            [
+              6,
+              64040
+            ],
+            [
+              7,
+              64045
+            ],
+            [
+              8,
+              64049
+            ]
+          ]
+        },
+        {
+          "seconds": 6.202,
+          "event": "selected",
+          "pid": 64049,
+          "hold": 2.5
+        },
+        {
+          "seconds": 8.706,
+          "event": "resumed",
+          "pid": 64049
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/official-timed/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.382   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 33,
+          "text": "0006.119 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 34,
+          "text": "0006.151 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 116,
+          "text": "0007.285 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 480,
+          "text": "0014.907 asset-db is ready!"
+        },
+        {
+          "line": 496,
+          "text": "0015.219 [Scene] Cocos Creator v3.8.8"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "64045": "Packages",
+          "64040": "Programming DevTools",
+          "64049": "Worker - Assets"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 406,
+            "count": 0,
+            "names": []
+          },
+          {
+            "msSinceExtensionLoad": 1948,
+            "count": 4,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5190,
+            "count": 5,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "typescript"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5717,
+            "count": 8,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "fbx",
+              "image",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6085,
+            "count": 34,
+            "names": [
+              "*",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "auto-atlas",
+              "bitmap-font",
+              "directory",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "image",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-pipeline",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "texture",
+              "texture-cube-face",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 6494,
+            "count": 55,
+            "names": [
+              "*",
+              "alpha-image",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "audio-clip",
+              "auto-atlas",
+              "bitmap-font",
+              "buffer",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf",
+              "gltf-animation",
+              "gltf-embeded-image",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "gltf-skeleton",
+              "image",
+              "instantiation-animation",
+              "instantiation-material",
+              "instantiation-mesh",
+              "instantiation-skeleton",
+              "javascript",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-flow",
+              "render-pipeline",
+              "render-stage",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sign-image",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "text",
+              "texture",
+              "texture-cube",
+              "texture-cube-face",
+              "tiled-map",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-10.log",
+          "logSha256": "6d04a2753ef649f5cb7e6d6598a762e0560b55f0314993980094b0e4cee332a6",
+          "lineCount": 3007,
+          "handlerRegistrations": 55,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 17:10:52-debug: asset-db:worker-init: initPlugin (636ms)"
+            },
+            {
+              "line": 2951,
+              "text": "2026-11-30 17:10:57-debug: lazy register asset handler scene"
+            },
+            {
+              "line": 2952,
+              "text": "2026-11-30 17:10:57-debug: lazy register asset handler typescript"
+            }
+          ]
+        }
+      ]
+    },
+    "packages-control": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "packages-control",
+      "pid": 63115,
+      "watch": 17.309,
+      "firstRequest": 12.048,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.001,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.472,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.165,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.576,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.048,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.249,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              63138
+            ],
+            [
+              5,
+              63207
+            ],
+            [
+              6,
+              63290
+            ],
+            [
+              7,
+              63296
+            ],
+            [
+              8,
+              63298
+            ]
+          ]
+        },
+        {
+          "seconds": 6.249,
+          "event": "selected",
+          "pid": 63296,
+          "hold": 2.5
+        },
+        {
+          "seconds": 8.755,
+          "event": "resumed",
+          "pid": 63296
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/packages-control/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.385   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.207 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.239 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.374 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 428,
+          "text": "0008.413 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "63298": "Worker - Assets",
+          "63290": "Programming DevTools",
+          "63296": "Packages"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 403,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-10.log",
+          "logSha256": "6df89c8939c67cbc4207ddf316cdcbc5e51bc3e159a2290460dbf0c66a719896",
+          "lineCount": 2156,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "directory": 92,
+            "effect-header": 160,
+            "effect": 82,
+            "typescript": 7,
+            "video-clip": 1,
+            "fbx": 1,
+            "image": 47,
+            "material": 32,
+            "prefab": 44,
+            "render-pipeline": 4,
+            "particle": 2,
+            "physics-material": 2,
+            "json": 1,
+            "animation-clip": 1,
+            "animation-graph": 1,
+            "animation-graph-variant": 1,
+            "animation-mask": 1,
+            "auto-atlas": 1,
+            "label-atlas": 1,
+            "render-texture": 1,
+            "scene": 4,
+            "terrain": 1,
+            "bitmap-font": 4,
+            "ttf-font": 4
+          },
+          "lines": [
+            {
+              "line": 12,
+              "text": "2026-11-30 17:10:02-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 13,
+              "text": "2026-11-30 17:10:02-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 56,
+              "text": "2026-11-30 17:10:02-debug: asset-db:worker-init: initPlugin (695ms)"
+            },
+            {
+              "line": 1437,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1438,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1442,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1446,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1450,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1454,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1459,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1871,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1875,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1879,
+              "text": "2026-11-30 17:10:02-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 2109,
+              "text": "2026-11-30 17:10:03-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "sync-early": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "sync-early",
+      "pid": 64236,
+      "watch": 15.264,
+      "firstRequest": 12.075,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.239,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.165,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.371,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.075,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.152,
+          "event": "release-marker",
+          "marker": "[Package] scene@"
+        },
+        {
+          "seconds": 6.175,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              64254
+            ],
+            [
+              5,
+              64300
+            ],
+            [
+              6,
+              64376
+            ],
+            [
+              7,
+              64380
+            ],
+            [
+              8,
+              64384
+            ]
+          ]
+        },
+        {
+          "seconds": 6.175,
+          "event": "selected",
+          "pid": 64384,
+          "hold": 7.0
+        },
+        {
+          "seconds": 6.175,
+          "event": "resumed",
+          "pid": 64384
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/sync-early/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.373   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.122 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.152 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.296 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 428,
+          "text": "0008.289 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "64384": "Worker - Assets",
+          "64380": "Packages",
+          "64376": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 404,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-12.log",
+          "logSha256": "4189e00e8eaa7ddf5813f5449529c58f2155a707a79c87e99245a0099aecfbac",
+          "lineCount": 2150,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "directory": 92,
+            "effect-header": 160,
+            "effect": 82,
+            "typescript": 7,
+            "image": 47,
+            "video-clip": 1,
+            "fbx": 1,
+            "material": 32,
+            "prefab": 44,
+            "render-pipeline": 4,
+            "particle": 2,
+            "physics-material": 2,
+            "animation-clip": 1,
+            "json": 1,
+            "animation-graph": 1,
+            "animation-graph-variant": 1,
+            "animation-mask": 1,
+            "auto-atlas": 1,
+            "label-atlas": 1,
+            "render-texture": 1,
+            "scene": 4,
+            "terrain": 1,
+            "bitmap-font": 4,
+            "ttf-font": 4
+          },
+          "lines": [
+            {
+              "line": 13,
+              "text": "2026-11-30 17:12:14-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 14,
+              "text": "2026-11-30 17:12:14-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 58,
+              "text": "2026-11-30 17:12:14-debug: asset-db:worker-init: initPlugin (692ms)"
+            },
+            {
+              "line": 1436,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1440,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1444,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1448,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1449,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1453,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1464,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1869,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1873,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1877,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 2104,
+              "text": "2026-11-30 17:12:15-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "sync-early-again": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "sync-early-again",
+      "pid": 64697,
+      "watch": 15.23,
+      "firstRequest": 12.043,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.402,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.139,
+          "importers": [
+            "scene",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 8.349,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.043,
+          "importers": [
+            "*",
+            "*"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.154,
+          "event": "release-marker",
+          "marker": "[Package] scene@"
+        },
+        {
+          "seconds": 6.161,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              64725
+            ],
+            [
+              5,
+              64780
+            ],
+            [
+              6,
+              64858
+            ],
+            [
+              7,
+              64863
+            ],
+            [
+              8,
+              64864
+            ]
+          ]
+        },
+        {
+          "seconds": 6.162,
+          "event": "selected",
+          "pid": 64864,
+          "hold": 7.0
+        },
+        {
+          "seconds": 6.162,
+          "event": "resumed",
+          "pid": 64864
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/sync-early-again/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.386   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.120 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.154 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.330 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 430,
+          "text": "0008.360 asset-db is ready!"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "64864": "Worker - Assets",
+          "64863": "Packages",
+          "64858": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 407,
+            "count": 1,
+            "names": [
+              "*"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-12.log",
+          "logSha256": "f335749b485b6c7a237ae7abd687adf2c979924b1f59eeb77e0b8ef8cda5bb50",
+          "lineCount": 2150,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "directory": 92,
+            "effect-header": 160,
+            "effect": 82,
+            "typescript": 7,
+            "image": 47,
+            "video-clip": 1,
+            "fbx": 1,
+            "material": 32,
+            "prefab": 44,
+            "render-pipeline": 4,
+            "particle": 2,
+            "physics-material": 2,
+            "json": 1,
+            "animation-clip": 1,
+            "animation-graph": 1,
+            "animation-graph-variant": 1,
+            "animation-mask": 1,
+            "auto-atlas": 1,
+            "label-atlas": 1,
+            "render-texture": 1,
+            "scene": 4,
+            "terrain": 1,
+            "bitmap-font": 4,
+            "ttf-font": 4
+          },
+          "lines": [
+            {
+              "line": 17,
+              "text": "2026-11-30 17:12:44-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 55,
+              "text": "2026-11-30 17:12:44-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 59,
+              "text": "2026-11-30 17:12:44-debug: asset-db:worker-init: initPlugin (687ms)"
+            },
+            {
+              "line": 1432,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1436,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1440,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1444,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1451,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1452,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1457,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1865,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1869,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 1873,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer scene in editor"
+            },
+            {
+              "line": 2107,
+              "text": "2026-11-30 17:12:44-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "sync-engine": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "sync-engine",
+      "pid": 64468,
+      "watch": 13.905,
+      "firstRequest": 12.188,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.264,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.188,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 13.598,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 13.904,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": true
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.185,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              64483
+            ],
+            [
+              5,
+              64540
+            ],
+            [
+              6,
+              64615
+            ],
+            [
+              7,
+              64620
+            ],
+            [
+              8,
+              64623
+            ]
+          ]
+        },
+        {
+          "seconds": 6.185,
+          "event": "selected",
+          "pid": 64623,
+          "hold": 7.0
+        },
+        {
+          "seconds": 7.265,
+          "event": "release-marker",
+          "marker": "[Package] engine-extends@"
+        },
+        {
+          "seconds": 7.276,
+          "event": "resumed",
+          "pid": 64623
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/sync-engine/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.375   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.101 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.134 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.265 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 480,
+          "text": "0013.547 asset-db is ready!"
+        },
+        {
+          "line": 496,
+          "text": "0013.868 [Scene] Cocos Creator v3.8.8"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "64623": "Worker - Assets",
+          "64620": "Packages",
+          "64615": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 567,
+            "count": 4,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4075,
+            "count": 5,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "typescript"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4542,
+            "count": 8,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "fbx",
+              "image",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4893,
+            "count": 37,
+            "names": [
+              "*",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "auto-atlas",
+              "bitmap-font",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "image",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-pipeline",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "texture",
+              "texture-cube-face",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5294,
+            "count": 55,
+            "names": [
+              "*",
+              "alpha-image",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "audio-clip",
+              "auto-atlas",
+              "bitmap-font",
+              "buffer",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf",
+              "gltf-animation",
+              "gltf-embeded-image",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "gltf-skeleton",
+              "image",
+              "instantiation-animation",
+              "instantiation-material",
+              "instantiation-mesh",
+              "instantiation-skeleton",
+              "javascript",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-flow",
+              "render-pipeline",
+              "render-stage",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sign-image",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "text",
+              "texture",
+              "texture-cube",
+              "texture-cube-face",
+              "tiled-map",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-12.log",
+          "logSha256": "1cb17766f9b08e23db4d3f55acde476227954106f4ea09254f179103556da494",
+          "lineCount": 1962,
+          "handlerRegistrations": 55,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 40,
+              "text": "2026-11-30 17:12:30-debug: asset-db:worker-init: initPlugin (670ms)"
+            },
+            {
+              "line": 1907,
+              "text": "2026-11-30 17:12:35-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 1910,
+              "text": "2026-11-30 17:12:35-debug: lazy register asset handler scene"
+            }
+          ]
+        }
+      ]
+    },
+    "sync-engine-again": {
+      "host": "linkcat-cocos-01",
+      "fixture": "lobby",
+      "case": "sync-engine-again",
+      "pid": 64935,
+      "watch": 14.067,
+      "firstRequest": 12.045,
+      "exitBeforeCleanup": null,
+      "transitions": [
+        {
+          "seconds": 0.002,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": false,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 6.319,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": false,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 12.045,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": false,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 13.431,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": false
+        },
+        {
+          "seconds": 14.047,
+          "importers": [
+            "scene",
+            "typescript"
+          ],
+          "ownedPort": true,
+          "getAttempted": true,
+          "sceneAvailable": true,
+          "sceneMarker": true
+        }
+      ],
+      "scheduling": [
+        {
+          "seconds": 6.18,
+          "event": "renderer-map",
+          "pids": [
+            [
+              4,
+              64949
+            ],
+            [
+              5,
+              65000
+            ],
+            [
+              6,
+              65075
+            ],
+            [
+              7,
+              65080
+            ],
+            [
+              8,
+              65083
+            ]
+          ]
+        },
+        {
+          "seconds": 6.18,
+          "event": "selected",
+          "pid": 65083,
+          "hold": 7.0
+        },
+        {
+          "seconds": 7.261,
+          "event": "release-marker",
+          "marker": "[Package] engine-extends@"
+        },
+        {
+          "seconds": 7.266,
+          "event": "resumed",
+          "pid": 65083
+        }
+      ],
+      "argv": [
+        "--project",
+        "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/sync-engine-again/Project"
+      ],
+      "editorLog": [
+        {
+          "line": 6,
+          "text": "0000.385   home: /Users/openclaw/.CocosCreator"
+        },
+        {
+          "line": 36,
+          "text": "0006.091 [Package] asset-db@1.0.0 enable"
+        },
+        {
+          "line": 37,
+          "text": "0006.123 [Package] scene@1.0.3 enable"
+        },
+        {
+          "line": 119,
+          "text": "0007.261 [Package] engine-extends@1.0.0 enable"
+        },
+        {
+          "line": 474,
+          "text": "0013.526 asset-db is ready!"
+        },
+        {
+          "line": 490,
+          "text": "0013.849 [Scene] Cocos Creator v3.8.8"
+        }
+      ],
+      "runtimeBridgeLoaded": true,
+      "api": {
+        "enginePackage": [
+          {
+            "name": "engine-extends",
+            "enable": true,
+            "path": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/app.asar/modules/engine-extensions/extensions/engine-extends"
+          }
+        ],
+        "rendererRoles": {
+          "65083": "Worker - Assets",
+          "65080": "Packages",
+          "65075": "Programming DevTools"
+        },
+        "registries": [
+          {
+            "msSinceExtensionLoad": 692,
+            "count": 4,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4060,
+            "count": 5,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "typescript"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4514,
+            "count": 8,
+            "names": [
+              "*",
+              "directory",
+              "effect",
+              "effect-header",
+              "fbx",
+              "image",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 4869,
+            "count": 37,
+            "names": [
+              "*",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "auto-atlas",
+              "bitmap-font",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "image",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-pipeline",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "texture",
+              "texture-cube-face",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          },
+          {
+            "msSinceExtensionLoad": 5270,
+            "count": 55,
+            "names": [
+              "*",
+              "alpha-image",
+              "animation-clip",
+              "animation-graph",
+              "animation-graph-variant",
+              "animation-mask",
+              "audio-clip",
+              "auto-atlas",
+              "bitmap-font",
+              "buffer",
+              "directory",
+              "dragonbones",
+              "dragonbones-atlas",
+              "effect",
+              "effect-header",
+              "erp-texture-cube",
+              "fbx",
+              "gltf",
+              "gltf-animation",
+              "gltf-embeded-image",
+              "gltf-material",
+              "gltf-mesh",
+              "gltf-scene",
+              "gltf-skeleton",
+              "image",
+              "instantiation-animation",
+              "instantiation-material",
+              "instantiation-mesh",
+              "instantiation-skeleton",
+              "javascript",
+              "json",
+              "label-atlas",
+              "material",
+              "particle",
+              "physics-material",
+              "prefab",
+              "render-flow",
+              "render-pipeline",
+              "render-stage",
+              "render-texture",
+              "rt-sprite-frame",
+              "scene",
+              "sign-image",
+              "spine-data",
+              "sprite-atlas",
+              "sprite-frame",
+              "terrain",
+              "text",
+              "texture",
+              "texture-cube",
+              "texture-cube-face",
+              "tiled-map",
+              "ttf-font",
+              "typescript",
+              "video-clip"
+            ]
+          }
+        ]
+      },
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-12.log",
+          "logSha256": "2c40379a22a65e97bd13a46ef09e02eec9574664a52367ae6a33f87a9ab6d00a",
+          "lineCount": 1963,
+          "handlerRegistrations": 55,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 41,
+              "text": "2026-11-30 17:13:00-debug: asset-db:worker-init: initPlugin (672ms)"
+            },
+            {
+              "line": 1908,
+              "text": "2026-11-30 17:13:05-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 1919,
+              "text": "2026-11-30 17:13:05-debug: lazy register asset handler scene"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "entries": {
+    "B-preview": {
+      "host": "linkcat-cocos-01",
+      "group": "B",
+      "case": "B-preview",
+      "results": [
+        {
+          "phase": "before",
+          "seconds": 8.62,
+          "command": [
+            "/opt/homebrew/Caskroom/miniconda/base/bin/python3",
+            "-m",
+            "pi_factory.cocos_preview",
+            "capture",
+            "--project",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/B-preview/Project",
+            "--script",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/scene.json",
+            "--viewport",
+            "960x540",
+            "--output",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/B-preview/evidence/preview",
+            "--pair",
+            "lobby",
+            "--phase",
+            "before"
+          ],
+          "cwd": "/Users/openclaw/workspace/pi",
+          "outerExit": 1,
+          "toolEvents": [],
+          "providerRequests": null,
+          "extensions": [],
+          "assetImporters": [
+            "*",
+            "*"
+          ],
+          "capture": null,
+          "toolReport": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径"
+        }
+      ],
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-02.log",
+          "logSha256": "499ab8e7df7006a44fe2f87f4c245fd990066ecfdfd17181c82f40625205c429",
+          "lineCount": 1620,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 17:02:47-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 36,
+              "text": "2026-11-30 17:02:47-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 59,
+              "text": "2026-11-30 17:02:47-debug: asset-db:worker-init: initPlugin (726ms)"
+            },
+            {
+              "line": 1118,
+              "text": "2026-11-30 17:02:47-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1606,
+              "text": "2026-11-30 17:02:47-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "C-pi": {
+      "host": "linkcat-cocos-01",
+      "group": "C",
+      "case": "C-pi",
+      "results": [
+        {
+          "phase": "before",
+          "seconds": 9.47,
+          "command": [
+            "/opt/homebrew/Caskroom/miniconda/base/bin/python3",
+            "-m",
+            "pi_factory.cocos_preview",
+            "capture",
+            "--project",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi/Project",
+            "--script",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/scene.json",
+            "--viewport",
+            "960x540",
+            "--output",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi/evidence/preview",
+            "--pair",
+            "lobby",
+            "--phase",
+            "before"
+          ],
+          "cwd": "/Users/openclaw/workspace/pi",
+          "outerExit": 0,
+          "toolEvents": [
+            {
+              "type": "tool_execution_start",
+              "tool": "bash",
+              "error": null,
+              "commandMatches": true
+            },
+            {
+              "type": "tool_execution_end",
+              "tool": "bash",
+              "error": true,
+              "commandMatches": null
+            }
+          ],
+          "providerRequests": 2,
+          "extensions": [
+            {
+              "name": "web_search",
+              "sha256": "280a883aff1a8bca35dc168bb4a24816853ebe14bd7fab1a3f11842977f60294"
+            },
+            {
+              "name": "image_gen",
+              "sha256": "ff50a1ce0f24a542b65d18fcdf29a712552aecba4d6b67537a81ee0e0acbf107"
+            },
+            {
+              "name": "context_guard",
+              "sha256": "854c8fa90df03b0facf022a2b50fb87950ab4ff48a3ee0908bafad9b01b4d422"
+            },
+            {
+              "name": "command_guard",
+              "sha256": "0f10a30e33c291967cb6f0c010d63f9ab74da766b3ba8023f7e5d34681707d72"
+            }
+          ],
+          "assetImporters": [
+            "*",
+            "*"
+          ],
+          "capture": null,
+          "toolReport": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径\n\n\nCommand exited with code 1"
+        }
+      ],
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-02.log",
+          "logSha256": "606e334430ba90af447b73db09ee212ed7a2b8dfd97a9768173ff98189567be2",
+          "lineCount": 1627,
+          "handlerRegistrations": 0,
+          "registeredNames": [],
+          "missingImporters": {
+            "typescript": 1,
+            "scene": 1
+          },
+          "lines": [
+            {
+              "line": 13,
+              "text": "2026-11-30 17:02:56-debug: run package(engine-extends) handler(enable) success!"
+            },
+            {
+              "line": 39,
+              "text": "2026-11-30 17:02:56-debug: run package(engine-extends) handler(enable) start"
+            },
+            {
+              "line": 61,
+              "text": "2026-11-30 17:02:56-debug: asset-db:worker-init: initPlugin (731ms)"
+            },
+            {
+              "line": 1115,
+              "text": "2026-11-30 17:02:56-log: Can not find the importer typescript in editor"
+            },
+            {
+              "line": 1606,
+              "text": "2026-11-30 17:02:56-log: Can not find the importer scene in editor"
+            }
+          ]
+        }
+      ]
+    },
+    "C-pi-timed": {
+      "host": "linkcat-cocos-01",
+      "group": "C",
+      "case": "C-pi-timed",
+      "results": [
+        {
+          "phase": "before",
+          "seconds": 17.98,
+          "command": [
+            "/opt/homebrew/Caskroom/miniconda/base/bin/python3",
+            "-m",
+            "pi_factory.cocos_preview",
+            "capture",
+            "--project",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/Project",
+            "--script",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/scene.json",
+            "--viewport",
+            "960x540",
+            "--output",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/evidence/preview",
+            "--pair",
+            "lobby",
+            "--phase",
+            "before"
+          ],
+          "cwd": "/Users/openclaw/workspace/pi",
+          "outerExit": 0,
+          "toolEvents": [
+            {
+              "type": "tool_execution_start",
+              "tool": "bash",
+              "error": null,
+              "commandMatches": true
+            },
+            {
+              "type": "tool_execution_end",
+              "tool": "bash",
+              "error": false,
+              "commandMatches": null
+            }
+          ],
+          "providerRequests": 2,
+          "extensions": [
+            {
+              "name": "web_search",
+              "sha256": "280a883aff1a8bca35dc168bb4a24816853ebe14bd7fab1a3f11842977f60294"
+            },
+            {
+              "name": "image_gen",
+              "sha256": "ff50a1ce0f24a542b65d18fcdf29a712552aecba4d6b67537a81ee0e0acbf107"
+            },
+            {
+              "name": "context_guard",
+              "sha256": "854c8fa90df03b0facf022a2b50fb87950ab4ff48a3ee0908bafad9b01b4d422"
+            },
+            {
+              "name": "command_guard",
+              "sha256": "0f10a30e33c291967cb6f0c010d63f9ab74da766b3ba8023f7e5d34681707d72"
+            }
+          ],
+          "assetImporters": [
+            "scene",
+            "typescript"
+          ],
+          "capture": {
+            "source": "cocos-creator-preview",
+            "phase": "before",
+            "screen": {
+              "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/Project",
+              "scene": "assets/Lobby.scene",
+              "sceneUuid": "8a29b251-189c-4ec4-986d-dc8dd3fd3d64",
+              "state": "初始大厅，无玩家操作",
+              "viewport": [
+                960,
+                540
+              ],
+              "scriptSha256": "d142ff72840b2243ba0f66f0cb1515db157bd1e7bc6f66847936f36d427ca702"
+            },
+            "issues": [
+              "船拱遮挡标题",
+              "Mode1 牌匾与 CtaBtn 重叠"
+            ],
+            "passCondition": "LOBBY 可完整阅读，MODE 1 与 PLAY 两块有可见间距。",
+            "sha256": "65a232405a9910830398661a5bea3e2a7de34231d29a64cee546a0952f5afddc",
+            "screenshot": "screen.png",
+            "frameSamples": 1
+          },
+          "scheduling": [
+            {
+              "seconds": 6.624,
+              "event": "renderer-map",
+              "pids": [
+                [
+                  4,
+                  63416
+                ],
+                [
+                  5,
+                  63457
+                ],
+                [
+                  6,
+                  63528
+                ],
+                [
+                  7,
+                  63531
+                ],
+                [
+                  8,
+                  63534
+                ]
+              ]
+            },
+            {
+              "seconds": 6.624,
+              "event": "selected",
+              "pid": 63534,
+              "hold": 2.5
+            },
+            {
+              "seconds": 9.15,
+              "event": "resumed",
+              "pid": 63534
+            }
+          ]
+        },
+        {
+          "phase": "after",
+          "seconds": 12.44,
+          "command": [
+            "/opt/homebrew/Caskroom/miniconda/base/bin/python3",
+            "-m",
+            "pi_factory.cocos_preview",
+            "capture",
+            "--project",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/Project",
+            "--script",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/scene.json",
+            "--viewport",
+            "960x540",
+            "--output",
+            "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/evidence/preview",
+            "--pair",
+            "lobby",
+            "--phase",
+            "after"
+          ],
+          "cwd": "/Users/openclaw/workspace/pi",
+          "outerExit": 0,
+          "toolEvents": [
+            {
+              "type": "tool_execution_start",
+              "tool": "bash",
+              "error": null,
+              "commandMatches": true
+            },
+            {
+              "type": "tool_execution_end",
+              "tool": "bash",
+              "error": false,
+              "commandMatches": null
+            }
+          ],
+          "providerRequests": 2,
+          "extensions": [
+            {
+              "name": "web_search",
+              "sha256": "280a883aff1a8bca35dc168bb4a24816853ebe14bd7fab1a3f11842977f60294"
+            },
+            {
+              "name": "image_gen",
+              "sha256": "ff50a1ce0f24a542b65d18fcdf29a712552aecba4d6b67537a81ee0e0acbf107"
+            },
+            {
+              "name": "context_guard",
+              "sha256": "854c8fa90df03b0facf022a2b50fb87950ab4ff48a3ee0908bafad9b01b4d422"
+            },
+            {
+              "name": "command_guard",
+              "sha256": "0f10a30e33c291967cb6f0c010d63f9ab74da766b3ba8023f7e5d34681707d72"
+            }
+          ],
+          "assetImporters": [
+            "scene",
+            "typescript"
+          ],
+          "capture": {
+            "source": "cocos-creator-preview",
+            "phase": "after",
+            "screen": {
+              "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-import-root-9zuM1g/C-pi-timed/Project",
+              "scene": "assets/Lobby.scene",
+              "sceneUuid": "8a29b251-189c-4ec4-986d-dc8dd3fd3d64",
+              "state": "初始大厅，无玩家操作",
+              "viewport": [
+                960,
+                540
+              ],
+              "scriptSha256": "d142ff72840b2243ba0f66f0cb1515db157bd1e7bc6f66847936f36d427ca702"
+            },
+            "issues": [
+              "船拱遮挡标题",
+              "Mode1 牌匾与 CtaBtn 重叠"
+            ],
+            "passCondition": "LOBBY 可完整阅读，MODE 1 与 PLAY 两块有可见间距。",
+            "sha256": "f9923d4c3f850ab705fb7e3ece1df040f7714b71e8542a51209bb9df4877dd96",
+            "screenshot": "screen.png",
+            "frameSamples": 1,
+            "beforeSha256": "65a232405a9910830398661a5bea3e2a7de34231d29a64cee546a0952f5afddc"
+          },
+          "scheduling": [
+            {
+              "seconds": 6.057,
+              "event": "renderer-map",
+              "pids": [
+                [
+                  4,
+                  63693
+                ],
+                [
+                  5,
+                  63744
+                ],
+                [
+                  6,
+                  63820
+                ],
+                [
+                  7,
+                  63825
+                ],
+                [
+                  8,
+                  63830
+                ]
+              ]
+            },
+            {
+              "seconds": 6.057,
+              "event": "selected",
+              "pid": 63830,
+              "hold": 2.5
+            },
+            {
+              "seconds": 8.585,
+              "event": "resumed",
+              "pid": 63830
+            }
+          ]
+        }
+      ],
+      "assetDb": [
+        {
+          "file": "temp/asset-db/log/2026-11-30 17-10.log",
+          "logSha256": "a7c93c4b64338b3a5dde7b195f0423424697114090359f5d2acbaeb7177870ac",
+          "lineCount": 2098,
+          "handlerRegistrations": 110,
+          "registeredNames": [
+            "*",
+            "alpha-image",
+            "animation-clip",
+            "animation-graph",
+            "animation-graph-variant",
+            "animation-mask",
+            "audio-clip",
+            "auto-atlas",
+            "bitmap-font",
+            "buffer",
+            "directory",
+            "dragonbones",
+            "dragonbones-atlas",
+            "effect",
+            "effect-header",
+            "erp-texture-cube",
+            "fbx",
+            "gltf",
+            "gltf-animation",
+            "gltf-embeded-image",
+            "gltf-material",
+            "gltf-mesh",
+            "gltf-scene",
+            "gltf-skeleton",
+            "image",
+            "instantiation-animation",
+            "instantiation-material",
+            "instantiation-mesh",
+            "instantiation-skeleton",
+            "javascript",
+            "json",
+            "label-atlas",
+            "material",
+            "particle",
+            "physics-material",
+            "prefab",
+            "render-flow",
+            "render-pipeline",
+            "render-stage",
+            "render-texture",
+            "rt-sprite-frame",
+            "scene",
+            "sign-image",
+            "spine-data",
+            "sprite-atlas",
+            "sprite-frame",
+            "terrain",
+            "text",
+            "texture",
+            "texture-cube",
+            "texture-cube-face",
+            "tiled-map",
+            "ttf-font",
+            "typescript",
+            "video-clip"
+          ],
+          "missingImporters": {},
+          "lines": [
+            {
+              "line": 11,
+              "text": "2026-11-30 17:10:22-debug: asset-db:worker-init: initPlugin (700ms)"
+            },
+            {
+              "line": 1863,
+              "text": "2026-11-30 17:10:27-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 1869,
+              "text": "2026-11-30 17:10:27-debug: lazy register asset handler scene"
+            },
+            {
+              "line": 1965,
+              "text": "2026-11-30 17:10:40-debug: asset-db:worker-init: initPlugin (630ms)"
+            },
+            {
+              "line": 2009,
+              "text": "2026-11-30 17:10:40-debug: lazy register asset handler typescript"
+            },
+            {
+              "line": 2010,
+              "text": "2026-11-30 17:10:40-debug: lazy register asset handler scene"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

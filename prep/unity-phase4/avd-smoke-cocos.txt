@@ -1,0 +1,50 @@
+DATE=2026-10-26T12:44:33Z
+ANDROID_HOME=/Users/openclaw/Library/Android/sdk
+ADB=/Users/openclaw/Library/Android/sdk/platform-tools/adb
+EMU=/Users/openclaw/Library/Android/sdk/emulator/emulator
+APK=output/26-10-26/teenpattim1m6lh2yxxtr/evidence/acceptance.apk
+APK_SIZE= 44540773
+APK_SHA256=683cc5c0edd261e6e4907cb2ab6b810981cb53293c28c6367c06f38eac9711cb
+--- emulator list ---
+Pixel_10
+--- existing devices ---
+List of devices attached
+
+--- starting Pixel_10 (headless) ---
+EMUPID=28047
+--- waiting for device/boot ---
+SERIAL=emulator-5554
+WAIT_ITERATIONS=6
+--- device props ---
+37
+17
+arm64-v8a
+sdk_gphone16k_arm64
+--- apk badging ---
+package: name='net.pteenpattitodl.bvfwyttg' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'auto'
+minSdkVersion:'23'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+APK_PACKAGE=net.pteenpattitodl.bvfwyttg
+--- install ---
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 2187 ms
+--- package present ---
+package:net.pteenpattitodl.bvfwyttg
+--- launch monkey ---
+ arg: "1"
+data="net.pteenpattitodl.bvfwyttg"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=104ms (0ms mobile, 0ms wifi, 104ms not connected)
+--- pid ---
+2328
+--- stopping emulator ---
+OK: killing emulator, bye bye
+OK
+STOPPED=1

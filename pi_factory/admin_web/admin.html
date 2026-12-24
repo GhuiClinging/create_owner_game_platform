@@ -1,0 +1,35 @@
+<header><div><b><i>✦</i> 创游</b><span>管理后台</span><span id="identity"></span><button id="logout">退出</button></div></header>
+<main>
+<section><div class="line"><h1>运行概览</h1><span id="signal" role="status">正在连接</span></div>
+<div class="stats"><div>执行中<strong id="active">—</strong></div><div>监督中<strong id="reviews">—</strong></div><div>累计 Token<strong id="tokens">—</strong></div></div>
+<div class="line"><h2>任务动态</h2><small>本库最近 60 条 · 每 3 秒更新</small></div>
+<p>每稿累计用量含重试及监督。Token 以模型回执为准，可能延迟或不完整。</p>
+<div id="runs"></div>
+<details hidden id="team"><summary>管理员账号</summary>
+<form id="createUser"><label>用户名<input required maxlength="48" pattern="[a-zA-Z0-9_.\-]+" name="username" autocomplete="off"></label>
+<label>密码<input required type="password" name="password" autocomplete="new-password"></label>
+<button>创建管理员</button></form><output id="userState"></output><div id="users"></div></details>
+</section>
+<form id="config"><div class="line"><h2>开发设置</h2><button type="button" id="reload">重新加载</button></div>
+<fieldset disabled>
+<h3>供应商与模型顺序</h3>
+<p>主模型和每个备用模型可分别选择供应商。限流、网络或服务暂时不可用时按顺序切换，按实际渠道计费。密钥缺失或认证失败会暂停。</p>
+<div id="models"></div><button type="button" id="append">＋ 添加备用模型</button>
+<div class="pair">
+<label>并行工程数<input required type="number" name="parallel_projects" min="1" max="16"></label>
+<label>每稿时长上限（秒）<input required type="number" name="max_seconds" min="0"></label>
+<label>每稿 Token 上限<input required type="number" name="max_tokens" min="0"></label>
+</div>
+<p>0 表示不限，至少保留一项。保存后运行中的任务也会检查新预算。已发出的请求可能继续计费。</p>
+<div class="trio">
+<label>命令（秒）<input required type="number" name="command_seconds" min="1" max="86400"></label>
+<label>构建（秒）<input required type="number" name="build_seconds" min="1" max="86400"></label>
+<label>测试（秒）<input required type="number" name="test_seconds" min="1" max="86400"></label>
+</div>
+<label class="toggle"><input type="checkbox" name="supervisor">启用只读监督 Agent</label>
+<p>将工程检查点发给同一模型审查，额外消耗 Token。监督建议由开发 Agent 处理。</p>
+<details><summary>专业指南 <span id="count"></span></summary><div id="skills"></div></details>
+<p>保存至本机管理库。模型、命令、监督和指南在下一次相应调用时读取。降低并发不会强制停止已有工程。</p>
+<div class="line"><output id="saveState"></output><button id="save">保存设置</button></div>
+</fieldset></form>
+</main>

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "taskId": "gomokujp4mo3s3kjph",
+  "engine": "unity",
+  "engineVersion": "2022.3.62f2",
+  "publicPipeline": {
+    "path": "/Users/openclaw/workspace/pi/pipeline/unity_android_pipeline.py",
+    "version": "1.1.0",
+    "sha256": "d1dace0daaf4831a7c8a38cd5ced308540c5c27fd9e2411b9185ec37f1fc78c9"
+  },
+  "template": "templates/交付ZIP生产Prompt-v3-unity.md",
+  "identity": {
+    "applicationId": "net.app.rgomokubgza.jcgpxasktx",
+    "appName": "PANEXIA",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "category": "STRATEGY",
+    "orientation": "LANDSCAPE",
+    "platform": "unity"
+  },
+  "sourceProject": {
+    "path": "production/panexia",
+    "assetsDigest": "bb85da5a868c83886b0a19298bf2921bc5ad5843ac73ab9fc8c154e445c67628",
+    "assetsFiles": 161,
+    "projectSettingsDigest": "2169a78482d218e4c6edc8899f80859d970973b796cf9c840f7469d80ddec908",
+    "projectSettingsFiles": 20,
+    "packagesDigest": "5aaf93d3a426d2488800884e1051bcaa1e040f4cfe0dd5d2ae12604a4585c884",
+    "packagesFiles": 2
+  },
+  "artifacts": {
+    "exportProject": {
+      "path": "production/panexia/build/unity-export",
+      "sizeBytes": 347321599,
+      "validate": "raw mode passed"
+    },
+    "bundleZip": {
+      "path": "delivery-staging/bundle.zip",
+      "sha256": "1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e"
+    },
+    "acceptanceApk": {
+      "path": "evidence/acceptance.apk",
+      "sha256": "ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73"
+    },
+    "outerZip": {
+      "path": "gomokujp4mo3s3kjph-unity.zip",
+      "sha256": "1a17f43eb8f115f408daece5c8214f3bb748949363ed4516eb9949cdbd6df180"
+    }
+  },
+  "deliveryFiles": {
+    "manifest.json": {
+      "sha256": "80eafd2cf34417304aeec262be36361437e1c3e20158fbf6668239ff3148b73d",
+      "sizeBytes": 713
+    },
+    "icon.png": {
+      "sha256": "38edefcb572bdd56747e215527c5025dfe81e0bc507c262595d20c7e92ff092c",
+      "sizeBytes": 2120152
+    },
+    "screenshots/01.png": {
+      "sha256": "0f969551f80c935ebb2887a1d012e51ffbc4a5cbb88357fc0833e9320e7882c8",
+      "sizeBytes": 1028432
+    },
+    "screenshots/02.png": {
+      "sha256": "d6dac78ce008d10a112b76f4109e5951d86c86540618abb3282a5e98d888f31a",
+      "sizeBytes": 829400
+    },
+    "screenshots/03.png": {
+      "sha256": "873fb93000c8c765db4c9577b98e7f3762b9869752258ccf54601f945f7d57cb",
+      "sizeBytes": 754225
+    },
+    "screenshots/04.png": {
+      "sha256": "c6b7f78e875b812c302907af36ded779ebb7c7ab0daba2bb5886eba732321511",
+      "sizeBytes": 890379
+    },
+    "screenshots/05.png": {
+      "sha256": "c0a7a30a31c909a6eb6322c66ca59222bc728566c39838d4c2d3ea55acfba884",
+      "sizeBytes": 821796
+    },
+    "bundle.zip": {
+      "sha256": "1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e",
+      "sizeBytes": 92159948
+    }
+  },
+  "storePosters": {
+    "raw": {
+      "evidence/store-posters/raw/01.png": "fdb1505c542deb70de6f8df6e3b0dc5209c08f1dd2a4297457074126cae53283",
+      "evidence/store-posters/raw/02.png": "c7278c028c4b23bdfdb52a38bc283695328baba5b52ca706534e022088e9b0d8",
+      "evidence/store-posters/raw/03.png": "ad043d3ce2041c38370fc625e51f5b53a80f2c64c998568bab94673207ef0f92",
+      "evidence/store-posters/raw/04.png": "76d8a8de7dd6ebcc1bfee31eeeec3c35e6e9c33d52ca2f7adeedd02c809701a7",
+      "evidence/store-posters/raw/05.png": "7c3cc50c894488e154463ac26a7afe21d46a4ed1ebfc2dbc2694aea63e9bbc3b"
+    },
+    "prompts": {
+      "evidence/store-posters/01-prompt.txt": "843a35de9b223bbef0a7444610dd5442ee2234f410748a00b2daba0949d24259",
+      "evidence/store-posters/02-prompt.txt": "7f5275fa15cfe4143c3c457f385a29a19526af49140191781faa3ec4828105ed",
+      "evidence/store-posters/03-prompt.txt": "b62e1545258fe98a29f21d89aab1fb7452e9c2dd7ac97483e364bb171487eb4c",
+      "evidence/store-posters/04-prompt.txt": "616e757bb8716a88793d1f499b16d995ce3b058c49ca44eba26970c0eb3d8e0b",
+      "evidence/store-posters/05-prompt.txt": "a28119d3376d1f053aced95afba3537ebf29eae2e67ca51599654e296641e804"
+    }
+  },
+  "runtimeScreenshots": {
+    "01-lobby.png": "68b5762684bc011ec3669e807836915078f6d59a3d10829101aba32002f26a1e",
+    "02-silversigil-idle35s.png": "dd95e7024ed1d184b489ae369b7aa3a9c4d5db21932b4a95d9c2d083c77acf7a",
+    "02-tap-test.png": "17d99fa8517f5f2cae09ff5dd5a6ea135e1e982c6ee3a2fdf2e64ca810580668",
+    "03-silversigil-result.png": "3f629b67352ec064160635ef3ab1a40ac7658ddd4d1bdbec0703dd01c4d0786b",
+    "04-rematch-board.png": "0e238626964be0434a08e2252bacb704505411395212959494782c358b99de02",
+    "05-silversigil-result.png": "0521e0574c20bde6e12ed703eabdb7583f92e0aa3923fc035e0d57bb9c5527db",
+    "06-shardblitz-board.png": "3047d17a2bf79813cdda310726d6012d1488b9bcc02128ece4cef78d5006e4e1",
+    "07-shardblitz-result.png": "5bd40cdd788bffe5388c19af248e99d8d27020f9f314f6f85c807328386717e9",
+    "08-latticeveil-midboard.png": "47cce6ffda611fae54d5f459aa547d479c8285e878c928c66f3acf3a14230be4",
+    "09-latticeveil-result.png": "47cce6ffda611fae54d5f459aa547d479c8285e878c928c66f3acf3a14230be4",
+    "10-latticeveil-board.png": "84cd7556a9dc0979f0fd3d46ba67f9fd2de204a0a6e8466aedf9aad01cd63e48",
+    "11-latticeveil-result.png": "8b16f652b32cb996d49fb311703132fa2a29f470345ae2b52c743644a35ed072",
+    "12-story-camps.png": "e4e3f22a6c19403e51d8745eac464619774d1d27844e1e0304b48b35918b3aa0",
+    "13-chapter-claim.png": "ae515d5ac63c8fb8252ac252db3f31814c8452393a1463bf2009dd355194a6aa",
+    "14-outpost-shop.png": "b495ae7bf1ff2298083c5eee71df6dbdc5ade8d2183a1d6a74ae013e037df9b0",
+    "15-purchase.png": "7d0f4e9e81ed792de1579c7b17c2eaf40684909a16c1d911320637efe398a1e6",
+    "16-match-rimeweave.png": "ad04736a7b103a91a2fe18e39303d3d4eb84cb069d060a1d39168ff6c2634062",
+    "17-hint-used.png": "ad04736a7b103a91a2fe18e39303d3d4eb84cb069d060a1d39168ff6c2634062",
+    "18-settings.png": "2492845e6e5f745abef564104a8d73921324b52d5ded4e4b4e57caf7e25e2c50",
+    "19-lobby-after-restart.png": "c7b22340e729dcda7a7ce717324b5a9a7d9986d1e0ad33cd3a87bc6867fa52cd",
+    "20-lobby-final.png": "74ab03e5b31800fc543cc86f11a7154533c7eede18bcfaac66855428f81f1102",
+    "21-settings-final.png": "dce047179d0d81222de33b39ff05e09dba21d22443dc1338de435929466452b0",
+    "22-lobby-after-stay.png": "124edf465e191cbed94fa0022cd4385da20f67f36ed468d7af865060ee620cf3",
+    "23-exit-confirm.png": "8b1f05c65f5b818983baf6fa346354c726ba7b283e1ecd07d8111bcb04f8a4fc",
+    "24-exit-to-home-confirm.png": "89d01487093d801cab3e20c02fbe638b61d15655a7eabded40b1a2bab7e81c29",
+    "25-home-screen.png": "8f7a86df3c251eb2766d5eb1c628eac83f73693a07ddac41097a018014a18f56"
+  },
+  "logs": {
+    "emulator.log": "2da4a90587517f0313c39e9c33e36a39389c9732f0099607f3f9137bea39476c",
+    "gradle-verify.log": "534620cffcae07c72e19f11ade0b22ca4f4a1f08ab9c7849824043a80c789abf",
+    "unity-create.log": "fd953136579c92fcd58fc8d150753299467d8b81cee593d23f631a61a84f2d4b",
+    "unity-export.log": "1bf2d2f1c49eef0ba7ded36d9ac88b0912272adea16ea95cb26121c4a5fb8588",
+    "unity-import.log": "cc27258760e1d15a196e554ae0d3541371afe92bc2dfaa24a82a74ef37d08e7c",
+    "unity-import2.log": "332b6b3c118cfb39b2976f2db05381a597a625561b0c6fd78c5a1b826218c581",
+    "unity-prepare.log": "a6e8db2a5cf4fa9a279bc9a90d8643434dea97685c4b9fb620f8178224aa9861",
+    "unity-test.log": "eb8e573bfa9e64f27a6c9ca4a929c9ee19ea0226f358e0952d2b843571829c41",
+    "verify-bundle.log": "47c4357fd5e47a98a8e2d00451dd72952eb46244d89944e10d4fc80b95d7ab7a"
+  },
+  "editorScripts": {
+    "schemaVersion": 1,
+    "pipelineVersion": "1.1.0",
+    "files": {
+      "LinkCatUnityPipeline.cs": {
+        "path": "Assets/Editor/LinkCat/LinkCatUnityPipeline.cs",
+        "sha256": "ca2891bfea7cdf0ea70d28e36272507f282e9ab798b93cdee15f698bc6fc5bfa"
+      },
+      "LinkCatAssetPostprocessor.cs": {
+        "path": "Assets/Editor/LinkCat/LinkCatAssetPostprocessor.cs",
+        "sha256": "011718813710e6b3e2f4002138293484e23911c332b905c0070f21efc36f8b10"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "get_state_success": true,
+  "model_id": "deepseek/deepseek-v4.1-flash",
+  "model_matches": true,
+  "get_commands_success": true,
+  "commands": [
+    "image-gen",
+    "llama",
+    "web-search",
+    "websearch-auth",
+    "websearch-order",
+    "websearch-usage"
+  ],
+  "missing_commands": [],
+  "extension_error_events": [],
+  "error_count": 0,
+  "stdout_bad_lines": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 2.016,
+  "stderr_extension_hits": [],
+  "stderr_tail": [
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291"
+  ],
+  "stdout_event_types": [],
+  "ok": true
+}

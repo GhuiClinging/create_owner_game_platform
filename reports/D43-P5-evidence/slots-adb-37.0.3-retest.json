@@ -1,0 +1,423 @@
+{
+  "host": "cocos-01",
+  "remoteDir": "/Users/openclaw/workspace/pi/prep/scratch/adb-3703-dydhQH",
+  "avd": "Pixel_10",
+  "serial": "emulator-5554",
+  "app": "net.jslotsxcgs.wghpclevk",
+  "installedApkSha256": "02347ec39a6438b1369fadd2401d8cfab5f38784facdbf50ef584d03e522bb56",
+  "mode": "Eternal",
+  "tap": [
+    600,
+    2274
+  ],
+  "delayAfterTapSeconds": 2.5,
+  "attemptsPerFrame": 1,
+  "start": "2026-12-01T11:29:10.599+08:00",
+  "end": "2026-12-01T11:33:55.229+08:00",
+  "serverBefore": [
+    "mdns_backend: LIBADBMDNS",
+    "version: \"37.0.3\"",
+    "build: \"16887417\"",
+    "executable_absolute_path: \"/Users/openclaw/Library/Android/sdk/platform-tools/adb\"",
+    "mdns_enabled: true"
+  ],
+  "serverAfter": [
+    "mdns_backend: LIBADBMDNS",
+    "version: \"37.0.3\"",
+    "build: \"16887417\"",
+    "executable_absolute_path: \"/Users/openclaw/Library/Android/sdk/platform-tools/adb\"",
+    "mdns_enabled: true"
+  ],
+  "serviceBefore": {
+    "pid": "72961",
+    "launch": "Tue Dec  1 11:27:23 2026"
+  },
+  "serviceAfter": {
+    "pid": "72961",
+    "launch": "Tue Dec  1 11:27:23 2026"
+  },
+  "adbLogInodeSame": true,
+  "adbLogStartOffset": 263835,
+  "adbLogAddedBytes": 0,
+  "addedServerStarts": 0,
+  "newCrashReports": [],
+  "crashReportsCheckedAt": "2026-12-01T11:34:04.066+08:00",
+  "commandStderr": "",
+  "frames": [
+    {
+      "index": 1,
+      "file": "shots/final3-spin-1.png",
+      "time": "2026-12-01T11:29:21.662+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3213995,
+      "sha256": "f2946d5af7cd5a8cb8a9cd3ed0b9aa8c27d409d2cbe88af48e731b9f1744cd02",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 2,
+      "file": "shots/final3-spin-2.png",
+      "time": "2026-12-01T11:29:32.527+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3207393,
+      "sha256": "c5d6acd31b52d66a2e89c3a5b4bc266e1c29853f94eb843c2b78732fec716968",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 3,
+      "file": "shots/final3-spin-3.png",
+      "time": "2026-12-01T11:29:44.029+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3214628,
+      "sha256": "2d5ef9d4dedbc039dbb9174600a787eab4e153283c27287e6548254e007c35f9",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 4,
+      "file": "shots/final3-spin-4.png",
+      "time": "2026-12-01T11:29:55.530+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3202740,
+      "sha256": "bfc4bbdeb79380119416d796477067923e2d218724e2af7cae13fee15806012c",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 5,
+      "file": "shots/final3-spin-5.png",
+      "time": "2026-12-01T11:30:06.783+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3205865,
+      "sha256": "942eee1ca18e64849afd341d736c179f91983d55f940786db73b95866bbdf401",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 6,
+      "file": "shots/final3-spin-6.png",
+      "time": "2026-12-01T11:30:18.615+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3223101,
+      "sha256": "46772850b979391acc3b5cdb64672385bc74ee666e1a93094b4f0570cbc24906",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 7,
+      "file": "shots/final3-spin-7.png",
+      "time": "2026-12-01T11:30:29.808+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3166733,
+      "sha256": "f3b9638d701b30a08e7623c17edcfeda7bd89cd043497905d17942391b6a6d69",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 8,
+      "file": "shots/final3-spin-8.png",
+      "time": "2026-12-01T11:30:40.963+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3240102,
+      "sha256": "a3e2cd496a9ec5d1af13ba7f6a0025dfb701f4fc94fb4cafc19bd15c76aea45c",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 9,
+      "file": "shots/final3-spin-9.png",
+      "time": "2026-12-01T11:30:52.596+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3219012,
+      "sha256": "cfbd8b1c7f564c622b24367ec23bb5d1096be6b427937dc17a2938731f1187ca",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 10,
+      "file": "shots/final3-spin-10.png",
+      "time": "2026-12-01T11:31:03.983+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3220804,
+      "sha256": "68c2f1d08a9100c5fa4042b2e102963610162241d0f2bc736d0701f2943f0474",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 11,
+      "file": "shots/final3-spin-11.png",
+      "time": "2026-12-01T11:31:15.591+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3197343,
+      "sha256": "4cf07c2a9c9964e821d08e04ae9a1a108b1d037a2645909dd4fee1bbd804c2b6",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 12,
+      "file": "shots/final3-spin-12.png",
+      "time": "2026-12-01T11:31:27.002+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3205400,
+      "sha256": "2368ba84772a62a4456a617edaaf8593e59995562e8b1faa934125b60c29134d",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 13,
+      "file": "shots/final3-spin-13.png",
+      "time": "2026-12-01T11:31:38.302+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3236744,
+      "sha256": "1cfecafdb32bb52e1f1925b45c9827e3e26f57b71f22c92e3dbe1c9c0483d4ba",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 14,
+      "file": "shots/final3-spin-14.png",
+      "time": "2026-12-01T11:31:49.772+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3228468,
+      "sha256": "280cf18b2fe94fd9e4d72c17080cc07bddfb2ce8f29412d8fc5f0522b4bc0f4b",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 15,
+      "file": "shots/final3-spin-15.png",
+      "time": "2026-12-01T11:32:00.530+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3201271,
+      "sha256": "d312f50ab134e19a89609e8d25c1cf80bacfbf0716ebac3715f091846510ca92",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 16,
+      "file": "shots/final3-spin-16.png",
+      "time": "2026-12-01T11:32:11.994+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3227405,
+      "sha256": "9eb28925d9858e1da7699b5a81902f9387c5679b5f8878c633d9c8f155977fdd",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 17,
+      "file": "shots/final3-spin-17.png",
+      "time": "2026-12-01T11:32:23.289+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3237036,
+      "sha256": "380ae6f22e8c8d5745f83fea30dba7ca86f54e15e4878af7d3c1bc41785d7d60",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 18,
+      "file": "shots/final3-spin-18.png",
+      "time": "2026-12-01T11:32:34.151+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3202000,
+      "sha256": "c66f9cd5b2ff39b35e8a74b09d286798c1e78d11a68c987b646fc6e0428e38e8",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 19,
+      "file": "shots/final3-spin-19.png",
+      "time": "2026-12-01T11:32:45.784+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3242296,
+      "sha256": "18d96e5e6241a74941881df89bc4c308a5b37dad598c232f017bee7c840404c6",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 20,
+      "file": "shots/final3-spin-20.png",
+      "time": "2026-12-01T11:32:57.512+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3217509,
+      "sha256": "2eff0b2bd2e0e4c3feb233e25dca8fd9d6c217907b3c27a8d4bd2a9e86bdeb43",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 21,
+      "file": "shots/final3-spin-21.png",
+      "time": "2026-12-01T11:33:09.438+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3224296,
+      "sha256": "cdc1fe9e5ccca47be5e4a8ddf02b42835e7938065041acc9a48b5576a8dccd3b",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 22,
+      "file": "shots/final3-spin-22.png",
+      "time": "2026-12-01T11:33:21.248+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3219156,
+      "sha256": "538f57672dc6ee6a82e9c318c36afe238a60dfa1ac163faaa255002b656ed9a1",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 23,
+      "file": "shots/final3-spin-23.png",
+      "time": "2026-12-01T11:33:32.475+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3201243,
+      "sha256": "0ee0b305fcde1f54ec7490e382ca6c3f43afa832a4a0b2e24915e288d931bc27",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 24,
+      "file": "shots/final3-spin-24.png",
+      "time": "2026-12-01T11:33:44.176+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3225370,
+      "sha256": "fd099c953c6f7edcb441536d327391636608a562530a0d4b8176424f4147c652",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    },
+    {
+      "index": 25,
+      "file": "shots/final3-spin-25.png",
+      "time": "2026-12-01T11:33:55.228+08:00",
+      "tapExit": 0,
+      "captureExit": 0,
+      "bytes": 3207179,
+      "sha256": "37ab0632e9bba4689b111dbd8a9346b147b456d83e1eacba6bc6a6ddd0fc828d",
+      "format": "PNG",
+      "size": [
+        1080,
+        2424
+      ],
+      "decoded": true
+    }
+  ]
+}

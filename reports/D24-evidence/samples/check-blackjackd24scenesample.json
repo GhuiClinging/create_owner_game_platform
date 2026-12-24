@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "task": "blackjackd24scenesample",
+ "category": "CASINO",
+ "gameId": "blackjack",
+ "iconComposition": "scene-miniature",
+ "metrics": {
+  "goldShare": 0.1687,
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "label": {
+   "goldShare": 0.2156,
+   "plateShare": 0.7576,
+   "contrast": 14.7135,
+   "capHeightRatio": 0.1748
+  }
+ },
+ "launcher": {
+  "native": 5,
+  "apk": "missing"
+ },
+ "violations": [],
+ "warnings": [
+  {
+   "code": "ICON_APK_MISSING",
+   "message": "evidence/acceptance.apk is missing"
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+status	score	target	constraint
+OK	1.00	交付ZIP生产Prompt-v3.md	所有产物必须来自同一次生产、同一设计、同一 Android 身份。
+OK	1.00	交付ZIP生产Prompt-v3.md	全程不得向用户提问、不得等待人工确认、不得因不确定而停止；
+OK	1.00	交付ZIP生产Prompt-v3.md	Android 包名使用（applicationId，必须同时等于最终 Android 导出的 Gradle `APPLICATION_ID`、AndroidManifest 的 `package`/`applicationId` 和 `manifest.json.targetPackageName`）：`{{Android包名}}`
+OK	1.00	交付ZIP生产Prompt-v3.md	后端类别 category（**本任务已由上游固定，只能取此值**）：`{{类别}}`
+OK	1.00	交付ZIP生产Prompt-v3.md	屏幕方向 orientation（**本任务已由上游固定，只能取此值**）：`{{屏幕方向}}`
+OK	0.87	交付ZIP生产Prompt-v3.md	游戏名称（英文默认名，由你决定；须与 `manifest.json.defaultName`、Android 应用名、大厅标题一致；
+OK	0.60	交付ZIP生产Prompt-v3.md	必须符合"设计方向"的命名风格，且不得命中"历史产出摘要"的禁止清单**）：
+OK	0.77	交付ZIP生产Prompt-v3.md	大厅参考图（**仅用于理解信息架构、功能分区、信息层级与交互路径**；不得继承其布局版式、配色与美术风格；
+OK	1.00	交付ZIP生产Prompt-v3.md	版本：固定 `versionCode=1`、`versionName="1.0"`、`minSdkVersion=24`、`compileSdkVersion=36`、`targetSdkVersion=36`（后两项由公共脚本固定并校验，工程与导出不得改写）
+OK	1.00	交付ZIP生产Prompt-v3.md	设计方向（系统硬分配，不得更改；
+OK	1.00	交付ZIP生产Prompt-v3.md	历史产出与名称禁止清单（不得复用）：
+OK	1.00	交付ZIP生产Prompt-v3.md	环境（固定，直接使用以下值）：
+OK	1.00	交付ZIP生产Prompt-v3.md	检索边界（硬约束）：** 只允许在任务输出目录、生产工程目录和本文给出的工具链绝对路径（SDK/NDK/JDK/Cocos/Unity/字体库等）内检索。
+OK	1.00	交付ZIP生产Prompt-v3.md	禁止 `find ~`、`find $HOME`、`find ~/Library`、`find ~/Documents`、`find ~/workspace`、`grep -r ~/...`、`rg ~/...`、`fd ~/...`、`mdfind -onlyin ~/Library ...`、`du ~`、`find /`，以及 `python -c os.walk(...)` 等脚本遍历和 `tar/rsync/zip -r ~/...` 等批量读取；
+OK	0.68	交付ZIP生产Prompt-v3.md	需要定位工具链文件时，直接使用上文给出的绝对路径；任何检索都必须限定具体目录并加 `-maxdepth`。
+OK	0.66	交付ZIP生产Prompt-v3.md	所有 bash 命令必须显式设置超时：构建类命令不低于 7200 秒（见第五节“超时基线”），普通命令 60–1800 秒。
+OK	1.00	交付ZIP生产Prompt-v3.md	1. 同一次生产固定唯一任务编号、游戏名称、包名、版本和方向。
+OK	0.97	交付ZIP生产Prompt-v3.md	所有工程、导出、素材、Manifest、Icon、截图必须属于这一次生产，不能混入旧任务产物。
+OK	1.00	交付ZIP生产Prompt-v3.md	你不得更改类别，也不得更改方向**；
+OK	0.75	交付ZIP生产Prompt-v3.md	若最终工程、Android 导出或 Manifest 与给定方向不一致，直接报告冲突并停止受影响的步骤，不得静默改方向或改类别。
+OK	1.00	交付ZIP生产Prompt-v3.md	第五节商店图要求须与最终方向一致。
+OK	0.96	交付ZIP生产Prompt-v3.md	方向适配硬要求：** 大厅与核心玩法必须按给定方向重新构图——竖屏采用纵向分区与单列/上下结构，横屏采用横向分区与左右结构；
+OK	1.00	交付ZIP生产Prompt-v3.md	不得把另一方向的界面整体缩小、旋转、留黑边或横向拉伸。
+OK	0.88	交付ZIP生产Prompt-v3.md	3. `category`、`orientation`、`code` 一旦确定，Android 导出、Manifest、商店图和验收证据必须一致。
+OK	0.95	交付ZIP生产Prompt-v3.md	4. **设计方向为硬约束（见第一节"设计方向"块）：** 大厅布局必须采用指定的布局原型，并按其中的槽位落位、必现特征与禁止形态执行；
+OK	0.72	交付ZIP生产Prompt-v3.md	若认为某项分配与玩法存在冲突，**不得自行更换**：仍按分配执行，并在报告中登记冲突与处理方式。
+OK	1.00	交付ZIP生产Prompt-v3.md	布局原型是唯一布局来源，参考图不得用于决定布局版式。
+OK	0.67	交付ZIP生产Prompt-v3.md	5. **与历史区隔（见第一节"历史产出摘要"）：** 不得复用其中出现过的名称（游戏名中英文、模式名、活动名）与命名套路；
+OK	1.00	交付ZIP生产Prompt-v3.md	游戏名英文不得包含"禁止核心词"中的任何词；
+WAIVED	0.38	交付ZIP生产Prompt-v3.md	不得复用历史产出的布局组合套路；
+OK	0.72	交付ZIP生产Prompt-v3.md	题材 family 以设计方向分配为准（同 family 时地点、角色、道具与叙事须明显区隔）。
+WAIVED	0.21	交付ZIP生产Prompt-v3.md	完整禁止清单以"历史产出摘要"末行给出的 JSON 文件为准，必须读取并逐项核对（摘要内只列出部分）。
+OK	0.97	交付ZIP生产Prompt-v3.md	6. **设计身份证据：** 必须生成 `evidence/design-identity.json`（字段见第七节），逐项记录实际落地的设计方向（含 7 个区块的落位方式与实际配色色值）。
+OK	1.00	交付ZIP生产Prompt-v3.md	7. **题材合规：** 题材表达不得出现具体宗教神祇形象、宗教场所符号或现实宗教用语。
+OK	1.00	交付ZIP生产Prompt-v3.md	## 三、游戏内容必须完整可玩
+OK	0.75	交付ZIP生产Prompt-v3.md	1. 完整大厅：明确的游戏入口、模式选择、商店、活动、设置及必要的玩家进度展示；所有按钮都有真实行为，不得有假按钮或只弹提示。
+OK	1.00	交付ZIP生产Prompt-v3.md	三个模式必须在目标、规则、结束条件或进度机制上存在实际差异，不能只改名称或配色。
+OK	1.00	交付ZIP生产Prompt-v3.md	对战类游戏提供离线对手或合理的本地对战方式，不能等待不存在的在线玩家。
+OK	1.00	交付ZIP生产Prompt-v3.md	玩家决策硬要求：** 若玩法包含玩家决策（例如下注、选牌、落子、消除选择、路线或目标选择等），对局必须有真实的玩家决策阶段。
+OK	1.00	交付ZIP生产Prompt-v3.md	完成必要的初始化/开局步骤后，必须停在“等待玩家操作”，不得自动替玩家执行任何决策动作，也不得由定时器、动画回调或 AI 自动跑完整局。
+OK	1.00	交付ZIP生产Prompt-v3.md	一次点击不得因事件重复绑定或触摸穿透而执行多个玩家动作。
+OK	1.00	交付ZIP生产Prompt-v3.md	纯反应/无决策玩法可豁免此条，但须在报告中说明。
+OK	1.00	交付ZIP生产Prompt-v3.md	4. 至少五个完整本地活动。
+OK	0.69	交付ZIP生产Prompt-v3.md	每个活动都要有明确的参与方式、目标、进度、完成条件、奖励和领取状态；奖励影响真实游戏状态，且必须防止重复领取（存档记录领取状态，重启后仍生效）。
+OK	0.96	交付ZIP生产Prompt-v3.md	活动形态必须按"设计方向"的成长系统派生（见 §2.4）。
+OK	1.00	交付ZIP生产Prompt-v3.md	余额扣除、购买结果、重复购买限制和存档必须正确；
+OK	0.96	交付ZIP生产Prompt-v3.md	商品形态必须按"设计方向"的成长系统派生（见 §2.4）。
+OK	1.00	交付ZIP生产Prompt-v3.md	6. 设置至少包括音乐和音效独立调节、玩法说明及必要基础设置，设置结果必须保存。
+OK	1.00	交付ZIP生产Prompt-v3.md	9. 玩法规则必须可机器判定：明确初始余额/筹码、胜负条件、结束条件、结算公式、奖励写入哪个存档字段；
+OK	1.00	交付ZIP生产Prompt-v3.md	同一次结算同时满足完成条件与失败条件时，固定先判完成、后判失败。
+OK	1.00	交付ZIP生产Prompt-v3.md	不接入 Google Play Billing**：工程、Android 导出与最终 APK 中都不得出现计费权限（`com.android.vending.BILLING`）或计费依赖（`com.android.billingclient`）；
+OK	0.81	交付ZIP生产Prompt-v3.md	最终 APK 的权限集合固定为 `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE` 三条，由公共脚本统一幂等保证（清单移除指令、`PROP_ENABLE_INSTANT_APP=false`）并在构建/复验中机器断言。
+OK	0.72	交付ZIP生产Prompt-v3.md	1. 从全新 Cocos Creator 3.8.8 工程创建，使用官方 Empty 2D 空白模板；不得复制其他游戏工程改皮，也不得下载第三方完整项目冒充本次开发。
+OK	0.67	交付ZIP生产Prompt-v3.md	2. 只从大厅参考图提取**信息架构、功能分区、信息层级与交互路径**（例如哪里开始游戏、哪里展示核心玩法、哪里放置商店、活动、排行榜等）；大厅的具体布局与区块落位以 §2.4 指定的布局原型为准，不得照搬参考图的版式骨架，不得继承参考图的配色与美术风格**。
+OK	0.95	交付ZIP生产Prompt-v3.md	组件、装饰和视觉资产必须重新设计，不照搬，不将原参考图放入工程或交付包。
+OK	1.00	交付ZIP生产Prompt-v3.md	不得将参考图理解为普通 App UI 或网页 Dashboard。
+OK	1.00	交付ZIP生产Prompt-v3.md	大厅中的所有核心视觉元素（包括但不限于游戏入口、游戏卡片、Banner、轮播区域、活动入口、功能按钮、角色展示区域、场景装饰等）都必须设计为**完整独立的游戏美术资产（Game Art Asset）**，而不是简单的信息容器、矩形卡片或普通 UI 组件。
+OK	1.00	交付ZIP生产Prompt-v3.md	每个游戏内容展示区域必须拥有独立的视觉主题，包括：
+OK	0.78	交付ZIP生产Prompt-v3.md	质感、光影与渲染语言一律由本任务指定的风格族与配色域定义；不得默认回到超光泽 3D 渲染风格。
+OK	1.00	交付ZIP生产Prompt-v3.md	3. 游戏主要视觉素材必须实际调用生图模型生成，包括但不限于：
+OK	1.00	交付ZIP生产Prompt-v3.md	所有生成素材必须符合当前游戏类型和玩法主题，并具有独立完整的美术设计。
+OK	1.00	交付ZIP生产Prompt-v3.md	生成的视觉资源必须达到商业游戏资产标准，而不是设计稿占位资源。
+OK	1.00	交付ZIP生产Prompt-v3.md	文字、数字和交互控件必须由真实 UI 系统实现，避免直接将不可编辑文字绘制进图片。
+OK	1.00	交付ZIP生产Prompt-v3.md	若"设计方向"含「icon 品类元素」小节：CASINO 图标的扑克牌面允许出现 A/K/Q/J 角标与花色符号（作为牌面图形符号），底部允许且必须出现小节指定的「玩法名称标签」；
+OK	1.00	交付ZIP生产Prompt-v3.md	除此之外不得出现完整游戏标题、版本后缀、标语、金额或其它文案；
+OK	1.00	交付ZIP生产Prompt-v3.md	生图工具不可用时必须明确报告阻塞原因，不得声称已生成，也不得使用临时素材降级交付。
+OK	1.00	交付ZIP生产Prompt-v3.md	生图约定（本任务固定）：
+WAIVED	0.80	交付ZIP生产Prompt-v3.md	生图模型已由系统固定为 `openrouter/openai/gpt-5.4-image-2`，`image_generate` 工具**不接受 model 参数**，不要尝试切换模型。
+OK	0.81	生图合同.md	生成的图片默认写入相对当前工作目录的 `.pi/images/`，也可用工具的 `outputDir` 参数指定目录；务必记录每张图的**绝对路径**。
+WAIVED	0.38	生图合同.md	每次 `image_generate` 的提示词都必须带上"设计方向"块中的生图提示词片段（正片 + 负面词）**；
+OK	0.89	生图合同.md	商店五图固定为“整张一次生图”**：每张只调用一次 `image_generate`，把该张对应的真实运行截图作为 `image` 的 Image 1，一次生成完整海报；
+OK	1.00	生图合同.md	不得再分别生成主视觉层、抠图、贴图或本地排版。
+OK	1.00	交付ZIP生产Prompt-v3.md	唯一允许的本地处理是居中裁到 `1024:500` 比例并等比缩放到 `1024×500`。
+OK	0.96	生图合同.md	商店五图生成固定 `size="1600x784"`、`n=1`；
+OK	1.00	生图合同.md	每张生成后必须用 `read` 重新打开 raw 图，逐项检查截图 UI、标题/短句、额外文字与假 UI；
+OK	0.75	交付ZIP生产Prompt-v3.md	不达标只改一个变量重试，最多 3 次；不得**用本地文字层或贴图“修复”，仍不达标按阻塞处理。
+OK	0.96	生图合同.md	商店图参考图必须是本任务 `evidence/runtime/` 下的真实截图；
+OK	0.77	生图合同.md	每张只用一张，五张不同；不得使用旧任务、网络图片或设计稿代替。
+OK	0.74	生图合同.md	商店图必须保存 raw 原图到 `evidence/store-posters/raw/NN.png`、完整提示词到 `NN-prompt.txt`，并生成 `evidence/store-posters.json`（schemaVersion 3）；
+OK	0.77	生图合同.md	若"设计方向"含「icon 品类元素」小节，生成 `icon.png` 时把该小节的「icon 生图片段」追加到通用片段之后（正片与负面词都要带），并按分配到的 icon 构图类型选择对应配方；「玩法名称标签」的文字必须逐字照抄（大小写、空格都不改），不得拼错、加字或换成游戏名。
+OK	0.99	生图合同.md	必须生成 `{{最终输出目录}}/evidence/material-sources.md`，为每张进入工程的素材登记：素材文件名 / 在工程中的路径、来源（模型生成 / 公有领域 / 自制）、生成提示词或来源说明（**含实际使用的风格/配色片段，便于核对**）、许可说明。
+OK	0.80	交付ZIP生产Prompt-v3.md	4. 所有视觉设计必须服务于当前游戏类型和玩法主题。
+OK	1.00	交付ZIP生产Prompt-v3.md	等）应根据自身世界观重新设计视觉语言，不得套用固定大厅模板或只修改颜色、名称。
+OK	0.87	交付ZIP生产Prompt-v3.md	不得跨包复用同一套组件视觉语言**（按钮、卡片、货币条、边框等造型语言必须随本任务指定的风格族与世界观重新设计），不得继承参考图的配色与美术风格。
+OK	1.00	交付ZIP生产Prompt-v3.md	不能使用黑屏、静态等待或假加载代替。
+OK	1.00	交付ZIP生产Prompt-v3.md	8. 字体交付链必须完整（这是自动系统的硬检查项）：
+OK	1.00	交付ZIP生产Prompt-v3.md	工程自带真实字体文件，不能依赖制作机器恰好安装的字体，也不得退回 Cocos 系统字体；
+OK	1.00	交付ZIP生产Prompt-v3.md	按 `headings`（标题）、`numerals`（数字）、`body`（正文）三个排版角色分别引用对应字体（**对应字体家族以"设计方向"的字体组为准**），三角色都必须在工程场景或脚本中被引用；
+OK	1.00	交付ZIP生产Prompt-v3.md	工程内不得混入批准字体集合之外的任何字体文件，覆盖 `.ttf`、`.otf`、`.ttc`、`.woff`、`.woff2`、`.fnt`（Cocos 位图字体）；
+OK	1.00	交付ZIP生产Prompt-v3.md	字体必须真正进入最终 Android 构建产物（按字节存在，而不只是资源 uuid）；
+OK	1.00	交付ZIP生产Prompt-v3.md	字体缺失、被替换、库外字体混入或未进入构建产物，都按交付缺失处理，不得豁免。
+OK	1.00	交付ZIP生产Prompt-v3.md	公共脚本固定为 `{{公共脚本路径}}`。
+OK	1.00	交付ZIP生产Prompt-v3.md	生产开始前必须读取同目录 `README.md`，执行 `python3 <公共脚本> --version` 并在 ZIP 外的生产证据 Manifest 记录脚本版本和 SHA-256。
+OK	1.00	交付ZIP生产Prompt-v3.md	不得复制该脚本后改成项目专用版本，不得用项目内自建的导出或打包脚本取代它。
+OK	1.00	交付ZIP生产Prompt-v3.md	每个任务必须按以下顺序使用同一份公共脚本：
+OK	0.55	交付ZIP生产Prompt-v3.md	`export` 会清理旧 Android 导出后重新生成；`build` 强制使用工程自带 Wrapper 干净构建 Release；`package` 是 `bundle.zip` 的唯一允许生成方式；
+OK	1.00	交付ZIP生产Prompt-v3.md	`verify-bundle --rebuild` 必须从新解压目录再构建。
+OK	1.00	交付ZIP生产Prompt-v3.md	不得用手工 `zip`、Finder 压缩或其他脚本生成内层包。
+OK	0.80	交付ZIP生产Prompt-v3.md	四个步骤均内置 Android 交付合同断言（`compileSdkVersion=36`/`targetSdkVersion=36`/`minSdkVersion=24`、权限白名单三条、无计费代码），任一不满足即整条流水线失败，不得绕过。
+OK	0.72	交付ZIP生产Prompt-v3.md	pi 无后台 bash，构建类命令必须前台执行并显式设置长超时，不要用 `nohup ... &` 或 tmux 跑构建。
+OK	1.00	交付ZIP生产Prompt-v3.md	构建类命令必须前台执行。
+OK	1.00	交付ZIP生产Prompt-v3.md	禁止用 shell `timeout 300 ...` 包装构建；
+OK	1.00	交付ZIP生产Prompt-v3.md	禁止 `nohup ... &` 后台构建；
+OK	0.84	交付ZIP生产Prompt-v3.md	若收到 `command-guard` 的超时下限提示，按提示一次性修正后重试；不得跳过构建或改用其他脚本。
+OK	0.86	交付ZIP生产Prompt-v3.md	构建超时后先读取 `evidence/build-logs/` 对应日志末尾与退出码，再决定重试；不得凭一次超时就判定任务失败。
+OK	1.00	交付合同-cocos.md	公共脚本统一管理 `build/android/proj/settings.gradle`、根 `build.gradle`、`native/engine/android/app/build.gradle`、`native/engine/android/instantapp/build.gradle`、`build/android/proj/cfg.cmake`，以及 `native/engine/android/app/AndroidManifest.xml` 中的计费权限移除指令（`xmlns:tools` + 唯一一行 `<uses-permission android:name="com.android.vending.BILLING" tools:node="remove"/>`）。
+OK	0.75	交付合同-cocos.md	项目不得在脚本处理后再手工改写这些文件（含清单里的该指令），工程自身也不得声明计费权限或计费依赖。
+OK	0.72	交付合同-cocos.md	构建时只通过参数或环境变量传入 Cocos 引擎路径，不得将 SDK、NDK、JDK、Cocos、签名或制作机路径写入交付工程。
+OK	1.00	交付合同-cocos.md	检查 ZIP 内容时不得受 `.gitignore` 影响而跳过 `build/`。
+OK	0.90	交付合同-cocos.md	公共脚本必须按内置基准生成并校验：`settings.gradle` 直接通过 `NATIVE_DIR` 定位 `app`/`instantapp`，只允许工程名和 `libservice` 模块存在性随工程变化；
+WAIVED	0.62	交付合同-cocos.md	根 `build.gradle` 固定使用 Android Gradle Plugin `{{AGP版本}}`，并直接执行 `apply from: NATIVE_DIR +"/build.gradle"`。
+OK	1.00	交付合同-cocos.md	不得引入 `gradle.ext.NATIVE_DIR`、`gradle.ext.RES_PATH` 等替代路径合同。
+OK	1.00	交付合同-cocos.md	如 Cocos 模板、融合脚本或工具链变更导致公共脚本不兼容，必须如实报告。
+OK	1.00	交付合同-cocos.md	不得为单个游戏绕过公共脚本；
+OK	1.00	交付ZIP生产Prompt-v3.md	工程必须能在新目录打开并重新构建。
+OK	0.68	交付ZIP生产Prompt-v3.md	3. 游戏逻辑与界面分离：把可判定的玩法规则放进不依赖 Cocos、浏览器、网络和真实文件系统的纯逻辑模块；界面组件从该模块创建唯一游戏会话，界面显示、按钮动作和存档都只用这一个会话，不得另建第二份会话。
+OK	1.00	交付ZIP生产Prompt-v3.md	随机过程必须由固定种子驱动，同一 seed 必须复现同一结果（例如同一牌序、同一棋盘或同一对手决策序列），并提供可独立运行的逻辑测试。
+OK	1.00	交付ZIP生产Prompt-v3.md	4. 从该工程最终版本使用公共脚本 `export` 真实生成 Release Android 导出，不能手工拼凑目录、复制旧导出或仅修改配置声称已导出。
+OK	1.00	交付ZIP生产Prompt-v3.md	导出必须由一次干净的正式构建产生，不复用开发预览或增量缓存。
+OK	1.00	交付合同-cocos.md	`bundle.zip` 内直接以 Cocos 工程根目录布局，至少保留：
+OK	1.00	交付合同-cocos.md	6. `build/android/proj/gradle.properties` 必须保留融合脚本要求的配置，并先核对其实际约束：
+OK	1.00	交付合同-cocos.md	必须且只能各有一条 `RES_PATH=`、一条 `NATIVE_DIR=`、一条 `APPLICATION_ID=`；
+OK	1.00	交付合同-cocos.md	`APPLICATION_ID` 等于本任务包名；
+OK	1.00	交付合同-cocos.md	`PROP_COMPILE_SDK_VERSION`、`PROP_TARGET_SDK_VERSION` 固定为 `36`、`PROP_MIN_SDK_VERSION` 固定为 `24`，且 `PROP_ENABLE_INSTANT_APP=false`（由公共脚本写入并校验，项目不得改写）；
+WAIVED	0.67	交付合同-cocos.md	`RES_PATH`、`NATIVE_DIR` 使用相对工程根的路径（融合脚本装配时会覆写为工作区内的路径），不得写入制作机绝对路径；
+OK	1.00	交付合同-cocos.md	不得只创建同名空目录或空文件通过检查；
+OK	1.00	交付合同-cocos.md	`settings.gradle` 和根 `build.gradle` 必须通过公共脚本内置基准模板校验，不能用项目自定义桥接代码替代。
+OK	0.94	交付ZIP生产Prompt-v3.md	7. 内部生产阶段可以分别保存源工程和 Android 导出，但最终交付必须合并为上述完整工程。
+OK	1.00	交付合同-cocos.md	不能把路径处理推迟成“压缩前随意替换字符串”。
+OK	0.77	交付ZIP生产Prompt-v3.md	9. 先核验最终组装布局中的工程，再使用公共脚本 `package` 打包；打包后还须按第七节完成两层解压复验。
+OK	1.00	交付ZIP生产Prompt-v3.md	10. 原生游戏必须真实构建运行；
+OK	1.00	交付ZIP生产Prompt-v3.md	不能以网页预览代替 Android 验证。
+OK	1.00	交付ZIP生产Prompt-v3.md	最终 Android 构建优先使用固定 AVD `{{AVD}}`（Google Pixel 10、Android 37.1 Google Play、ARM64、16K page）；
+OK	1.00	交付ZIP生产Prompt-v3.md	验收截图必须来自模拟器/真机的真实运行画面**，不得用设计稿或网页预览冒充。
+OK	0.79	交付合同-cocos.md	本次交付的 `bundle.zip` 只提供完整工程；若没有后续融合所需的二层 APK，只能报告已验证的输入结构兼容范围，不能声称完整融合通过。
+OK	1.00	交付ZIP生产Prompt-v3.md	外层最终交付包结构必须为：
+OK	1.00	交付ZIP生产Prompt-v3.md	1. 外层完整 ZIP 是本次唯一正式交付包；
+OK	1.00	交付ZIP生产Prompt-v3.md	`manifest.json`、`icon.png`、`screenshots/` 与 `bundle.zip` 必须位于外层 ZIP 根级，不增加 `store-assets/` 或额外包装目录。
+WAIVED	0.33	交付合同-cocos.md	不得覆盖已存在的同名成功 ZIP。
+OK	0.62	交付ZIP生产Prompt-v3.md	2. 五张商店图均为 `1024 × 500` PNG，全部采用「整张一次生图」：每张以最终版本的一张真实运行截图作为 Image 1，单次生成整张海报；不得分层抠图、贴图或本地排版，唯一允许的本地处理是居中裁到 `1024:500` 比例并等比缩放到 `1024×500`。
+OK	1.00	交付ZIP生产Prompt-v3.md	不得用生图模型伪造不存在的玩法截图；
+OK	1.00	生图合同.md	截图中的 UI、文字、数值、按钮必须来自该张真实截图，模型不得新增/改写；
+WAIVED	0.41	证据格式.md	若"设计方向"含「商店图品类元素」小节，五张必须逐张满足其全部要求；
+WAIVED	0.61	交付ZIP生产Prompt-v3.md	3. 正式 Icon 固定为 `1024 × 1024` PNG，**按"设计方向"指定的 icon 构图类型（角色头像 / 物件特写 / 徽章 / 场景微缩）设计**，与游戏整体风格一致，并应用到 Android 游戏中。
+OK	1.00	交付ZIP生产Prompt-v3.md	除「玩法名称标签」外不得烘焙任何文字。
+OK	0.76	交付ZIP生产Prompt-v3.md	`platform="cocos"`（允许值 `webview`、`cocos`、`unity`，由使用的游戏引擎决定；本项目固定 Cocos Creator 3.8.8，取 `cocos`）；
+OK	1.00	交付ZIP生产Prompt-v3.md	`locales` 至少包含 `zh`、`en`，**结构为对象**，以语言键 `zh`/`en` 区分，每个语言是一个对象，各含 `name` 和 `description`，文案与游戏实际内容一致，**语气与用词风格须与"设计方向"指定的命名风格一致**。
+OK	1.00	交付ZIP生产Prompt-v3.md	Manifest 的中英文文案不等于要求游戏界面实现双语；
+OK	1.00	交付合同-cocos.md	打包前必须对两层包逐项扫描并确认无上述对象；
+OK	1.00	交付合同-cocos.md	测试签名材料只能保存在 ZIP 外。
+OK	1.00	交付ZIP生产Prompt-v3.md	清理缓存时不得误删 `build/android/` 下必需的导出文件。
+OK	1.00	交付ZIP生产Prompt-v3.md	## 七、必须实际执行的验收
+OK	0.66	交付ZIP生产Prompt-v3.md	1. 玩法逻辑：验证三个模式的规则、得分、胜负、结束条件、奖励与存档；测试调用真实生产逻辑，不能另写一套用于测试的简化游戏。
+OK	1.00	交付ZIP生产Prompt-v3.md	补充：用固定 seed 复现同一结果，验证非法操作不改变状态、奖励不重复领取、重启后进度与领取状态恢复。
+OK	1.00	交付ZIP生产Prompt-v3.md	每一步留存可复核的截图证据，不能只凭源码中存在按钮就判定通过。
+OK	1.00	交付ZIP生产Prompt-v3.md	防止开局即结算的验收：** 若玩法包含玩家决策，对每个模式分别使用不会开局即合法结束的固定初始状态（固定 seed/固定开局），在 Android 上验证：开始后确实进入玩家决策阶段并等待玩家操作；
+OK	1.00	交付ZIP生产Prompt-v3.md	非限时模式至少 30 秒不操作，不得自动行动或结算；
+OK	1.00	交付ZIP生产Prompt-v3.md	不能只凭源码中存在动画或音频调用就判定通过。
+OK	1.00	交付ZIP生产Prompt-v3.md	6. Android 构建：在最终组装的完整工程布局下，执行公共脚本 `build --clean`，由其调用工程自带 Gradle Wrapper 实际运行 Release 构建，并核对 `applicationId`、`versionCode=1`、`versionName=1.0`、`minSdkVersion=24`、`compileSdkVersion=36`、`targetSdkVersion=36`、方向与权限集合（必须恰好为 `INTERNET` / `ACCESS_NETWORK_STATE` / `ACCESS_WIFI_STATE`，不得出现 `com.android.vending.BILLING`；
+OK	0.72	交付ZIP生产Prompt-v3.md	7. Android 运行：在真实设备或模拟器（优先 `{{AVD}}`）安装最终构建的 APK，验证冷启动、主要玩法、返回、后台恢复、存档和音量设置；截图必须来自该模拟器/真机的真实运行画面**；
+OK	1.00	交付ZIP生产Prompt-v3.md	不得依赖原工作目录中的资源或导出，不能只证明制作目录能构建。
+OK	1.00	交付ZIP生产Prompt-v3.md	`native/engine/android/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` 必须与 `icon.png` 同源等比缩放（48/72/96/144/192），APK 内对应尺寸资源同源；
+WAIVED	0.68	交付ZIP生产Prompt-v3.md	若含「icon 品类元素」小节，还须生成 `casino-icon.json`（含 `label`：文字/位置/字高/对比度）与 48/96 缩略图。
+OK	1.00	交付ZIP生产Prompt-v3.md	11. **设计一致性自查：** 对照"设计方向"块逐项核对 `design-identity.json` 与实际工程（布局 7 区块落位、必现特征与禁止形态、配色、字体三角色、成长系统派生、商店版式与 icon 构图）；
+WAIVED	0.29	交付ZIP生产Prompt-v3.md	确认游戏名、模式名、活动名均未命中"历史产出摘要"的禁止清单（核心词与精确名）（按完整禁止清单文件逐项核对）；
+WAIVED	0.29	交付ZIP生产Prompt-v3.md	若有「商店图品类元素」小节：逐张核对 `store-posters.json`（v3）与实际图片——五张构图配方依次对应且互不相同、截图 UI 布局/模式名/按钮/数值与源截图一致（read-back）、`headline`/`tagline` 逐字、`extraText` 仅 ≤2 词环境字、`heroKinds` 同时含金币与筹码且 ≥`min_kinds` 类、玩法专属元素 ≥`game_motif_min_posters` 张、`goldShare` 与暖金重算一致、`character` 与画面一致（成年女性、无性暗示）、`categoryFirstRead=true`、final 是 raw 的纯裁切缩放（重算 MAE ≤3）、合规四项全为 false；
+OK	0.81	证据格式.md	所有任务（含非 CASINO）都必须核对 `store-posters.json` 的五张源截图不同、标题/短句逐字、无额外营销文字。
+WAIVED	0.61	证据格式.md	若「icon 品类元素」小节：逐项核对 `icon.png` 与 `casino-icon.json`——构图与分配一致、成年女性角色按构图表达、≥3 类品类元素且本玩法专属进入主视觉、金色占比、可读性（48/96 缩略图）、玩法名称标签（文字与"设计方向"逐字一致、底部居中、96 缩略图可辨）、禁止项全为 false；
+OK	1.00	交付ZIP生产Prompt-v3.md	### 证据产物（固定路径与文件名）
+OK	1.00	交付ZIP生产Prompt-v3.md	目录结构与固定文件名如下（不得改名、不得放入 ZIP）：
+OK	1.00	交付ZIP生产Prompt-v3.md	├── production-result.json                      # 机器可读状态（见下，必须生成）
+OK	1.00	交付ZIP生产Prompt-v3.md	四份报告每项必须明确标记“通过 / 失败 / 未执行”，并绑定任务编号与最终文件哈希；
+OK	1.00	交付ZIP生产Prompt-v3.md	区分内部生产目录验证、最终组装布局验证、两层解压复验，不能复用旧版本或旧布局证据冒充最终验证。
+OK	0.75	证据格式.md	`design-identity.json` 必须为合法 JSON，字段固定如下（id 一律使用"设计方向"块中的 id；
+OK	0.77	交付ZIP生产Prompt-v3.md	`store-posters.json` 为**所有任务**必填（五张商店图都采用整张一次生图）；`posters` 固定 5 项，路径一律相对任务目录且不得写入绝对路径。
+OK	1.00	证据格式.md	`sourceScreenshot` 与 `referenceImages` 必须一致；
+OK	1.00	证据格式.md	`goldShare` 由检查器按整图暖金（色相 20°–63°、S≥0.30、V≥0.30）重算，自报值与重算差 ≤0.02；
+OK	1.00	证据格式.md	final 必须由 raw 居中裁到 `1024:500` 比例后 LANCZOS 缩放得到；
+OK	0.54	交付ZIP生产Prompt-v3.md	`casino-icon.json` 仅在"设计方向"含「icon 品类元素」小节时生成，`iconComposition` 必须与"设计方向"的 `icon` 类型一致，`character.expression` 必须符合该构图的配方；
+OK	0.78	证据格式.md	`elements` 为去重后的非空字符串列表且 ≥`min_kinds`，`gameMotifs` 至少 `game_motif_min_icons` 项且逐项出现在本游戏 `store_motifs` 中；
+OK	0.96	证据格式.md	`label` 为底部玩法名称标签（`text` 必须逐字等于"设计方向"给定值，`zone` 为 `bottom-center`，`bbox` 为归一化 `[x, y, w, h]`，`spellingVerified` 固定 `read-back`，`forbidden.otherText` 必须为 false）；
+WAIVED	0.84	证据格式.md	{"schemaVersion": 2,"taskId": "<任务编号>","gameId": "<注册表游戏 id>","category": "CASINO","iconComposition": "<character-portrait|object-closeup|emblem|scene-miniature>","character": {"present": true, "gender": "female", "role": "dealer|player|host", "expression": "bust|hand|silhouette|miniature-figure"},"label": {"text": "<设计方向给定的玩法名称>", "zone": "bottom-center", "bbox": [0.0, 0.0, 0.0, 0.0], "capHeightRatio": 0.0, "contrastRatio": 0.0, "fontRole": "headings", "spellingVerified": "read-back"},"elements": ["playing-cards", "chips", "coins", "casino-light"],"gameMotifs": ["<本游戏 store_motifs 中的至少一项>"],"goldShare": 0.0,"readability": {"subjectShare": 0.0, "safeMargin": 0.0, "thumbnail48": "readable", "thumbnail96": "readable"},"forbidden": {"realMoney": false, "realCurrencySymbols": false, "realBrands": false,"nonexistentGameplayProps": false, "gameTitleOrTagline": false, "otherText": false, "realPerson": false,"sexualized": false, "minor": false, "religiousSymbols": false, "tobaccoAlcohol": false},"launcher": {"densities": ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"], "matchesIcon": true, "apkMatchesIcon": true},"notes": "…"}
+OK	1.00	交付ZIP生产Prompt-v3.md	`production-result.json` 必须为合法 JSON，至少包含：
+OK	0.62	交付ZIP生产Prompt-v3.md	不影响功能与产物正确性的轻微视觉问题可以如实登记；核心玩法缺失、假按钮、缺音频、导出不完整、工程引用失效、构建失败、字体缺失、签名材料泄露或必要验证未执行，都不能以“后续优化”为由宣称完成。
+OK	1.00	交付ZIP生产Prompt-v3.md	必须生成 `{{最终输出目录}}/evidence/production-result.json`。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	所有产物必须来自同一次生产、同一设计、同一 Android 身份。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	全程不得向用户提问、不得等待人工确认、不得因不确定而停止；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	Android 包名使用（applicationId，必须同时等于 Unity PlayerSettings 的 `applicationIdentifier`、Export Project 中 `launcher` 与 `unityLibrary` 的 `applicationId`、AndroidManifest 的 `package`/`applicationId` 和 `manifest.json.targetPackageName`）：`{{Android包名}}`
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	后端类别 category（**本任务已由上游固定，只能取此值**）：`{{类别}}`
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	屏幕方向 orientation（**本任务已由上游固定，只能取此值**）：`{{屏幕方向}}`
+OK	0.92	交付ZIP生产Prompt-v3-unity.md	游戏名称（英文默认名，由你决定；须与 `manifest.json.defaultName`、Unity PlayerSettings 的 `productName`、Android 应用名、大厅标题一致；
+OK	0.60	交付ZIP生产Prompt-v3-unity.md	必须符合"设计方向"的命名风格，且不得命中"历史产出摘要"的禁止清单**）：
+OK	0.77	交付ZIP生产Prompt-v3-unity.md	大厅参考图（**仅用于理解信息架构、功能分区、信息层级与交互路径**；不得继承其布局版式、配色与美术风格；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	检索边界（硬约束）：** 只允许在任务输出目录、生产工程目录和本文给出的工具链绝对路径（SDK/NDK/JDK/Unity/字体库等）内检索。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	禁止 `find ~`、`find $HOME`、`find ~/Library`、`find ~/Documents`、`find ~/workspace`、`grep -r ~/...`、`rg ~/...`、`fd ~/...`、`mdfind -onlyin ~/Library ...`、`du ~`、`find /`，以及 `python -c os.walk(...)` 等脚本遍历和 `tar/rsync/zip -r ~/...` 等批量读取；
+OK	0.68	交付ZIP生产Prompt-v3-unity.md	需要定位工具链文件时，直接使用上文给出的绝对路径；任何检索都必须限定具体目录并加 `-maxdepth`。
+OK	0.66	交付ZIP生产Prompt-v3-unity.md	所有 bash 命令必须显式设置超时：构建类命令不低于 7200 秒（见第五节“超时基线”），普通命令 60–1800 秒。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	版本：本地验收 APK 固定 `versionCode=1`、`versionName="1.0"`、`minSdkVersion=24`、`compileSdkVersion=36`、`targetSdkVersion=36`（由公共脚本固定并校验，工程与导出不得改写）；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	外层 `manifest.json.version` 固定 `"1.0"` 作为基线，构建方可能递增末段，报告必须注明区别。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	设计方向（系统硬分配，不得更改；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	历史产出与名称禁止清单（不得复用）：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	环境（固定，直接使用以下值）：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	1. 同一次生产固定唯一任务编号、游戏名称、包名、版本和方向。
+OK	0.98	交付ZIP生产Prompt-v3-unity.md	所有源码、Export Project、素材、Manifest、Icon、截图必须属于这一次生产，不能混入旧任务产物。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	你不得更改类别，也不得更改方向**；
+OK	0.81	交付ZIP生产Prompt-v3-unity.md	若最终工程、Unity Export Project 或 Manifest 与给定方向不一致，直接报告冲突并停止受影响的步骤，不得静默改方向或改类别。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	第五节商店图要求须与最终方向一致。
+OK	0.96	交付ZIP生产Prompt-v3-unity.md	方向适配硬要求：** 大厅与核心玩法必须按给定方向重新构图——竖屏采用纵向分区与单列/上下结构，横屏采用横向分区与左右结构；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得把另一方向的界面整体缩小、旋转、留黑边或横向拉伸。
+OK	0.75	交付ZIP生产Prompt-v3-unity.md	3. `category`、`orientation`、`code` 一旦确定，Unity 源码工程、Export Project、Manifest、商店图和验收证据必须一致。
+OK	0.95	交付ZIP生产Prompt-v3-unity.md	4. **设计方向为硬约束（见第一节“设计方向”块）：** 大厅布局必须采用指定的布局原型，并按其中的槽位落位、必现特征与禁止形态执行；
+OK	0.72	交付ZIP生产Prompt-v3-unity.md	若认为某项分配与玩法存在冲突，**不得自行更换**：仍按分配执行，并在报告中登记冲突与处理方式。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	布局原型是唯一布局来源，参考图不得用于决定布局版式。
+OK	0.67	交付ZIP生产Prompt-v3-unity.md	5. **与历史区隔（见第一节“历史产出摘要”）：** 不得复用其中出现过的名称（游戏名中英文、模式名、活动名）与命名套路；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	游戏名英文不得包含“禁止核心词”中的任何词；
+WAIVED	0.38	交付ZIP生产Prompt-v3-unity.md	不得复用历史产出的布局组合套路；
+OK	0.72	交付ZIP生产Prompt-v3-unity.md	题材 family 以设计方向分配为准（同 family 时地点、角色、道具与叙事须明显区隔）。
+WAIVED	0.21	交付ZIP生产Prompt-v3-unity.md	完整禁止清单以“历史产出摘要”末行给出的 JSON 文件为准，必须读取并逐项核对（摘要内只列出部分）。
+OK	0.97	交付ZIP生产Prompt-v3-unity.md	6. **设计身份证据：** 必须生成 `evidence/design-identity.json`（字段见第七节），逐项记录实际落地的设计方向（含 7 个区块的落位方式与实际配色色值）。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	7. **题材合规：** 题材表达不得出现具体宗教神祇形象、宗教场所符号或现实宗教用语。
+OK	0.90	交付ZIP生产Prompt-v3-unity.md	8. **身份写入：** 包名、版本、图标、应用名写入 Unity 源码工程与 Export Project，并与 `manifest.json` 一致；构建方覆盖时必须是幂等的。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	9. **manifest 平台：** `manifest.json.platform` 固定为 `"unity"`；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`targetPackageName` 必须等于本任务包名；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`version` 固定为 `"1.0"` 基线。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	## 三、游戏内容必须完整可玩
+OK	0.75	交付ZIP生产Prompt-v3-unity.md	1. 完整大厅：明确的游戏入口、模式选择、商店、活动、设置及必要的玩家进度展示；所有按钮都有真实行为，不得有假按钮或只弹提示。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	三个模式必须在目标、规则、结束条件或进度机制上存在实际差异，不能只改名称或配色。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	对战类游戏提供离线对手或合理的本地对战方式，不能等待不存在的在线玩家。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	玩家决策硬要求：** 若玩法包含玩家决策（例如下注、选牌、落子、消除选择、路线或目标选择等），对局必须有真实的玩家决策阶段。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	完成必要的初始化/开局步骤后，必须停在“等待玩家操作”，不得自动替玩家执行任何决策动作，也不得由定时器、动画回调或 AI 自动跑完整局。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	一次点击不得因事件重复绑定或触摸穿透而执行多个玩家动作。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	纯反应/无决策玩法可豁免此条，但须在报告中说明。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	4. 至少五个完整本地活动。
+OK	0.69	交付ZIP生产Prompt-v3-unity.md	每个活动都要有明确的参与方式、目标、进度、完成条件、奖励和领取状态；奖励影响真实游戏状态，且必须防止重复领取（存档记录领取状态，重启后仍生效）。
+OK	0.96	交付ZIP生产Prompt-v3-unity.md	活动形态必须按“设计方向”的成长系统派生（见 §2.4）。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	余额扣除、购买结果、重复购买限制和存档必须正确；
+OK	0.96	交付ZIP生产Prompt-v3-unity.md	商品形态必须按“设计方向”的成长系统派生（见 §2.4）。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	6. 设置至少包括音乐和音效独立调节、玩法说明及必要基础设置，设置结果必须保存。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	9. 玩法规则必须可机器判定：明确初始余额/筹码、胜负条件、结束条件、结算公式、奖励写入哪个存档字段；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	同一次结算同时满足完成条件与失败条件时，固定先判完成、后判失败。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不接入 Google Play Billing**：源码工程、Export Project 与最终 APK 中都不得出现计费权限（`com.android.vending.BILLING`）或计费依赖（`com.android.billingclient`）。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	本地验收 APK 的权限集合固定为 `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE` 三条，由公共脚本统一幂等保证并在构建/复验中机器断言；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	交付 Export Project 的最终权限、签名与版本由构建方装配时负责，但本系统仍不得主动引入额外权限或计费代码。
+OK	0.68	交付ZIP生产Prompt-v3-unity.md	11. 玩法逻辑与界面分离：把可判定的玩法规则放进**不依赖 UnityEngine** 的纯逻辑模块；界面层从该模块创建唯一游戏会话，界面显示、按钮动作和存档都只用这一个会话，不得另建第二份会话。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	随机过程必须由固定种子驱动，同一 seed 必须复现同一结果，并提供可独立运行的 EditMode 逻辑测试。
+OK	0.80	交付ZIP生产Prompt-v3-unity.md	1. 从 Unity **2022.3.62f2** 的全新 2D 工程创建：由公共脚本 `new-project` 以批量模式创建空工程并注入生产骨架；不得复制其他游戏工程改皮，也不得下载第三方完整项目冒充本次开发。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得手工修改公共脚本注入的 Editor 脚本。
+OK	0.67	交付ZIP生产Prompt-v3-unity.md	2. 只从大厅参考图提取**信息架构、功能分区、信息层级与交互路径**（例如哪里开始游戏、哪里展示核心玩法、哪里放置商店、活动、排行榜等）；大厅的具体布局与区块落位以 §2.4 指定的布局原型为准，不得照搬参考图的版式骨架，不得继承参考图的配色与美术风格**。
+OK	0.95	交付ZIP生产Prompt-v3-unity.md	组件、装饰和视觉资产必须重新设计，不照搬，不将原参考图放入工程或交付包。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得将参考图理解为普通 App UI 或网页 Dashboard。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	大厅中的所有核心视觉元素（包括但不限于游戏入口、游戏卡片、Banner、轮播区域、活动入口、功能按钮、角色展示区域、场景装饰等）都必须设计为**完整独立的游戏美术资产（Game Art Asset）**，而不是简单的信息容器、矩形卡片或普通 UI 组件。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	每个游戏内容展示区域必须拥有独立的视觉主题，包括：
+OK	0.78	交付ZIP生产Prompt-v3-unity.md	质感、光影与渲染语言一律由本任务指定的风格族与配色域定义；不得默认回到超光泽 3D 渲染风格。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	3. 游戏主要视觉素材必须实际调用生图模型生成，包括但不限于：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	所有生成素材必须符合当前游戏类型和玩法主题，并具有独立完整的美术设计。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	生成的视觉资源必须达到商业游戏资产标准，而不是设计稿占位资源。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	文字、数字和交互控件必须由真实 UI 系统实现，避免直接将不可编辑文字绘制进图片。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	若“设计方向”含「icon 品类元素」小节：CASINO 图标的扑克牌面允许出现 A/K/Q/J 角标与花色符号（作为牌面图形符号），底部允许且必须出现小节指定的「玩法名称标签」；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	除此之外不得出现完整游戏标题、版本后缀、标语、金额或其它文案；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	生图工具不可用时必须明确报告阻塞原因，不得声称已生成，也不得使用临时素材降级交付。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	生图约定（本任务固定）：
+WAIVED	0.80	交付ZIP生产Prompt-v3-unity.md	生图模型已由系统固定为 `openrouter/openai/gpt-5.4-image-2`，`image_generate` 工具**不接受 model 参数**，不要尝试切换模型。
+OK	0.81	生图合同.md	生成的图片默认写入相对当前工作目录的 `.pi/images/`，也可用工具的 `outputDir` 参数指定目录；务必记录每张图的**绝对路径**。
+WAIVED	0.38	生图合同.md	每次 `image_generate` 的提示词都必须带上“设计方向”块中的生图提示词片段（正片 + 负面词）**；
+OK	0.89	生图合同.md	商店五图固定为“整张一次生图”**：每张只调用一次 `image_generate`，把该张对应的真实运行截图作为 `image` 的 Image 1，一次生成完整海报；
+OK	1.00	生图合同.md	不得再分别生成主视觉层、抠图、贴图或本地排版。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	唯一允许的本地处理是居中裁到 `1024:500` 比例并等比缩放到 `1024×500`。
+OK	0.96	生图合同.md	商店五图生成固定 `size="1600x784"`、`n=1`；
+OK	1.00	生图合同.md	每张生成后必须用 `read` 重新打开 raw 图，逐项检查截图 UI、标题/短句、额外文字与假 UI；
+OK	0.75	交付ZIP生产Prompt-v3-unity.md	不达标只改一个变量重试，最多 3 次；不得**用本地文字层或贴图“修复”，仍不达标按阻塞处理。
+OK	0.96	生图合同.md	商店图参考图必须是本任务 `evidence/runtime/` 下的真实截图；
+OK	0.77	生图合同.md	每张只用一张，五张不同；不得使用旧任务、网络图片或设计稿代替。
+OK	0.74	生图合同.md	商店图必须保存 raw 原图到 `evidence/store-posters/raw/NN.png`、完整提示词到 `NN-prompt.txt`，并生成 `evidence/store-posters.json`（schemaVersion 3）；
+OK	0.77	生图合同.md	若“设计方向”含「icon 品类元素」小节，生成 `icon.png` 时把该小节的「icon 生图片段」追加到通用片段之后（正片与负面词都要带），并按分配到的 icon 构图类型选择对应配方；「玩法名称标签」的文字必须逐字照抄（大小写、空格都不改），不得拼错、加字或换成游戏名。
+OK	0.99	生图合同.md	必须生成 `{{最终输出目录}}/evidence/material-sources.md`，为每张进入工程的素材登记：素材文件名 / 在工程中的路径、来源（模型生成 / 公有领域 / 自制）、生成提示词或来源说明（**含实际使用的风格/配色片段，便于核对**）、许可说明。
+OK	0.80	交付ZIP生产Prompt-v3-unity.md	4. 所有视觉设计必须服务于当前游戏类型和玩法主题。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	等）应根据自身世界观重新设计视觉语言，不得套用固定大厅模板或只修改颜色、名称。
+OK	0.87	交付ZIP生产Prompt-v3-unity.md	不得跨包复用同一套组件视觉语言**（按钮、卡片、货币条、边框等造型语言必须随本任务指定的风格族与世界观重新设计），不得继承参考图的配色与美术风格。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不能使用黑屏、静态等待或假加载代替。
+OK	0.62	交付ZIP生产Prompt-v3-unity.md	例外**：公共流水线注入的 `LinkCatLoadingScreen`启动过渡条（最长 8 秒、非真实资源进度，显示在 `GameApp.Start()` 之前；收到`PlatformEvents.StayedInOuter` 时提前结束）属于系统启动入口，不属于游戏内假加载；游戏内的资源加载、页面切换和动画仍必须真实，不得用启动条替代。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	8. 字体交付链必须完整（这是自动系统的硬检查项）：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	工程自带真实字体文件（TTF/OTF），不能依赖制作机器恰好安装的字体，也不得回退 Unity 内置默认字体；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	字体放在 `Assets/Resources/Fonts/`，按 `headings`（标题）、`numerals`（数字）、`body`（正文）三个排版角色分别引用对应字体（**对应字体家族以“设计方向”的字体组为准**），三角色都必须在工程脚本或预制资源中被引用；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	工程内不得混入批准字体集合之外的任何字体文件，覆盖 `.ttf`、`.otf`、`.ttc`、`.woff`、`.woff2`、`.fnt`；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	字体必须真正进入最终 Android 构建产物（按字节存在，而不只是资源引用）；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	字体缺失、被替换、库外字体混入或未进入构建产物，都按交付缺失处理，不得豁免。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得手写 `.unity` 场景或 `.prefab` YAML；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	游戏不得自行实现、覆盖或删除这三个文件，也不得在 `GameApp.Start()` 里再放启动条；
+OK	0.68	交付ZIP生产Prompt-v3-unity.md	纯逻辑模块不依赖 UnityEngine；EditMode 测试覆盖固定 seed；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	公共脚本固定为 `{{公共脚本路径}}`。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	生产开始前必须读取同目录 `README.md`，执行 `python3 {{公共脚本路径}} --version` 并在 ZIP 外的生产证据 Manifest 记录脚本版本和 SHA-256。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得复制该脚本后改成项目专用版本，不得用项目内自建的导出或打包脚本取代它。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	每个任务必须先在仓库根目录（含 `pi_factory/`、`pipeline/`、`config/` 的目录）跑一次只读预检，预检全部通过后才可开始下列步骤；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	预检失败不得跳过、不得“忽略失败继续”，也不得改用其他命令替代。
+OK	0.74	交付ZIP生产Prompt-v3-unity.md	# 0) 生产前预检（只读、零写入；任一检查失败则本任务不得开始）
+OK	0.87	交付ZIP生产Prompt-v3-unity.md	`new-project` 以 Unity 批量模式创建空工程并注入标准 Editor 脚本；`test` 运行 EditMode 逻辑测试；`export` 先用 `csharp-variant` 把本包专属的外层路由变体写进源码工程 `Assets/ShellRuntime/`（`.cs` + `link.xml`，种子默认等于 `--application-id`），再生成 Export Project，并在 `unityLibrary/src/main/Il2CppOutputProject/Source/il2cppOutput/` 中证实该变体类已被编译；
+OK	0.81	交付ZIP生产Prompt-v3-unity.md	`build-verify` 在 Export Project 的临时副本上用 Gradle 构建 Release APK，并做 D11 终检；`package` 是 `bundle.zip` 的唯一允许生成方式；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`verify-bundle --rebuild` 必须从全新解压目录再校验并可选重建。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得用手工 `zip`、Finder 压缩或其他脚本生成内层包。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	变体只存在于源码工程**：`Assets/ShellRuntime/` 由 `export` 每次重新生成（生成前清空），不得手工编辑或复制；
+OK	0.98	交付ZIP生产Prompt-v3-unity.md	执行时把完整输出重定向到 `{{最终输出目录}}/evidence/build-logs/` 下的日志文件（固定使用 `unity-export.log`、`unity-test.log`、`gradle-verify.log`；
+OK	0.72	交付ZIP生产Prompt-v3-unity.md	pi 无后台 bash，构建类命令必须前台执行并显式设置长超时，不要用 `nohup ... &` 或 tmux 跑构建。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	构建类命令必须前台执行。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	禁止用 shell `timeout 300 ...` 包装构建；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	禁止 `nohup ... &` 后台构建；
+OK	0.84	交付ZIP生产Prompt-v3-unity.md	若收到 `command-guard` 的超时下限提示，按提示一次性修正后重试；不得跳过构建或改用其他脚本。
+OK	0.86	交付ZIP生产Prompt-v3-unity.md	构建超时后先读取 `evidence/build-logs/` 对应日志末尾与退出码，再决定重试；不得凭一次超时就判定任务失败。
+OK	0.72	交付合同-unity.md	公共脚本在 `new-project`/`export` 前注入并刷新以下 Editor 脚本与运行时脚本；项目不得修改，证据记录其 SHA：
+OK	1.00	交付合同-unity.md	`PrepareProject`：2D 模式、方向、targetSdk 36、minSdk 24、IL2CPP、ARMv7 + ARM64（两者必须同时勾选）、关闭 AAB/split；
+OK	0.47	交付合同-unity.md	创建 `Assets/Scenes/Main.unity`（空场景即可，启动用 `[RuntimeInitializeOnLoadMethod]`）并加入 Build Settings；创建 `Assets/Scripts`、`Assets/Resources/Art|Audio|Fonts`、`Assets/Tests/EditMode`；写入稳定 `GameBootstrap.cs`（先显示公共启动加载条最长 8 秒，收到 `StayedInOuter` 提前结束，再调用 `GameApp.Start()`）；注入 `LinkCatLoadingScreen.cs` 与 `PlatformEvents.cs` 固定契约；
+OK	1.00	交付合同-unity.md	不能套 `production/<project-slug>/`，不能包含 `Assets/`、`ProjectSettings/`、`Packages/`（源码工程），也不能包含 `launcher/build/`、`unityLibrary/build/`、`.gradle/`、`.idea/`、`symbols/`、`local.properties`、APK/AAB/OBB、keystore、日志、签名材料或制作机绝对路径。
+OK	1.00	交付合同-unity.md	`unityLibrary/src/main/jniLibs/arm64-v8a/{libunity,libmain}.so` 与 `unityLibrary/src/main/jniLibs/armeabi-v7a/{libunity,libmain}.so`（两个 ABI 缺一不可）；
+OK	1.00	交付合同-unity.md	`build-verify` 固定用 Unity 自带 Gradle 的 launcher 方式（`java -classpath <AndroidPlayer>/Tools/gradle/lib/* org.gradle.launcher.GradleMain` + Unity JDK 11），不得要求 `gradlew`、不得下载或替换 Gradle 版本。
+OK	1.00	交付合同-unity.md	构建方覆盖身份时必须是幂等的。
+OK	1.00	交付合同-unity.md	不得在脚本处理后再手工改写公共脚本管理的 Gradle 文件或 `unityLibrary/AndroidManifest.xml`。
+OK	0.50	交付合同-unity.md	本地验收 APK：compileSdk=36、targetSdk=36、minSdk=24；权限恰好 `INTERNET`、`ACCESS_NETWORK_STATE`、`ACCESS_WIFI_STATE`；无 `com.android.vending.BILLING`、无 `com.android.billingclient`；IL2CPP、ARMv7 + ARM64（`aapt2 dump badging` 的 `native-code` 必须同时含 `arm64-v8a` 与 `armeabi-v7a`）；
+WAIVED	0.90	交付合同-unity.md	交付 Export Project：targetSdk ≥36、minSdk ≥22、IL2CPP、ARMv7 + ARM64（两个 ABI 的 `jniLibs` 缺一不可）、无 AAB/split；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	本系统仍不得主动引入额外权限或计费代码。
+OK	0.79	交付合同-unity.md	权限合并由公共脚本用自定义 manifest 幂等完成；不得删除或改写 `unityLibrary/AndroidManifest.xml` 的既有内容来“凑”权限。
+OK	0.98	交付合同-unity.md	7. **图标**：正式 `icon.png` 为 `1024×1024` PNG，无透明外边距，按“设计方向”的 icon 构图类型设计，不得烘焙圆角；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	除「玩法名称标签」外不得烘焙任何文字。
+OK	1.00	交付合同-unity.md	Unity 2022.3 已移除 `Assets/Plugins/Android/res`，**不得写该目录**；
+OK	1.00	交付合同-unity.md	10. 如模板、工具链或 Unity 版本变更导致公共脚本不兼容，必须如实报告；
+OK	1.00	交付合同-unity.md	不得为单个游戏绕过公共脚本。
+OK	0.85	交付ZIP生产Prompt-v3-unity.md	2. 交付完整 Unity 源码工程：实际场景、脚本、美术、音频、字体、资源元数据、`ProjectSettings/`、`Packages/` 和必要原生文件；工程必须能在新目录重新打开并重新 Export。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	3. 从该工程最终版本使用公共脚本 `export` 真实生成 Export Project，不能手工拼凑目录、复制旧导出或仅修改配置声称已导出。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	导出必须由一次干净的正式构建产生，不复用开发预览或增量缓存。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	5. 原生游戏必须真实构建运行；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不能以编辑器预览代替 Android 验证。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	最终 Android 构建优先使用固定 AVD `{{AVD}}`（Pixel 10、ARM64）；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	验收截图必须来自模拟器/真机的真实运行画面**，不得用设计稿或编辑器预览冒充。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	外层最终交付包结构必须为：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	1. 外层完整 ZIP 是本次唯一正式交付包；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`manifest.json`、`icon.png`、`screenshots/` 与 `bundle.zip` 必须位于外层 ZIP 根级，不增加 `store-assets/` 或额外包装目录。
+WAIVED	0.33	交付合同-unity.md	不得覆盖已存在的同名成功 ZIP。
+OK	0.62	交付ZIP生产Prompt-v3-unity.md	2. 五张商店图均为 `1024 × 500` PNG，全部采用「整张一次生图」：每张以最终版本的一张真实运行截图作为 Image 1，单次生成整张海报；不得分层抠图、贴图或本地排版，唯一允许的本地处理是居中裁到 `1024:500` 比例并等比缩放到 `1024×500`。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得用生图模型伪造不存在的玩法截图；
+OK	1.00	生图合同.md	截图中的 UI、文字、数值、按钮必须来自该张真实截图，模型不得新增/改写；
+WAIVED	0.41	证据格式.md	若“设计方向”含「商店图品类元素」小节，五张必须逐张满足其全部要求；
+OK	0.71	交付ZIP生产Prompt-v3-unity.md	3. 正式 Icon 固定为 `1024 × 1024` PNG，**按“设计方向”指定的 icon 构图类型（角色头像 / 物件特写 / 徽章 / 场景微缩）设计**，与游戏整体风格一致，并应用到 Unity 工程、Export Project 与本地验收 APK。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`locales` 至少包含 `zh`、`en`，**结构为对象**，以语言键 `zh`/`en` 区分，每个语言是一个对象，各含 `name` 和 `description`，文案与游戏实际内容一致，**语气与用词风格须与“设计方向”指定的命名风格一致**。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	Manifest 的中英文文案不等于要求游戏界面实现双语；
+OK	1.00	交付合同-unity.md	打包前必须对两层包逐项扫描并确认无上述对象；
+OK	1.00	交付合同-unity.md	测试签名材料只能保存在 ZIP 外。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	清理缓存时不得误删 Export Project 中必需的 IL2CPP 工具链文件。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	## 七、必须实际执行的验收
+OK	0.66	交付ZIP生产Prompt-v3-unity.md	1. 玩法逻辑：验证三个模式的规则、得分、胜负、结束条件、奖励与存档；测试调用真实生产逻辑，不能另写一套用于测试的简化游戏。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	补充：用固定 seed 复现同一结果，验证非法操作不改变状态、奖励不重复领取、重启后进度与领取状态恢复。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	每一步留存可复核的截图证据，不能只凭源码中存在按钮就判定通过。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	防止开局即结算的验收：** 若玩法包含玩家决策，对每个模式分别使用不会开局即合法结束的固定初始状态（固定 seed/固定开局），在 Android 上验证：开始后确实进入玩家决策阶段并等待玩家操作；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	非限时模式至少 30 秒不操作，不得自动行动或结算；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不能只凭源码中存在动画或音频调用就判定通过。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	5. Unity 逻辑测试：执行公共脚本 `test`，EditMode 测试必须真实运行并通过；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不能只跑编辑器预览或手工点按代替。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	7. 本地验收 APK：在 Export Project 的临时副本上执行公共脚本 `build-verify`，由其用 Unity 构建链编译双 ABI Release APK，并核对 `applicationId`、`versionCode=1`、`versionName=1.0`、`minSdkVersion=24`、`compileSdkVersion=36`、`targetSdkVersion=36`、方向与权限集合（必须恰好为 `INTERNET` / `ACCESS_NETWORK_STATE` / `ACCESS_WIFI_STATE`，不得出现 `com.android.vending.BILLING`）。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`aapt2 dump badging` 的 `native-code` 必须同时包含 `arm64-v8a` 与 `armeabi-v7a`，APK 内必须同时存在两个 ABI 的 `libil2cpp.so`、`libunity.so`、`libmain.so`。
+OK	0.72	交付ZIP生产Prompt-v3-unity.md	8. Android 运行：在真实设备或模拟器（优先 `{{AVD}}`）安装最终构建的 APK，验证冷启动、主要玩法、返回、后台恢复、存档和音量设置；截图必须来自该模拟器/真机的真实运行画面**；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	冷启动还必须验证 D30b 公共启动加载条：Unity splash 之后最多播放 8 秒进度条；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	游戏不得自行跳过、替换或再叠加启动条。
+OK	0.71	交付ZIP生产Prompt-v3-unity.md	10. 两层解压复验：将待交付外层 ZIP 解压到全新目录，从其中取出 `bundle.zip` 解压到另一个全新目录，执行公共脚本 `verify-bundle --rebuild`；检查第一层是 `launcher/`、`unityLibrary/`、`settings.gradle`，不得依赖原工作目录中的资源或导出。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	不得只证明制作目录能构建。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`launcher/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/app_icon.png` 必须与 `icon.png` 同源等比缩放（48/72/96/144/192），Export Project 与 APK 内对应尺寸资源同源；
+WAIVED	0.68	交付ZIP生产Prompt-v3-unity.md	若含「icon 品类元素」小节，还须生成 `casino-icon.json`（含 `label`：文字/位置/字高/对比度）与 48/96 缩略图。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	12. **设计一致性自查：** 对照“设计方向”块逐项核对 `design-identity.json` 与实际工程（布局 7 区块落位、必现特征与禁止形态、配色、字体三角色、成长系统派生、商店版式与 icon 构图）；
+WAIVED	0.27	交付ZIP生产Prompt-v3-unity.md	确认游戏名、模式名、活动名均未命中“历史产出摘要”的禁止清单（核心词与精确名）（按完整禁止清单文件逐项核对）；
+WAIVED	0.29	交付ZIP生产Prompt-v3-unity.md	若有「商店图品类元素」小节：逐张核对 `store-posters.json`（v3）与实际图片——五张构图配方依次对应且互不相同、截图 UI 布局/模式名/按钮/数值与源截图一致（read-back）、`headline`/`tagline` 逐字、`extraText` 仅 ≤2 词环境字、`heroKinds` 同时含金币与筹码且 ≥`min_kinds` 类、玩法专属元素 ≥`game_motif_min_posters` 张、`goldShare` 与暖金重算一致、`character` 与画面一致（成年女性、无性暗示）、`categoryFirstRead=true`、final 是 raw 的纯裁切缩放（重算 MAE ≤3）、合规四项全为 false；
+OK	0.81	证据格式.md	所有任务（含非 CASINO）都必须核对 `store-posters.json` 的五张源截图不同、标题/短句逐字、无额外营销文字。
+WAIVED	0.61	证据格式.md	若「icon 品类元素」小节：逐项核对 `icon.png` 与 `casino-icon.json`——构图与分配一致、成年女性角色按构图表达、≥3 类品类元素且本玩法专属进入主视觉、金色占比、可读性（48/96 缩略图）、玩法名称标签（文字与“设计方向”逐字一致、底部居中、96 缩略图可辨）、禁止项全为 false；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	### 证据产物（固定路径与文件名）
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	目录结构与固定文件名如下（不得改名、不得放入 ZIP）：
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	├── engine.json                                 # 系统写入的引擎证据（不得改写）
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	├── production-result.json                      # 机器可读状态（见下，必须生成）
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	四份报告每项必须明确标记“通过 / 失败 / 未执行”，并绑定任务编号与最终文件哈希；
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	区分源码工程验证、Export Project 验证、本地 APK 验证和两层解压复验，不能复用旧版本或旧布局证据冒充最终验证。
+OK	0.75	证据格式.md	`design-identity.json` 必须为合法 JSON，字段固定如下（id 一律使用“设计方向”块中的 id；
+OK	0.77	交付ZIP生产Prompt-v3-unity.md	`store-posters.json` 为**所有任务**必填（五张商店图都采用整张一次生图）；`posters` 固定 5 项，路径一律相对任务目录且不得写入绝对路径。
+OK	1.00	证据格式.md	`sourceScreenshot` 与 `referenceImages` 必须一致；
+OK	1.00	证据格式.md	`goldShare` 由检查器按整图暖金（色相 20°–63°、S≥0.30、V≥0.30）重算，自报值与重算差 ≤0.02；
+OK	1.00	证据格式.md	final 必须由 raw 居中裁到 `1024:500` 比例后 LANCZOS 缩放得到；
+OK	0.54	交付ZIP生产Prompt-v3-unity.md	`casino-icon.json` 仅在“设计方向”含「icon 品类元素」小节时生成，`iconComposition` 必须与“设计方向”的 `icon` 类型一致，`character.expression` 必须符合该构图的配方；
+OK	0.78	证据格式.md	`elements` 为去重后的非空字符串列表且 ≥`min_kinds`，`gameMotifs` 至少 `game_motif_min_icons` 项且逐项出现在本游戏 `store_motifs` 中；
+OK	0.96	证据格式.md	`label` 为底部玩法名称标签（`text` 必须逐字等于“设计方向”给定值，`zone` 为 `bottom-center`，`bbox` 为归一化 `[x, y, w, h]`，`spellingVerified` 固定 `read-back`，`forbidden.otherText` 必须为 false）；
+WAIVED	0.84	证据格式.md	{"schemaVersion": 2,"taskId": "<任务编号>","gameId": "<注册表游戏 id>","category": "CASINO","iconComposition": "<character-portrait|object-closeup|emblem|scene-miniature>","character": {"present": true, "gender": "female", "role": "dealer|player|host", "expression": "bust|hand|silhouette|miniature-figure"},"label": {"text": "<设计方向给定的玩法名称>", "zone": "bottom-center", "bbox": [0.0, 0.0, 0.0, 0.0], "capHeightRatio": 0.0, "contrastRatio": 0.0, "fontRole": "headings", "spellingVerified": "read-back"},"elements": ["playing-cards", "chips", "coins", "casino-light"],"gameMotifs": ["<本游戏 store_motifs 中的至少一项>"],"goldShare": 0.0,"readability": {"subjectShare": 0.0, "safeMargin": 0.0, "thumbnail48": "readable", "thumbnail96": "readable"},"forbidden": {"realMoney": false, "realCurrencySymbols": false, "realBrands": false,"nonexistentGameplayProps": false, "gameTitleOrTagline": false, "otherText": false, "realPerson": false,"sexualized": false, "minor": false, "religiousSymbols": false, "tobaccoAlcohol": false},"launcher": {"densities": ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"], "matchesIcon": true, "apkMatchesIcon": true},"notes": "…"}
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	`production-result.json` 必须为合法 JSON，至少包含：
+OK	0.78	交付ZIP生产Prompt-v3-unity.md	不影响功能与产物正确性的轻微视觉问题可以如实登记；核心玩法缺失、假按钮、缺音频、导出不完整、工程引用失效、构建失败、字体缺失、签名材料泄露或必要验证未执行，都不能以“后续优化”为由宣称完成。
+OK	1.00	交付ZIP生产Prompt-v3-unity.md	必须生成 `{{最终输出目录}}/evidence/production-result.json`。

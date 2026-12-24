@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "note": "人工 read-back 评级：A=UI布局/模式名/按钮/关键数值保留且可读；B=可辨认、轻微重采样/小字变软，但无错模式/错按钮/错关键数值；C=透视/弯曲/拉伸或 UI 被改写、数值变化、补出不存在的玩法。OCR 仅 advisory，不作为判据。",
+  "games": {
+    "casino": [
+      {
+        "index": 1,
+        "fidelity": "A",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "Lobby/Stake/Hand/Pot/三家金额/按钮均保留；牌面 Q/A/6；重绘后文字略软但可读。旧图金币与筹码是抠图贴片，V1 一体化赌桌明显更完整。"
+      },
+      {
+        "index": 2,
+        "fidelity": "A",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "2,755 Mohurs、Chapter II·Copper Bazaar 2/6、Chapters/Shop、三种模式、PLAY 与 RULES 均保留。旧图金币巨大且压住界面，V1 层次清楚。"
+      },
+      {
+        "index": 3,
+        "fidelity": "A",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "结算 Hands 5 / won 4 / chips 230·130 / High Card 14 / Purse 2,855 / Reward +400 全部保留。旧图有黄色几何碎片与漂浮筹码，V1 干净。"
+      },
+      {
+        "index": 4,
+        "fidelity": "A",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "牌桌按钮 FOLD/SEE CARDS/BLIND 20/RAISE 30/SHOW 与三家金额保留。旧图牌扇抠图边缘生硬，V1 自然。"
+      },
+      {
+        "index": 5,
+        "fidelity": "B",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "五个章节名/进度/奖励保留；小字略软，属 B。旧图筹码塔像贴纸，V1 统一且章节面板更清楚。"
+      }
+    ],
+    "arcade": [
+      {
+        "index": 1,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "HUD、节点、金额、按钮保留；A-。旧图金框内截图偏小，V1 截图更大更清晰。"
+      },
+      {
+        "index": 2,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [
+          "KEEP OUT"
+        ],
+        "notes": "HUD 55s/475-1250、钩子/矿石保留；A-。环境木牌 KEEP OUT 为额外文字，拼写正确、主题相符，但不是 UI 文本。"
+      },
+      {
+        "index": 3,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "HUD 47s/190-950、按钮/矿石保留；A。V1 比旧图更有纵深，截图更大。"
+      },
+      {
+        "index": 4,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [
+          "DOUBLE PAY"
+        ],
+        "notes": "HUD 43s/562-1250、按钮/矿石保留；A-。钟面 DOUBLE PAY 为环境道具字，属额外文字。"
+      },
+      {
+        "index": 5,
+        "fidelity": "B",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [
+          "HAUL ORDERS"
+        ],
+        "notes": "Campaign 卡片、进度、奖励保留；B+，小字略软。账本 HAUL ORDERS 为环境道具字；旧图截图偏小。"
+      }
+    ],
+    "puzzle": [
+      {
+        "index": 1,
+        "fidelity": "B",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "面板内 117/150 relics、157、1、PRISM RELIC、AURORA WAKE SEASON、三种模式、PLAY 保留；小字略软，B+。旧图屏幕倾斜，V1 竖直、无拉伸。"
+      },
+      {
+        "index": 2,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "RELIC RUN、24 moves、0/1200、棋盘、SHUFFLE/HINT 保留；A-。V1 与右侧宝石瀑布形成完整场景。"
+      },
+      {
+        "index": 3,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "STARFALL TRIAL、87S、0/3、0/14 等计数、棋盘、按钮保留；A-。沙漏与星砂主题贴合。"
+      },
+      {
+        "index": 4,
+        "fidelity": "B",
+        "aesthetic": 5,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "ASTRAL ALTAR 五个活动名/进度/奖励保留；B+，小字略软。旧图手机框倾斜且有透明角，V1 竖直、无变形。"
+      },
+      {
+        "index": 5,
+        "fidelity": "A",
+        "aesthetic": 4,
+        "betterThanCurrent": true,
+        "headlineRead": true,
+        "taglineRead": true,
+        "extraText": [],
+        "notes": "ENDLESS DESCENT、swaps 6/score 375/depth 2、RUN BANKED 统计保留；A-。纵向水晶深渊与标题呼应。"
+      }
+    ]
+  },
+  "summary": {
+    "casino": {
+      "count": 5,
+      "fidelityAPlusB": 5,
+      "fidelityC": 0,
+      "aestheticMean": 5.0,
+      "betterThanCurrent": 5,
+      "headlineRead": 5,
+      "taglineRead": 5,
+      "extraTextItems": []
+    },
+    "arcade": {
+      "count": 5,
+      "fidelityAPlusB": 5,
+      "fidelityC": 0,
+      "aestheticMean": 4.0,
+      "betterThanCurrent": 5,
+      "headlineRead": 5,
+      "taglineRead": 5,
+      "extraTextItems": [
+        "KEEP OUT",
+        "DOUBLE PAY",
+        "HAUL ORDERS"
+      ]
+    },
+    "puzzle": {
+      "count": 5,
+      "fidelityAPlusB": 5,
+      "fidelityC": 0,
+      "aestheticMean": 4.2,
+      "betterThanCurrent": 5,
+      "headlineRead": 5,
+      "taglineRead": 5,
+      "extraTextItems": []
+    }
+  }
+}

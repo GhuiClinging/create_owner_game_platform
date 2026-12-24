@@ -1,0 +1,58 @@
+{
+  "taskId": "gomokujp4mo3s3kjph",
+  "method": "search the first 96 bytes of each shipped TTF inside built player data of the APK and of bundle.zip",
+  "acceptanceApk": {
+    "Cinzel-Regular": {
+      "entry": "assets/bin/Data/84f20f9e1d26543deb0029edc05dfb36",
+      "offset": 656
+    },
+    "Cinzel-Bold": {
+      "entry": "assets/bin/Data/62ae48d7617a947cf93da488f77b53b8",
+      "offset": 652
+    },
+    "JetBrainsMono-Regular": {
+      "entry": "assets/bin/Data/17eb7ad4170de49d6bff8b43a920e477",
+      "offset": 664
+    },
+    "JetBrainsMono-Bold": {
+      "entry": "assets/bin/Data/4e211398f3cbe40d7aed17f8362b77db",
+      "offset": 660
+    },
+    "Inter-Regular": {
+      "entry": "assets/bin/Data/dcff4eee1f94e4450a71785ddef33aeb",
+      "offset": 656
+    },
+    "Inter-Bold": {
+      "entry": "assets/bin/Data/5520fb3138f444609ad2f4e64654fb42",
+      "offset": 652
+    }
+  },
+  "bundleZip": {
+    "Cinzel-Regular": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/84f20f9e1d26543deb0029edc05dfb36",
+      "offset": 656
+    },
+    "Cinzel-Bold": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/62ae48d7617a947cf93da488f77b53b8",
+      "offset": 652
+    },
+    "JetBrainsMono-Regular": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/17eb7ad4170de49d6bff8b43a920e477",
+      "offset": 664
+    },
+    "JetBrainsMono-Bold": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/4e211398f3cbe40d7aed17f8362b77db",
+      "offset": 660
+    },
+    "Inter-Regular": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/dcff4eee1f94e4450a71785ddef33aeb",
+      "offset": 656
+    },
+    "Inter-Bold": {
+      "entry": "unityLibrary/src/main/assets/bin/Data/5520fb3138f444609ad2f4e64654fb42",
+      "offset": 652
+    }
+  },
+  "apkHasAllTrios": true,
+  "bundleHasAllTrios": true
+}

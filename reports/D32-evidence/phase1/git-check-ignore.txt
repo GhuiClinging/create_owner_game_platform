@@ -1,0 +1,15 @@
+# git ignore / attributes — 2026-11-04 14:21:07 +0800
+## agent/runtime/node_modules/jiti/package.json
+visible_to_git=yes
+.gitignore:39:!agent/runtime/node_modules/**	agent/runtime/node_modules/jiti/package.json
+## agent/extensions/web-search/node_modules/turndown/package.json
+visible_to_git=yes
+.gitignore:41:!agent/extensions/web-search/node_modules/**	agent/extensions/web-search/node_modules/turndown/package.json
+## agent/extensions/web-search/node_modules/htmlparser2/node_modules/dom-serializer/package.json
+visible_to_git=yes
+.gitignore:41:!agent/extensions/web-search/node_modules/**	agent/extensions/web-search/node_modules/htmlparser2/node_modules/dom-serializer/package.json
+## attributes
+agent/runtime/dist/bundle/cli.js: diff: unset
+agent/runtime/dist/bundle/cli.js: linguist-vendored: set
+agent/extensions/web-search/index.ts: diff: unset
+agent/extensions/web-search/index.ts: linguist-vendored: set

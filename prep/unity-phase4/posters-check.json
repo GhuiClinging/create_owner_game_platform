@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "mode": "full-poster",
+  "task": "output/26-10-26/gomokujp4mo3s3kjph",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "PANEXIA",
+      "tagline": "Walk the glass road"
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "SEAL FIVE STONES",
+      "tagline": "You move first, always"
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "THE VEIL CLOSES",
+      "tagline": "Every board pays shards"
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "STORY CAMPS",
+      "tagline": "Five chapters of the veil"
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "ROADSIDE OUTPOST",
+      "tagline": "Spend the shards you earned"
+    }
+  ],
+  "violations": [],
+  "warnings": []
+}

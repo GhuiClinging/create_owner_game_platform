@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 2,
+ "taskId": "slotsd24sample",
+ "gameId": "slots",
+ "category": "CASINO",
+ "iconComposition": "emblem",
+ "character": {
+  "present": true,
+  "gender": "female",
+  "role": "dealer",
+  "expression": "silhouette"
+ },
+ "label": {
+  "text": "SLOTS",
+  "zone": "bottom-center",
+  "bbox": [
+   0.13,
+   0.815,
+   0.74,
+   0.175
+  ],
+  "capHeightRatio": 0.1611,
+  "contrastRatio": 16.79,
+  "fontRole": "headings",
+  "spellingVerified": "read-back"
+ },
+ "elements": [
+  "playing-cards",
+  "chips",
+  "coins",
+  "casino-light"
+ ],
+ "gameMotifs": [
+  "转轮框体"
+ ],
+ "goldShare": 0.1674,
+ "readability": {
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "thumbnail48": "readable",
+  "thumbnail96": "readable"
+ },
+ "forbidden": {
+  "realMoney": false,
+  "realCurrencySymbols": false,
+  "realBrands": false,
+  "nonexistentGameplayProps": false,
+  "gameTitleOrTagline": false,
+  "otherText": false,
+  "realPerson": false,
+  "sexualized": false,
+  "minor": false,
+  "religiousSymbols": false,
+  "tobaccoAlcohol": false
+ },
+ "launcher": {
+  "densities": [
+   "mdpi",
+   "hdpi",
+   "xhdpi",
+   "xxhdpi",
+   "xxxhdpi"
+  ],
+  "matchesIcon": true,
+  "apkMatchesIcon": false
+ },
+ "notes": "D24 sample task (no APK): label geometry/contrast verified from pixels"
+}

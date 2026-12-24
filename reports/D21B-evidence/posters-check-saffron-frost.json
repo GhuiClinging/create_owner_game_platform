@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "task": "prep/scratch/d21b/check-task/saffron-frost",
+  "posters": [
+    {
+      "file": "screenshots/01.png",
+      "composition": "split-half",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3199,
+        "heroToScreenshotRatio": 0.8689,
+        "screenshotCoverage": 0.3682,
+        "screenshotOcclusion": 0.0001,
+        "textCoverage": 0.0466,
+        "heroLumaRatio": 1.1426,
+        "heroSharpnessRatio": 1.2242,
+        "goldShare": 0.4828,
+        "pixelMae": 0.0054
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/02.png",
+      "composition": "coin-rain-front",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3186,
+        "heroToScreenshotRatio": 0.9531,
+        "screenshotCoverage": 0.3342,
+        "screenshotOcclusion": 0.0538,
+        "textCoverage": 0.0466,
+        "heroLumaRatio": 2.2367,
+        "heroSharpnessRatio": 1.9295,
+        "goldShare": 0.644,
+        "pixelMae": 0.0077
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/03.png",
+      "composition": "jackpot-burst",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3237,
+        "heroToScreenshotRatio": 0.9685,
+        "screenshotCoverage": 0.3342,
+        "screenshotOcclusion": 0.1206,
+        "textCoverage": 0.0466,
+        "heroLumaRatio": 2.1424,
+        "heroSharpnessRatio": 2.4935,
+        "goldShare": 0.5548,
+        "pixelMae": 0.0322
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/04.png",
+      "composition": "card-fan-stack",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.4357,
+        "heroToScreenshotRatio": 1.2231,
+        "screenshotCoverage": 0.3563,
+        "screenshotOcclusion": 0.0369,
+        "textCoverage": 0.0427,
+        "heroLumaRatio": 1.9286,
+        "heroSharpnessRatio": 3.6211,
+        "goldShare": 0.3855,
+        "pixelMae": 0.0111
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/05.png",
+      "composition": "treasure-pedestal",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.345,
+        "heroToScreenshotRatio": 1.1384,
+        "screenshotCoverage": 0.3031,
+        "screenshotOcclusion": 0.0,
+        "textCoverage": 0.0286,
+        "heroLumaRatio": 1.0758,
+        "heroSharpnessRatio": 1.545,
+        "goldShare": 0.3429,
+        "pixelMae": 0.1884
+      },
+      "violations": []
+    }
+  ],
+  "violations": []
+}

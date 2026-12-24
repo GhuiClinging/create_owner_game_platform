@@ -1,0 +1,82 @@
+{
+  "design": {
+    "axes": {
+      "art_style": {
+        "id": "low-poly-stylized",
+        "label": "低多边形造型"
+      },
+      "font_trio": {
+        "id": "t1",
+        "label": "力量科幻",
+        "roles": {
+          "body": "inter",
+          "headings": "russo-one",
+          "numerals": "orbitron"
+        }
+      },
+      "lobby_layout": {
+        "id": "scrolling-journey",
+        "label": "卷轴长路式",
+        "reference_family": "scrolling-journey"
+      },
+      "naming_style": {
+        "id": "legend-reference",
+        "label": "传说典故式"
+      },
+      "palette": {
+        "anchors": [
+          "绯红",
+          "岩板灰",
+          "炭黑"
+        ],
+        "id": "crimson-slate",
+        "label": "绯岩"
+      },
+      "progression_meta": {
+        "id": "season-rank",
+        "label": "赛季段位"
+      },
+      "store_presentation": {
+        "icon": "emblem",
+        "id": "sp9",
+        "label": "对角动势+徽章",
+        "poster": "diagonal-motion"
+      },
+      "world_theme": {
+        "family": "neon-urban",
+        "id": "neon-casino",
+        "label": "赛博赌城"
+      }
+    },
+    "game_id": "blackjack",
+    "orientation": "landscape",
+    "pools_sha256": "fb4cc486bfdf4afd76dd041b4fff0e274533ec1e40d0b39b58cfc79205a72ab2",
+    "pools_version": 1
+  },
+  "dry_run": true,
+  "game": {
+    "category": "CASINO",
+    "gameplay": "二十一点（Blackjack）比点数：玩家对庄家，目标是点数接近 21 且不爆牌，含要牌/停牌/加倍等玩家决策。",
+    "id": "blackjack",
+    "name_en": "Blackjack",
+    "name_zh": "二十一点",
+    "orientation": "LANDSCAPE"
+  },
+  "game_selection": {
+    "allow_repeat_today": false,
+    "day": "26-10-22",
+    "mode": "manual",
+    "repeat_today": false,
+    "requested_game": "blackjack",
+    "selected_game": "blackjack"
+  },
+  "ok": true,
+  "package_name": "com.example.dryrun",
+  "phase": "run",
+  "prompt_char_count": 34157,
+  "prompt_sha256": "d0e08cbf2fd72faae12b5e75c18159e012b23880fa0aa11649b5ac5a487cc49c",
+  "reference_image": "ChatGPT Image 2026年9月5日 16_09_46 (2).png",
+  "status": "dry_run",
+  "task_dir": "<repo>/output/26-10-22/blackjackndficx7zkdl0",
+  "task_id": "blackjackndficx7zkdl0"
+}

@@ -1,0 +1,22 @@
+DATE=2026-10-26T12:45:30Z
+COMMAND=./console.command
+RESULT=PASS
+
+Observed TUI header:
+  pi 0.86.1 · Cocos 3.8.8 · Unity 2022.3.62f2 · 磁盘空闲 199G · KEY 已设置 · 锁: 空闲
+ 当前任务: 无（空闲）— 按 n 新建任务，r 续跑失败任务
+
+Observed task table:
+  日期      任务                   引擎   状态     成本    ZIP
+  26-10-26  teenpattimh321rrro1bn  Cocos  success  ≥$1.36  ✔
+  26-10-26  teenpattim1m6lh2yxxtr  Cocos  success  ≥$1.03  ✔
+
+Observed footer:
+  进度看板：空闲 — 按 n 新建任务，r 续跑失败任务
+  n 新建任务  r 续跑  s 停止  a ATTEMPT  f 跟随日志  p 进度看板  ? 帮助  q 退出
+
+Notes:
+- TUI started from a login terminal; OPENROUTER_API_KEY reported as set (value not read/printed).
+- Lock reported idle after Step 0 cleanup.
+- Engine column renders; current tasks are historical Cocos tasks.
+- No production task was started.

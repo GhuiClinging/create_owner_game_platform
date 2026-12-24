@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 3,
+  "mode": "full-poster",
+  "taskId": "gomokujp4mo3s3kjph",
+  "gameId": "gomoku",
+  "category": "STRATEGY",
+  "model": "openrouter/openai/gpt-5.4-image-2",
+  "canvas": {
+    "generated": [
+      1600,
+      784
+    ],
+    "final": [
+      1024,
+      500
+    ]
+  },
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "raw": "evidence/store-posters/raw/01.png",
+      "prompt": "evidence/store-posters/01-prompt.txt",
+      "composition": "left-vista-right-screenshot",
+      "sourceScreenshot": "evidence/runtime/01-lobby.png",
+      "sourceSha256": "68b5762684bc011ec3669e807836915078f6d59a3d10829101aba32002f26a1e",
+      "referenceImages": [
+        "evidence/runtime/01-lobby.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "PANEXIA",
+      "tagline": "Walk the glass road",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "Lobby UI preserved: title plaque PANEXIA, SHARDS 660 and SIGIL RATING 1015 chips, PATH LIT 1 / 8 bar, road map with station labels SIGILBORNE / VEILWARD / SHARDBLITZ / SILVERSIGIL / LATTICEVEIL, expansion card for VEILWARD with OPEN THE CAMP and ALL CHAPTERS buttons, OUTPOST and STORY CAMPS landmarks, LEAVE and SETTINGS corner medallions. Nothing added or rewritten.",
+      "extraText": [],
+      "thumbnailCheck": "256x125 read-back: headline and tagline still legible; screenshot panels still show their panels, buttons and numbers",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "raw": "evidence/store-posters/raw/02.png",
+      "prompt": "evidence/store-posters/02-prompt.txt",
+      "composition": "centered-panel-with-vista-bleed",
+      "sourceScreenshot": "evidence/runtime/10-latticeveil-board.png",
+      "sourceSha256": "84cd7556a9dc0979f0fd3d46ba67f9fd2de204a0a6e8466aedf9aad01cd63e48",
+      "referenceImages": [
+        "evidence/runtime/10-latticeveil-board.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "SEAL FIVE STONES",
+      "tagline": "You move first, always",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "Board UI preserved: LATTICEVEIL header, OPPONENT · ADEPT, objective text, SCORE 0, LIVES 3 / 3, RATING 1015, YOUR MOVE indicator, LANTERN HINT x1 with lantern icon, RULES and LEAVE BOARD buttons, the 15x15 lattice with black and white glass stones, the last-move ring and the bottom caption line.",
+      "extraText": [],
+      "thumbnailCheck": "256x125 read-back: headline and tagline still legible; screenshot panels still show their panels, buttons and numbers",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "raw": "evidence/store-posters/raw/03.png",
+      "prompt": "evidence/store-posters/03-prompt.txt",
+      "composition": "split-half",
+      "sourceScreenshot": "evidence/runtime/11-latticeveil-result.png",
+      "sourceSha256": "8b16f652b32cb996d49fb311703132fa2a29f470345ae2b52c743644a35ed072",
+      "referenceImages": [
+        "evidence/runtime/11-latticeveil-result.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "THE VEIL CLOSES",
+      "tagline": "Every board pays shards",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "Settlement UI preserved: VEIL CLOSED headline with LATTICEVEIL subtitle, rows Score 200 / Boards sealed 1 / Boards played 4 / Your stones 36 / Best streak 1, +25 SHARDS with the gem icon, RATING +5 -> 1020, the chapter notice CHAPTER READY · GLASSREACH, and the HUD behind (SCORE 200, LIVES 0 / 3).",
+      "extraText": [],
+      "thumbnailCheck": "256x125 read-back: headline and tagline still legible; screenshot panels still show their panels, buttons and numbers",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "raw": "evidence/store-posters/raw/04.png",
+      "prompt": "evidence/store-posters/04-prompt.txt",
+      "composition": "diagonal-glass-bands",
+      "sourceScreenshot": "evidence/runtime/12-story-camps.png",
+      "sourceSha256": "e4e3f22a6c19403e51d8745eac464619774d1d27844e1e0304b48b35918b3aa0",
+      "referenceImages": [
+        "evidence/runtime/12-story-camps.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "STORY CAMPS",
+      "tagline": "Five chapters of the veil",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "Chapter UI preserved: STORY CAMPS header with subtitle, CHAPTERS 3 / 5 counter, 685 SHARDS balance, BACK TO MAP button, and the chapter rows with VEILWARD 1 / 2 sealed sigils (IN PROGRESS) and GLASSREACH 60 / 60 stones placed with the CLAIM REWARD button.",
+      "extraText": [],
+      "thumbnailCheck": "256x125 read-back: headline and tagline still legible; screenshot panels still show their panels, buttons and numbers",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "raw": "evidence/store-posters/raw/05.png",
+      "prompt": "evidence/store-posters/05-prompt.txt",
+      "composition": "triptych-with-side-panels",
+      "sourceScreenshot": "evidence/runtime/14-outpost-shop.png",
+      "sourceSha256": "b495ae7bf1ff2298083c5eee71df6dbdc5ade8d2183a1d6a74ae013e037df9b0",
+      "referenceImages": [
+        "evidence/runtime/14-outpost-shop.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "ROADSIDE OUTPOST",
+      "tagline": "Spend the shards you earned",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "Shop UI preserved: ROADSIDE OUTPOST header with the shards-only subtitle, 835 SHARDS balance, BACK TO MAP button, and the goods rows RIMEWEAVE BOARD / GRAPHITE VEIL BOARD (EQUIPPED, unlocked by the GLASSREACH chapter) / STEELGLINT STONES with their prices and BUY or EQUIPPED states.",
+      "extraText": [],
+      "thumbnailCheck": "256x125 read-back: headline and tagline still legible; screenshot panels still show their panels, buttons and numbers",
+      "categoryFirstRead": true
+    }
+  ],
+  "compliance": {
+    "currencySymbols": false,
+    "realMoneyCopy": false,
+    "realBrands": false,
+    "nonexistentGameplayProps": false
+  }
+}

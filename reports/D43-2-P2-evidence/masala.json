@@ -1,0 +1,123 @@
+{
+  "frames": [
+    {
+      "path": "evidence/runtime/3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52/shop-before.png",
+      "sha256": "849f7919e362b92f2ddd5a7dc78bbd1e0b5e60f47e572b8120e7c921bccc9556",
+      "installation": "3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52",
+      "apkSha256": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+      "serial": "emulator-5586",
+      "foreground": "com.wteenpattiepme.mltvmuvas",
+      "desktop": false,
+      "size": [
+        2424,
+        1080
+      ],
+      "items": [
+        "shop"
+      ],
+      "timeNs": 1796116862801802000,
+      "action": null,
+      "planSha256": "aee7de2f04e479a7c47d493c23090295adb5f470055d19118c1361e50fdf9866",
+      "archive": "shop-before.png"
+    },
+    {
+      "path": "evidence/runtime/3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52/shop-after.png",
+      "sha256": "698c35ca035add8e07c9043b544ea67409f0b8847a13378891278a8b148e1af4",
+      "installation": "3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52",
+      "apkSha256": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+      "serial": "emulator-5586",
+      "foreground": "com.wteenpattiepme.mltvmuvas",
+      "desktop": false,
+      "size": [
+        2424,
+        1080
+      ],
+      "items": [
+        "shop"
+      ],
+      "timeNs": 1796116865900644000,
+      "action": null,
+      "planSha256": "aee7de2f04e479a7c47d493c23090295adb5f470055d19118c1361e50fdf9866",
+      "archive": "shop-after.png"
+    },
+    {
+      "path": "evidence/runtime/3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52/settings-open.png",
+      "sha256": "9ea87bc945aac945e0ecc2d50072f26e0ab5e2e6e6e91d029357ff4d0cdffe68",
+      "installation": "3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52",
+      "apkSha256": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+      "serial": "emulator-5586",
+      "foreground": "com.wteenpattiepme.mltvmuvas",
+      "desktop": false,
+      "size": [
+        2424,
+        1080
+      ],
+      "items": [
+        "settings"
+      ],
+      "timeNs": 1796116869674353000,
+      "action": null,
+      "planSha256": "aee7de2f04e479a7c47d493c23090295adb5f470055d19118c1361e50fdf9866",
+      "archive": "settings-open.png"
+    },
+    {
+      "path": "evidence/runtime/3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52/settings-clip.mp4",
+      "sha256": "0e43e42c7a777841e886f970c148575a7eadfa2230c836ec9e72f7327c6d97e9",
+      "installation": "3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52",
+      "apkSha256": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+      "serial": "emulator-5586",
+      "foreground": "com.wteenpattiepme.mltvmuvas",
+      "desktop": false,
+      "size": [
+        2424,
+        1080
+      ],
+      "items": [
+        "settings"
+      ],
+      "timeNs": 1796116872817119000,
+      "action": null,
+      "planSha256": "aee7de2f04e479a7c47d493c23090295adb5f470055d19118c1361e50fdf9866",
+      "duration": 2.026367,
+      "archive": "settings-clip.mp4"
+    }
+  ],
+  "actions": {
+    "back-lobby": {
+      "tap": [
+        2270,
+        96
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116866920306000
+    },
+    "enter-shop": {
+      "tap": [
+        1100,
+        971
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116861123086000
+    },
+    "buy-one": {
+      "tap": [
+        754,
+        540
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116863511410000
+    },
+    "open-settings": {
+      "tap": [
+        2110,
+        68
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116868087595000
+    }
+  }
+}

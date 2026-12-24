@@ -1,0 +1,11 @@
+[2026-11-04 23:46:19] regular waiter started; pid=43273
+[2026-11-04 23:46:19] factory.lock free; starting regular task
+dispatcher: idle warning: no output for 2700.095s (not killing; long builds are silent)
+dispatcher: idle warning: no output for 5400.174s (not killing; long builds are silent)
+dispatcher: idle warning: no output for 8100.18s (not killing; long builds are silent)
+dispatcher: idle warning: no output for 10800.233s (not killing; long builds are silent)
+dispatcher: idle warning: no output for 13500.234s (not killing; long builds are silent)
+dispatcher: idle warning: no output for 16200.305s (not killing; long builds are silent)
+dispatcher run: design backfill flags: ['design-identity-missing']
+[2026-11-05 05:46:21] regular exit=1
+[2026-11-05 05:46:21] done (non-lock exit); waiter exiting

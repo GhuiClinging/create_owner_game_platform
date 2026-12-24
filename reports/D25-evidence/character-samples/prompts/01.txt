@@ -1,0 +1,44 @@
+Use case: mobile game store marketing poster.
+Asset type: CASINO store listing poster, 1/5 for "Marwar Court".
+Final output: 1024x500. Generate the full canvas at 1600x784; it will be center-cropped to 1024:500 and scaled afterward. Do not letterbox or add borders.
+
+Input images:
+- Image 1: the exact final-game screenshot for this poster. It is the only source of the game UI. Treat it as an edit target for the screen area, not as a style reference.
+
+Primary request:
+Create ONE single full-bleed marketing poster. The screen from Image 1 must be integrated into the poster as a flat, front-facing rectangle; do not build a separate layer, cutout, or collage.
+
+Screen handling (must hold):
+- Preserve the UI in Image 1 exactly: same layout, mode name, buttons, labels, numbers, icons, and visible text.
+- Do not redraw, restyle, translate, crop, rotate, warp, curve, tilt, mirror, or stretch the UI.
+- Do not add, remove, or rewrite any UI element; do not change any number; do not invent UI screens.
+- Keep the screen axis-aligned and flat, with clean straight edges. No perspective, no rounded screen corners unless present in Image 1.
+- If you cannot preserve the UI, leave the screen area flat and unadorned rather than inventing UI.
+- Place the screen as about 35% of the poster area; keep UI text legible.
+
+Composition:
+Screen on the right, about 35% of the poster, flat and front-facing. Left side: towering stacks of casino chips and a cascade of gold coins. Foreground chips and coins overlap the screen's lower-left frame without covering the UI. Dark teal/copper palace atmosphere.
+
+Art direction:
+layered paper cutouts, stacked depth with soft drop shadows, visible paper fibers, clean cut edges; burnished copper, verdigris teal, graphite shadows; polished metallic gold casino coins with bright specular highlights, rich casino chips with white edge stripes.
+CASINO direction: make the casino fantasy the dominant subject, not a background texture. The screen is the supporting second read. Gold coins and stacked casino chips must be prominent in the foreground; include at least three kinds of casino motifs; include the game-specific motif "three-card fan / central pot chip stack". Metallic gold is allowed and required for coins and chips (hue 35-55 degrees, bright specular highlights, white chip edge stripes). At 256x125 the first read must be "casino"; the screen is second.
+
+Lighting/mood:
+dramatic casino spotlight, warm gold key light against copper/teal shadows, volumetric haze, polished paper-cut layers
+
+Text (verbatim, baked into this same image):
+- Headline: "MARWAR COURT" — upper area on the left, opposite the screen, large, readable, commercial game key art.
+- Tagline: "Three cards decide the court" — directly below the headline, smaller, one line.
+- Use exactly these words, capitalization and punctuation. No other text, letters, or numbers anywhere in the poster. Do not add labels, badges, stats, version numbers, or watermarks.
+
+Constraints:
+- One poster, full bleed, no border, no letterbox, no frame around the whole canvas.
+- No fake UI, no extra screens, no duplicated screen, no collage of multiple screenshots.
+- No real currency symbols or banknotes; no real casino brands/logos; no real person likeness.
+- No watermark, signature, logo, or artist mark.
+- High-end commercial mobile-game store art, sharp, coherent lighting, no cutout halos.
+- Avoid: extra text, gibberish letters, third text line, badges, stats, version numbers, watermark, logo, signature, fake UI, invented buttons, invented numbers, duplicated screen, collage, multiple screens, tilted or curved screen, stretched UI, real money symbols, banknotes, roulette wheel, dice cup, real casino brand, photorealistic real person.
+
+Optional character (must be outside the screen, never replacing UI):
+- Include one adult female casino host, elegant and confident, in the same paper-cut style, as a foreground or mid-ground supporting character; casino attire; no real person likeness, no photorealistic person, no sexualized pose or clothing, no minors, no revealing outfit.
+- The character must not cover the screenshot UI, the headline, or the gold/chip hero elements.

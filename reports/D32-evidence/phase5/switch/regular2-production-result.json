@@ -1,0 +1,27 @@
+{
+  "taskId": "teenpattie7tdrjnwtnaa",
+  "status": "success",
+  "zipPath": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/teenpattie7tdrjnwtnaa.zip",
+  "zipSha256": "9d19fe951d4b56311d26f5571122f8d6347552051df1bcfa7e4d6178f0625591",
+  "bundlePath": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/delivery-staging/bundle.zip",
+  "bundleSha256": "6fb8d3f784eeb7fb49f4b9c002e03bb5324afb6c0d85a69f1ac707be62860563",
+  "packageName": "com.eteenpattimzre.vyevemrwvfxd",
+  "category": "CASINO",
+  "orientation": "LANDSCAPE",
+  "platform": "cocos",
+  "engineVersion": "3.8.8",
+  "gameName": {"en": "Lotus Empire", "zh": "莲花帝国"},
+  "version": {"versionCode": 1, "versionName": "1.0", "minSdkVersion": 24, "compileSdkVersion": 36, "targetSdkVersion": 36},
+  "modeNames": ["LOTUS ANTE", "MARIGOLD MINUTE", "LOTUS ASCENT"],
+  "activityNames": ["Chapter I · Marigold Dawn", "Chapter II · Lotus Cadence", "Chapter III · Chip Cascade", "Chapter IV · Lantern Ledger", "Chapter V · Midnight Aria"],
+  "acceptanceApkSha256": "a0393db6eac0ff50928d922b26ea492185eebe2530d5e1fdd89749ce88db7c29",
+  "unverifiedItems": [
+    "Full fusion (init-project / assemble) with a second layer APK was not executed: the assignment provides no payload APK, so only the input structure compatibility of bundle.zip is claimed.",
+    "Google Play publishing, AAB generation, remote inventory, billing, ads and analytics are out of scope and absent by design.",
+    "The launcher icon keeps a minimum safe margin of 0.029 of the edge against the 12 percent readability guideline, traded for a gameplay label that clears the 10 percent cap height rule (0.1152).",
+    "Store poster 02 holds the embedded screenshot at about a quarter of the poster width instead of a third; the panel stays flat, front facing and legible.",
+    "The screenshots embedded in the store posters are stylised reproductions produced by the image model: the mode name, the stacks, the purse, the captions and the action bar read back correctly, while fine texture drifts from the raw capture."
+  ],
+  "blockers": [],
+  "notes": "Produced end to end in one run with the public Cocos pipeline v1.3.0 (sha256 153a015bcb5092ca14eb78b8480bf8c1d98b56a1fce662bc32cbc7d99a1685ae): export, clean Release build, package and two independent verify-bundle rebuilds (staging copy and a copy taken out of the delivered outer ZIP). Three Teen Patti modes, five story chapters with single-collection rewards, six chapter relics, independent music and effect volumes, offline save, Android back gesture with an exit confirmation and an exit to desktop. 91 logic checks pass on the production logic modules; the runtime pass ran on the Pixel_10 emulator (Android 17, arm64-v8a, 16 KB pages) with real taps, a 31 second idle watch, a screen recording and 47 screenshots."
+}

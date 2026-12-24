@@ -1,0 +1,8 @@
+# dependency import check — 2026-11-04 14:20:30 +0800
+# cwd: agent/extensions/web-search
+effect           OK
+linkedom         OK
+unpdf            OK
+defuddle/node    OK
+temml            OK
+turndown         OK

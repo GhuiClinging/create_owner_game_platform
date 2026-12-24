@@ -1,0 +1,10 @@
+{
+  "task_id": "slotsffeklah9d5yq",
+  "status": "success",
+  "agent_runtime": {
+    "bin": "/tmp/claude-501/tmpuqbmn9oq/stub/pi",
+    "manifest_sha256": null,
+    "source": "explicit",
+    "version": "0.86.1"
+  }
+}

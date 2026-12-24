@@ -1,0 +1,1387 @@
+{
+  "timeZone": "Asia/Shanghai",
+  "batch": "c11634c2-bcf9-405e-942e-55d7cc2a116f",
+  "method": "每个 pi 工具组从会话外层 assistant.timestamp 到同组最后一个 toolResult.timestamp，按 toolCallId 配对。并发只计一次。模型轮次取该 assistant 的 message.timestamp 至外层 timestamp。阶段跨度另用 dispatcher 起止、首个与最后交付候选 APK 构建返回。跨午夜按同一时区计算。",
+  "unit": "seconds",
+  "jobs": {
+    "manual": {
+      "taskId": "slotsuwjtx29asioy",
+      "title": "Thunder Herd",
+      "sessionHost": "local",
+      "session": "output/26-11-25/slotsuwjtx29asioy/evidence/pi-sessions/2026-11-25T09-51-20-420Z_slotsuwjtx29asioy.jsonl",
+      "sessionSha256": "b43008a618c8e4624b7069121d53e14c81e6f9b1a3b3da4f1c3b7b4ce821349b",
+      "runSummary": "output/26-11-25/slotsuwjtx29asioy/evidence/run-summary.json",
+      "runSummarySha256": "f8c92e09f3cfdf69526c0e7a059abc710a82e176aa2d2dc15c1fc94bd72fd365",
+      "execution": {
+        "piRuntime": "0.86.1",
+        "runtimeManifestSha256": "4dfe52e08df9b94d0d792aa6e164352a59c18e66a8b75f445a89b7589ebafb98",
+        "models": [
+          "~deepseek/deepseek-flash-latest"
+        ],
+        "thinkingLevels": [
+          "max"
+        ]
+      },
+      "attempts": [
+        {
+          "phase": "run",
+          "started": "2026-11-25T17:51:20.257+08:00",
+          "finished": "2026-11-25T21:05:23.330+08:00",
+          "elapsed": 11643.215,
+          "status": "success",
+          "retry": {
+            "cooldown_seconds": null,
+            "planned": false,
+            "reason": "success"
+          },
+          "timeout": {
+            "idle_limit_seconds": 2700.0,
+            "idle_warnings": [],
+            "kind": null,
+            "non_bash_tool_limit_seconds": 1800.0,
+            "stuck_tool": null,
+            "timed_out": false,
+            "tool_limit_seconds": 7200.0,
+            "wall_limit_seconds": 21600.0
+          }
+        }
+      ],
+      "milestones": {
+        "piStarted": "2026-11-25T17:51:20.257+08:00",
+        "firstApkReturned": "2026-11-25T18:23:23.974+08:00",
+        "firstApkResultLines": [
+          243
+        ],
+        "lastCandidateBuildReturned": "2026-11-25T20:41:40.104+08:00",
+        "lastCandidateResultLines": [
+          756
+        ],
+        "piFinished": "2026-11-25T21:05:23.330+08:00",
+        "stageSeconds": [
+          1923.716,
+          8296.13,
+          1423.226
+        ],
+        "elapsedStartToEnd": 11643.073
+      },
+      "timeByActor": {
+        "assistantMessageSpans": 5208.731,
+        "returnedToolGroups": {
+          "bash": 5301.399,
+          "read": 46.801,
+          "image_generate": 1043.452,
+          "write": 0.069,
+          "edit": 0.013
+        },
+        "betweenAttempts": 0,
+        "remaining": 42.608
+      },
+      "groups": {
+        "exportAndBuild": {
+          "count": 12,
+          "sum": 3002.615,
+          "median": 249.201,
+          "min": 235.358,
+          "max": 265.378,
+          "calls": [
+            {
+              "callLine": 309,
+              "resultLines": [
+                310
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T18:35:20.797+08:00",
+              "end": "2026-11-25T18:39:30.577+08:00",
+              "seconds": 249.78
+            },
+            {
+              "callLine": 357,
+              "resultLines": [
+                358
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T18:47:09.363+08:00",
+              "end": "2026-11-25T18:51:13.049+08:00",
+              "seconds": 243.686
+            },
+            {
+              "callLine": 365,
+              "resultLines": [
+                366
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T18:53:09.232+08:00",
+              "end": "2026-11-25T18:57:04.590+08:00",
+              "seconds": 235.358
+            },
+            {
+              "callLine": 393,
+              "resultLines": [
+                394
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:02:21.272+08:00",
+              "end": "2026-11-25T19:06:46.650+08:00",
+              "seconds": 265.378
+            },
+            {
+              "callLine": 401,
+              "resultLines": [
+                402
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:08:07.169+08:00",
+              "end": "2026-11-25T19:12:21.912+08:00",
+              "seconds": 254.743
+            },
+            {
+              "callLine": 421,
+              "resultLines": [
+                422
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:15:32.636+08:00",
+              "end": "2026-11-25T19:19:56.879+08:00",
+              "seconds": 264.243
+            },
+            {
+              "callLine": 431,
+              "resultLines": [
+                432
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:21:51.422+08:00",
+              "end": "2026-11-25T19:25:57.431+08:00",
+              "seconds": 246.009
+            },
+            {
+              "callLine": 466,
+              "resultLines": [
+                467
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:31:05.063+08:00",
+              "end": "2026-11-25T19:35:11.158+08:00",
+              "seconds": 246.095
+            },
+            {
+              "callLine": 490,
+              "resultLines": [
+                491
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:40:22.559+08:00",
+              "end": "2026-11-25T19:44:32.492+08:00",
+              "seconds": 249.933
+            },
+            {
+              "callLine": 525,
+              "resultLines": [
+                526
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T19:50:13.405+08:00",
+              "end": "2026-11-25T19:54:26.375+08:00",
+              "seconds": 252.97
+            },
+            {
+              "callLine": 576,
+              "resultLines": [
+                577
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T20:03:00.210+08:00",
+              "end": "2026-11-25T20:07:08.832+08:00",
+              "seconds": 248.622
+            },
+            {
+              "callLine": 755,
+              "resultLines": [
+                756
+              ],
+              "command": "export + build-verify",
+              "start": "2026-11-25T20:37:34.306+08:00",
+              "end": "2026-11-25T20:41:40.104+08:00",
+              "seconds": 245.798
+            }
+          ]
+        }
+      },
+      "lastNativeLog": {
+        "path": "output/26-11-25/slotsuwjtx29asioy/evidence/build-logs/gradle-verify.log",
+        "sha256": "ca300ad75b345f6c3626a08d0495ecc5f096d3890246e0b27ffe1e207f484348",
+        "selectedLines": {
+          "59": "ExitCode: 0 Duration: 1m:15s",
+          "60": "Build succeeded with 386 successful nodes and 0 failed ones",
+          "72": "ExitCode: 0 Duration: 1m:11s",
+          "73": "Build succeeded with 386 successful nodes and 0 failed ones",
+          "165": "BUILD SUCCESSFUL in 3m 27s",
+          "166": "79 actionable tasks: 79 executed"
+        }
+      },
+      "generatedCxxInputs": {
+        "path": "output/26-11-25/slotsuwjtx29asioy/production/thunder-herd/build/unity-export/unityLibrary/src/main/Il2CppOutputProject/Source/il2cppOutput",
+        "extensions": [
+          ".c",
+          ".cc",
+          ".cpp",
+          ".cxx"
+        ],
+        "files": 185,
+        "bytes": 186961223
+      }
+    },
+    "unity": {
+      "taskId": "teenpattiyvohxnbsfkzl",
+      "title": "CYLVARA",
+      "sessionHost": "local",
+      "session": "output/26-12-01/teenpattiyvohxnbsfkzl/evidence/pi-sessions/2026-12-01T11-51-04-496Z_teenpattiyvohxnbsfkzl.jsonl",
+      "sessionSha256": "adb6c4d94567714396cd98dfc28c9428ed5ee0d3b682969b47f25616bc941eda",
+      "runSummary": "output/26-12-01/teenpattiyvohxnbsfkzl/evidence/run-summary.json",
+      "runSummarySha256": "772c6c10e16c67d02f8f6b176cb19c4fc4531738765634c818778c086c29c8dc",
+      "execution": {
+        "piRuntime": "0.86.1",
+        "runtimeManifestSha256": "4dfe52e08df9b94d0d792aa6e164352a59c18e66a8b75f445a89b7589ebafb98",
+        "models": [
+          "~deepseek/deepseek-flash-latest"
+        ],
+        "thinkingLevels": [
+          "max"
+        ]
+      },
+      "attempts": [
+        {
+          "phase": "run-prepared",
+          "started": "2026-12-01T19:51:03.704+08:00",
+          "finished": "2026-12-02T00:43:26.230+08:00",
+          "elapsed": 17542.336,
+          "status": "pi_failed",
+          "retry": {
+            "cooldown_seconds": 436.973,
+            "planned": true,
+            "reason": "provider_error"
+          },
+          "timeout": {
+            "idle_limit_seconds": 2700.0,
+            "idle_warnings": [],
+            "kind": null,
+            "non_bash_tool_limit_seconds": 1800.0,
+            "stuck_tool": null,
+            "timed_out": false,
+            "tool_limit_seconds": 7200.0,
+            "wall_limit_seconds": 21600.0
+          }
+        },
+        {
+          "phase": "resume",
+          "started": "2026-12-02T00:50:43.503+08:00",
+          "finished": "2026-12-02T06:50:43.944+08:00",
+          "elapsed": 21600.207,
+          "status": "timed_out",
+          "retry": {
+            "cooldown_seconds": null,
+            "planned": false,
+            "reason": "timed_out"
+          },
+          "timeout": {
+            "idle_limit_seconds": 2700.0,
+            "idle_warnings": [],
+            "kind": "wall",
+            "non_bash_tool_limit_seconds": 1800.0,
+            "stuck_tool": null,
+            "timed_out": true,
+            "tool_limit_seconds": 7200.0,
+            "wall_limit_seconds": 21600.0
+          }
+        }
+      ],
+      "fleetEvents": {
+        "job_queued": "2026-12-01T19:50:18.000+08:00",
+        "job_leased": "2026-12-01T19:50:57.000+08:00",
+        "job_started": "2026-12-01T19:50:57.000+08:00",
+        "job_finished": "2026-12-02T06:51:15.000+08:00",
+        "artifacts_ingested": "2026-12-02T06:51:22.000+08:00"
+      },
+      "milestones": {
+        "piStarted": "2026-12-01T19:51:03.704+08:00",
+        "firstApkReturned": "2026-12-01T20:29:07.686+08:00",
+        "firstApkResultLines": [
+          197
+        ],
+        "lastCandidateBuildReturned": "2026-12-02T05:48:51.685+08:00",
+        "lastCandidateResultLines": [
+          620
+        ],
+        "piFinished": "2026-12-02T06:50:43.944+08:00",
+        "stageSeconds": [
+          2283.981,
+          33583.999,
+          3712.259
+        ],
+        "elapsedStartToEnd": 39580.239
+      },
+      "timeByActor": {
+        "assistantMessageSpans": 4052.341,
+        "returnedToolGroups": {
+          "bash": 34466.858,
+          "read": 293.181,
+          "read,bash": 0.3,
+          "write": 0.123,
+          "edit": 0.022,
+          "image_generate": 225.307
+        },
+        "betweenAttempts": 437.272,
+        "remaining": 104.835
+      },
+      "groups": {
+        "exportAndBuild": {
+          "count": 10,
+          "sum": 24042.83,
+          "median": 2449.684,
+          "min": 2040.907,
+          "max": 2501.164,
+          "calls": [
+            {
+              "callLine": 264,
+              "resultLines": [
+                265
+              ],
+              "command": "tools/rebuild.sh",
+              "start": "2026-12-01T20:52:38.949+08:00",
+              "end": "2026-12-01T21:26:39.856+08:00",
+              "seconds": 2040.907
+            },
+            {
+              "callLine": 288,
+              "resultLines": [
+                289
+              ],
+              "command": "tools/rebuild.sh",
+              "start": "2026-12-01T21:30:53.950+08:00",
+              "end": "2026-12-01T22:12:11.966+08:00",
+              "seconds": 2478.016
+            },
+            {
+              "callLine": 314,
+              "resultLines": [
+                315
+              ],
+              "command": "tools/rebuild.sh",
+              "start": "2026-12-01T22:16:44.979+08:00",
+              "end": "2026-12-01T22:57:35.959+08:00",
+              "seconds": 2450.98
+            },
+            {
+              "callLine": 336,
+              "resultLines": [
+                337
+              ],
+              "command": "tools/rebuild.sh",
+              "start": "2026-12-01T23:02:20.700+08:00",
+              "end": "2026-12-01T23:43:20.864+08:00",
+              "seconds": 2460.164
+            },
+            {
+              "callLine": 382,
+              "resultLines": [
+                383
+              ],
+              "command": "tools/rebuild.sh",
+              "start": "2026-12-01T23:56:15.662+08:00",
+              "end": "2026-12-02T00:37:15.680+08:00",
+              "seconds": 2460.018
+            },
+            {
+              "callLine": 430,
+              "resultLines": [
+                431
+              ],
+              "command": "export + pi_factory.delivery build",
+              "start": "2026-12-02T00:55:55.797+08:00",
+              "end": "2026-12-02T01:35:52.437+08:00",
+              "seconds": 2396.64
+            },
+            {
+              "callLine": 462,
+              "resultLines": [
+                463
+              ],
+              "command": "export + pi_factory.delivery build",
+              "start": "2026-12-02T01:50:21.901+08:00",
+              "end": "2026-12-02T02:32:03.065+08:00",
+              "seconds": 2501.164
+            },
+            {
+              "callLine": 512,
+              "resultLines": [
+                513
+              ],
+              "command": "export + pi_factory.delivery build",
+              "start": "2026-12-02T03:03:46.531+08:00",
+              "end": "2026-12-02T03:44:22.613+08:00",
+              "seconds": 2436.082
+            },
+            {
+              "callLine": 530,
+              "resultLines": [
+                531
+              ],
+              "command": "export + pi_factory.delivery build",
+              "start": "2026-12-02T04:10:47.525+08:00",
+              "end": "2026-12-02T04:50:17.995+08:00",
+              "seconds": 2370.47
+            },
+            {
+              "callLine": 619,
+              "resultLines": [
+                620
+              ],
+              "command": "export + pi_factory.delivery build",
+              "start": "2026-12-02T05:08:03.296+08:00",
+              "end": "2026-12-02T05:48:51.685+08:00",
+              "seconds": 2448.389
+            }
+          ]
+        }
+      },
+      "frozenPlans": [
+        {
+          "at": "2026-12-02T04:50:45.804+08:00",
+          "items": 27,
+          "reason": "initial frozen plan for the full delivery"
+        },
+        {
+          "at": "2026-12-02T06:49:10.595+08:00",
+          "items": 28,
+          "reason": "add an explicit First Bloom chapter item so every activity has its own plan entry"
+        }
+      ],
+      "devices": [
+        {
+          "session": "output/26-12-01/teenpattiyvohxnbsfkzl/evidence/test-results/android-device/aa0212f238dd6429318365005e8e965e70d828d5eb23a2b6990b41b05f930f75/session.json",
+          "apkSha256": "f9092e23a9037a52dd74405a04abb8769c46a993326af076b6eec89c8e2620a4",
+          "firstRecordedFrame": "2026-12-02T04:51:50.947+08:00",
+          "lastRecordedFrame": "2026-12-02T05:03:25.890+08:00"
+        },
+        {
+          "session": "output/26-12-01/teenpattiyvohxnbsfkzl/evidence/test-results/android-device/ee750f72d3df89b5a2ba9ba3545a7f7c48c6e58a9143d1f2f9c7e3bdfe98c434/session.json",
+          "apkSha256": "97073bb50ebd42fc0229a6df358133840ca8669433f83c05342941d438c1fc6f",
+          "firstRecordedFrame": "2026-12-02T05:51:28.082+08:00",
+          "lastRecordedFrame": "2026-12-02T06:49:57.233+08:00"
+        }
+      ],
+      "gameResults": {
+        "passed": 28
+      },
+      "lastNativeLog": {
+        "path": "output/26-12-01/teenpattiyvohxnbsfkzl/evidence/build-logs/gradle-verify.log",
+        "sha256": "5ce217b3c7324627f9f1b40386fa4b24eb2c2d4d89efa59f2b2d5395bf755d99",
+        "selectedLines": {
+          "65": "ExitCode: 0 Duration: 15m:29s",
+          "66": "Build succeeded with 428 successful nodes and 0 failed ones",
+          "78": "ExitCode: 0 Duration: 14m:54s",
+          "79": "Build succeeded with 428 successful nodes and 0 failed ones",
+          "171": "BUILD SUCCESSFUL in 36m 39s",
+          "172": "79 actionable tasks: 79 executed"
+        }
+      },
+      "generatedCxxInputs": {
+        "path": "output/26-12-01/teenpattiyvohxnbsfkzl/production/cylvara/build/unity-export/unityLibrary/src/main/Il2CppOutputProject/Source/il2cppOutput",
+        "extensions": [
+          ".c",
+          ".cc",
+          ".cpp",
+          ".cxx"
+        ],
+        "files": 227,
+        "bytes": 231386835
+      }
+    },
+    "cocos": {
+      "taskId": "slotsh109rhy03ozg",
+      "title": "Iron Blossom",
+      "sessionHost": "cocos-01",
+      "session": "output/26-12-01/slotsh109rhy03ozg/evidence/pi-sessions/2026-12-01T11-50-39-968Z_slotsh109rhy03ozg.jsonl",
+      "sessionSha256": "ef1fdb03167b2560df0fe0026a98dfec5196f0e01ba5c95ba0e45140da637ca4",
+      "runSummary": "output/26-12-01/slotsh109rhy03ozg/evidence/run-summary.json",
+      "runSummarySha256": "708162ddc36f5de987547e384518c971ecb4b1c44b4e325e30553454ea4da2c2",
+      "execution": {
+        "piRuntime": "0.86.1",
+        "runtimeManifestSha256": "4dfe52e08df9b94d0d792aa6e164352a59c18e66a8b75f445a89b7589ebafb98",
+        "models": [
+          "~deepseek/deepseek-flash-latest"
+        ],
+        "thinkingLevels": [
+          "max"
+        ]
+      },
+      "attempts": [
+        {
+          "phase": "run-prepared",
+          "started": "2026-12-01T19:50:38.435+08:00",
+          "finished": "2026-12-02T01:50:38.829+08:00",
+          "elapsed": 21600.3,
+          "status": "timed_out",
+          "retry": {
+            "cooldown_seconds": null,
+            "planned": false,
+            "reason": "timed_out"
+          },
+          "timeout": {
+            "idle_limit_seconds": 2700.0,
+            "idle_warnings": [],
+            "kind": "wall",
+            "non_bash_tool_limit_seconds": 1800.0,
+            "stuck_tool": null,
+            "timed_out": true,
+            "tool_limit_seconds": 7200.0,
+            "wall_limit_seconds": 21600.0
+          }
+        }
+      ],
+      "fleetEvents": {
+        "job_queued": "2026-12-01T19:50:29.000+08:00",
+        "job_leased": "2026-12-01T19:50:29.000+08:00",
+        "job_started": "2026-12-01T19:50:29.000+08:00",
+        "job_finished": "2026-12-02T01:51:05.000+08:00",
+        "artifacts_ingested": "2026-12-02T01:51:20.000+08:00"
+      },
+      "milestones": {
+        "piStarted": "2026-12-01T19:50:38.435+08:00",
+        "firstApkReturned": "2026-12-01T23:35:33.236+08:00",
+        "firstApkResultLines": [
+          534
+        ],
+        "lastCandidateBuildReturned": "2026-12-02T01:33:41.340+08:00",
+        "lastCandidateResultLines": [
+          646
+        ],
+        "piFinished": "2026-12-02T01:50:38.829+08:00",
+        "stageSeconds": [
+          13494.801,
+          7088.104,
+          1017.489
+        ],
+        "elapsedStartToEnd": 21600.394
+      },
+      "timeByActor": {
+        "assistantMessageSpans": 4382.75,
+        "returnedToolGroups": {
+          "bash": 16290.249,
+          "image_generate": 693.094,
+          "read": 118.571,
+          "write": 0.028
+        },
+        "betweenAttempts": 0,
+        "remaining": 115.702
+      },
+      "groups": {
+        "creatorPreview": {
+          "count": 46,
+          "sum": 8783.961,
+          "median": 132.95,
+          "min": 39.84,
+          "max": 435.632,
+          "calls": [
+            {
+              "callLine": 212,
+              "resultLines": [
+                213
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:11:59.041+08:00",
+              "end": "2026-12-01T20:12:38.881+08:00",
+              "seconds": 39.84,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "无上述返回标记"
+            },
+            {
+              "callLine": 218,
+              "resultLines": [
+                219
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:12:54.787+08:00",
+              "end": "2026-12-01T20:15:56.235+08:00",
+              "seconds": 181.448,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "等待本工程的 Creator 场景导入或预览端口超时"
+            },
+            {
+              "callLine": 238,
+              "resultLines": [
+                239
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:17:18.972+08:00",
+              "end": "2026-12-01T20:23:20.049+08:00",
+              "seconds": 361.077,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 240000ms"
+            },
+            {
+              "callLine": 264,
+              "resultLines": [
+                265
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:27:14.068+08:00",
+              "end": "2026-12-01T20:34:14.933+08:00",
+              "seconds": 420.865,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 272,
+              "resultLines": [
+                273
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:34:49.204+08:00",
+              "end": "2026-12-01T20:36:58.713+08:00",
+              "seconds": 129.509,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 276,
+              "resultLines": [
+                277
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:37:47.587+08:00",
+              "end": "2026-12-01T20:39:55.317+08:00",
+              "seconds": 127.73,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 280,
+              "resultLines": [
+                281
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:40:15.714+08:00",
+              "end": "2026-12-01T20:42:23.566+08:00",
+              "seconds": 127.852,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 284,
+              "resultLines": [
+                285
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:42:43.649+08:00",
+              "end": "2026-12-01T20:49:47.695+08:00",
+              "seconds": 424.046,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 288,
+              "resultLines": [
+                289
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:50:01.509+08:00",
+              "end": "2026-12-01T20:52:10.991+08:00",
+              "seconds": 129.482,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check2"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 292,
+              "resultLines": [
+                293
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:52:28.534+08:00",
+              "end": "2026-12-01T20:54:39.283+08:00",
+              "seconds": 130.749,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check3"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 296,
+              "resultLines": [
+                297
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:55:16.169+08:00",
+              "end": "2026-12-01T20:57:25.619+08:00",
+              "seconds": 129.45,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check3"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 300,
+              "resultLines": [
+                301
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T20:57:46.794+08:00",
+              "end": "2026-12-01T20:59:55.595+08:00",
+              "seconds": 128.801,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "shop-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 304,
+              "resultLines": [
+                305
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:00:13.945+08:00",
+              "end": "2026-12-01T21:02:23.277+08:00",
+              "seconds": 129.332,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "activities-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 309,
+              "resultLines": [
+                310
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:02:52.256+08:00",
+              "end": "2026-12-01T21:10:00.101+08:00",
+              "seconds": 427.845,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 311,
+              "resultLines": [
+                312
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:10:07.254+08:00",
+              "end": "2026-12-01T21:17:13.104+08:00",
+              "seconds": 425.85,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 313,
+              "resultLines": [
+                314
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:17:25.836+08:00",
+              "end": "2026-12-01T21:19:39.794+08:00",
+              "seconds": 133.958,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check2"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 315,
+              "resultLines": [
+                316
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:19:49.401+08:00",
+              "end": "2026-12-01T21:22:00.592+08:00",
+              "seconds": 131.191,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check",
+                "settings-check2"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 319,
+              "resultLines": [
+                320
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:22:37.987+08:00",
+              "end": "2026-12-01T21:24:47.263+08:00",
+              "seconds": 129.276,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 323,
+              "resultLines": [
+                324
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:24:59.268+08:00",
+              "end": "2026-12-01T21:27:10.829+08:00",
+              "seconds": 131.561,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "activities-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 327,
+              "resultLines": [
+                328
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:27:35.874+08:00",
+              "end": "2026-12-01T21:29:47.095+08:00",
+              "seconds": 131.221,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "shop-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 331,
+              "resultLines": [
+                332
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:30:02.153+08:00",
+              "end": "2026-12-01T21:32:17.126+08:00",
+              "seconds": 134.973,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "spin-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 463,
+              "resultLines": [
+                464
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T21:58:02.819+08:00",
+              "end": "2026-12-01T22:00:16.545+08:00",
+              "seconds": 133.726,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 467,
+              "resultLines": [
+                468
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:01:13.458+08:00",
+              "end": "2026-12-01T22:03:24.516+08:00",
+              "seconds": 131.058,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 471,
+              "resultLines": [
+                472
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:04:07.415+08:00",
+              "end": "2026-12-01T22:06:19.552+08:00",
+              "seconds": 132.137,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check3"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 475,
+              "resultLines": [
+                476
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:07:36.262+08:00",
+              "end": "2026-12-01T22:09:49.944+08:00",
+              "seconds": 133.682,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "game-check3"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 479,
+              "resultLines": [
+                480
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:10:42.082+08:00",
+              "end": "2026-12-01T22:12:57.539+08:00",
+              "seconds": 135.457,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "shop-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 483,
+              "resultLines": [
+                484
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:13:13.824+08:00",
+              "end": "2026-12-01T22:15:27.106+08:00",
+              "seconds": 133.282,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "activities-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 487,
+              "resultLines": [
+                488
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:15:40.316+08:00",
+              "end": "2026-12-01T22:17:51.896+08:00",
+              "seconds": 131.58,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "settings-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 491,
+              "resultLines": [
+                492
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:18:25.839+08:00",
+              "end": "2026-12-01T22:20:38.457+08:00",
+              "seconds": 132.618,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "shop-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 495,
+              "resultLines": [
+                496
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:20:56.812+08:00",
+              "end": "2026-12-01T22:23:12.395+08:00",
+              "seconds": 135.583,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "cashout-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 497,
+              "resultLines": [
+                498
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:23:25.006+08:00",
+              "end": "2026-12-01T22:25:41.385+08:00",
+              "seconds": 136.379,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "cashout-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 499,
+              "resultLines": [
+                500
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:25:58.102+08:00",
+              "end": "2026-12-01T22:33:13.734+08:00",
+              "seconds": 435.632,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "spin-real-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 501,
+              "resultLines": [
+                502
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:33:23.067+08:00",
+              "end": "2026-12-01T22:40:37.860+08:00",
+              "seconds": 434.793,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "spin-real-check",
+                "cashout-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 503,
+              "resultLines": [
+                504
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:40:59.979+08:00",
+              "end": "2026-12-01T22:48:11.179+08:00",
+              "seconds": 431.2,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "play-tap-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 507,
+              "resultLines": [
+                508
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:48:30.512+08:00",
+              "end": "2026-12-01T22:49:44.021+08:00",
+              "seconds": 73.509,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 509,
+              "resultLines": [
+                510
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:49:52.321+08:00",
+              "end": "2026-12-01T22:56:07.737+08:00",
+              "seconds": 375.416,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "play-tap-check"
+              ],
+              "result": "Page.wait_for_function: Timeout 300000ms"
+            },
+            {
+              "callLine": 511,
+              "resultLines": [
+                512
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:56:17.943+08:00",
+              "end": "2026-12-01T22:59:32.684+08:00",
+              "seconds": 194.741,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "play-tap-check2"
+              ],
+              "result": "Page.wait_for_function: Timeout 120000ms"
+            },
+            {
+              "callLine": 513,
+              "resultLines": [
+                514
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T22:59:55.028+08:00",
+              "end": "2026-12-01T23:04:06.713+08:00",
+              "seconds": 251.685,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "play-tap-check3"
+              ],
+              "result": "Page.wait_for_function: Timeout 180000ms"
+            },
+            {
+              "callLine": 515,
+              "resultLines": [
+                516
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T23:04:22.562+08:00",
+              "end": "2026-12-01T23:07:33.084+08:00",
+              "seconds": 190.522,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "action-probe"
+              ],
+              "result": "Page.wait_for_function: Timeout 120000ms"
+            },
+            {
+              "callLine": 517,
+              "resultLines": [
+                518
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T23:07:44.049+08:00",
+              "end": "2026-12-01T23:08:59.657+08:00",
+              "seconds": 75.608,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 519,
+              "resultLines": [
+                520
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T23:09:10.062+08:00",
+              "end": "2026-12-01T23:12:20.713+08:00",
+              "seconds": 190.651,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "action-probe2"
+              ],
+              "result": "Page.wait_for_function: Timeout 120000ms"
+            },
+            {
+              "callLine": 523,
+              "resultLines": [
+                524
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T23:12:44.322+08:00",
+              "end": "2026-12-01T23:15:53.109+08:00",
+              "seconds": 188.787,
+              "removedTempAndLibrary": false,
+              "scriptsMentioned": [
+                "action-probe3"
+              ],
+              "result": "Page.wait_for_function: Timeout 120000ms"
+            },
+            {
+              "callLine": 562,
+              "resultLines": [
+                563
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-01T23:57:02.859+08:00",
+              "end": "2026-12-01T23:59:07.629+08:00",
+              "seconds": 124.77,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 566,
+              "resultLines": [
+                567
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-02T00:00:07.348+08:00",
+              "end": "2026-12-02T00:02:12.826+08:00",
+              "seconds": 125.478,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 570,
+              "resultLines": [
+                571
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-02T00:02:50.383+08:00",
+              "end": "2026-12-02T00:04:54.688+08:00",
+              "seconds": 124.305,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            },
+            {
+              "callLine": 574,
+              "resultLines": [
+                575
+              ],
+              "command": "pi_factory.cocos_preview capture",
+              "start": "2026-12-02T00:05:52.117+08:00",
+              "end": "2026-12-02T00:07:57.423+08:00",
+              "seconds": 125.306,
+              "removedTempAndLibrary": true,
+              "scriptsMentioned": [
+                "lobby-check"
+              ],
+              "result": "capture phase before"
+            }
+          ]
+        },
+        "completedAndroidBuild": {
+          "count": 6,
+          "sum": 6087.132,
+          "median": 1006.149,
+          "min": 988.13,
+          "max": 1055.439,
+          "calls": [
+            {
+              "callLine": 533,
+              "resultLines": [
+                534
+              ],
+              "command": "cocos_android_pipeline.py build",
+              "start": "2026-12-01T23:17:57.797+08:00",
+              "end": "2026-12-01T23:35:33.236+08:00",
+              "seconds": 1055.439
+            },
+            {
+              "callLine": 548,
+              "resultLines": [
+                549
+              ],
+              "command": "cocos_android_pipeline.py build",
+              "start": "2026-12-01T23:37:28.211+08:00",
+              "end": "2026-12-01T23:54:18.957+08:00",
+              "seconds": 1010.746
+            },
+            {
+              "callLine": 576,
+              "resultLines": [
+                577
+              ],
+              "command": "cocos_android_pipeline.py build",
+              "start": "2026-12-02T00:08:13.915+08:00",
+              "end": "2026-12-02T00:24:55.467+08:00",
+              "seconds": 1001.552
+            },
+            {
+              "callLine": 592,
+              "resultLines": [
+                593
+              ],
+              "command": "cocos_android_pipeline.py build",
+              "start": "2026-12-02T00:28:35.569+08:00",
+              "end": "2026-12-02T00:45:13.598+08:00",
+              "seconds": 998.029
+            },
+            {
+              "callLine": 619,
+              "resultLines": [
+                620
+              ],
+              "command": "cocos_android_pipeline.py build",
+              "start": "2026-12-02T00:55:01.406+08:00",
+              "end": "2026-12-02T01:12:14.642+08:00",
+              "seconds": 1033.236
+            },
+            {
+              "callLine": 645,
+              "resultLines": [
+                646
+              ],
+              "command": "pi_factory.delivery build",
+              "start": "2026-12-02T01:17:13.210+08:00",
+              "end": "2026-12-02T01:33:41.340+08:00",
+              "seconds": 988.13
+            }
+          ]
+        }
+      },
+      "frozenPlans": [
+        {
+          "at": "2026-12-02T01:36:55.899+08:00",
+          "items": 37,
+          "reason": "initial full-scope plan for the final signed APK"
+        }
+      ],
+      "devices": [
+        {
+          "session": "output/26-12-01/slotsh109rhy03ozg/evidence/test-results/android-device/72bcea32add1b2e4321ca7931990f253a92a525ab08031e38252e3484f5bcf73/session.json",
+          "apkSha256": "fa3f49b423806e0f6ca17af956c20d4657a471ff538fc146135838c6eb45107e",
+          "firstRecordedFrame": "2026-12-02T01:37:41.464+08:00",
+          "lastRecordedFrame": "2026-12-02T01:42:52.723+08:00"
+        }
+      ],
+      "gameResults": {
+        "passed": 7,
+        "pending": 30
+      },
+      "lastNativeLog": {
+        "path": "output/26-12-01/slotsh109rhy03ozg/evidence/build-logs/gradle-release.log",
+        "sha256": "e11906378ac2cac6c5d6cca0f0dbd3a7bfdf2bae04301c410be9c6eba88fa042",
+        "selectedLines": {
+          "11055": "BUILD SUCCESSFUL in 16m 20s",
+          "11056": "129 actionable tasks: 113 executed, 16 up-to-date"
+        }
+      },
+      "previewBreakdown": {
+        "withBothCachesRemoved": 36,
+        "callsWithExplicitTimeout": 15,
+        "secondsInThoseCalls": 4934.558,
+        "archivedFramesByPhase": {
+          "before": 30
+        }
+      }
+    }
+  }
+}

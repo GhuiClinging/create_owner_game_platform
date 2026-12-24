@@ -1,0 +1,22 @@
+# D35 覆盖矩阵豁免清单（normalized_constraint<TAB>reason）
+不得复用历史产出的布局组合套路	已合并至 §2.4「命名套路与布局组合套路」，语义等价
+RES_PATHNATIVE_DIR使用相对工程根的路径融合脚本装配时会覆写为工作区内的路径不得写入制作机绝对路径	旧约束的相对基准写错：已按 docs/融合输入约定.md §4 与流水线校验改为相对 build/android/proj（RES_PATH=..、NATIVE_DIR=../../../native/engine/android）
+根build.gradle固定使用AndroidGradlePluginX并直接执行applyfromNATIVE_DIR+/build.gradle	合同改为固定值 8.10.1 并以公共脚本常量/构建校验为准（模板 §1 仍渲染 {{AGP版本}}），语义等价
+交付ExportProjecttargetSdk≥36minSdk≥22IL2CPPARMv7+ARM64两个ABI的jniLibs缺一不可无AAB/split	旧句 minSdk ≥22 与流水线不符：unity_android_pipeline.py 的 _check_sdk 要求恰好 24，合同已改为 minSdk=24（更严格）
+{schemaVersion2taskId<任务编号gameId<注册表游戏idcategoryCASINOiconComposition<character-portraitobject-closeupemblemscene-miniaturecharacter{presenttruegenderfemaleroledealerplayerhostexpressionbusthandsilhouetteminiature-figure}label{text<设计方向给定的玩法名称zonebottom-centerbbox[0.00.00.00.0]capHeightRatio0.0contrastRatio0.0fontRoleheadingsspellingVerifiedread-back}elements[playing-cardschipscoinscasino-light]gameMotifs[<本游戏store_motifs中的至少一项]goldShare0.0readability{subjectShare0.0safeMargin0.0thumbnail48readablethumbnail96readable}forbidden{realMoneyfalserealCurrencySymbolsfalserealBrandsfalsenonexistentGameplayPropsfalsegameTitleOrTaglinefalseotherTextfalserealPersonfalsesexualizedfalseminorfalsereligiousSymbolsfalsetobaccoAlcoholfalse}launcher{densities[mdpihdpixhdpixxhdpixxxhdpi]matchesIcontrueapkMatchesIcontrue}notes}	D37：casino-icon.json 由 v2 升 v3（signature/character.mode/48-128），旧 v2 证据块被 v3 替换；语义由 decisions/00 §35 冻结
+若icon品类元素小节逐项核对icon.png与casino-icon.json——构图与分配一致成年女性角色按构图表达≥3类品类元素且本玩法专属进入主视觉金色占比可读性48/96缩略图玩法名称标签文字与设计方向逐字一致底部居中96缩略图可辨禁止项全为false	D37：icon 自查改为签名/人物 mode/48–128，旧 48/96 与“成年女性角色必现”句被签名小节替换
+若含icon品类元素小节还须生成casino-icon.json含label文字/位置/字高/对比度与48/96缩略图	D37：icon 自查改为签名/人物 mode/48–128，旧 48/96 与“成年女性角色必现”句被签名小节替换
+完整禁止清单以历史产出摘要末行给出的JSON文件为准必须读取并逐项核对摘要内只列出部分	D38：模型不再读取完整清单；改为摘要末两行的 design namecheck 确定性校验 + dispatcher 硬门禁（判定更严格，审计快照仍落盘）
+确认游戏名模式名活动名均未命中历史产出摘要的禁止清单核心词与精确名按完整禁止清单文件逐项核对	D38：自查改为运行命名校验命令并把 stdout 贴入 reports/02；dispatcher 门禁按清单重算，不再要求逐项阅读清单
+每次image_generate的提示词都必须带上设计方向块中的生图提示词片段正片+负面词	D43-2 §五按资产分别给生图片段。五图的装饰偏好记作建议，截图、逐字标题及测量真实性单独复核。
+若设计方向含商店图品类元素小节五张必须逐张满足其全部要求	D43-2 §五按资产分别给生图片段。五图的装饰偏好记作建议，截图、逐字标题及测量真实性单独复核。
+若有商店图品类元素小节逐张核对store-posters.jsonv3与实际图片——五张构图配方依次对应且互不相同截图UI布局/模式名/按钮/数值与源截图一致read-backheadline/tagline逐字extraText仅≤2词环境字heroKinds同时含金币与筹码且≥min_kinds类玩法专属元素≥game_motif_min_posters张goldShare与暖金重算一致character与画面一致成年女性无性暗示categoryFirstRead=truefinal是raw的纯裁切缩放重算MAE≤3合规四项全为false	D43-2 §五按资产分别给生图片段。五图的装饰偏好记作建议，截图、逐字标题及测量真实性单独复核。
+不得覆盖已存在的同名成功ZIP	D43-2 §四按终态区分。正式签收后补传原件，回执前可重封本单候选 ZIP。
+R06禁止真实货币符号真钱文案真实赌场品牌游戏中不存在的玩法道具见contracts/证据格式.md§2compliance与设计方向中的商店图/图标禁止项	v3 两模板 R06 继续禁止真钱和品牌、截图内虚构玩法；外部装饰按 D43-2 §五独立设计。
+五张商店图均为1024×500PNG采用整张一次生图生成参数raw落盘read-back与重试按第四节生图约定每张以最终版本的一张真实运行截图作为Image1单次生成整张海报五张分别覆盖大厅核心玩法模式/活动/商店等实际内容使用五张不同截图构图不重复按设计方向的海报版式与如有商店图品类元素小节组织该小节优先于本条五张必须逐张满足其全部要求	v3 两模板「商店图」及生图合同保留尺寸、五张不同的最终实拍与整张生图；构图遵循本单独立宣传方向。
+CASINO五图还须在store-posters.json登记screenshotBBox/copyBBox/brightness并过硬亮度门禁装饰区mean≥0.38暗部≤0.20p90≥0.72金币p90≥0.75截图亮度比≥0.90高光溢出≤0.10目标0.45/0.12/0.82/0.82/0.95/0.06	v3 两模板及海报检查器保留来源、实测值一致性；D43-2 §五将旧 Rec.709 装饰亮度阈值列为建议，D52 升级为更贴近人眼的 HSV 真实明度底线、横竖屏实拍面积底线、暖金底线与正提示词防串味硬门禁。
+外层ZIP最终组装后必须重做一次	v3 两模板 R01 与交付合同要求每次重新核对外层八项；同内包同构建凭据可复用首次独立重建。
+若为CASINOv4逐张核对screenshotBBox/copyBBox/brightness与检查器重算值差≤0.02并确认过硬门禁装饰区mean≥38%暗部≤20%p90≥72%金币p90≥75%截图亮度比≥90%高光≤10%	v3 两模板及海报检查器保留来源、实测值一致性；D43-2 §五将旧 Rec.709 装饰亮度阈值列为建议，D52 升级为 HSV 真实明度底线、横竖屏实拍面积底线、暖金底线与正提示词防串味硬门禁。
+R06禁止真实货币符号真钱文案真实赌场品牌不存在的玩法道具见docs/contracts/证据格式.md§2compliance与设计方向中的商店图/图标禁止项	v3 两模板 R06 继续禁止真钱和品牌、截图内虚构玩法；外部装饰按 D43-2 §五独立设计。
+生图模型已由系统固定为openrouter/openai/gpt-5.4-image-2image_generate工具不接受model参数不要尝试切换模型	负责人于 2026-12-03 将新单固定生图模型更换为 MiniMax H3 Image Highspeed，工具仍禁止传入 model。
+正式Icon固定为1024×1024PNG按设计方向指定的icon构图类型角色头像/物件特写/徽章/场景微缩设计与游戏整体风格一致并应用到Android游戏中	D45：启用独立商业图标方向时，icon.png 与游戏本体画风/配色彻底解耦，采用独立商业 3D 赌场画风并呼应五图皇家舞台主色，保留 1024×1024、iconComposition 标识、玩法签名、底部标签及 Android 同源要求。

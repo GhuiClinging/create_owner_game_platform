@@ -1,0 +1,203 @@
+{
+  "productionCommit": "0ef5142914b500881b0d2191ef88e2a0233eefbe",
+  "batches": [
+    {
+      "batchId": "b416c91c-5d0f-4789-8955-f1555f6ef3ca",
+      "morningReport": "reports/2026-12-01-自动化生产.md",
+      "requested": 2,
+      "receivedZip": 1,
+      "formallyQualified": 0,
+      "pendingReceipt": 0,
+      "unknownCost": 0,
+      "jobs": [
+        {
+          "id": "teenpattialkf12oi40ek",
+          "game": "teen-patti",
+          "engine": "unity",
+          "worker": "local",
+          "scope": "full",
+          "acceptanceSha256": "db9aca4d907e4a06ef2298f78ae88c80d3d95f97ccc665c9eb889ee797ffab4b",
+          "startedAt": "2026-11-30T11:57:36Z",
+          "finishedAt": "2026-11-30T12:33:38Z",
+          "attempts": 1,
+          "state": "failed",
+          "workerResult": "blocked",
+          "receiptState": "evidence_only",
+          "receiptAt": "2026-11-30T12:33:38Z",
+          "receiptEpoch": 1,
+          "receiptManifestSha256": "9c5d3c8cab256a524222cd935b9e69c3e60db34fe2fa622f4ac20f5ebd245d30",
+          "verifiedFiles": 38,
+          "formalQualified": false,
+          "costUsd": {
+            "actual": "0.5880397264",
+            "model": "0.2765697264",
+            "image": "0.31147",
+            "source": "evidence/cost-summary.json"
+          },
+          "zip": null,
+          "verification": {
+            "unityEditorError": "No valid Unity Editor license found"
+          }
+        },
+        {
+          "id": "slotsmugwl2enr18u",
+          "game": "slots",
+          "engine": "cocos",
+          "worker": "cocos-01",
+          "scope": "full",
+          "acceptanceSha256": "4c8ca62ce1122e5b12296801d3db20a3447f9ed1f549e496765cc2ae27bc9c60",
+          "startedAt": "2026-11-30T11:57:45Z",
+          "finishedAt": "2026-11-30T17:33:38Z",
+          "attempts": 1,
+          "state": "failed",
+          "workerResult": "evidence_failed",
+          "receiptState": "zip_verified",
+          "receiptAt": "2026-11-30T17:34:03Z",
+          "receiptEpoch": 1,
+          "receiptManifestSha256": "04145f810678478325ec07f613f931d8159b836cf68d30b889cf5a5cb11edd37",
+          "verifiedFiles": 250,
+          "formalQualified": false,
+          "costUsd": {
+            "actual": "1.9490302448",
+            "model": "1.0252742448",
+            "image": "0.923756",
+            "source": "evidence/cost-summary.json"
+          },
+          "zip": {
+            "name": "slotsmugwl2enr18u.zip",
+            "centralPath": "output/26-11-30/slotsmugwl2enr18u/slotsmugwl2enr18u.zip",
+            "bytes": 46978569,
+            "sha256": "187a3d3364043330dda3f99f032619bce4556c4c50ea1c1cd2766e8c7a95b3bc",
+            "pullSha256": "187a3d3364043330dda3f99f032619bce4556c4c50ea1c1cd2766e8c7a95b3bc",
+            "eightMembers": true,
+            "pullVia": "HTTP"
+          },
+          "verification": {
+            "workerZipSha256": "187a3d3364043330dda3f99f032619bce4556c4c50ea1c1cd2766e8c7a95b3bc",
+            "httpPullSha256": "187a3d3364043330dda3f99f032619bce4556c4c50ea1c1cd2766e8c7a95b3bc",
+            "outerCrcOk": true,
+            "innerZipSha256": "3f023c095cce119bc072022142326a6a438351f9254f108e9ef02a9a434db790",
+            "runtimePngs": 121,
+            "decodableRuntimePngs": 118,
+            "decodableStorePosters1024x500": 5,
+            "invalidRuntimeFilesReferencedByPostersOrGameplay": [],
+            "invalidPngs": [
+              {
+                "name": "final3-spin-7.png",
+                "size": 1238866,
+                "detail": "PNG truncated"
+              },
+              {
+                "name": "final3-spin-8.png",
+                "size": 0,
+                "detail": "zero bytes"
+              },
+              {
+                "name": "final3-spin-9.png",
+                "size": 0,
+                "detail": "zero bytes"
+              }
+            ],
+            "producerStatus": "partial"
+          }
+        }
+      ],
+      "actualCostUsd": "2.5370699712"
+    },
+    {
+      "batchId": "26a85e18-ac0a-42cb-b9c3-3d66fc8dcd23",
+      "morningReport": "reports/2026-12-01-自动化生产-26a85e18-ac0a-42cb-b9c3-3d66fc8dcd23.md",
+      "requested": 1,
+      "receivedZip": 0,
+      "formallyQualified": 0,
+      "pendingReceipt": 0,
+      "unknownCost": 0,
+      "jobs": [
+        {
+          "id": "teenpattitcjfyyj9h9ub",
+          "game": "teen-patti",
+          "engine": "unity",
+          "worker": "local",
+          "scope": "full",
+          "acceptanceSha256": "db9aca4d907e4a06ef2298f78ae88c80d3d95f97ccc665c9eb889ee797ffab4b",
+          "startedAt": "2026-11-30T17:34:17Z",
+          "finishedAt": "2026-11-30T20:30:51Z",
+          "attempts": 5,
+          "state": "failed",
+          "workerResult": "pi_failed",
+          "receiptState": "evidence_only",
+          "receiptAt": "2026-11-30T20:30:51Z",
+          "receiptEpoch": 1,
+          "receiptManifestSha256": "f9d94620bba9e35bcb0b67ffbdefaf3f358d4b2a14098fc468ece0bc3ebba70e",
+          "verifiedFiles": 21,
+          "formalQualified": false,
+          "costUsd": {
+            "actual": "0.30296705208",
+            "model": "0.20376305208",
+            "image": "0.099204",
+            "source": "evidence/cost-summary.json"
+          },
+          "zip": null,
+          "verification": {
+            "licenseTestAt": "2026-11-30T12:47:57.016716+00:00",
+            "emptyProjectOpened": true,
+            "unityEditModeTestsPassed": 28,
+            "unityEditModeTestsTotal": 28,
+            "validAndroidScreenshots": 4,
+            "httpPullApkSha256": "e37f4748398886ce89acb28c55f5315010be76d1a560a773b30ff8c8f3cfc4db",
+            "apkBytes": 42189237,
+            "failedAutoRetrySequencesWithConnectionError": 5
+          }
+        }
+      ],
+      "actualCostUsd": "0.30296705208"
+    }
+  ],
+  "totalCostUsd": "2.84003702328",
+  "tui": [
+    {
+      "role": "operator",
+      "phase": "live",
+      "at": "2026-11-30T11:58:54+00:00",
+      "jobCursors": {
+        "slotsmugwl2enr18u": "1:71",
+        "teenpattialkf12oi40ek": "1:109"
+      }
+    },
+    {
+      "role": "viewer",
+      "phase": "live",
+      "at": "2026-11-30T11:58:45+00:00",
+      "jobCursors": {
+        "slotsmugwl2enr18u": "1:71",
+        "teenpattialkf12oi40ek": "1:89"
+      }
+    },
+    {
+      "role": "operator",
+      "phase": "final",
+      "at": "2026-11-30T17:35:57+00:00",
+      "jobCursors": {
+        "slotsmugwl2enr18u": "1:400",
+        "teenpattialkf12oi40ek": "1:687"
+      }
+    },
+    {
+      "role": "viewer",
+      "phase": "final",
+      "at": "2026-11-30T17:36:22+00:00",
+      "jobCursors": {
+        "slotsmugwl2enr18u": "1:400",
+        "teenpattialkf12oi40ek": "1:400"
+      }
+    },
+    {
+      "role": "operator",
+      "phase": "makeup-final",
+      "at": "2026-12-01T02:10:20+00:00",
+      "jobCursors": {
+        "teenpattitcjfyyj9h9ub": "1:1400"
+      }
+    }
+  ]
+}

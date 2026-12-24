@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 2,
+ "taskId": "blackjackd24scenesample",
+ "gameId": "blackjack",
+ "category": "CASINO",
+ "iconComposition": "scene-miniature",
+ "character": {
+  "present": true,
+  "gender": "female",
+  "role": "dealer",
+  "expression": "miniature-figure"
+ },
+ "label": {
+  "text": "BLACKJACK",
+  "zone": "bottom-center",
+  "bbox": [
+   0.06,
+   0.79,
+   0.88,
+   0.205
+  ],
+  "capHeightRatio": 0.1748,
+  "contrastRatio": 14.71,
+  "fontRole": "headings",
+  "spellingVerified": "read-back"
+ },
+ "elements": [
+  "playing-cards",
+  "chips",
+  "coins",
+  "casino-light"
+ ],
+ "gameMotifs": [
+  "A+K 黑杰克牌型特写"
+ ],
+ "goldShare": 0.1687,
+ "readability": {
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "thumbnail48": "readable",
+  "thumbnail96": "readable"
+ },
+ "forbidden": {
+  "realMoney": false,
+  "realCurrencySymbols": false,
+  "realBrands": false,
+  "nonexistentGameplayProps": false,
+  "gameTitleOrTagline": false,
+  "otherText": false,
+  "realPerson": false,
+  "sexualized": false,
+  "minor": false,
+  "religiousSymbols": false,
+  "tobaccoAlcohol": false
+ },
+ "launcher": {
+  "densities": [
+   "mdpi",
+   "hdpi",
+   "xhdpi",
+   "xxhdpi",
+   "xxxhdpi"
+  ],
+  "matchesIcon": true,
+  "apkMatchesIcon": false
+ },
+ "notes": "D24 sample task (no APK): label geometry/contrast verified from pixels"
+}

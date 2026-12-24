@@ -1,0 +1,144 @@
+{
+  "ok": false,
+  "mode": "full-poster",
+  "task": "reports/D25-evidence/check-fixtures/casino-d25fixture-bad",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": false,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 71.5902,
+      "tileMaeMax": 236.9421,
+      "violations": [
+        "final is not a pure resize of raw (global MAE 71.590, tile MAE 236.942); local layering/edit detected"
+      ]
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3392,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Rajasthan's royal card table"
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3931,
+      "characterPresent": true,
+      "headline": "MARWAR COURT",
+      "tagline": "Claim the mirrored hall prize"
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3031,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Blind, see, raise, show"
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4264,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Five chapters of the durbar"
+    }
+  ],
+  "violations": [
+    {
+      "code": "POSTERS_LAYERED_EDIT",
+      "poster": "delivery-staging/screenshots/01.png",
+      "message": "final is not a pure resize of raw (global MAE 71.590, tile MAE 236.942); local layering/edit detected"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "POSTERS_CHARACTER_RECOMMENDED",
+      "poster": null,
+      "message": "character present on 1 poster(s) < recommended 2"
+    }
+  ]
+}

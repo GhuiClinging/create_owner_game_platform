@@ -1,0 +1,8 @@
+{
+  "agent_start": 1,
+  "agent_settled": 1,
+  "extension_error": 0,
+  "tool_execution_start": 377,
+  "stop_reason_error": 0,
+  "stop_reason_aborted": 0
+}

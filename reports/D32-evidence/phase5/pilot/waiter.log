@@ -1,0 +1,5 @@
+[2026-11-04 19:54:38] waiter started; pid=91890
+[2026-11-04 19:55:46] waiter started; pid=92622
+[2026-11-04 21:39:58] factory.lock free; starting pilot
+[2026-11-04 23:31:58] pilot exit=0
+[2026-11-04 23:31:58] done (non-lock exit); waiter exiting

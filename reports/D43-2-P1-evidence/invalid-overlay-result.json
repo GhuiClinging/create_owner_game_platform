@@ -1,0 +1,4 @@
+{
+  "model": "~deepseek/deepseek-flash-latest",
+  "observation": "**结论：A 为通过，B 为通过。** 六张画面均能看清，无需报待验。\n\n| 设备 | 点击前 | 点击后立即 | 等候后 | 判定 |\n|---|---|---|---|---|\n| **A** | 主大厅界面，右上角可见 **SETTINGS**、**EXIT**；中央有全屏提示浮层，文字为 **Viewing full screen**、**To exit, swipe down from the top of your screen**、**Got it** | 画面与点击前基本相同，仍显示大厅和同一提示浮层，暂时看不到设置内容 | 背景切换为深色子页面，右上角出现 **CLOSE**；浮层后方可辨认 **HOW TO PLAY**、**SEASON RANK EXTRA – NEXT JUNIOR ARTIST AT 300 XP**、**OFFLINE BUILD – NO ACCOUNT, NO PAYMENTS, NO ADS – SEED 1**、**MASALA FLUSH v1.0 (VersionCode 11)** | **通过**：点击设置后界面发生切换，设置入口生效 |\n| **B** | 同样为主大厅，右上角可见 **SETTINGS**、**EXIT**；中央同样显示 **Viewing full screen**、**To exit, swipe down from the top of your screen**、**Got it** | 画面与点击前基本相同，仍停留在带全屏提示浮层的大厅 | 同样切换为深色子页面，右上角出现 **CLOSE**，后方可见 **HOW TO PLAY** 及相同的版本、离线构建说明文字 | **通过**：设置界面已打开 |\n\n补充：A、B 的中央教程浮层都未消失，遮住了设置页的大部分内容，因此只能确认“设置界面能打开”，无法辨认具体设置项；但这不影响“可打开设置”的通过判定。"
+}

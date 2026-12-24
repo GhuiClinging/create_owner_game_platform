@@ -1,0 +1,18 @@
+# git status — 2026-11-04 14:21:07 +0800
+## status --short
+ M .gitignore
+ M current.md
+ M "docs/D32-\344\273\223\345\272\223\345\206\205agent\350\277\220\350\241\214\346\227\266.md"
+?? .gitattributes
+?? agent/
+?? "docs/D32-\351\230\266\346\256\2651-vendor\350\277\220\350\241\214\346\227\266\345\256\236\346\226\275\346\226\271\346\241\210.md"
+?? reports/D32-evidence/
+?? "reports/D32-\344\273\223\345\272\223\345\206\205agent\350\277\220\350\241\214\346\227\266.md"
+?? tools/
+## diff --stat
+ .gitignore                                         |  8 +++++
+ current.md                                         | 12 ++++++-
+ ...05agent\350\277\220\350\241\214\346\227\266.md" | 42 +++++++++++++++-------
+ 3 files changed, 48 insertions(+), 14 deletions(-)
+## untracked files under agent
+    7726

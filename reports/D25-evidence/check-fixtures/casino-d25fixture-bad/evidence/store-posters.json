@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 3,
+  "mode": "full-poster",
+  "taskId": "casino-d25fixture-bad",
+  "gameId": "teen-patti",
+  "category": "CASINO",
+  "model": "openrouter/openai/gpt-5.4-image-2",
+  "canvas": {
+    "generated": [
+      1600,
+      784
+    ],
+    "final": [
+      1024,
+      500
+    ]
+  },
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "raw": "evidence/store-posters/raw/01.png",
+      "prompt": "evidence/store-posters/01-prompt.txt",
+      "composition": "split-half",
+      "sourceScreenshot": "evidence/runtime/01.png",
+      "sourceSha256": "284d8dbcc405b473755727c6648c6aee4968203b75dc38338b156517940b3897",
+      "referenceImages": [
+        "evidence/runtime/01.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true,
+      "heroKinds": [
+        "金币",
+        "筹码",
+        "扑克牌扇面"
+      ],
+      "gameMotifs": [
+        "三张牌扇形（如三条 A）"
+      ],
+      "goldShare": 0.262,
+      "character": {
+        "present": true,
+        "role": "host",
+        "notes": "adult female host, foreground right, paper-cut, no sexualization"
+      }
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "raw": "evidence/store-posters/raw/02.png",
+      "prompt": "evidence/store-posters/02-prompt.txt",
+      "composition": "coin-rain-front",
+      "sourceScreenshot": "evidence/runtime/02.png",
+      "sourceSha256": "762e9efbd446ac36ad8e616941f821301e8ef655e210c7d5e04c57f81b332dcc",
+      "referenceImages": [
+        "evidence/runtime/02.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "MARWAR COURT",
+      "tagline": "Rajasthan's royal card table",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true,
+      "heroKinds": [
+        "金币",
+        "筹码",
+        "扑克牌扇面"
+      ],
+      "gameMotifs": [
+        "三张牌扇形（如三条 A）"
+      ],
+      "goldShare": 0.3392,
+      "character": {
+        "present": false,
+        "role": "none",
+        "notes": "not used in this poster"
+      }
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "raw": "evidence/store-posters/raw/03.png",
+      "prompt": "evidence/store-posters/03-prompt.txt",
+      "composition": "jackpot-burst",
+      "sourceScreenshot": "evidence/runtime/03.png",
+      "sourceSha256": "5ea5a0684dad4a64b92b4939e29c892f54937061b897f45d33e9c149a9ae5be5",
+      "referenceImages": [
+        "evidence/runtime/03.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "MARWAR COURT",
+      "tagline": "Claim the mirrored hall prize",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true,
+      "heroKinds": [
+        "金币",
+        "筹码",
+        "扑克牌扇面"
+      ],
+      "gameMotifs": [
+        "三张牌扇形（如三条 A）"
+      ],
+      "goldShare": 0.3931,
+      "character": {
+        "present": true,
+        "role": "player",
+        "notes": "adult female host, foreground right, paper-cut, no sexualization"
+      }
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "raw": "evidence/store-posters/raw/04.png",
+      "prompt": "evidence/store-posters/04-prompt.txt",
+      "composition": "card-fan-stack",
+      "sourceScreenshot": "evidence/runtime/04.png",
+      "sourceSha256": "dbfec55b3729de256e0d312a66ab590697de0957b15cc2eefaa19d2e2f187713",
+      "referenceImages": [
+        "evidence/runtime/04.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "MARWAR COURT",
+      "tagline": "Blind, see, raise, show",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true,
+      "heroKinds": [
+        "金币",
+        "筹码",
+        "扑克牌扇面"
+      ],
+      "gameMotifs": [
+        "三张牌扇形（如三条 A）"
+      ],
+      "goldShare": 0.3031,
+      "character": {
+        "present": false,
+        "role": "none",
+        "notes": "not used in this poster"
+      }
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "raw": "evidence/store-posters/raw/05.png",
+      "prompt": "evidence/store-posters/05-prompt.txt",
+      "composition": "treasure-pedestal",
+      "sourceScreenshot": "evidence/runtime/05.png",
+      "sourceSha256": "b820c664cd696ca3d2059bef5f322ae0e473fc063f7abcb394e44dfeb9696184",
+      "referenceImages": [
+        "evidence/runtime/05.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "MARWAR COURT",
+      "tagline": "Five chapters of the durbar",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true,
+      "heroKinds": [
+        "金币",
+        "筹码",
+        "扑克牌扇面"
+      ],
+      "gameMotifs": [
+        "三张牌扇形（如三条 A）"
+      ],
+      "goldShare": 0.4264,
+      "character": {
+        "present": false,
+        "role": "none",
+        "notes": "not used in this poster"
+      }
+    }
+  ],
+  "compliance": {
+    "currencySymbols": false,
+    "realMoneyCopy": false,
+    "realBrands": false,
+    "nonexistentGameplayProps": false
+  }
+}

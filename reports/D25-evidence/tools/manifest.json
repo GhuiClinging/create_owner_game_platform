@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "games": {
+    "casino": {
+      "game": "Marwar Court",
+      "category": "CASINO",
+      "posters": [
+        {
+          "index": 1,
+          "name": "01",
+          "source": "reports/D25-evidence/samples/sources/casino/01.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/01.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Three cards decide the court",
+          "composition": "Screen on the right, about 35% of the poster, flat and front-facing. Left side: towering stacks of casino chips and a cascade of gold coins. Foreground chips and coins overlap the screen's lower-left frame without covering the UI. Dark teal/copper palace atmosphere.",
+          "prompt": "reports/D25-evidence/samples/prompts/casino/01.txt",
+          "raw": "reports/D25-evidence/samples/raw/casino/01.png",
+          "final": "reports/D25-evidence/samples/final/casino/01.png"
+        },
+        {
+          "index": 2,
+          "name": "02",
+          "source": "reports/D25-evidence/samples/sources/casino/02.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/02.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Rajasthan's royal card table",
+          "composition": "Screen low-center, about 32%, flat and front-facing. Gold coin rain falls from the top edge around and behind the screen, with a dense pile of coins and chips along the bottom. The screen remains unobstructed.",
+          "prompt": "reports/D25-evidence/samples/prompts/casino/02.txt",
+          "raw": "reports/D25-evidence/samples/raw/casino/02.png",
+          "final": "reports/D25-evidence/samples/final/casino/02.png"
+        },
+        {
+          "index": 3,
+          "name": "03",
+          "source": "reports/D25-evidence/samples/sources/casino/03.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/03.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Claim the mirrored hall prize",
+          "composition": "Screen on the left, about 32%, flat and front-facing. Right side: a jackpot light explosion with gold coins and chips flying outward; sparks and glow cross the screen frame but not the UI.",
+          "prompt": "reports/D25-evidence/samples/prompts/casino/03.txt",
+          "raw": "reports/D25-evidence/samples/raw/casino/03.png",
+          "final": "reports/D25-evidence/samples/final/casino/03.png"
+        },
+        {
+          "index": 4,
+          "name": "04",
+          "source": "reports/D25-evidence/samples/sources/casino/04.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/04.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Blind, see, raise, show",
+          "composition": "Screen center, about 34%, flat and front-facing. An enormous fan of ornate playing cards spreads behind it, edges extending beyond the top and bottom; chips and coins stack in front along the bottom.",
+          "prompt": "reports/D25-evidence/samples/prompts/casino/04.txt",
+          "raw": "reports/D25-evidence/samples/raw/casino/04.png",
+          "final": "reports/D25-evidence/samples/final/casino/04.png"
+        },
+        {
+          "index": 5,
+          "name": "05",
+          "source": "reports/D25-evidence/samples/sources/casino/05.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/05.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Five chapters of the durbar",
+          "composition": "Screen centered like a trophy on top of a mountain of gold coins and chips, about 30%, flat and front-facing. Two tall chip towers frame it left and right; warm gold rim light.",
+          "prompt": "reports/D25-evidence/samples/prompts/casino/05.txt",
+          "raw": "reports/D25-evidence/samples/raw/casino/05.png",
+          "final": "reports/D25-evidence/samples/final/casino/05.png"
+        }
+      ]
+    },
+    "arcade": {
+      "game": "Coyote Mesa 1849",
+      "category": "ARCADE",
+      "posters": [
+        {
+          "index": 1,
+          "name": "01",
+          "source": "reports/D25-evidence/samples/sources/arcade/01.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/01.png",
+          "headline": "COYOTE MESA 1849",
+          "tagline": "Seven posts on one dusty trail. Light them all.",
+          "composition": "Screen on the left, about 36%, flat and front-facing, with a clean rectangular edge (no phone bezel). Right side: a painted lone prospector on a mesa at dusk, rope and pickaxe, dust haze.",
+          "prompt": "reports/D25-evidence/samples/prompts/arcade/01.txt",
+          "raw": "reports/D25-evidence/samples/raw/arcade/01.png",
+          "final": "reports/D25-evidence/samples/final/arcade/01.png"
+        },
+        {
+          "index": 2,
+          "name": "02",
+          "source": "reports/D25-evidence/samples/sources/arcade/02.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/02.png",
+          "headline": "SWING, DROP, HAUL",
+          "tagline": "Tap to drop the hook. Heavy ore pays slow - pick your moment.",
+          "composition": "Screen centered, about 38%, flat and front-facing. Right foreground: a giant iron hook and winch crane; gold ore glints in the dirt; dust and warm rim light.",
+          "prompt": "reports/D25-evidence/samples/prompts/arcade/02.txt",
+          "raw": "reports/D25-evidence/samples/raw/arcade/02.png",
+          "final": "reports/D25-evidence/samples/final/arcade/02.png"
+        },
+        {
+          "index": 3,
+          "name": "03",
+          "source": "reports/D25-evidence/samples/sources/arcade/03.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/03.png",
+          "headline": "PROSPECTOR RUN",
+          "tagline": "Four claims, a clock on every one. Clear them all.",
+          "composition": "Screen on the left, about 36%, flat and front-facing. Right side: timber mine shaft, hanging lantern, ore cart, deep shaft shadows.",
+          "prompt": "reports/D25-evidence/samples/prompts/arcade/03.txt",
+          "raw": "reports/D25-evidence/samples/raw/arcade/03.png",
+          "final": "reports/D25-evidence/samples/final/arcade/03.png"
+        },
+        {
+          "index": 4,
+          "name": "04",
+          "source": "reports/D25-evidence/samples/sources/arcade/04.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/04.png",
+          "headline": "ASSAY BLITZ",
+          "tagline": "One bell, one shaft, double pay and a fast hook.",
+          "composition": "Screen centered, about 38%, flat and front-facing. Right side: a huge brass assay bell and gears, sparks and dust; double-pay energy.",
+          "prompt": "reports/D25-evidence/samples/prompts/arcade/04.txt",
+          "raw": "reports/D25-evidence/samples/raw/arcade/04.png",
+          "final": "reports/D25-evidence/samples/final/arcade/04.png"
+        },
+        {
+          "index": 5,
+          "name": "05",
+          "source": "reports/D25-evidence/samples/sources/arcade/05.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/05.png",
+          "headline": "FIVE STANDING CAMPAIGNS",
+          "tagline": "Haul orders, supply rounds, vigils and the long survey.",
+          "composition": "Screen on the left, about 38%, flat and front-facing. Right side: a canvas notice-camp tent, hanging lantern, campaign ledgers, dusk mesa.",
+          "prompt": "reports/D25-evidence/samples/prompts/arcade/05.txt",
+          "raw": "reports/D25-evidence/samples/raw/arcade/05.png",
+          "final": "reports/D25-evidence/samples/final/arcade/05.png"
+        }
+      ]
+    },
+    "puzzle": {
+      "game": "Prism Relic",
+      "category": "PUZZLE",
+      "posters": [
+        {
+          "index": 1,
+          "name": "01",
+          "source": "reports/D25-evidence/samples/sources/puzzle/01.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/01.png",
+          "headline": "PRISM RELIC",
+          "tagline": "Match the rune crystals, wake the vault",
+          "composition": "Portrait screen as a phone-like vertical panel on the left, about 30% of the poster width, fully visible and undistorted. Right side: the crystal heroine and a glowing vault arch, deep violet/cyan fantasy.",
+          "prompt": "reports/D25-evidence/samples/prompts/puzzle/01.txt",
+          "raw": "reports/D25-evidence/samples/raw/puzzle/01.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/01.png"
+        },
+        {
+          "index": 2,
+          "name": "02",
+          "source": "reports/D25-evidence/samples/sources/puzzle/02.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/02.png",
+          "headline": "RELIC RUN",
+          "tagline": "Score attack - reach 1200 points in 24 moves",
+          "composition": "Portrait screen as a phone-like vertical panel on the left, about 30% width. Right side: a giant glowing gem board / cascade of rune crystals, magenta and cyan.",
+          "prompt": "reports/D25-evidence/samples/prompts/puzzle/02.txt",
+          "raw": "reports/D25-evidence/samples/raw/puzzle/02.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/02.png"
+        },
+        {
+          "index": 3,
+          "name": "03",
+          "source": "reports/D25-evidence/samples/sources/puzzle/03.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/03.png",
+          "headline": "STARFALL TRIAL",
+          "tagline": "Gather the rune order before the star sand runs out",
+          "composition": "Portrait screen as a phone-like vertical panel on the left, about 30% width. Right side: a giant hourglass full of star sand and rune crystals, magenta/violet.",
+          "prompt": "reports/D25-evidence/samples/prompts/puzzle/03.txt",
+          "raw": "reports/D25-evidence/samples/raw/puzzle/03.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/03.png"
+        },
+        {
+          "index": 4,
+          "name": "04",
+          "source": "reports/D25-evidence/samples/sources/puzzle/04.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/04.png",
+          "headline": "ASTRAL ALTAR",
+          "tagline": "Five local activities, real rewards",
+          "composition": "Portrait screen as a phone-like vertical panel on the left, about 30% width. Right side: an ornate treasure chest on a crystal altar, gold and magenta light.",
+          "prompt": "reports/D25-evidence/samples/prompts/puzzle/04.txt",
+          "raw": "reports/D25-evidence/samples/raw/puzzle/04.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/04.png"
+        },
+        {
+          "index": 5,
+          "name": "05",
+          "source": "reports/D25-evidence/samples/sources/puzzle/05.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/05.png",
+          "headline": "ENDLESS DESCENT",
+          "tagline": "Descend as deep as the vault allows",
+          "composition": "Portrait screen as a phone-like vertical panel on the left, about 30% width. Right side: a vertical crystal cavern descending into depth, cyan/violet glow.",
+          "prompt": "reports/D25-evidence/samples/prompts/puzzle/05.txt",
+          "raw": "reports/D25-evidence/samples/raw/puzzle/05.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/05.png"
+        }
+      ]
+    }
+  }
+}

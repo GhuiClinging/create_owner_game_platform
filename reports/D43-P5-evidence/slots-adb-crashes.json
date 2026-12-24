@@ -1,0 +1,148 @@
+{
+  "host": "cocos-01",
+  "task": "slotsmugwl2enr18u",
+  "adbLog": "adb.501.log",
+  "adbStarts": [
+    "12-01 00:36:15.447 23843 11028921 I adb     : main.cpp:65 Version 37.0.1-15733141",
+    "12-01 00:36:18.512 23854 11029027 I adb     : main.cpp:65 Version 37.0.1-15733141",
+    "12-01 00:36:21.782 23863 11029079 I adb     : main.cpp:65 Version 37.0.1-15733141",
+    "12-01 00:36:22.037 23865 11029096 I adb     : main.cpp:65 Version 37.0.1-15733141"
+  ],
+  "crashes": [
+    {
+      "source": "adb-2026-12-01-003616.ips",
+      "sha256": "bf0e582a56028fa761f0272ced94ae87571400e77320f00940a11e4d1a10b6ca",
+      "pid": 23270,
+      "started": "2026-12-01 00:29:48.6701 +0800",
+      "captured": "2026-12-01 00:36:15.4679 +0800",
+      "signal": "SIGABRT",
+      "termination": {
+        "flags": 0,
+        "code": 6,
+        "namespace": "SIGNAL",
+        "indicator": "Abort trap: 6",
+        "byProc": "adb",
+        "byPid": 23270
+      },
+      "thread": "libadbmdns_zero_config_driver",
+      "frames": [
+        "__pthread_kill",
+        "pthread_kill",
+        "abort",
+        "_Unwind_Backtrace",
+        "_RNvXs_NtCsasIXqgScgse_14adbmdns_bridge11zero_configNtNtB6_2rr13FQServiceNameINtNtCsjCXw2PUtBA3_4core7convert7TryFromRNtNtNtCs8GebWB6CWPu_10simple_dns3dns4name4NameE8try_from",
+        "_RINvNtNtCs94JCLYAkAld_3std3sys9backtrace28___rust_begin_short_backtraceNCNvCsasIXqgScgse_14adbmdns_bridge3runs_0uEB1b_",
+        "_pthread_start",
+        "thread_start"
+      ]
+    },
+    {
+      "source": "adb-2026-12-01-003616.000.ips",
+      "sha256": "6a389a739882d7dc5649009e9615c2a3454ac48784829ab97b26535a2b354729",
+      "pid": 23843,
+      "started": "2026-12-01 00:36:15.4207 +0800",
+      "captured": "2026-12-01 00:36:16.4274 +0800",
+      "signal": "SIGABRT",
+      "termination": {
+        "flags": 0,
+        "code": 6,
+        "namespace": "SIGNAL",
+        "indicator": "Abort trap: 6",
+        "byProc": "adb",
+        "byPid": 23843
+      },
+      "thread": "libadbmdns_zero_config_driver",
+      "frames": [
+        "__pthread_kill",
+        "pthread_kill",
+        "abort",
+        "_Unwind_Backtrace",
+        "_RNvXs_NtCsasIXqgScgse_14adbmdns_bridge11zero_configNtNtB6_2rr13FQServiceNameINtNtCsjCXw2PUtBA3_4core7convert7TryFromRNtNtNtCs8GebWB6CWPu_10simple_dns3dns4name4NameE8try_from",
+        "_RINvNtNtCs94JCLYAkAld_3std3sys9backtrace28___rust_begin_short_backtraceNCNvCsasIXqgScgse_14adbmdns_bridge3runs_0uEB1b_",
+        "_pthread_start",
+        "thread_start"
+      ]
+    },
+    {
+      "source": "adb-2026-12-01-003619.ips",
+      "sha256": "ecb59a166e33ea7b7e3d66b27ea247e23d06814ddf7e498044bfbfb92fa85141",
+      "pid": 23854,
+      "started": "2026-12-01 00:36:18.4652 +0800",
+      "captured": "2026-12-01 00:36:19.3829 +0800",
+      "signal": "SIGABRT",
+      "termination": {
+        "flags": 0,
+        "code": 6,
+        "namespace": "SIGNAL",
+        "indicator": "Abort trap: 6",
+        "byProc": "adb",
+        "byPid": 23854
+      },
+      "thread": "libadbmdns_zero_config_driver",
+      "frames": [
+        "__pthread_kill",
+        "pthread_kill",
+        "abort",
+        "_Unwind_Backtrace",
+        "_RNvXs_NtCsasIXqgScgse_14adbmdns_bridge11zero_configNtNtB6_2rr13FQServiceNameINtNtCsjCXw2PUtBA3_4core7convert7TryFromRNtNtNtCs8GebWB6CWPu_10simple_dns3dns4name4NameE8try_from",
+        "_RINvNtNtCs94JCLYAkAld_3std3sys9backtrace28___rust_begin_short_backtraceNCNvCsasIXqgScgse_14adbmdns_bridge3runs_0uEB1b_",
+        "_pthread_start",
+        "thread_start"
+      ]
+    },
+    {
+      "source": "adb-2026-12-01-003622.ips",
+      "sha256": "337c8b105b9f668e4a7d9bd964132d6250bef6267dcbdb8df1948ed924358079",
+      "pid": 23863,
+      "started": "2026-12-01 00:36:21.7363 +0800",
+      "captured": "2026-12-01 00:36:22.0578 +0800",
+      "signal": "SIGABRT",
+      "termination": {
+        "flags": 0,
+        "code": 6,
+        "namespace": "SIGNAL",
+        "indicator": "Abort trap: 6",
+        "byProc": "adb",
+        "byPid": 23863
+      },
+      "thread": "libadbmdns_zero_config_driver",
+      "frames": [
+        "__pthread_kill",
+        "pthread_kill",
+        "abort",
+        "_Unwind_Backtrace",
+        "_RNvXs_NtCsasIXqgScgse_14adbmdns_bridge11zero_configNtNtB6_2rr13FQServiceNameINtNtCsjCXw2PUtBA3_4core7convert7TryFromRNtNtNtCs8GebWB6CWPu_10simple_dns3dns4name4NameE8try_from",
+        "_RINvNtNtCs94JCLYAkAld_3std3sys9backtrace28___rust_begin_short_backtraceNCNvCsasIXqgScgse_14adbmdns_bridge3runs_0uEB1b_",
+        "_pthread_start",
+        "thread_start"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "final3-spin-6.png",
+      "modified": "2026-12-01T00:36:08.109669+08:00",
+      "bytes": 3191916
+    },
+    {
+      "file": "final3-spin-7.png",
+      "modified": "2026-12-01T00:36:15.359288+08:00",
+      "bytes": 1238866
+    },
+    {
+      "file": "final3-spin-8.png",
+      "modified": "2026-12-01T00:36:18.405174+08:00",
+      "bytes": 0
+    },
+    {
+      "file": "final3-spin-9.png",
+      "modified": "2026-12-01T00:36:21.683249+08:00",
+      "bytes": 0
+    },
+    {
+      "file": "final3-spin-10.png",
+      "modified": "2026-12-01T00:36:34.514011+08:00",
+      "bytes": 3254190
+    }
+  ]
+}

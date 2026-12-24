@@ -1,0 +1,3 @@
+===== verify-bundle.log (tail) =====
+/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/cocos-bundle-reverify-h7eqa3f8/project/build/android/proj/build/LotusEmpire/outputs/apk/release/LotusEmpire-release-unsigned.apk
+bundle.zip 独立解压校验通过

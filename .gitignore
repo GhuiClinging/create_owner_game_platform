@@ -1,0 +1,78 @@
+# macOS
+.DS_Store
+
+# 生产输出（体积大、可再生成）
+output/
+
+# D42 离线评审包（可再生成，体积大）
+dist/
+# 仓库内 pi 的发布文件随运行时清单分发。
+!/agent/runtime/dist/
+
+# 运行状态（本机状态：去重库、锁等）
+state/
+!state/.gitkeep
+
+# 冒烟临时产物
+prep/scratch/
+tmp/
+*.log
+# D32 阶段证据中的 stderr 原样保留
+!reports/D32-evidence/**/*.log
+
+# 参考资料（外部示例，本地保留不入库）
+example/
+
+# D33 本机环境覆盖（bootstrap apply 或用户手工维护，不入库）
+config/environment.local.json
+config/environment.local.json.bak-*
+config/.environment.local.json.tmp-*
+
+# 密钥与凭据 —— 严禁提交
+.env
+/data/
+.env.*
+!.env.example
+*.key
+credentials*
+auth.json
+# 源码模块不得被凭据 glob 误伤（D34 的 credentials.py 是代码，不是凭据数据）
+!pi_factory/credentials.py
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# agent 运行时：node_modules 仅保留白名单依赖
+!agent/runtime/node_modules/
+!agent/runtime/node_modules/**
+!agent/extensions/web-search/node_modules/
+!agent/extensions/web-search/node_modules/**
+!agent/extensions/image-gen/node_modules/
+!agent/extensions/image-gen/node_modules/**
+
+# 反选后重新排除密钥/凭据/日志/缓存，避免 node_modules 白名单把它们带入库
+**/node_modules/**/.env
+**/node_modules/**/*.key
+**/node_modules/**/credentials*
+**/node_modules/**/auth.json
+**/node_modules/**/*.log
+**/node_modules/**/*.pyc
+**/node_modules/**/__pycache__/
+**/node_modules/**/.DS_Store
+
+# vendor 同步暂存/备份
+agent/*.tmp-*
+agent/*.old-*
+agent/extensions/*.tmp-*
+agent/extensions/*.old-*
+
+# Claude Code 本地配置（不入库）
+.claude/
+
+# 日常自动生成的生产晨报不入库（已跟踪的历史晨报与 D<nn> 里程碑报告不受影响）
+reports/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-自动化生产*.md

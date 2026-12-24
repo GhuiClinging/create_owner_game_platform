@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "task": "teenpattid24sample",
+ "category": "CASINO",
+ "gameId": "teen-patti",
+ "iconComposition": "character-portrait",
+ "metrics": {
+  "goldShare": 0.204,
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "label": {
+   "goldShare": 0.3132,
+   "plateShare": 0.6656,
+   "contrast": 13.9348,
+   "capHeightRatio": 0.1328
+  }
+ },
+ "launcher": {
+  "native": 5,
+  "apk": "missing"
+ },
+ "violations": [],
+ "warnings": [
+  {
+   "code": "ICON_APK_MISSING",
+   "message": "evidence/acceptance.apk is missing"
+  }
+ ]
+}

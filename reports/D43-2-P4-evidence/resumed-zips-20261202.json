@@ -1,0 +1,202 @@
+{
+  "releaseCommit": "97126a62cc59fbe2335838a36881bf916810952d",
+  "regression": {
+    "pytestPassed": 1896,
+    "pytestSkipped": 76,
+    "consolePassed": 217
+  },
+  "isolatedReplay": [
+    {
+      "bytes": 134182618,
+      "centralGame": "pending",
+      "commit": "97126a62cc59fbe2335838a36881bf916810952d",
+      "engine": "unity",
+      "host": "Mac-mini.local",
+      "job": "slotsuwjtx29asioy",
+      "leaseEpoch": 1,
+      "pulledSha256": "6ad17ed95ed0f9976361eb021cb8691047aa38c09975b03f0a802962a7d84a8c",
+      "qualifiedFixture": false,
+      "receipt": "zip_verified",
+      "receiptManifestSha256": "0f219f2cd08778f9b6431f8c6892b9fb5f7025219e3f34d18567aa13faf0d262",
+      "receivedAt": "2026-12-02T06:59:46Z",
+      "scope": "manual",
+      "sha256": "6ad17ed95ed0f9976361eb021cb8691047aa38c09975b03f0a802962a7d84a8c",
+      "workerArchiveProblems": [],
+      "workerGame": "pending"
+    },
+    {
+      "bytes": 74903107,
+      "centralGame": "passed",
+      "commit": "97126a62cc59fbe2335838a36881bf916810952d",
+      "engine": "cocos",
+      "host": "linkcat-cocos-01",
+      "job": "slots4lx10s803sn6",
+      "leaseEpoch": 1,
+      "pulledSha256": "c6b937b1249b25ac779815c2ec36cb8b15edcee605239b5b389c4c05b42a9743",
+      "qualifiedFixture": true,
+      "receipt": "zip_verified",
+      "receiptManifestSha256": "327007905c3661b94c7d5fca4b2b46827514fb631e77cba1413146ad26f9899d",
+      "receivedAt": "2026-12-02T07:02:29Z",
+      "scope": "full",
+      "sha256": "c6b937b1249b25ac779815c2ec36cb8b15edcee605239b5b389c4c05b42a9743",
+      "workerArchiveProblems": [],
+      "workerGame": "passed"
+    }
+  ],
+  "unityCompile": {
+    "arm": "arm64",
+    "code": 0,
+    "elapsedSeconds": 34.192,
+    "libraryBytes": 27898432,
+    "nodes": [
+      "Build succeeded with 428 successful nodes and 0 failed ones"
+    ],
+    "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+    "stages": [
+      "ExitCode: 4 Duration: 0s447ms",
+      "ExitCode: 0 Duration: 0s0ms",
+      "ExitCode: 0 Duration: 30s"
+    ],
+    "systemCpuSeconds": 15.091,
+    "tag": "bench",
+    "userCpuSeconds": 252.331
+  },
+  "cocosPreview": {
+    "bad": [
+      "action-probe.json",
+      "action-probe2.json",
+      "action-probe3.json",
+      "play-tap-check.json",
+      "play-tap-check2.json",
+      "play-tap-check3.json",
+      "spin-real-check.json"
+    ],
+    "elapsedSeconds": 15.392974165966734,
+    "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+    "validControl": true
+  },
+  "deployedWorkerType": {
+    "local": "interactive (4)",
+    "cocos-01": "interactive (4)"
+  },
+  "jobs": {
+    "cocos": {
+      "independentReview": {
+        "task": "slotsh109rhy03ozg",
+        "engine": "cocos",
+        "title": "Iron Blossom",
+        "at": "2026-12-02T16:11:40+08:00",
+        "version": "3",
+        "scope": "full",
+        "archiveBytes": 64706467,
+        "archiveSha256": "078d11833b9fcad74c6d521c3070077288f3b0f83843792a969a6f6e3c276f4e",
+        "game": "passed",
+        "items": {
+          "passed": 37
+        },
+        "gameProblems": [],
+        "deliveryProblems": [],
+        "archiveProblems": [],
+        "apkSha256": "fa3f49b423806e0f6ca17af956c20d4657a471ff538fc146135838c6eb45107e"
+      },
+      "checks": [
+        "posters warnings: POSTERS_BRIGHTNESS_TARGET, POSTERS_CHARACTER_RECOMMENDED, POSTERS_OCR_WARNING",
+        "icons warnings: ICON_LABEL_OCR_MISMATCH"
+      ],
+      "originalSession": {
+        "id": "slotsh109rhy03ozg",
+        "host": "cocos-01",
+        "reusedOriginalSession": true
+      },
+      "started": "2026-12-02T15:12:43+08:00",
+      "finished": "2026-12-02T16:09:44+08:00",
+      "attempts": [
+        {
+          "phase": "resume",
+          "status": "success",
+          "elapsed_seconds": 3420.303,
+          "started_at": "2026-12-02T07:12:43.689353Z",
+          "finished_at": "2026-12-02T08:09:44.016178Z"
+        }
+      ],
+      "zipFile": "output/resume/26-12-01/slotsh109rhy03ozg/slotsh109rhy03ozg.zip",
+      "originalReceipt": {
+        "state": "evidence_only",
+        "signedFilesVerified": 161
+      },
+      "workerReview": {
+        "task": "slotsh109rhy03ozg",
+        "engine": "cocos",
+        "title": "Iron Blossom",
+        "at": "2026-12-02T16:10:01+08:00",
+        "version": "3",
+        "scope": "full",
+        "archiveBytes": 64706467,
+        "archiveSha256": "078d11833b9fcad74c6d521c3070077288f3b0f83843792a969a6f6e3c276f4e",
+        "game": "passed",
+        "items": {
+          "passed": 37
+        },
+        "gameProblems": [],
+        "deliveryProblems": [],
+        "archiveProblems": [],
+        "apkSha256": "fa3f49b423806e0f6ca17af956c20d4657a471ff538fc146135838c6eb45107e"
+      }
+    },
+    "unity": {
+      "independentReview": {
+        "task": "teenpattiyvohxnbsfkzl",
+        "engine": "unity",
+        "title": "CYLVARA",
+        "at": "2026-12-02T16:27:21+08:00",
+        "version": "3",
+        "scope": "full",
+        "archiveBytes": 135870162,
+        "archiveSha256": "638777dccced6bc709c9a9114786cdf7a0e414b79e1ea972bc862cbdf1407d52",
+        "game": "passed",
+        "items": {
+          "passed": 28
+        },
+        "gameProblems": [],
+        "deliveryProblems": [],
+        "archiveProblems": [],
+        "apkSha256": "e6b6e760cfae214710d9ca7c40188b94b43f790e15cca38e5f886f02396470d2"
+      },
+      "checks": [
+        "posters warnings: POSTERS_BRIGHTNESS, POSTERS_BRIGHTNESS_TARGET",
+        "icons warnings: ICON_LABEL_OCR_MISMATCH, ICON_READABILITY"
+      ],
+      "originalSession": {
+        "source": "/Users/openclaw/workspace/pi/output/26-12-01/teenpattiyvohxnbsfkzl/evidence/pi-sessions/2026-12-01T11-51-04-496Z_teenpattiyvohxnbsfkzl.jsonl",
+        "task": "teenpattiyvohxnbsfkzl",
+        "work": "/Users/openclaw/workspace/pi/output/resume/26-12-01/teenpattiyvohxnbsfkzl",
+        "bytes": 97313162,
+        "sha256": "adb6c4d94567714396cd98dfc28c9428ed5ee0d3b682969b47f25616bc941eda"
+      },
+      "started": "2026-12-02T15:12:44+08:00",
+      "finished": "2026-12-02T16:26:02+08:00",
+      "attempts": [
+        {
+          "phase": "resume",
+          "status": "pi_failed",
+          "elapsed_seconds": 82.882,
+          "started_at": "2026-12-02T07:12:44.816300Z",
+          "finished_at": "2026-12-02T07:14:07.698881Z"
+        },
+        {
+          "phase": "resume",
+          "status": "success",
+          "elapsed_seconds": 4127.672,
+          "started_at": "2026-12-02T07:17:14.772780Z",
+          "finished_at": "2026-12-02T08:26:02.531545Z"
+        }
+      ],
+      "zipFile": "output/resume/26-12-01/teenpattiyvohxnbsfkzl/teenpattiyvohxnbsfkzl-unity.zip",
+      "originalReceipt": {
+        "state": "evidence_only",
+        "signedFilesVerified": 314
+      }
+    }
+  },
+  "independentRecovery": "原机调度器按原任务号接回会话。Unity 在写时复制的任务目录中执行，复制会话仅迁移工作路径。Cocos 在原机的原目录执行。中央原失败收据及其 475 个文件逐件复核。"
+}

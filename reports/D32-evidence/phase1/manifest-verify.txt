@@ -1,0 +1,10 @@
+manifest=agent/MANIFEST.sha256
+bytes=1064705
+lines=7721
+ends_with_lf=True
+entries=7721
+unique_paths=7721
+sorted=True
+errors=0
+manifest_sha256=07236e594f634691028b8be0d1cef6c02221635cd228659eecc578c5c399d4b9
+OK

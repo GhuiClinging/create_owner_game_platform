@@ -1,0 +1,2454 @@
+{
+  "date": "2026-12-03",
+  "order": "slots3fesp4wlzv3c",
+  "comparisonOrder": "slotsa44xkyyes17y",
+  "sourceCommit": "875059dd4e11b5f8fc81984ca9a016f1df39394f",
+  "pipelineSha256": "153a015bcb5092ca14eb78b8480bf8c1d98b56a1fce662bc32cbc7d99a1685ae",
+  "previewModuleSha256": "0769d90396841d7a37532400c923cdda03e3e45d54e2ef7235de3202457435d8",
+  "inputs": {
+    "typedColdSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+    "orderSourceSha256AfterExperiments": "dfa7ac6763c501d9d4bafd7d7a3d52c2dd5b78cec344471ff99b9fe06135c1a1",
+    "paths": [
+      "assets",
+      ".creator",
+      "profiles",
+      "settings",
+      "package.json",
+      "tsconfig.json",
+      "build-config.android.json"
+    ],
+    "method": "SHA-256 of the sorted path-to-file-SHA-256 JSON map. Typed trials replace only the top-level importer value according to asset type, preserving UUIDs, version, imported flag and other fields. Cold trials omit project library, temp, build and native. Warm trials reuse library and temp from the specialist's isolated empty export."
+  },
+  "originalOrder": {
+    "project": {
+      "project": "/Users/openclaw/workspace/pi/output/26-12-03/slots3fesp4wlzv3c/production",
+      "metaCounts": [
+        {
+          "kind": ".png",
+          "importer": "*",
+          "imported": true,
+          "count": 16
+        },
+        {
+          "kind": ".scene",
+          "importer": "*",
+          "imported": true,
+          "count": 1
+        },
+        {
+          "kind": ".ts",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".ttf",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".txt",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".wav",
+          "importer": "*",
+          "imported": true,
+          "count": 7
+        },
+        {
+          "kind": "directory",
+          "importer": "*",
+          "imported": true,
+          "count": 10
+        }
+      ],
+      "metaCount": 43,
+      "expectedScenes": [
+        {
+          "url": "db://assets/scenes/Main.scene",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010"
+        }
+      ],
+      "mainScenes": {},
+      "mainUuidCount": 0,
+      "mainConfigSha256": "af0bc043146c31cdc04babe46a1f0232216483e279f10d8a8f8536c385860464",
+      "sceneMeta": {
+        "assets/scenes/Main.scene": {
+          "type": "*",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010",
+          "imported": true
+        }
+      }
+    },
+    "exportLog": {
+      "sha256": "cd4041b5cac2652daff25c385bb7f8988340b966ddbefe87b8a7b327b3df4d10",
+      "counts": {
+        "all scenes": 0,
+        "all scripts": 0,
+        "other assets": 1
+      },
+      "missing": {},
+      "totalMissing": 0,
+      "events": {
+        "pause": {
+          "line": 726,
+          "time": "2026-12-3 17:23:31"
+        },
+        "query": {
+          "line": 810,
+          "time": "2026-12-3 17:23:31"
+        },
+        "resume": {
+          "line": 1240,
+          "time": "2026-12-3 17:23:33"
+        },
+        "engineEnabled": {
+          "line": 114,
+          "time": null
+        },
+        "absentStartScene": {
+          "line": 677,
+          "time": null
+        }
+      }
+    },
+    "remainingWorkerLogs": {
+      "2026-12-3 17-18.log": {
+        "sha256": "d4686bec14d2f4721ec9106b02cf9380f7e64049361e61841a230d8a72ba87d0",
+        "counts": {
+          "all scenes": 0,
+          "other assets": 1,
+          "all scripts": 0
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "sceneFileImport": {
+            "line": 1638,
+            "time": "2026-12-3 17:18:25"
+          },
+          "pause": {
+            "line": 1777,
+            "time": "2026-12-3 17:18:27"
+          },
+          "query": {
+            "line": 1821,
+            "time": "2026-12-3 17:18:28"
+          },
+          "resume": {
+            "line": 2082,
+            "time": "2026-12-3 17:18:30"
+          },
+          "assetEngineEnable": {
+            "line": 17,
+            "time": "2026-12-3 17:18:25"
+          }
+        },
+        "distinctLazyHandlerRegistrations": 0
+      },
+      "2026-12-3 17-19.log": {
+        "sha256": "9b0038227f96e0677def0b545219c3066f2fc256dc5d9da5b9cf14c1cd2d98ca",
+        "counts": {
+          "all scenes": 0,
+          "all scripts": 0,
+          "other assets": 1
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 145,
+            "time": "2026-12-3 17:19:34"
+          },
+          "query": {
+            "line": 190,
+            "time": "2026-12-3 17:19:34"
+          },
+          "resume": {
+            "line": 450,
+            "time": "2026-12-3 17:19:37"
+          },
+          "assetEngineEnable": {
+            "line": 33,
+            "time": "2026-12-3 17:19:33"
+          }
+        },
+        "distinctLazyHandlerRegistrations": 0
+      },
+      "2026-12-3 17-22.log": {
+        "sha256": "e079c4917677025dca871991ea4acb75b4d421d5aac8df3ac19aa34d70ca1f1f",
+        "counts": {
+          "all scenes": 0,
+          "all scripts": 0,
+          "other assets": 1
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 145,
+            "time": "2026-12-3 17:22:27"
+          },
+          "query": {
+            "line": 190,
+            "time": "2026-12-3 17:22:27"
+          },
+          "resume": {
+            "line": 448,
+            "time": "2026-12-3 17:22:29"
+          },
+          "assetEngineEnable": {
+            "line": 11,
+            "time": "2026-12-3 17:22:26"
+          }
+        },
+        "distinctLazyHandlerRegistrations": 0
+      },
+      "2026-12-3 17-23.log": {
+        "sha256": "956c49eafe13fbc4d4fd48b1a834ba582c60ec3c4d4da02482f8211e963f66bf",
+        "counts": {
+          "other assets": 1,
+          "all scenes": 0,
+          "all scripts": 0
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 385,
+            "time": "2026-12-3 17:23:31"
+          },
+          "query": {
+            "line": 436,
+            "time": "2026-12-3 17:23:31"
+          },
+          "resume": {
+            "line": 691,
+            "time": "2026-12-3 17:23:33"
+          },
+          "assetEngineEnable": {
+            "line": 15,
+            "time": "2026-12-3 17:23:23"
+          }
+        },
+        "distinctLazyHandlerRegistrations": 0
+      }
+    },
+    "piEvents": {
+      "projectGeneratorWritesSceneType": true,
+      "generatorExecutedAtLines": [
+        2249,
+        2253
+      ],
+      "observedWrapperZeroAndEmptyCountsAtLines": [
+        2720,
+        2987,
+        3204
+      ]
+    }
+  },
+  "previousOrder": {
+    "project": "/Users/openclaw/workspace/pi/output/26-12-02/slotsa44xkyyes17y/production",
+    "metaCounts": [
+      {
+        "kind": ".png",
+        "importer": "image",
+        "imported": true,
+        "count": 17
+      },
+      {
+        "kind": ".scene",
+        "importer": "scene",
+        "imported": true,
+        "count": 1
+      },
+      {
+        "kind": ".ts",
+        "importer": "typescript",
+        "imported": true,
+        "count": 2
+      },
+      {
+        "kind": ".ttf",
+        "importer": "ttf-font",
+        "imported": true,
+        "count": 4
+      },
+      {
+        "kind": ".txt",
+        "importer": "text",
+        "imported": true,
+        "count": 2
+      },
+      {
+        "kind": ".wav",
+        "importer": "audio-clip",
+        "imported": true,
+        "count": 8
+      },
+      {
+        "kind": "directory",
+        "importer": "directory",
+        "imported": true,
+        "count": 10
+      }
+    ],
+    "metaCount": 44,
+    "expectedScenes": null,
+    "mainScenes": {
+      "db://assets/scenes/Main.scene": 1
+    },
+    "mainUuidCount": 4,
+    "mainConfigSha256": "190be5f4b0ea3f17ccb4c5f64b21dc844b32d857a208d6962232200004c01ccc",
+    "sceneMeta": {
+      "assets/scenes/Main.scene": {
+        "type": "scene",
+        "uuid": "2942c3e7-8a0b-4095-aa5d-c524d8c75a65",
+        "imported": true
+      }
+    }
+  },
+  "priorComparison": {
+    "archivedLogs": {
+      "gated-cold-assetdb.log": {
+        "sha256": "8bfd7d20cf6f2e41219047b23aa9aa41cd93c014b2f4983f4fc912a9be13b66c",
+        "counts": {
+          "all scenes": 1,
+          "all scripts": 10,
+          "other assets": 372
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "sceneFileImport": {
+            "line": 2213,
+            "time": "2026-12-3 18:09:36"
+          },
+          "pause": {
+            "line": 2626,
+            "time": "2026-12-3 18:09:36"
+          },
+          "query": {
+            "line": 2671,
+            "time": "2026-12-3 18:09:36"
+          },
+          "resume": {
+            "line": 3101,
+            "time": "2026-12-3 18:09:39"
+          },
+          "mainMigrate": {
+            "line": 2039,
+            "time": "2026-12-3 18:09:36"
+          }
+        }
+      },
+      "gated-cold-export.log": {
+        "sha256": "74aab5867acacfdfc99b887627162e2332d6cefeea7dc341252e7e63a3e73ccf",
+        "counts": {
+          "all scenes": 1,
+          "all scripts": 10,
+          "other assets": 372
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 519,
+            "time": "2026-12-3 18:09:36"
+          },
+          "query": {
+            "line": 611,
+            "time": "2026-12-3 18:09:36"
+          },
+          "resume": {
+            "line": 1389,
+            "time": "2026-12-3 18:09:39"
+          },
+          "engineEnabled": {
+            "line": 113,
+            "time": null
+          }
+        }
+      },
+      "ungated-cold-assetdb.log": {
+        "sha256": "478eec54f25f588b25f6c34563d02095c877e44317de297eae5e73f1e3355d0a",
+        "counts": {
+          "all scenes": 0,
+          "all scripts": 0,
+          "other assets": 1
+        },
+        "missing": {
+          "directory": 92,
+          "effect-header": 160,
+          "effect": 82,
+          "typescript": 9,
+          "image": 63,
+          "fbx": 1,
+          "video-clip": 1,
+          "material": 32,
+          "prefab": 44,
+          "render-pipeline": 4,
+          "particle": 2,
+          "physics-material": 2,
+          "json": 1,
+          "animation-clip": 1,
+          "animation-graph": 1,
+          "animation-graph-variant": 1,
+          "animation-mask": 1,
+          "auto-atlas": 1,
+          "label-atlas": 1,
+          "render-texture": 1,
+          "scene": 4,
+          "terrain": 1,
+          "bitmap-font": 4,
+          "ttf-font": 7,
+          "audio-clip": 7,
+          "text": 3
+        },
+        "totalMissing": 526,
+        "events": {
+          "firstMissing": {
+            "line": 68,
+            "time": "2026-12-3 18:11:13"
+          },
+          "sceneMissing": {
+            "line": 1909,
+            "time": "2026-12-3 18:11:13"
+          },
+          "sceneFileImport": {
+            "line": 2151,
+            "time": "2026-12-3 18:11:13"
+          },
+          "pause": {
+            "line": 2309,
+            "time": "2026-12-3 18:11:16"
+          },
+          "query": {
+            "line": 2352,
+            "time": "2026-12-3 18:11:16"
+          },
+          "resume": {
+            "line": 2612,
+            "time": "2026-12-3 18:11:18"
+          },
+          "assetEngineEnable": {
+            "line": 17,
+            "time": "2026-12-3 18:11:13"
+          }
+        }
+      },
+      "ungated-cold-export.log": {
+        "sha256": "d4766eff430ba68875c7a1e20f9e4d919cb9ca3402529827a88a76f181577d6c",
+        "counts": {
+          "all scenes": 0,
+          "all scripts": 0,
+          "other assets": 1
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 525,
+            "time": "2026-12-3 18:11:16"
+          },
+          "query": {
+            "line": 611,
+            "time": "2026-12-3 18:11:16"
+          },
+          "resume": {
+            "line": 1037,
+            "time": "2026-12-3 18:11:18"
+          },
+          "engineEnabled": {
+            "line": 113,
+            "time": null
+          },
+          "absentStartScene": {
+            "line": 474,
+            "time": null
+          }
+        }
+      },
+      "ungated-original-export.log": {
+        "sha256": "697cceeb768fe39ce95452cdc9977f0b28500735ed671fbab59dc7a64cdafe62",
+        "counts": {
+          "all scenes": 0,
+          "all scripts": 0,
+          "other assets": 1
+        },
+        "missing": {},
+        "totalMissing": 0,
+        "events": {
+          "pause": {
+            "line": 487,
+            "time": "2026-12-3 18:05:50"
+          },
+          "query": {
+            "line": 577,
+            "time": "2026-12-3 18:05:50"
+          },
+          "resume": {
+            "line": 1003,
+            "time": "2026-12-3 18:05:52"
+          },
+          "engineEnabled": {
+            "line": 113,
+            "time": null
+          },
+          "absentStartScene": {
+            "line": 436,
+            "time": null
+          }
+        }
+      }
+    },
+    "gatedProject": {
+      "project": "/tmp/rc-cocos/proj",
+      "metaCounts": [
+        {
+          "kind": ".png",
+          "importer": "image",
+          "imported": true,
+          "count": 16
+        },
+        {
+          "kind": ".scene",
+          "importer": "scene",
+          "imported": true,
+          "count": 1
+        },
+        {
+          "kind": ".ts",
+          "importer": "typescript",
+          "imported": true,
+          "count": 4
+        },
+        {
+          "kind": ".ttf",
+          "importer": "ttf-font",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".txt",
+          "importer": "text",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".wav",
+          "importer": "audio-clip",
+          "imported": true,
+          "count": 7
+        },
+        {
+          "kind": "directory",
+          "importer": "directory",
+          "imported": true,
+          "count": 10
+        }
+      ],
+      "metaCount": 44,
+      "expectedScenes": [
+        {
+          "url": "db://assets/scenes/Main.scene",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010"
+        }
+      ],
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "sceneMeta": {
+        "assets/scenes/Main.scene": {
+          "type": "scene",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010",
+          "imported": true
+        }
+      }
+    },
+    "ungatedColdProject": {
+      "project": "/tmp/rc-cold/proj",
+      "metaCounts": [
+        {
+          "kind": ".png",
+          "importer": "*",
+          "imported": true,
+          "count": 16
+        },
+        {
+          "kind": ".scene",
+          "importer": "*",
+          "imported": true,
+          "count": 1
+        },
+        {
+          "kind": ".ts",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".ttf",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".txt",
+          "importer": "*",
+          "imported": true,
+          "count": 3
+        },
+        {
+          "kind": ".wav",
+          "importer": "*",
+          "imported": true,
+          "count": 7
+        },
+        {
+          "kind": "directory",
+          "importer": "*",
+          "imported": true,
+          "count": 10
+        }
+      ],
+      "metaCount": 43,
+      "expectedScenes": [
+        {
+          "url": "db://assets/scenes/Main.scene",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010"
+        }
+      ],
+      "mainScenes": {},
+      "mainUuidCount": 0,
+      "mainConfigSha256": "af0bc043146c31cdc04babe46a1f0232216483e279f10d8a8f8536c385860464",
+      "sceneMeta": {
+        "assets/scenes/Main.scene": {
+          "type": "*",
+          "uuid": "0f1c9a10-5b6e-4c11-9a21-100000000010",
+          "imported": true
+        }
+      }
+    },
+    "gatedScriptSha256": "6788525aeca6b3cabd494581d0691ca59be4b0c14e0745dd74fdcac406e63151"
+  },
+  "localHistoricalPreview": {
+    "review": {
+      "log": "output/qa-archive/2026-12-03/scratch/d43-p4-cold-Hw4GfS/review/Lobby/temp/asset-db/log/2026-11-30 14-41.log",
+      "sha256": "4fe52f996d96844f453c5db092b67059d8235c717f07b3b3dca9ffac33fb5986",
+      "matchedArchivedDigest": true,
+      "sceneMisses": 4,
+      "scriptMisses": 7,
+      "metas": {
+        "assets/LayoutProbe.ts.meta": "*",
+        "assets/Lobby.scene.meta": "*"
+      },
+      "registrations": 0
+    },
+    "review-second": {
+      "log": "output/qa-archive/2026-12-03/scratch/d43-p4-cold-Hw4GfS/review-second/Lobby/temp/asset-db/log/2026-11-30 14-44.log",
+      "sha256": "fc747b4609cbeb0b98a06f03cdd13ae38a3bf6fd4c5932cebe2cec5fda3a6152",
+      "matchedArchivedDigest": true,
+      "sceneMisses": 4,
+      "scriptMisses": 7,
+      "metas": {
+        "assets/LayoutProbe.ts.meta": "*",
+        "assets/Lobby.scene.meta": "*"
+      },
+      "registrations": 165
+    },
+    "review-third": {
+      "log": "output/qa-archive/2026-12-03/scratch/d43-p4-cold-Hw4GfS/review-third/Lobby/temp/asset-db/log/2026-11-30 14-52.log",
+      "sha256": "b84c0324c7cd7521efaab600a83c825fe7a03f074ad2a1720c2acd3b1e432619",
+      "matchedArchivedDigest": true,
+      "sceneMisses": 1,
+      "scriptMisses": 1,
+      "metas": {
+        "assets/LayoutProbe.ts.meta": "*",
+        "assets/Lobby.scene.meta": "*"
+      },
+      "registrations": 0
+    },
+    "from-kit": {
+      "log": "output/qa-archive/2026-12-03/scratch/d43-p4-cold-Hw4GfS/from-kit/Lobby/temp/asset-db/log/2026-11-30 15-08.log",
+      "sha256": "93601cf7e629cec17519b6eaf54406ecd20d0baa71824109ca0e84c199acc790",
+      "matchedArchivedDigest": true,
+      "sceneMisses": 4,
+      "scriptMisses": 7,
+      "metas": {
+        "assets/LayoutProbe.ts.meta": "*",
+        "assets/Lobby.scene.meta": "*"
+      },
+      "registrations": 0
+    }
+  },
+  "localHistoricalPreviewExitRecords": "reports/D43-P4-evidence/white-frame/local-runs.json",
+  "isolatedAndroidExports": [
+    {
+      "host": "linkcat-cocos-01",
+      "case": "typed-stock-1",
+      "started": "2026-12-03T20:08:38+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 10.88,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 0,
+        "all scripts": 0,
+        "other assets": 1
+      },
+      "totalMissing": 43,
+      "exportLines": {
+        "pause": 485,
+        "sceneQuery": 577,
+        "resume": 1003,
+        "engineEnabled": 113
+      },
+      "exportSha256": "e8f8e147c4c50a14e7f32d569de5cfa196eb95be35467e01b1734282bfc7de51",
+      "mainConfigSha256": "af0bc043146c31cdc04babe46a1f0232216483e279f10d8a8f8536c385860464",
+      "mainScenes": {},
+      "mainUuidCount": 0,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/typed-stock-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "*": 43
+      },
+      "workerLog": "2026-12-3 20-08.log",
+      "workerLogSha256": "9315ce26a9cfff55970f2959bf70fa518766d5e6f4d399278713ecee8b9b2732",
+      "distinctLoggedHandlerNames": 0,
+      "missingImporterTypes": {
+        "directory": 10,
+        "typescript": 3,
+        "image": 16,
+        "scene": 1,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3
+      },
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "typed-plain-1",
+      "started": "2026-12-03T20:08:49+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 8.485,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "counts": {
+        "all scenes": 0,
+        "all scripts": 0,
+        "other assets": 1
+      },
+      "totalMissing": 43,
+      "exportLines": {
+        "pause": 485,
+        "sceneQuery": 573,
+        "resume": 999,
+        "engineEnabled": 114
+      },
+      "exportSha256": "f8a5be5ebe53f1165ae0df4b473e067e209b3bc6768bb1363a17b9fa6927f8af",
+      "mainConfigSha256": "af0bc043146c31cdc04babe46a1f0232216483e279f10d8a8f8536c385860464",
+      "mainScenes": {},
+      "mainUuidCount": 0,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/typed-plain-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "*": 43
+      },
+      "workerLog": "2026-12-3 20-08.log",
+      "workerLogSha256": "9ee9192712d8fccc6ea49ae0270c259233dd3d6134ab890bfd89f1fe7e1e8a79",
+      "distinctLoggedHandlerNames": 0,
+      "missingImporterTypes": {
+        "directory": 10,
+        "typescript": 3,
+        "image": 16,
+        "scene": 1,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3
+      },
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "typed-gate-1",
+      "started": "2026-12-03T20:08:57+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 11.667,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          89518,
+          "SIGSTOP",
+          2.41
+        ],
+        [
+          89518,
+          "SIGCONT",
+          2.702
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 519,
+        "sceneQuery": 609,
+        "resume": 1362,
+        "engineEnabled": 113
+      },
+      "exportSha256": "e3a9725c362361cf2c295bfd76086a07220275df176257d12d6cb3428ca0d880",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/typed-gate-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "4cdb5c0cf4366af55ac259f365e3111104b49cb902ada994a074b588b13965a5",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "typed-gate-2",
+      "started": "2026-12-03T20:09:09+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 11.651,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          89598,
+          "SIGSTOP",
+          2.418
+        ],
+        [
+          89598,
+          "SIGCONT",
+          2.681
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 519,
+        "sceneQuery": 605,
+        "resume": 1360,
+        "engineEnabled": 113
+      },
+      "exportSha256": "0fbb1ca6dbccf56db7c2121fc5354497213365fd8ced7f079730aedf273af1af",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/typed-gate-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "15349d1c4ea01a9e48d418181748aa836549acce61cecf92a06395c55a2a22c6",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "typed-plain-2",
+      "started": "2026-12-03T20:09:21+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 10.503,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "counts": {
+        "all scenes": 0,
+        "all scripts": 0,
+        "other assets": 1
+      },
+      "totalMissing": 536,
+      "exportLines": {
+        "pause": 524,
+        "sceneQuery": 612,
+        "resume": 1038,
+        "engineEnabled": 113
+      },
+      "exportSha256": "bb6df08010464c16b7b7eb3f9dcc20fc46e9440570201a6b1ef8dfcf9b68e579",
+      "mainConfigSha256": "af0bc043146c31cdc04babe46a1f0232216483e279f10d8a8f8536c385860464",
+      "mainScenes": {},
+      "mainUuidCount": 0,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/typed-plain-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "*": 43
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "273c598757d5a86dced71566a6c3e3f1c496c2d18e5793174098a05d9cac23f0",
+      "distinctLoggedHandlerNames": 0,
+      "missingImporterTypes": {
+        "directory": 102,
+        "effect-header": 160,
+        "effect": 82,
+        "typescript": 9,
+        "image": 63,
+        "video-clip": 1,
+        "fbx": 1,
+        "material": 32,
+        "prefab": 44,
+        "render-pipeline": 4,
+        "particle": 2,
+        "physics-material": 2,
+        "json": 1,
+        "animation-clip": 1,
+        "animation-graph": 1,
+        "animation-graph-variant": 1,
+        "animation-mask": 1,
+        "auto-atlas": 1,
+        "label-atlas": 1,
+        "render-texture": 1,
+        "scene": 4,
+        "terrain": 1,
+        "bitmap-font": 4,
+        "ttf-font": 7,
+        "audio-clip": 7,
+        "text": 3
+      },
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "original-gate-1",
+      "started": "2026-12-03T20:09:31+0800",
+      "beforeSha256": "dfa7ac6763c501d9d4bafd7d7a3d52c2dd5b78cec344471ff99b9fe06135c1a1",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 11.914,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          89728,
+          "SIGSTOP",
+          2.457
+        ],
+        [
+          89728,
+          "SIGCONT",
+          2.718
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 479,
+        "sceneQuery": 568,
+        "resume": 1266,
+        "engineEnabled": 113
+      },
+      "exportSha256": "2ec1d2745f08698fce41fc995e484e09a5c8472b14f9db56c075fee8b0bd7718",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/original-gate-1",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "427166cc024f11b93eb4fa70562cee6222410bc7fd64c5c74a967d11cb34e31f",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "warm-gate-1",
+      "started": "2026-12-03T20:15:34+0800",
+      "beforeSha256": "6f58390c49d1f037d4d35a7d5dffc50d53278fe99283fbe97dba9e85e409105c",
+      "initialCaches": {
+        "library": true,
+        "temp": true,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 11.618,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          90670,
+          "SIGSTOP",
+          2.461
+        ],
+        [
+          90670,
+          "SIGCONT",
+          2.781
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 475,
+        "sceneQuery": 562,
+        "resume": 1262,
+        "engineEnabled": 114
+      },
+      "exportSha256": "bdc5e58d315eed1e7537ef0e85afff257046b43d00f36b91d0869afa1863786b",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/warm-gate-1",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-15.log",
+      "workerLogSha256": "f7fa341cfc7c8de44859f79225bf7ec4180b05d3fd33b0fb16d9c5c18ba8de9d",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "linkcat-cocos-01",
+      "case": "original-gate-2",
+      "started": "2026-12-03T20:15:46+0800",
+      "beforeSha256": "dfa7ac6763c501d9d4bafd7d7a3d52c2dd5b78cec344471ff99b9fe06135c1a1",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "0378c4a9c945c7be6905a8ae9d5f94f22ae897f98e4a0f5712585e388ab8c451",
+      "seconds": 11.509,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          90881,
+          "SIGSTOP",
+          2.484
+        ],
+        [
+          90881,
+          "SIGCONT",
+          2.787
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 475,
+        "sceneQuery": 566,
+        "resume": 1270,
+        "engineEnabled": 114
+      },
+      "exportSha256": "51836d092b168c13f65eeab2ee3f0dd13572e1b3ebe2dd269b33f1f242513252",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "cocos-01",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/remote-runs/original-gate-2",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-15.log",
+      "workerLogSha256": "77eaf296d94b9edfecc576da172d7bbc340ee2550226b74f81d69d859b4b4acb",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-stock-1",
+      "started": "2026-12-03T20:08:36+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 21.715,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 505,
+        "sceneQuery": 598,
+        "resume": 1350,
+        "engineEnabled": 112
+      },
+      "exportSha256": "e59b941bf3abf22765bc3e7e8c89e89ece41b7ea2ab072fe55288a3418a026c9",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-stock-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-08.log",
+      "workerLogSha256": "9abc47ca72b4b5fe6ed1dd5d65f1cc766224c6c89220ea25bb25f5b6a04f0344",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-plain-1",
+      "started": "2026-12-03T20:08:58+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.626,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 509,
+        "sceneQuery": 595,
+        "resume": 1344,
+        "engineEnabled": 112
+      },
+      "exportSha256": "b725a311aa5c627e4370cc6332dda11d6374dd8aa8860f98ece4dd28bf3ca9a2",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-plain-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "b6576f0f8e15f0ce720b8e3f6dcc4b220876a9f57e0f723ceacfa41c12b6282b",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-gate-1",
+      "started": "2026-12-03T20:09:16+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.459,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          72794,
+          "SIGSTOP",
+          3.412
+        ],
+        [
+          72794,
+          "SIGCONT",
+          3.58
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 509,
+        "sceneQuery": 599,
+        "resume": 1352,
+        "engineEnabled": 112
+      },
+      "exportSha256": "2102bd9c75bb114fff1b2708542729a4a570a947b3a0d5489b0bba32ddbbe093",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-gate-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "8d8f88f5561ac75b5fe75615cba796a1afb3159b8f6adadffb052f319c74de07",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-gate-2",
+      "started": "2026-12-03T20:09:33+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.494,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          72900,
+          "SIGSTOP",
+          3.425
+        ],
+        [
+          72900,
+          "SIGCONT",
+          3.663
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 507,
+        "sceneQuery": 597,
+        "resume": 1350,
+        "engineEnabled": 112
+      },
+      "exportSha256": "0317947c1dea4159ed11c800048fa316296e77e5a0587856900f0f1b874bf5f7",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-gate-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "0d08c6782f5f55c1579733664ebc5db573d691b66d6f29053e80c072e8456504",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-plain-2",
+      "started": "2026-12-03T20:09:51+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.441,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 489,
+        "sceneQuery": 578,
+        "resume": 1282,
+        "engineEnabled": 112
+      },
+      "exportSha256": "4b627fb1298196b2a6006e32aaabbbe400392445d233d2e071fd62363c9441d9",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-plain-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-09.log",
+      "workerLogSha256": "d6b6943c942d8d36b42fddb66ea22e3c7fd8536ef7145581fbd7f5f5a5f1a5f7",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "original-gate-1",
+      "started": "2026-12-03T20:10:08+0800",
+      "beforeSha256": "dfa7ac6763c501d9d4bafd7d7a3d52c2dd5b78cec344471ff99b9fe06135c1a1",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.865,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          73102,
+          "SIGSTOP",
+          3.458
+        ],
+        [
+          73102,
+          "SIGCONT",
+          3.602
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 464,
+        "sceneQuery": 550,
+        "resume": 1248,
+        "engineEnabled": 112
+      },
+      "exportSha256": "fcc75d7288d4da86b0fa7ccd0bb3afb622ae3992203c4071eab84739bae902fd",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/original-gate-1",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-10.log",
+      "workerLogSha256": "d4ef1b9dbb78b9dbb964118e53074364d99fa7904d0f72e61a18b910b3fb1ca3",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "warm-stock-1",
+      "started": "2026-12-03T20:15:31+0800",
+      "beforeSha256": "6f58390c49d1f037d4d35a7d5dffc50d53278fe99283fbe97dba9e85e409105c",
+      "initialCaches": {
+        "library": true,
+        "temp": true,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 19.499,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 464,
+        "sceneQuery": 556,
+        "resume": 1256,
+        "engineEnabled": 112
+      },
+      "exportSha256": "7fbf7c2abc2df6fba59ee15b231efcc9aea289785a61e172dea38e5f65fb5eff",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/warm-stock-1",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-15.log",
+      "workerLogSha256": "6d904c6053b23f185fd7f8329e3b68c5acb5ea842d081ae685c6590dd594aef8",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "original-stock-2",
+      "started": "2026-12-03T20:15:51+0800",
+      "beforeSha256": "dfa7ac6763c501d9d4bafd7d7a3d52c2dd5b78cec344471ff99b9fe06135c1a1",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 18.785,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 9,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 463,
+        "sceneQuery": 551,
+        "resume": 1250,
+        "engineEnabled": 112
+      },
+      "exportSha256": "bee9f930d31ed8f00e13909adaa3f56bb8a2b689e9417cb95399bf4e814bc8ea",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/original-stock-2",
+      "inputTypes": {
+        "*": 43
+      },
+      "outputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "workerLog": "2026-12-3 20-15.log",
+      "workerLogSha256": "f8b4f40e22db0fdf81471776d0cf35cbd11c9a6e5f7a41add653d5c0fd3e7a1a",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-stock-2",
+      "started": "2026-12-03T20:16:10+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 18.059,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 507,
+        "sceneQuery": 600,
+        "resume": 1350,
+        "engineEnabled": 112
+      },
+      "exportSha256": "8db31b7a1d545f7eb9c0c570fa9c2b9c06b28f312c975f561f18d0fe83422373",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-stock-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-16.log",
+      "workerLogSha256": "9c60ec1313dcd48f1100d9087917094aaf6159fe699b9c807c099cd0132006a0",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-stock-3",
+      "started": "2026-12-03T20:16:28+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 17.584,
+      "pipelineExit": 0,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 507,
+        "sceneQuery": 599,
+        "resume": 1350,
+        "engineEnabled": 112
+      },
+      "exportSha256": "d350d4cdc66ad8a0617b992e735bfa844bab741ac2feb04682a81a2398d7e999",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-stock-3",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-16.log",
+      "workerLogSha256": "341b88b4a1c6fd45117b53784050f61d6b10cee77f7928c9133e0258bee907d0",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": false
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-cloneplain-1",
+      "started": "2026-12-03T20:16:46+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 66.74,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 491,
+        "sceneQuery": 583,
+        "resume": 1649,
+        "engineEnabled": 112
+      },
+      "exportSha256": "5d8ac87a9d4058e7afe1f6c2432b272c706286c1a42a436c116b70953abcd1f0",
+      "mainConfigSha256": "2543461b683218644364f2e7b62d0f8a00efd75a0ae340e73679a65f497b7efe",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 7,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-cloneplain-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-17.log",
+      "workerLogSha256": "feb6054f97a1d1aea5d96a69b840129bca9ab2da56d7c07e732425e2083369fa",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [],
+      "missingSpriteWarnings": 0,
+      "editorCopy": true
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-slow-1",
+      "started": "2026-12-03T20:17:52+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 38.111,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "schedule": {
+        "intervals": 228,
+        "sawEngineEnabled": true,
+        "startAt": 2.218,
+        "engineAt": 23.386
+      },
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 507,
+        "sceneQuery": 598,
+        "resume": 1350,
+        "engineEnabled": 113
+      },
+      "exportSha256": "ba285d543a0a0d73fd1991dbe9a52e13e84edc1cdbbce26a8683de5a40ce7f9d",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-slow-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-18.log",
+      "workerLogSha256": "aaee4e25332d4f97245b22052354ccd9fabdcb2290a9cc0fc2a849ae58fc3946",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": true
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-slowgate-1",
+      "started": "2026-12-03T20:18:31+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 37.072,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "schedule": {
+        "intervals": 206,
+        "sawEngineEnabled": true,
+        "startAt": 2.236,
+        "engineAt": 22.131
+      },
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 505,
+        "sceneQuery": 597,
+        "resume": 1348,
+        "engineEnabled": 113
+      },
+      "exportSha256": "565838cecf0394acf8f6f313a7fbc85918c9a417e98058b33d79368fc160a979",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-slowgate-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-18.log",
+      "workerLogSha256": "1589d8a667567daa79294e3526fda572ad2149ff0f58048f327960286445f911",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": true
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-clonegate-1",
+      "started": "2026-12-03T20:19:08+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 19.794,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          76973,
+          "SIGSTOP",
+          3.729
+        ],
+        [
+          76973,
+          "SIGCONT",
+          3.811
+        ]
+      ],
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 509,
+        "sceneQuery": 599,
+        "resume": 1352,
+        "engineEnabled": 112
+      },
+      "exportSha256": "e5a0dfb984353ca32e7de214acba6786189be375325560cb79ab5207b68ad814",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-clonegate-1",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-19.log",
+      "workerLogSha256": "362015d7d5e20e134691230f57f3f667ccbdc95ececa36adf3f5413b1dfc0abf",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": true
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-slow-2",
+      "started": "2026-12-03T20:21:28+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 26.071,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [],
+      "schedule": {
+        "intervals": 47,
+        "trigger": "first private asset log present",
+        "sawEngineEnabled": true,
+        "startAt": 4.118,
+        "engineAt": 9.357
+      },
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 509,
+        "sceneQuery": 597,
+        "resume": 1352,
+        "engineEnabled": 113
+      },
+      "exportSha256": "9cce40c164facd3e3a8645243cbd59fa14b962b4439769e90189bd0c89d6ee66",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-slow-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-21.log",
+      "workerLogSha256": "84fb2b86a6f2d2ec469a1796882320475427df490a394ef3d9d893445f4d538b",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": true
+    },
+    {
+      "host": "Mac-mini.local",
+      "case": "typed-slowgate-2",
+      "started": "2026-12-03T20:21:55+0800",
+      "beforeSha256": "8302d4584dbd814ea2c70fc8b987a74d3f995322279a30fdd3122ecf3e479040",
+      "initialCaches": {
+        "library": false,
+        "temp": false,
+        "build": false,
+        "native": false
+      },
+      "creatorSha256": "51af673b1f7d8a2cd77735c562f8a8a4440c27e019c057f6dadc4207140d1c90",
+      "seconds": 21.093,
+      "pipelineReturned": true,
+      "creatorExit": 36,
+      "signals": [
+        [
+          78125,
+          "SIGSTOP",
+          4.356
+        ],
+        [
+          78125,
+          "SIGCONT",
+          5.598
+        ]
+      ],
+      "schedule": {
+        "intervals": 16,
+        "trigger": "first private asset log present",
+        "sawEngineEnabled": true,
+        "startAt": 3.811,
+        "engineAt": 5.593
+      },
+      "counts": {
+        "all scenes": 1,
+        "all scripts": 10,
+        "other assets": 372
+      },
+      "totalMissing": 0,
+      "exportLines": {
+        "pause": 505,
+        "sceneQuery": 595,
+        "resume": 1342,
+        "engineEnabled": 113
+      },
+      "exportSha256": "747e8c18506d5de26ca8bed355821e5b6a8d61a9563e1a233ae107d988908926",
+      "mainConfigSha256": "e72ae1023d2406ec0dd4d6164c5a33c9595cf7bed9661d59c9c08ba180b50413",
+      "mainScenes": {
+        "db://assets/scenes/Main.scene": 0
+      },
+      "mainUuidCount": 6,
+      "worker": "本机",
+      "rawDirectory": "prep/scratch/cocos-export-check-20261203/experiment/typed-slowgate-2",
+      "inputTypes": {
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1,
+        "typescript": 3
+      },
+      "outputTypes": {
+        "typescript": 4,
+        "image": 16,
+        "directory": 10,
+        "audio-clip": 7,
+        "ttf-font": 3,
+        "text": 3,
+        "scene": 1
+      },
+      "workerLog": "2026-12-3 20-21.log",
+      "workerLogSha256": "bfa40ef0f30d640f598feb37dbc6a9981cad34a56d26f654162caa99f694f2b3",
+      "distinctLoggedHandlerNames": 55,
+      "missingImporterTypes": {},
+      "missingSpriteNodes": [
+        "Canvas/Dim",
+        "Canvas/ReelBack"
+      ],
+      "missingSpriteWarnings": 8,
+      "editorCopy": true
+    }
+  ],
+  "spriteReferencesOnSpecialist": {
+    "order": {
+      "whiteSpriteFrames": [],
+      "nodeRefs": {
+        "ReelBack": "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941",
+        "Dim": "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941"
+      },
+      "sceneSha256": "ca606c932281041577593c173c6cc8081b9f456ee0ec4283ee713dfc14d9a751",
+      "whiteMetaSha256": "9e13a9ccb9c679168718e8beb0d797f40c13807743b48ed0953346603e5a1750"
+    },
+    "claudeGated": {
+      "whiteSpriteFrames": [
+        "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941"
+      ],
+      "nodeRefs": {
+        "ReelBack": "0f1c9a10-5b6e-4c11-9a21-100000000004@spriteFrame",
+        "Dim": "0f1c9a10-5b6e-4c11-9a21-100000000004@spriteFrame"
+      },
+      "sceneSha256": "5dd115a800ec580cd7bd1a151aa363cb0ad5d5ed2331fb142268903c55a6f9f7",
+      "whiteMetaSha256": "d05f7ab9084101343635fa05a7024ce879ea2ae9d66e78a2b0378f758642595c"
+    },
+    "typedGated": {
+      "whiteSpriteFrames": [
+        "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941"
+      ],
+      "nodeRefs": {
+        "ReelBack": "0f1c9a10-5b6e-4c11-9a21-100000000004@spriteFrame",
+        "Dim": "0f1c9a10-5b6e-4c11-9a21-100000000004@spriteFrame"
+      },
+      "sceneSha256": "5ee2cda23f016ae41007227a1ab94b7d3c838c9fb1e31807eb81e003789c81f1",
+      "whiteMetaSha256": "d05f7ab9084101343635fa05a7024ce879ea2ae9d66e78a2b0378f758642595c"
+    },
+    "originalGated": {
+      "whiteSpriteFrames": [
+        "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941"
+      ],
+      "nodeRefs": {
+        "ReelBack": "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941",
+        "Dim": "0f1c9a10-5b6e-4c11-9a21-100000000004@f9941"
+      },
+      "sceneSha256": "ca606c932281041577593c173c6cc8081b9f456ee0ec4283ee713dfc14d9a751",
+      "whiteMetaSha256": "d05f7ab9084101343635fa05a7024ce879ea2ae9d66e78a2b0378f758642595c"
+    }
+  },
+  "installedEditorAssets": {
+    "specialistDuringExperiments": {
+      "since": "2026-12-03T20:08:38+0800",
+      "inspected": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/resources/3d/engine/editor/assets",
+      "modifiedMetaCount": 499,
+      "typesNow": {
+        "directory": 92,
+        "fbx": 1,
+        "video-clip": 1,
+        "image": 47,
+        "json": 1,
+        "prefab": 44,
+        "typescript": 6,
+        "particle": 2,
+        "material": 32,
+        "render-pipeline": 4,
+        "effect-header": 160,
+        "physics-material": 2,
+        "effect": 82,
+        "ttf-font": 4,
+        "bitmap-font": 4,
+        "animation-graph-variant": 1,
+        "*": 6,
+        "animation-graph": 1,
+        "animation-mask": 1,
+        "render-texture": 1,
+        "label-atlas": 1,
+        "auto-atlas": 1,
+        "terrain": 1,
+        "animation-clip": 1,
+        "scene": 3
+      }
+    },
+    "localMetaMtimeChanges": 0,
+    "finalComparison": {
+      "remoteCount": 509,
+      "localCount": 509,
+      "commonCount": 509,
+      "identicalFiles": 509,
+      "identicalTypes": 509,
+      "wildcards": {
+        "default_file_content/animation-graph/ts-animation-graph.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        },
+        "default_file_content/effect-header/chunk.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        },
+        "default_file_content/render-pipeline/ts-render-flow.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        },
+        "default_file_content/render-pipeline/ts-render-pipeline.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        },
+        "default_file_content/render-pipeline/ts-render-stage.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        },
+        "default_file_content/typescript/ts.meta": {
+          "remote": "*",
+          "local": "*",
+          "digestEqual": true
+        }
+      },
+      "typeDifferences": []
+    }
+  },
+  "scope": "Android Creator export only, including public normalization and project validation. No Android build, APK, device, playthrough or production dispatch."
+}

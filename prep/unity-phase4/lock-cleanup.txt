@@ -1,0 +1,3 @@
+removed_at=2026-10-26T12:43:24Z
+reason=holder pid 66568 not running; no lsof holder; no dispatcher/console process
+lock=REMOVED

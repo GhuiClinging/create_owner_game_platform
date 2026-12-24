@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-10-27T06:50:20Z",
+  "taskId": "gomokujp4mo3s3kjph",
+  "taskDir": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph",
+  "engine": "unity",
+  "engineVersion": "2022.3.62f2",
+  "zipName": "gomokujp4mo3s3kjph-unity.zip",
+  "checklist": {
+    "done": 17,
+    "total": 17,
+    "ok": true,
+    "items": [
+      {
+        "rel": "evidence/prompt.md",
+        "label": "渲染提示词",
+        "ok": true
+      },
+      {
+        "rel": "evidence/identity.md",
+        "label": "身份与包名",
+        "ok": true
+      },
+      {
+        "rel": "evidence/reports/01-gameplay-and-state.md",
+        "label": "报告 1/4 玩法与状态",
+        "ok": true
+      },
+      {
+        "rel": "evidence/reports/02-ui-art-animation-audio.md",
+        "label": "报告 2/4 界面美术动画音频",
+        "ok": true
+      },
+      {
+        "rel": "evidence/reports/03-unity-android-build-runtime.md",
+        "label": "报告 3/4 Unity/Android/运行",
+        "ok": true
+      },
+      {
+        "rel": "evidence/reports/04-delivery-structure-and-verification.md",
+        "label": "报告 4/4 交付结构与复验",
+        "ok": true
+      },
+      {
+        "rel": "evidence/production-evidence-manifest.json",
+        "label": "生产证据 Manifest",
+        "ok": true
+      },
+      {
+        "rel": "evidence/environment.md",
+        "label": "构建环境说明",
+        "ok": true
+      },
+      {
+        "rel": "evidence/material-sources.md",
+        "label": "素材来源说明",
+        "ok": true
+      },
+      {
+        "rel": "evidence/production-result.json",
+        "label": "机器可读结果",
+        "ok": true
+      },
+      {
+        "rel": "evidence/build-logs",
+        "label": "构建/导出日志",
+        "ok": true
+      },
+      {
+        "rel": "evidence/test-results",
+        "label": "测试结果",
+        "ok": true
+      },
+      {
+        "rel": "evidence/runtime",
+        "label": "运行证据",
+        "ok": true
+      },
+      {
+        "rel": "evidence/acceptance.apk",
+        "label": "验收 APK",
+        "ok": true
+      },
+      {
+        "rel": "evidence/SHA256SUMS",
+        "label": "校验清单",
+        "ok": true
+      },
+      {
+        "rel": "delivery-staging/bundle.zip",
+        "label": "工程包 bundle.zip",
+        "ok": true
+      },
+      {
+        "rel": "gomokujp4mo3s3kjph-unity.zip",
+        "label": "外层交付 ZIP",
+        "ok": true
+      }
+    ]
+  },
+  "status": {
+    "task_id": "gomokujp4mo3s3kjph",
+    "task_dir": "output/26-10-26/gomokujp4mo3s3kjph",
+    "engine": "unity",
+    "engine_version": "2022.3.62f2",
+    "zip_name": "gomokujp4mo3s3kjph-unity.zip",
+    "zip": true,
+    "zip_path": "output/26-10-26/gomokujp4mo3s3kjph/gomokujp4mo3s3kjph-unity.zip",
+    "production_result": {
+      "present": true,
+      "path": "output/26-10-26/gomokujp4mo3s3kjph/evidence/production-result.json",
+      "sha256": "89824959966941c6504d4485d7a49a58a44f30d4342ee78a65ebaef0ba842211",
+      "mtime_ns": 1793025920956907822,
+      "task_id": "gomokujp4mo3s3kjph",
+      "status": "success",
+      "zip_path": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/gomokujp4mo3s3kjph-unity.zip",
+      "blockers": [],
+      "unverified_items": []
+    },
+    "last_run": {
+      "phase": "run",
+      "status": "success",
+      "finished_at": "2026-10-26T14:31:14.558487Z"
+    },
+    "cost": {
+      "accounted_events_offset": 61636823,
+      "actual_usd": {
+        "image": "0.634018",
+        "llm": "0.6647747493600000117",
+        "other": "0",
+        "total": "1.2987927493600000117"
+      },
+      "counts": {
+        "byok": 0,
+        "image_estimated": 0,
+        "image_priced": 31,
+        "image_unpriced": 0,
+        "llm_priced": 250,
+        "llm_unpriced": 0,
+        "other_priced": 0,
+        "other_unpriced": 0
+      },
+      "currency": "USD",
+      "display_total_usd": "1.2987927493600000117",
+      "estimated_usd": {
+        "image": "0",
+        "llm": "0",
+        "other": "0",
+        "total": "0"
+      },
+      "quality": "actual",
+      "runtime_state": "settled",
+      "source": {
+        "device": 16777233,
+        "file": "pi-events.jsonl",
+        "file_size": 61636823,
+        "inode": 48949844
+      },
+      "task_id": "gomokujp4mo3s3kjph",
+      "updated_at": "2026-10-26T14:31:14.561086Z",
+      "version": 1
+    },
+    "day": "26-10-26"
+  }
+}

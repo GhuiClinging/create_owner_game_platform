@@ -1,0 +1,15 @@
+{
+    "ok": true,
+    "buildResult": "Succeeded",
+    "totalSize": 347321599,
+    "outputPath": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/production/panexia/build/unity-export",
+    "applicationId": "net.app.rgomokubgza.jcgpxasktx",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "orientation": "LANDSCAPE",
+    "targetSdkInEditor": 36,
+    "minSdkInEditor": 24,
+    "scriptingBackend": "IL2CPP",
+    "architectures": "ARM64",
+    "error": ""
+}

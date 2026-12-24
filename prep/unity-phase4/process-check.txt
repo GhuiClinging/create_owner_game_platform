@@ -1,0 +1,9 @@
+DATE=2026-10-26T12:43:10Z
+--- dispatcher/console processes ---
+none
+--- lock file ---
+{"phase": "run", "task_id": "teenpattim1m6lh2yxxtr", "pid": 66568, "started_at": "2026-10-26T07:43:17.348379Z", "engine": "cocos"}
+lock_pid=66568
+pid not running
+--- lsof lock ---
+no lsof holder

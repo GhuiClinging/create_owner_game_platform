@@ -1,0 +1,21 @@
+{
+  "scene": "assets/Lobby.scene",
+  "state": "初始大厅，无玩家操作",
+  "actions": [],
+  "ready": "() => !!previewCC.find('Canvas/CtaBtn/Caption')",
+  "visualAnchor": {
+    "x": 430,
+    "y": 280,
+    "rgb": [
+      36,
+      127,
+      170
+    ],
+    "tolerance": 8
+  },
+  "issues": [
+    "船拱遮挡标题",
+    "Mode1 牌匾与 CtaBtn 重叠"
+  ],
+  "passCondition": "LOBBY 可完整阅读，MODE 1 与 PLAY 两块有可见间距。"
+}

@@ -1,0 +1,45 @@
+{
+  "get_state_success": false,
+  "model_id": null,
+  "model_matches": false,
+  "get_commands_success": false,
+  "commands": [],
+  "missing_commands": [
+    "image-gen",
+    "web-search",
+    "websearch-auth",
+    "websearch-order",
+    "websearch-usage"
+  ],
+  "extension_error_events": [],
+  "error_count": 0,
+  "stdout_bad_lines": [],
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 0.532,
+  "stderr_extension_hits": [
+    "Error: Failed to load extension \"/Users/openclaw/.pi/agent/npm/node_modules/@tian.zuo/pi-web-search/index.ts\": Failed to load extension: Cannot find module 'jiti'",
+    "Error: Failed to load extension \"/Users/openclaw/workspace/linkcat-agent/pi-extensions/pi-image-gen/dist/index.js\": Failed to load extension: Cannot find module 'jiti'",
+    "Error: Failed to load extension \"/Users/openclaw/workspace/linkcat-agent/pi-extensions/context-guard/index.ts\": Failed to load extension: Cannot find module 'jiti'",
+    "Hint: Start without extensions using \"pi -ne\"."
+  ],
+  "stderr_tail": [
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "ERROR: failed to copy trust settings of system certificate-25291",
+    "Error: Failed to load extension \"/Users/openclaw/.pi/agent/npm/node_modules/@tian.zuo/pi-web-search/index.ts\": Failed to load extension: Cannot find module 'jiti'",
+    "Require stack:",
+    "- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js",
+    "Error: Failed to load extension \"/Users/openclaw/workspace/linkcat-agent/pi-extensions/pi-image-gen/dist/index.js\": Failed to load extension: Cannot find module 'jiti'",
+    "Require stack:",
+    "- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js",
+    "Error: Failed to load extension \"/Users/openclaw/workspace/linkcat-agent/pi-extensions/context-guard/index.ts\": Failed to load extension: Cannot find module 'jiti'",
+    "Require stack:",
+    "- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js",
+    "Hint: Start without extensions using \"pi -ne\"."
+  ],
+  "stdout_event_types": [],
+  "ok": false
+}

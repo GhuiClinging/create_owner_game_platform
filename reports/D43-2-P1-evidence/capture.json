@@ -1,0 +1,36 @@
+[
+  {
+    "label": "A",
+    "apkSha256": "2b69b2eb5d0fdda096b99cee155ec08aed0a6ef4564a8a028ab9e8e61a2afbeb",
+    "tap": [
+      "2110",
+      "68"
+    ],
+    "size": [
+      2424,
+      1080
+    ],
+    "frameSha256": [
+      "b2fef61236b2fb6d42da1297eacdd835b64830c83de3537babb63605d1dcad9d",
+      "b2fef61236b2fb6d42da1297eacdd835b64830c83de3537babb63605d1dcad9d",
+      "b2fef61236b2fb6d42da1297eacdd835b64830c83de3537babb63605d1dcad9d"
+    ]
+  },
+  {
+    "label": "B",
+    "apkSha256": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+    "tap": [
+      "2110",
+      "68"
+    ],
+    "size": [
+      2424,
+      1080
+    ],
+    "frameSha256": [
+      "66915bf71ea5a3d9c10ce19d8f215fa2bd0f6e6ad32048b6ead01fecd86fe91c",
+      "9ca64276483816836e8163fbe7b66222fc1f33808732f12b067fdf71f6b5257f",
+      "bb73fd6ff44c141d1f7fafa140e2031eebca760c90e68b2c1ad816d94cfe497e"
+    ]
+  }
+]

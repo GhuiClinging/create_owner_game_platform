@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "mode": "full-poster",
+  "task": "reports/D25-evidence/check-fixtures/casino-d25fixture",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.262,
+      "characterPresent": true,
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court"
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3392,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Rajasthan's royal card table"
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3931,
+      "characterPresent": true,
+      "headline": "MARWAR COURT",
+      "tagline": "Claim the mirrored hall prize"
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.3031,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Blind, see, raise, show"
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4264,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Five chapters of the durbar"
+    }
+  ],
+  "violations": [],
+  "warnings": []
+}

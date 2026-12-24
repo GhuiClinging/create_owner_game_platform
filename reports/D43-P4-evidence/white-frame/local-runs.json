@@ -1,0 +1,97 @@
+{
+  "freshProjects": [
+    {
+      "run": "review",
+      "steps": [
+        {
+          "step": "create",
+          "exitCode": 0,
+          "seconds": 0.02
+        },
+        {
+          "step": "natural-before",
+          "exitCode": 1,
+          "seconds": 10.94
+        }
+      ],
+      "lastError": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径",
+      "sceneImporterAtExit": "*"
+    },
+    {
+      "run": "review-second",
+      "steps": [
+        {
+          "step": "create",
+          "exitCode": 0,
+          "seconds": 0.02
+        },
+        {
+          "step": "natural-before",
+          "exitCode": 0,
+          "seconds": 17.83
+        },
+        {
+          "step": "edit",
+          "exitCode": 0,
+          "seconds": 0.02
+        },
+        {
+          "step": "natural-after",
+          "exitCode": 0,
+          "seconds": 11.44
+        },
+        {
+          "step": "transient",
+          "exitCode": 0,
+          "seconds": 13.28
+        },
+        {
+          "step": "persistent",
+          "exitCode": 1,
+          "seconds": 9.45
+        }
+      ],
+      "lastError": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径",
+      "sceneImporterAtExit": "*"
+    },
+    {
+      "run": "review-third",
+      "steps": [
+        {
+          "step": "create",
+          "exitCode": 0,
+          "seconds": 0.02
+        },
+        {
+          "step": "natural-before",
+          "exitCode": 1,
+          "seconds": 10.42
+        }
+      ],
+      "lastError": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径",
+      "sceneImporterAtExit": "*"
+    },
+    {
+      "run": "from-kit",
+      "steps": [
+        {
+          "step": "create",
+          "exitCode": 0,
+          "seconds": 0.02
+        },
+        {
+          "step": "natural-before",
+          "exitCode": 1,
+          "seconds": 10.69
+        }
+      ],
+      "lastError": "Cocos 预览失败：本机 Creator 用普通文件导入器读取了场景，请核对 scene 导入器及预览用 Creator 路径",
+      "sceneImporterAtExit": "*"
+    }
+  ],
+  "separatePersistent": {
+    "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-cold-local-1g20v7vo/Lobby",
+    "exitCode": 1,
+    "failure": "persistent/diagnostics/before-tmp_l1fhabc/failure.json"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-26T06:13:10Z",
+  "exportDir": "prep/scratch/unity-phase0/probe/build/unity-export",
+  "projectDir": "prep/scratch/unity-phase0/probe",
+  "expectedPackage": "com.linkcat.phase0probe",
+  "topLevel": [
+    "build.gradle",
+    "gradle.properties",
+    "gradle/",
+    "launcher/",
+    "local.properties",
+    "settings.gradle",
+    "unityLibrary/"
+  ],
+  "missingRequired": [],
+  "layout": {
+    "hasGradlew": false,
+    "hasGradleWrapper": true,
+    "hasLocalProperties": true,
+    "hasSourceProject": false,
+    "hasBuildDirs": [
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build"
+    ],
+    "hasAabOrObb": []
+  },
+  "gradle": {
+    "applicationId": "com.linkcat.phase0probe",
+    "versionCode": "1",
+    "versionName": "1.0",
+    "compileSdkVersion": "36",
+    "targetSdkVersion": "36",
+    "minSdkVersion": "23",
+    "ndkPath": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/NDK",
+    "gradlePluginVersion": null,
+    "aapt2FromMaven": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/SDK/build-tools/34.0.0/aapt2",
+    "abiFilters": [
+      "arm64-v8a"
+    ]
+  },
+  "manifests": {
+    "unityLibrary/src/main/AndroidManifest.xml": {
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "billing": false,
+      "debuggable": false,
+      "hasToolsNamespace": true
+    },
+    "launcher/src/main/AndroidManifest.xml": {
+      "permissions": [],
+      "billing": false,
+      "debuggable": false,
+      "hasToolsNamespace": true
+    }
+  },
+  "jniLibs": {
+    "arm64-v8a": {
+      "files": [
+        "libmain.so",
+        "libunity.so"
+      ],
+      "requiredPresent": {
+        "libunity.so": true,
+        "libil2cpp.so": false,
+        "libmain.so": true
+      },
+      "sizeBytes": 9200656
+    }
+  },
+  "il2cpp": {
+    "deployBinary": "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/il2cpp",
+    "exists": true,
+    "sizeBytes": 147760,
+    "libil2cppInJniLibs": false,
+    "_note": "Export Project 的 libil2cpp.so 由 Gradle 构建时生成，不在 jniLibs"
+  },
+  "icons": {
+    "launcher/src/main/res/mipmap-mdpi/app_icon.png": {
+      "matchesIcLauncher": false,
+      "sizeBytes": 1746
+    },
+    "launcher/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+      "matchesIcLauncher": true,
+      "sizeBytes": 4549
+    },
+    "launcher/src/main/res/mipmap-mdpi/ic_launcher_background.png": {
+      "matchesIcLauncher": true,
+      "sizeBytes": 318
+    }
+  },
+  "size": {
+    "totalBytes": 182416815,
+    "byTopLevel": {
+      "build.gradle": 801,
+      "gradle": 79,
+      "gradle.properties": 312,
+      "launcher": 9485,
+      "local.properties": 84,
+      "settings.gradle": 422,
+      "unityLibrary": 182405632
+    }
+  },
+  "absolutePathLeaks": [
+    {
+      "file": "local.properties",
+      "needle": "/Applications/Unity/"
+    },
+    {
+      "file": "gradle.properties",
+      "needle": "/Applications/Unity/"
+    },
+    {
+      "file": "unityLibrary/build.gradle",
+      "needle": "/Applications/Unity/"
+    },
+    {
+      "file": "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-log-darwin.c",
+      "needle": "/Users/"
+    },
+    {
+      "file": "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/bee_backend/mac-arm64/bee_backend",
+      "needle": "/Users/"
+    },
+    {
+      "file": "launcher/build.gradle",
+      "needle": "/Applications/Unity/"
+    }
+  ],
+  "sourceProjectVersion": "m_EditorVersion: 2022.3.62f2\nm_EditorVersionWithRevision: 2022.3.62f2 (7670c08855a9)",
+  "apk": {
+    "path": "prep/scratch/unity-phase0/acceptance.apk",
+    "sizeBytes": 8112449,
+    "sha256": "e9e0b23f6c9844a1d746451f4ace3b965b39370f5ae7dd8f115b20d03c0ff2d4",
+    "package": "com.linkcat.phase0probe",
+    "versionCode": "1",
+    "versionName": "1.0",
+    "compileSdkVersion": "36",
+    "targetSdkVersion": "36",
+    "minSdkVersion": "23",
+    "nativeCode": "arm64-v8a",
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "billing": false,
+    "icon": "res/Qu.xml",
+    "nativeLibs": [
+      "lib/arm64-v8a/libil2cpp.so",
+      "lib/arm64-v8a/libmain.so",
+      "lib/arm64-v8a/libunity.so"
+    ],
+    "libil2cppPresent": true,
+    "error": null
+  }
+}

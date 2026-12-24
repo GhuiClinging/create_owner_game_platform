@@ -1,0 +1,13 @@
+{
+    "ok": true,
+    "unityVersion": "2022.3.62f2",
+    "targetSdkRequested": 36,
+    "targetSdkInEditor": 36,
+    "targetSdkMismatch": false,
+    "minSdkInEditor": 24,
+    "scriptingBackend": "IL2CPP",
+    "architectures": "ARM64",
+    "orientation": "LANDSCAPE",
+    "scene": "Assets/Scenes/Main.unity",
+    "error": ""
+}

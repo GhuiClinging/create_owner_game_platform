@@ -1,0 +1,364 @@
+{
+  "batch": "002db5f5-d699-44ef-8609-de008db9183e",
+  "cut": {
+    "declared": 2224,
+    "http": 400,
+    "job": "slotsiqg4axf9c9eo",
+    "reason": "artifact upload truncated",
+    "sent": 1112
+  },
+  "endpoint": {
+    "host": "Mac-mini.local",
+    "url": "http://192.168.0.191:64920"
+  },
+  "interrupted": {
+    "at": "2026-11-30T11:35:52Z",
+    "centralZipAlreadyPresent": false,
+    "job": "slotsiqg4axf9c9eo",
+    "qualified": 0,
+    "receiptError": "artifact upload truncated",
+    "receiptState": "error",
+    "receivedZip": 1,
+    "state": "partial"
+  },
+  "jobs": [
+    {
+      "acceptanceSha256": "341e7ce5143cf6051e883988bc34b944d7a51a774fdf8025f3ca013f34f18c07",
+      "archive": "output/26-11-30/slotsiqg4axf9c9eo/slotsiqg4axf9c9eo.zip",
+      "bytes": 1228,
+      "capability": {
+        "commit": "bd9a1eb6f0201f9fb80ffacc1c1e512ffd46781a",
+        "engine": "cocos",
+        "engineExecutable": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator",
+        "environmentSha256": "196d1f348e40ed0c1910f7620d7b59cdb0bb6fb40ea457d1672c161c07c17153",
+        "host": "linkcat-cocos-01",
+        "outputRoot": "/Users/openclaw/workspace/pi/prep/scratch/d43-p5-9oRX6e/dual/output",
+        "pipeline": "cocos_android_pipeline.py",
+        "repoRoot": "/Users/openclaw/workspace/pi/prep/scratch/d43-p5-9oRX6e/repo",
+        "sha256": "153a015bcb5092ca14eb78b8480bf8c1d98b56a1fce662bc32cbc7d99a1685ae"
+      },
+      "cost": null,
+      "engine": "cocos",
+      "finishedAt": "2026-11-30T11:35:42Z",
+      "fixtureDispatcherLaunches": 1,
+      "id": "slotsiqg4axf9c9eo",
+      "lane": "cocos-specialist",
+      "lease": 1,
+      "order": "o-002db5f5-d699-44ef-8609-de008db9183e-2",
+      "pulledSha256": "e6642e490bec658d2e3a2ad76d4a4d88f258c8e46017ea9a3f4f87c58f493198",
+      "receiptAt": "2026-11-30T11:36:03Z",
+      "receiptManifestSha256": "e91e92e741c17a945c63906e99ac52b173bc888c239f656194be2f5250d6de8e",
+      "receiptMode": "extracted",
+      "scope": "manual",
+      "startedAt": "2026-11-30T11:35:29Z",
+      "worker": "p5-cocos",
+      "zipSha256": "e6642e490bec658d2e3a2ad76d4a4d88f258c8e46017ea9a3f4f87c58f493198",
+      "state": "partial",
+      "receiptState": "zip_verified",
+      "promptBytes": 74495,
+      "promptSha256": "4a13edf32920797dff91b944141a73bdaddefef319cdf9677de122ab0533725d",
+      "workerFileSha256": "e6642e490bec658d2e3a2ad76d4a4d88f258c8e46017ea9a3f4f87c58f493198",
+      "signedFileSha256": "e6642e490bec658d2e3a2ad76d4a4d88f258c8e46017ea9a3f4f87c58f493198",
+      "fixtureCopy": "cocos-test-fixture.zip"
+    },
+    {
+      "acceptanceSha256": "db9aca4d907e4a06ef2298f78ae88c80d3d95f97ccc665c9eb889ee797ffab4b",
+      "archive": "output/26-11-30/teenpattif4gzuovyssqj/teenpattif4gzuovyssqj-unity.zip",
+      "bytes": 1232,
+      "capability": {
+        "commit": "bd9a1eb6f0201f9fb80ffacc1c1e512ffd46781a",
+        "engine": "unity",
+        "engineExecutable": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MacOS/Unity",
+        "environmentSha256": "196d1f348e40ed0c1910f7620d7b59cdb0bb6fb40ea457d1672c161c07c17153",
+        "host": "Mac-mini.local",
+        "outputRoot": "/Users/openclaw/workspace/pi/prep/scratch/d43-p5-9oRX6e/dual/output",
+        "pipeline": "unity_android_pipeline.py",
+        "repoRoot": "/Users/openclaw/workspace/pi/prep/scratch/d43-p5-9oRX6e/repo",
+        "sha256": "719dee1b8aa728e8b6a336254aaec45e9ab587f4a3fa9fa53bd5167313e9d888"
+      },
+      "cost": null,
+      "engine": "unity",
+      "finishedAt": "2026-11-30T11:35:42Z",
+      "fixtureDispatcherLaunches": 1,
+      "id": "teenpattif4gzuovyssqj",
+      "lane": "unity",
+      "lease": 1,
+      "order": "o-002db5f5-d699-44ef-8609-de008db9183e-1",
+      "pulledSha256": "ab64ad9af8b8bdfc0488b0cb2f3b750a1d57a0ad8988e15aef571f085a12c101",
+      "receiptAt": "2026-11-30T11:35:42Z",
+      "receiptManifestSha256": "a9b07d5af01d617c38f8dd249c8827651ff351fa25ba0b27f797008134dc751b",
+      "receiptMode": "in-place",
+      "scope": "full",
+      "startedAt": "2026-11-30T11:35:27Z",
+      "worker": "p5-unity",
+      "zipSha256": "ab64ad9af8b8bdfc0488b0cb2f3b750a1d57a0ad8988e15aef571f085a12c101",
+      "state": "partial",
+      "receiptState": "zip_verified",
+      "promptBytes": 72837,
+      "promptSha256": "f3c6864302de9acbf92af3316828fb2383582132a56584b395c7ed6ba3932aec",
+      "workerFileSha256": "ab64ad9af8b8bdfc0488b0cb2f3b750a1d57a0ad8988e15aef571f085a12c101",
+      "signedFileSha256": "ab64ad9af8b8bdfc0488b0cb2f3b750a1d57a0ad8988e15aef571f085a12c101",
+      "fixtureCopy": "unity-test-fixture.zip"
+    }
+  ],
+  "panels": [
+    {
+      "batch": "002db5f5-d699-44ef-8609-de008db9183e",
+      "closedAt": "2026-11-30T11:35:30Z",
+      "host": "Mac-mini.local",
+      "idempotent": true,
+      "jobs": [
+        {
+          "cursor": "1:2",
+          "id": "slotsiqg4axf9c9eo",
+          "marker": "P5-slotsiqg4axf9c9eo-running",
+          "previousCursor": "1:2",
+          "receipt": "pending",
+          "state": "running",
+          "tableRow": [
+            "slotsiqg4axf9c9eo",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-2 / 1",
+            "slots",
+            "竖屏",
+            "cocos / cocos-specialist",
+            "p5-cocos",
+            "运行中",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:29Z",
+            "待收",
+            "未知"
+          ]
+        },
+        {
+          "cursor": "1:2",
+          "id": "teenpattif4gzuovyssqj",
+          "marker": "P5-teenpattif4gzuovyssqj-running",
+          "previousCursor": "1:2",
+          "receipt": "pending",
+          "state": "running",
+          "tableRow": [
+            "teenpattif4gzuovyssqj",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-1 / 1",
+            "teen-patti",
+            "横屏",
+            "unity / unity",
+            "p5-unity",
+            "运行中",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:29Z",
+            "待收",
+            "未知"
+          ]
+        }
+      ],
+      "openedAt": "2026-11-30T11:35:26Z",
+      "orderIds": [
+        "o-002db5f5-d699-44ef-8609-de008db9183e-1",
+        "o-002db5f5-d699-44ef-8609-de008db9183e-2"
+      ],
+      "phase": "submit",
+      "role": "operator",
+      "seenAt": "2026-11-30T11:35:30Z",
+      "writeControlsVisible": true
+    },
+    {
+      "batch": "002db5f5-d699-44ef-8609-de008db9183e",
+      "closedAt": "2026-11-30T11:35:30Z",
+      "host": "linkcat-cocos-01",
+      "jobs": [
+        {
+          "cursor": "1:2",
+          "id": "slotsiqg4axf9c9eo",
+          "marker": "P5-slotsiqg4axf9c9eo-running",
+          "previousCursor": "1:2",
+          "receipt": "pending",
+          "state": "running",
+          "tableRow": [
+            "slotsiqg4axf9c9eo",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-2 / 1",
+            "slots",
+            "竖屏",
+            "cocos / cocos-specialist",
+            "p5-cocos",
+            "运行中",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:29Z",
+            "待收",
+            "未知"
+          ]
+        },
+        {
+          "cursor": "1:2",
+          "id": "teenpattif4gzuovyssqj",
+          "marker": "P5-teenpattif4gzuovyssqj-running",
+          "previousCursor": "1:2",
+          "receipt": "pending",
+          "state": "running",
+          "tableRow": [
+            "teenpattif4gzuovyssqj",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-1 / 1",
+            "teen-patti",
+            "横屏",
+            "unity / unity",
+            "p5-unity",
+            "运行中",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:29Z",
+            "待收",
+            "未知"
+          ]
+        }
+      ],
+      "openedAt": "2026-11-30T11:35:17Z",
+      "phase": "live",
+      "role": "viewer",
+      "seenAt": "2026-11-30T11:35:30Z",
+      "writeControlsVisible": false,
+      "writeHttp": 403
+    },
+    {
+      "batch": "002db5f5-d699-44ef-8609-de008db9183e",
+      "closedAt": "2026-11-30T11:36:11Z",
+      "host": "Mac-mini.local",
+      "jobs": [
+        {
+          "cursor": "1:4",
+          "id": "slotsiqg4axf9c9eo",
+          "marker": "P5-slotsiqg4axf9c9eo-complete",
+          "previousCursor": "1:4",
+          "receipt": "zip_verified",
+          "state": "partial",
+          "tableRow": [
+            "slotsiqg4axf9c9eo",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-2 / 1",
+            "slots",
+            "竖屏",
+            "cocos / cocos-specialist",
+            "p5-cocos",
+            "部分完成",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:42Z",
+            "候选包已收，待人工",
+            "未知"
+          ]
+        },
+        {
+          "cursor": "1:4",
+          "id": "teenpattif4gzuovyssqj",
+          "marker": "P5-teenpattif4gzuovyssqj-complete",
+          "previousCursor": "1:4",
+          "receipt": "zip_verified",
+          "state": "partial",
+          "tableRow": [
+            "teenpattif4gzuovyssqj",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-1 / 1",
+            "teen-patti",
+            "横屏",
+            "unity / unity",
+            "p5-unity",
+            "部分完成",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:41Z",
+            "ZIP 已校验",
+            "未知"
+          ]
+        }
+      ],
+      "openedAt": "2026-11-30T11:36:11Z",
+      "phase": "reopened",
+      "role": "operator",
+      "seenAt": "2026-11-30T11:36:11Z",
+      "writeControlsVisible": true
+    },
+    {
+      "batch": "002db5f5-d699-44ef-8609-de008db9183e",
+      "closedAt": "2026-11-30T11:36:22Z",
+      "host": "linkcat-cocos-01",
+      "jobs": [
+        {
+          "cursor": "1:4",
+          "id": "slotsiqg4axf9c9eo",
+          "marker": "P5-slotsiqg4axf9c9eo-complete",
+          "previousCursor": "1:4",
+          "receipt": "zip_verified",
+          "state": "partial",
+          "tableRow": [
+            "slotsiqg4axf9c9eo",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-2 / 1",
+            "slots",
+            "竖屏",
+            "cocos / cocos-specialist",
+            "p5-cocos",
+            "部分完成",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:42Z",
+            "候选包已收，待人工",
+            "未知"
+          ]
+        },
+        {
+          "cursor": "1:4",
+          "id": "teenpattif4gzuovyssqj",
+          "marker": "P5-teenpattif4gzuovyssqj-complete",
+          "previousCursor": "1:4",
+          "receipt": "zip_verified",
+          "state": "partial",
+          "tableRow": [
+            "teenpattif4gzuovyssqj",
+            "002db5f5-d699-44ef-8609-de008db9183e",
+            "o-002db5f5-d699-44ef-8609-de008db9183e-1 / 1",
+            "teen-patti",
+            "横屏",
+            "unity / unity",
+            "p5-unity",
+            "部分完成",
+            "2/7 美术 · 阶段 0m",
+            "2026-11-30T11:35:41Z",
+            "ZIP 已校验",
+            "未知"
+          ]
+        }
+      ],
+      "openedAt": "2026-11-30T11:36:21Z",
+      "phase": "reopened",
+      "role": "viewer",
+      "seenAt": "2026-11-30T11:36:22Z",
+      "writeControlsVisible": false
+    }
+  ],
+  "replay": {
+    "first": "2026-11-30T11:36:03Z",
+    "job": "slotsiqg4axf9c9eo",
+    "launchesAfter": 1,
+    "launchesBefore": 1,
+    "manifestSha256": "e91e92e741c17a945c63906e99ac52b173bc888c239f656194be2f5250d6de8e",
+    "mode": "extracted",
+    "outboxDeleted": true,
+    "second": "2026-11-30T11:36:03Z"
+  },
+  "reportAt": "2026-11-30T11:36:04Z",
+  "summary": {
+    "pendingReceipt": 0,
+    "prepared": 2,
+    "qualified": 0,
+    "receivedZip": 2,
+    "requested": 2,
+    "unknownCost": 2
+  },
+  "directLan": {
+    "at": "2026-11-30T11:35:17Z",
+    "host": "linkcat-cocos-01",
+    "http": 200,
+    "path": "/v1/health",
+    "peer": "192.168.0.191",
+    "port": 64920,
+    "source": "192.168.0.231"
+  }
+}

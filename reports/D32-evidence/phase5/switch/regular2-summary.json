@@ -1,0 +1,75 @@
+{
+  "task_id": "teenpattie7tdrjnwtnaa",
+  "package_name": "com.eteenpattimzre.vyevemrwvfxd",
+  "task_dir": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa",
+  "engine": "cocos",
+  "status": "success",
+  "started_at": "2026-11-04T21:47:39.654875Z",
+  "finished_at": "2026-11-05T00:13:18.883718Z",
+  "elapsed_seconds": 8739.133,
+  "attempts": 1,
+  "agent_runtime": {
+    "bin": "/Users/openclaw/workspace/pi/bin/pi",
+    "manifest_sha256": "00fd244f2176fca718ea2b572f507369ac636a87f4d37ccd8733cc927d17df00",
+    "source": "repo",
+    "version": "0.86.1"
+  },
+  "outer_zip": {
+    "path": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/teenpattie7tdrjnwtnaa.zip",
+    "bytes": 22075076,
+    "sha256": "9d19fe951d4b56311d26f5571122f8d6347552051df1bcfa7e4d6178f0625591"
+  },
+  "bundle_zip_sha256": "6fb8d3f784eeb7fb49f4b9c002e03bb5324afb6c0d85a69f1ac707be62860563",
+  "acceptance_apk": {
+    "path": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/evidence/acceptance.apk",
+    "bytes": 19169957,
+    "sha256": "a0393db6eac0ff50928d922b26ea492185eebe2530d5e1fdd89749ce88db7c29"
+  },
+  "events": {
+    "agent_start": 1,
+    "agent_settled": 1,
+    "extension_error": 0,
+    "tool_execution_start": 377,
+    "stop_reason_error": 0,
+    "stop_reason_aborted": 0
+  },
+  "production_result": "/Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/evidence/production-result.json",
+  "cost_summary": {
+    "accounted_events_offset": 104723270,
+    "actual_usd": {
+      "image": "0.703984",
+      "llm": "0.76680831888000002268",
+      "other": "0",
+      "total": "1.47079231888000002268"
+    },
+    "counts": {
+      "byok": 0,
+      "image_estimated": 0,
+      "image_priced": 31,
+      "image_unpriced": 0,
+      "llm_priced": 336,
+      "llm_unpriced": 0,
+      "other_priced": 0,
+      "other_unpriced": 0
+    },
+    "currency": "USD",
+    "display_total_usd": "1.47079231888000002268",
+    "estimated_usd": {
+      "image": "0",
+      "llm": "0",
+      "other": "0",
+      "total": "0"
+    },
+    "quality": "actual",
+    "runtime_state": "settled",
+    "source": {
+      "device": 16777232,
+      "file": "pi-events.jsonl",
+      "file_size": 104723270,
+      "inode": 55060547
+    },
+    "task_id": "teenpattie7tdrjnwtnaa",
+    "updated_at": "2026-11-05T00:13:18.885556Z",
+    "version": 1
+  }
+}

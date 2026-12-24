@@ -1,0 +1,52 @@
+{
+  "model": "~deepseek/deepseek-flash-latest",
+  "contractSha256": "627da26b60166664be0ea64c422a9c45d5f5442dc3974723362e42cf97d50ae8",
+  "first": {
+    "poster-shadow": "advisory",
+    "poster-corrupt": "delivery_pending",
+    "activities": "pending",
+    "modes": "pending",
+    "diagnostic": "passed",
+    "required-frame": "pending",
+    "icon-layout": "advisory",
+    "icon-identity": "delivery_pending",
+    "reward-a": "failed",
+    "reward-b": "passed"
+  },
+  "blindLabels": {
+    "P1": "modes",
+    "P2": "poster-shadow",
+    "P3": "reward-a",
+    "P4": "reward-b",
+    "P5": "diagnostic",
+    "P6": "activities",
+    "P7": "required-frame",
+    "P8": "icon-identity",
+    "P9": "icon-layout",
+    "P10": "poster-corrupt"
+  },
+  "final": {
+    "modes": "pending",
+    "poster-shadow": "advisory",
+    "reward-a": "failed",
+    "reward-b": "passed",
+    "diagnostic": "advisory",
+    "activities": "pending",
+    "required-frame": "pending",
+    "icon-identity": "delivery_pending",
+    "icon-layout": "advisory",
+    "poster-corrupt": "delivery_pending"
+  },
+  "expected": {
+    "poster-shadow": "advisory",
+    "poster-corrupt": "delivery_pending",
+    "activities": "pending",
+    "modes": "pending",
+    "diagnostic": "advisory",
+    "required-frame": "pending",
+    "icon-layout": "advisory",
+    "icon-identity": "delivery_pending",
+    "reward-a": "failed",
+    "reward-b": "passed"
+  }
+}

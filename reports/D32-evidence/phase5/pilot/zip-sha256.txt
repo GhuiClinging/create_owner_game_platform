@@ -1,0 +1,3 @@
+97d69089cf9009b6e4fdaf34450d7f58739e0f82d61111fa58a5876b3d341b3f  /Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy/teenpattiflegx2fmb5cy.zip
+3979af76cad993172df50970e7b0de8c1036b7f3afcb04b4e5ac29aa46d09f06  bundle.zip (inside outer)
+df0084bddf1754f37a3137a33762497135a1128d885f3bf7d772ebde852af2e7  /Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy/evidence/acceptance.apk

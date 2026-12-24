@@ -1,0 +1,235 @@
+{
+  "checkedAt": "2026-12-03T10:33:11+08:00",
+  "workerId": "cocos-01",
+  "hostname": "linkcat-cocos-01",
+  "taskId": "slotsa44xkyyes17y",
+  "repoAtRun": "97126a62cc59fbe2335838a36881bf916810952d",
+  "repoAtCheck": "97126a62cc59fbe2335838a36881bf916810952d",
+  "runtimeVersion": "0.86.1",
+  "checkedCodeMatchesRun": {
+    "pi_factory/acceptance.py": true,
+    "pi_factory/android_evidence.py": true,
+    "pi_factory/dispatcher.py": true
+  },
+  "profile": {
+    "scope": "full",
+    "deferrable": []
+  },
+  "originalSession": "2026-12-02T09-41-17-468Z_slotsa44xkyyes17y.jsonl",
+  "originalFinalScript": {
+    "file": "/tmp/evidence-final.sh",
+    "sha256": "48f32f8a7b22407f40c387c38947a0607e428b229d6b94ae78c7ff237428f0b1",
+    "size": 5028,
+    "matchesRecordedCommandByteForByte": true,
+    "sessionLine": 1022,
+    "sessionTime": "2026-12-02T20:53:22+08:00",
+    "invoked": true,
+    "matchedSessionCalls": 1
+  },
+  "sessionMilestones": [
+    {
+      "localTime": "2026-12-02T17:41:29+08:00",
+      "line": 15,
+      "facts": [
+        "read-playthrough-contract"
+      ]
+    },
+    {
+      "localTime": "2026-12-02T19:50:14+08:00",
+      "line": 785,
+      "facts": [
+        "wrote-and-froze-plan"
+      ]
+    },
+    {
+      "localTime": "2026-12-02T20:51:02+08:00",
+      "line": 1019,
+      "facts": [
+        "rebuilt-after-icon-change-and-installed-keeping-data"
+      ]
+    },
+    {
+      "localTime": "2026-12-02T20:53:22+08:00",
+      "line": 1022,
+      "facts": [
+        "wrote-and-ran-final-playthrough-script"
+      ]
+    },
+    {
+      "localTime": "2026-12-02T21:02:54+08:00",
+      "line": 1044,
+      "facts": [
+        "wrote-partial-production-result"
+      ]
+    }
+  ],
+  "planRevisions": [
+    {
+      "count": 15,
+      "time": "2026-12-02T19:50:15+08:00",
+      "sha256": "1793390ccf528618510358ac572bf49c73722faa53f200083c9dbd4ca83ab09d"
+    }
+  ],
+  "device": {
+    "install": "1609c5e237247cfc5549a8123810c339f54168e6c78ccca0ad74994c54cea691",
+    "apkDigestMatchesDevice": true,
+    "framesCount": 10,
+    "firstFrame": {
+      "name": "lobby.png",
+      "time": "2026-12-02T20:53:36+08:00",
+      "items": [
+        "lobby"
+      ],
+      "desktop": false
+    },
+    "lastFrame": {
+      "name": "restart.png",
+      "time": "2026-12-02T20:55:36+08:00",
+      "items": [
+        "restart"
+      ],
+      "desktop": false
+    },
+    "desktopFrames": 0,
+    "activityFrame": {
+      "name": "activities.png",
+      "time": "2026-12-02T20:54:02+08:00",
+      "items": [
+        "activities",
+        "act-dewcap",
+        "act-fern",
+        "act-snail",
+        "act-lantern",
+        "act-stag"
+      ],
+      "desktop": false
+    },
+    "actionReceipts": [
+      {
+        "name": "equip-fern",
+        "item": "shop-buy",
+        "state": "sent",
+        "time": "2026-12-02T20:53:45+08:00"
+      }
+    ]
+  },
+  "reviewToolResults": [
+    {
+      "call": "write-script",
+      "event": "tool_execution_end",
+      "lineInAttempt": 44532,
+      "isError": false,
+      "reviewOutput": [
+        {
+          "gameStatus": "pending",
+          "items": {
+            "passed": 15
+          },
+          "gameProblems": [
+            "Slots 玩法画面 正式引用不是本次安装的设备画面 'evidence/runtime/128a2577afb998bb2b20a0ca8bb4e3b294f2894f238f18102ad7118f9aed7a4e/mode-classic.png'"
+          ],
+          "deliveryProblemsCount": 5
+        }
+      ]
+    },
+    {
+      "call": "update-sources-and-review",
+      "event": "tool_execution_end",
+      "lineInAttempt": 44849,
+      "isError": false,
+      "reviewOutput": [
+        {
+          "gameStatus": "passed",
+          "items": {
+            "passed": 15
+          },
+          "gameProblems": [],
+          "deliveryProblemsCount": 0
+        }
+      ]
+    },
+    {
+      "call": "final-review",
+      "event": "tool_execution_end",
+      "lineInAttempt": 49543,
+      "isError": false,
+      "reviewOutput": [
+        {
+          "gameStatus": "passed",
+          "items": {
+            "passed": 15
+          },
+          "gameProblems": [],
+          "deliveryProblemsCount": 0
+        }
+      ]
+    }
+  ],
+  "endReasonInEvents": "stop",
+  "attempts": [
+    {
+      "index": 1,
+      "max": 5,
+      "stopReason": "error",
+      "runtimeExited": 0,
+      "interrupted": false,
+      "timedOut": false,
+      "retry": "provider_error",
+      "retryPlanned": true
+    },
+    {
+      "index": 2,
+      "max": 5,
+      "stopReason": "error",
+      "runtimeExited": 0,
+      "interrupted": false,
+      "timedOut": false,
+      "retry": "provider_error",
+      "retryPlanned": true
+    },
+    {
+      "index": 3,
+      "max": 5,
+      "stopReason": "stop",
+      "runtimeExited": 0,
+      "interrupted": false,
+      "timedOut": false,
+      "retry": "partial",
+      "retryPlanned": false
+    }
+  ],
+  "originalMachineReview": {
+    "gameStatus": "passed",
+    "itemResults": {
+      "passed": 15
+    },
+    "gameProblems": [],
+    "deliveryProblems": [],
+    "productionStatus": "partial",
+    "unverifiedCount": 6,
+    "reportedBlockers": []
+  },
+  "matchingWorkerAndCoordinatorFiles": {
+    "acceptance.apk": "1b2f118b72800739a04fc8a28581c58f17ffea99c99f0d801978dc0b13e20435",
+    "production-result.json": "189c9afe70f7519645cf2961a1744989818bd858de6b8ddb8167ca7902e4b0f6",
+    "run-summary.json": "a158004c61095948488563686abb73a9ae9b7f48e07d35e7c5b816344d9490e8",
+    "test-results/playthrough-plan-history.json": "402154a810bc71d28cd08815d441e7714d47a9cd8503a1ca9b84f96af9d813d1",
+    "test-results/android-playthrough.json": "9788ada1f176551b33e32d6e85397bbd1c36e74182b4437b8b5026679340322b"
+  },
+  "frameDigests": {
+    "shop.png": "58c2d912e5ab3fefaf3df86df52c2fc693e8a207d3cb4758784169f715cf2d22",
+    "shop-equip.png": "ea7ec77bba08ef412204b1040b11a4edfe79d0f75ae987196911ac952b524bbf",
+    "activities.png": "db7e375734f5c173ebfee91a6cc01a6b807fc9d112316a625d6dc41f18578031",
+    "restart.png": "e97b3dd5789a0c157151147be87c66d38ce92af9956f40db0811853aa213aa67"
+  },
+  "chapterRecords": {
+    "act-snail": "Chapter 3 Snail Caravan shows 0/1000 wagered progress, +700 reward, and locked status.",
+    "act-lantern": "Chapter 4 Lantern Hollow shows 0/2 free-spin triggers, +900 reward, and locked status.",
+    "act-stag": "Chapter 5 Stag King Gala shows 1/3 modes played, +1500 reward, and locked status."
+  },
+  "chapterProgressReadFromScreenshot": {
+    "act-snail": "125/1000",
+    "act-lantern": "1/2",
+    "act-stag": "3/3"
+  }
+}

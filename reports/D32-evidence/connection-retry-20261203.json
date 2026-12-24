@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-03",
+  "scope": "仓库 bin/pi，真实等待，测试扩展在本进程模拟六次传输失败",
+  "runtimeVersion": "0.86.1",
+  "runtimeManifestSha256": "a77c106daa9da39b8340c0cae9c030a186852f8366187d45a451bd3918a45d55",
+  "measurement": "每段实测间隔从前一次模拟请求结束到下一次模拟请求开始，包含运行时调度开销。请求自身的耗时单列。",
+  "scheduledMs": [
+    2000,
+    10000,
+    20000,
+    20000,
+    20000
+  ],
+  "measuredGapsMs": [
+    2008.4,
+    10006.6,
+    20005.4,
+    20009.9,
+    20008.0
+  ],
+  "requestDurationsMs": [
+    51.4,
+    51.3,
+    51.4,
+    51.2,
+    51.4,
+    50.8
+  ],
+  "requests": 6,
+  "final": [
+    {
+      "type": "auto_retry_end",
+      "success": false,
+      "attempt": 5,
+      "finalError": "Connection error."
+    }
+  ]
+}

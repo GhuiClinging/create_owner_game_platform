@@ -1,0 +1,38 @@
+{
+  "accounted_events_offset": 104723270,
+  "actual_usd": {
+    "image": "0.703984",
+    "llm": "0.76680831888000002268",
+    "other": "0",
+    "total": "1.47079231888000002268"
+  },
+  "counts": {
+    "byok": 0,
+    "image_estimated": 0,
+    "image_priced": 31,
+    "image_unpriced": 0,
+    "llm_priced": 336,
+    "llm_unpriced": 0,
+    "other_priced": 0,
+    "other_unpriced": 0
+  },
+  "currency": "USD",
+  "display_total_usd": "1.47079231888000002268",
+  "estimated_usd": {
+    "image": "0",
+    "llm": "0",
+    "other": "0",
+    "total": "0"
+  },
+  "quality": "actual",
+  "runtime_state": "settled",
+  "source": {
+    "device": 16777232,
+    "file": "pi-events.jsonl",
+    "file_size": 104723270,
+    "inode": 55060547
+  },
+  "task_id": "teenpattie7tdrjnwtnaa",
+  "updated_at": "2026-11-05T00:13:18.885556Z",
+  "version": 1
+}

@@ -1,0 +1,5110 @@
+{
+  "pools": {
+    "sha256": "fb4cc486bfdf4afd76dd041b4fff0e274533ec1e40d0b39b58cfc79205a72ab2"
+  },
+  "state": {
+    "records": 12
+  },
+  "fonts_available": [
+    "baloo-2",
+    "bebas-neue",
+    "caveat",
+    "chakra-petch",
+    "cinzel",
+    "inter",
+    "jetbrains-mono",
+    "limelight",
+    "lora",
+    "orbitron",
+    "pirata-one",
+    "playfair-display",
+    "rajdhani",
+    "rubik",
+    "russo-one",
+    "rye",
+    "shojumaru",
+    "space-grotesk"
+  ],
+  "games": {
+    "blackjack": {
+      "orientation": "landscape",
+      "packs": 124,
+      "axes": {
+        "progression_meta": {
+          "total": 124,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.2258,
+          "min_share_used": 0.0887,
+          "counts": {
+            "season-rank": 28,
+            "collection-album": 28,
+            "city-builder": 12,
+            "story-chapters": 27,
+            "wardrobe": 18,
+            "expedition-map": 11
+          },
+          "shares": {
+            "season-rank": 0.2258,
+            "collection-album": 0.2258,
+            "city-builder": 0.0968,
+            "story-chapters": 0.2177,
+            "wardrobe": 0.1452,
+            "expedition-map": 0.0887
+          }
+        },
+        "store_presentation": {
+          "total": 124,
+          "used_values": 12,
+          "unused_values": [],
+          "max_share": 0.1371,
+          "min_share_used": 0.0081,
+          "counts": {
+            "sp1": 7,
+            "sp2": 17,
+            "sp3": 14,
+            "sp4": 16,
+            "sp5": 11,
+            "sp6": 14,
+            "sp7": 4,
+            "sp8": 7,
+            "sp9": 16,
+            "sp10": 11,
+            "sp11": 6,
+            "sp12": 1
+          },
+          "shares": {
+            "sp1": 0.0565,
+            "sp2": 0.1371,
+            "sp3": 0.1129,
+            "sp4": 0.129,
+            "sp5": 0.0887,
+            "sp6": 0.1129,
+            "sp7": 0.0323,
+            "sp8": 0.0565,
+            "sp9": 0.129,
+            "sp10": 0.0887,
+            "sp11": 0.0484,
+            "sp12": 0.0081
+          }
+        },
+        "font_trio": {
+          "total": 124,
+          "used_values": 13,
+          "unused_values": [
+            "t4",
+            "t6",
+            "t8",
+            "t11",
+            "t12",
+            "t16",
+            "t17"
+          ],
+          "max_share": 0.1855,
+          "min_share_used": 0.0081,
+          "counts": {
+            "t1": 12,
+            "t2": 13,
+            "t3": 1,
+            "t4": 0,
+            "t5": 6,
+            "t6": 0,
+            "t7": 11,
+            "t8": 0,
+            "t9": 6,
+            "t10": 3,
+            "t11": 0,
+            "t12": 0,
+            "t13": 23,
+            "t14": 11,
+            "t15": 6,
+            "t16": 0,
+            "t17": 0,
+            "t18": 20,
+            "t19": 6,
+            "t20": 6
+          },
+          "shares": {
+            "t1": 0.0968,
+            "t2": 0.1048,
+            "t3": 0.0081,
+            "t4": 0.0,
+            "t5": 0.0484,
+            "t6": 0.0,
+            "t7": 0.0887,
+            "t8": 0.0,
+            "t9": 0.0484,
+            "t10": 0.0242,
+            "t11": 0.0,
+            "t12": 0.0,
+            "t13": 0.1855,
+            "t14": 0.0887,
+            "t15": 0.0484,
+            "t16": 0.0,
+            "t17": 0.0,
+            "t18": 0.1613,
+            "t19": 0.0484,
+            "t20": 0.0484
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp10",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp2",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        }
+      ]
+    },
+    "slots": {
+      "orientation": "landscape",
+      "packs": 121,
+      "axes": {
+        "progression_meta": {
+          "total": 121,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.2893,
+          "min_share_used": 0.0496,
+          "counts": {
+            "season-rank": 6,
+            "collection-album": 29,
+            "city-builder": 21,
+            "story-chapters": 18,
+            "wardrobe": 12,
+            "expedition-map": 35
+          },
+          "shares": {
+            "season-rank": 0.0496,
+            "collection-album": 0.2397,
+            "city-builder": 0.1736,
+            "story-chapters": 0.1488,
+            "wardrobe": 0.0992,
+            "expedition-map": 0.2893
+          }
+        },
+        "store_presentation": {
+          "total": 121,
+          "used_values": 11,
+          "unused_values": [
+            "sp11"
+          ],
+          "max_share": 0.157,
+          "min_share_used": 0.0083,
+          "counts": {
+            "sp1": 5,
+            "sp2": 1,
+            "sp3": 10,
+            "sp4": 9,
+            "sp5": 12,
+            "sp6": 19,
+            "sp7": 16,
+            "sp8": 13,
+            "sp9": 9,
+            "sp10": 19,
+            "sp11": 0,
+            "sp12": 8
+          },
+          "shares": {
+            "sp1": 0.0413,
+            "sp2": 0.0083,
+            "sp3": 0.0826,
+            "sp4": 0.0744,
+            "sp5": 0.0992,
+            "sp6": 0.157,
+            "sp7": 0.1322,
+            "sp8": 0.1074,
+            "sp9": 0.0744,
+            "sp10": 0.157,
+            "sp11": 0.0,
+            "sp12": 0.0661
+          }
+        },
+        "font_trio": {
+          "total": 121,
+          "used_values": 18,
+          "unused_values": [
+            "t9",
+            "t16"
+          ],
+          "max_share": 0.1405,
+          "min_share_used": 0.0083,
+          "counts": {
+            "t1": 1,
+            "t2": 8,
+            "t3": 5,
+            "t4": 7,
+            "t5": 15,
+            "t6": 7,
+            "t7": 10,
+            "t8": 5,
+            "t9": 0,
+            "t10": 7,
+            "t11": 7,
+            "t12": 4,
+            "t13": 17,
+            "t14": 6,
+            "t15": 6,
+            "t16": 0,
+            "t17": 7,
+            "t18": 6,
+            "t19": 2,
+            "t20": 1
+          },
+          "shares": {
+            "t1": 0.0083,
+            "t2": 0.0661,
+            "t3": 0.0413,
+            "t4": 0.0579,
+            "t5": 0.124,
+            "t6": 0.0579,
+            "t7": 0.0826,
+            "t8": 0.0413,
+            "t9": 0.0,
+            "t10": 0.0579,
+            "t11": 0.0579,
+            "t12": 0.0331,
+            "t13": 0.1405,
+            "t14": 0.0496,
+            "t15": 0.0496,
+            "t16": 0.0,
+            "t17": 0.0579,
+            "t18": 0.0496,
+            "t19": 0.0165,
+            "t20": 0.0083
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp8",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp9",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp9",
+          "font_trio": "t11"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp5",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        }
+      ]
+    },
+    "teen-patti": {
+      "orientation": "landscape",
+      "packs": 114,
+      "axes": {
+        "progression_meta": {
+          "total": 114,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.2544,
+          "min_share_used": 0.0877,
+          "counts": {
+            "season-rank": 12,
+            "collection-album": 25,
+            "city-builder": 10,
+            "story-chapters": 29,
+            "wardrobe": 22,
+            "expedition-map": 16
+          },
+          "shares": {
+            "season-rank": 0.1053,
+            "collection-album": 0.2193,
+            "city-builder": 0.0877,
+            "story-chapters": 0.2544,
+            "wardrobe": 0.193,
+            "expedition-map": 0.1404
+          }
+        },
+        "store_presentation": {
+          "total": 114,
+          "used_values": 11,
+          "unused_values": [
+            "sp12"
+          ],
+          "max_share": 0.1842,
+          "min_share_used": 0.0263,
+          "counts": {
+            "sp1": 3,
+            "sp2": 21,
+            "sp3": 17,
+            "sp4": 16,
+            "sp5": 20,
+            "sp6": 5,
+            "sp7": 9,
+            "sp8": 7,
+            "sp9": 4,
+            "sp10": 7,
+            "sp11": 5,
+            "sp12": 0
+          },
+          "shares": {
+            "sp1": 0.0263,
+            "sp2": 0.1842,
+            "sp3": 0.1491,
+            "sp4": 0.1404,
+            "sp5": 0.1754,
+            "sp6": 0.0439,
+            "sp7": 0.0789,
+            "sp8": 0.0614,
+            "sp9": 0.0351,
+            "sp10": 0.0614,
+            "sp11": 0.0439,
+            "sp12": 0.0
+          }
+        },
+        "font_trio": {
+          "total": 114,
+          "used_values": 12,
+          "unused_values": [
+            "t3",
+            "t4",
+            "t7",
+            "t11",
+            "t12",
+            "t16",
+            "t17",
+            "t19"
+          ],
+          "max_share": 0.1842,
+          "min_share_used": 0.0088,
+          "counts": {
+            "t1": 1,
+            "t2": 4,
+            "t3": 0,
+            "t4": 0,
+            "t5": 14,
+            "t6": 5,
+            "t7": 0,
+            "t8": 6,
+            "t9": 10,
+            "t10": 8,
+            "t11": 0,
+            "t12": 0,
+            "t13": 15,
+            "t14": 21,
+            "t15": 6,
+            "t16": 0,
+            "t17": 0,
+            "t18": 18,
+            "t19": 0,
+            "t20": 6
+          },
+          "shares": {
+            "t1": 0.0088,
+            "t2": 0.0351,
+            "t3": 0.0,
+            "t4": 0.0,
+            "t5": 0.1228,
+            "t6": 0.0439,
+            "t7": 0.0,
+            "t8": 0.0526,
+            "t9": 0.0877,
+            "t10": 0.0702,
+            "t11": 0.0,
+            "t12": 0.0,
+            "t13": 0.1316,
+            "t14": 0.1842,
+            "t15": 0.0526,
+            "t16": 0.0,
+            "t17": 0.0,
+            "t18": 0.1579,
+            "t19": 0.0,
+            "t20": 0.0526
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp7",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        }
+      ]
+    },
+    "gold-miner": {
+      "orientation": "landscape",
+      "packs": 119,
+      "axes": {
+        "progression_meta": {
+          "total": 119,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.2941,
+          "min_share_used": 0.042,
+          "counts": {
+            "season-rank": 5,
+            "collection-album": 35,
+            "city-builder": 35,
+            "story-chapters": 6,
+            "wardrobe": 7,
+            "expedition-map": 31
+          },
+          "shares": {
+            "season-rank": 0.042,
+            "collection-album": 0.2941,
+            "city-builder": 0.2941,
+            "story-chapters": 0.0504,
+            "wardrobe": 0.0588,
+            "expedition-map": 0.2605
+          }
+        },
+        "store_presentation": {
+          "total": 119,
+          "used_values": 11,
+          "unused_values": [
+            "sp2"
+          ],
+          "max_share": 0.1597,
+          "min_share_used": 0.0168,
+          "counts": {
+            "sp1": 12,
+            "sp2": 0,
+            "sp3": 14,
+            "sp4": 13,
+            "sp5": 2,
+            "sp6": 9,
+            "sp7": 6,
+            "sp8": 10,
+            "sp9": 10,
+            "sp10": 19,
+            "sp11": 6,
+            "sp12": 18
+          },
+          "shares": {
+            "sp1": 0.1008,
+            "sp2": 0.0,
+            "sp3": 0.1176,
+            "sp4": 0.1092,
+            "sp5": 0.0168,
+            "sp6": 0.0756,
+            "sp7": 0.0504,
+            "sp8": 0.084,
+            "sp9": 0.084,
+            "sp10": 0.1597,
+            "sp11": 0.0504,
+            "sp12": 0.1513
+          }
+        },
+        "font_trio": {
+          "total": 119,
+          "used_values": 16,
+          "unused_values": [
+            "t5",
+            "t9",
+            "t11",
+            "t16"
+          ],
+          "max_share": 0.1345,
+          "min_share_used": 0.0084,
+          "counts": {
+            "t1": 15,
+            "t2": 11,
+            "t3": 7,
+            "t4": 6,
+            "t5": 0,
+            "t6": 6,
+            "t7": 6,
+            "t8": 2,
+            "t9": 0,
+            "t10": 16,
+            "t11": 0,
+            "t12": 12,
+            "t13": 7,
+            "t14": 1,
+            "t15": 6,
+            "t16": 0,
+            "t17": 6,
+            "t18": 5,
+            "t19": 6,
+            "t20": 7
+          },
+          "shares": {
+            "t1": 0.1261,
+            "t2": 0.0924,
+            "t3": 0.0588,
+            "t4": 0.0504,
+            "t5": 0.0,
+            "t6": 0.0504,
+            "t7": 0.0504,
+            "t8": 0.0168,
+            "t9": 0.0,
+            "t10": 0.1345,
+            "t11": 0.0,
+            "t12": 0.1008,
+            "t13": 0.0588,
+            "t14": 0.0084,
+            "t15": 0.0504,
+            "t16": 0.0,
+            "t17": 0.0504,
+            "t18": 0.042,
+            "t19": 0.0504,
+            "t20": 0.0588
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp5",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp1",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp1",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp6",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t4"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        }
+      ]
+    },
+    "ludo": {
+      "orientation": "landscape",
+      "packs": 122,
+      "axes": {
+        "progression_meta": {
+          "total": 122,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.1967,
+          "min_share_used": 0.123,
+          "counts": {
+            "season-rank": 21,
+            "collection-album": 24,
+            "city-builder": 20,
+            "story-chapters": 15,
+            "wardrobe": 24,
+            "expedition-map": 18
+          },
+          "shares": {
+            "season-rank": 0.1721,
+            "collection-album": 0.1967,
+            "city-builder": 0.1639,
+            "story-chapters": 0.123,
+            "wardrobe": 0.1967,
+            "expedition-map": 0.1475
+          }
+        },
+        "store_presentation": {
+          "total": 122,
+          "used_values": 11,
+          "unused_values": [
+            "sp11"
+          ],
+          "max_share": 0.1557,
+          "min_share_used": 0.0164,
+          "counts": {
+            "sp1": 15,
+            "sp2": 19,
+            "sp3": 14,
+            "sp4": 12,
+            "sp5": 5,
+            "sp6": 14,
+            "sp7": 18,
+            "sp8": 7,
+            "sp9": 9,
+            "sp10": 2,
+            "sp11": 0,
+            "sp12": 7
+          },
+          "shares": {
+            "sp1": 0.123,
+            "sp2": 0.1557,
+            "sp3": 0.1148,
+            "sp4": 0.0984,
+            "sp5": 0.041,
+            "sp6": 0.1148,
+            "sp7": 0.1475,
+            "sp8": 0.0574,
+            "sp9": 0.0738,
+            "sp10": 0.0164,
+            "sp11": 0.0,
+            "sp12": 0.0574
+          }
+        },
+        "font_trio": {
+          "total": 122,
+          "used_values": 13,
+          "unused_values": [
+            "t4",
+            "t7",
+            "t9",
+            "t11",
+            "t12",
+            "t13",
+            "t20"
+          ],
+          "max_share": 0.1885,
+          "min_share_used": 0.0082,
+          "counts": {
+            "t1": 1,
+            "t2": 14,
+            "t3": 12,
+            "t4": 0,
+            "t5": 13,
+            "t6": 7,
+            "t7": 0,
+            "t8": 23,
+            "t9": 0,
+            "t10": 5,
+            "t11": 0,
+            "t12": 0,
+            "t13": 0,
+            "t14": 8,
+            "t15": 6,
+            "t16": 6,
+            "t17": 15,
+            "t18": 7,
+            "t19": 5,
+            "t20": 0
+          },
+          "shares": {
+            "t1": 0.0082,
+            "t2": 0.1148,
+            "t3": 0.0984,
+            "t4": 0.0,
+            "t5": 0.1066,
+            "t6": 0.0574,
+            "t7": 0.0,
+            "t8": 0.1885,
+            "t9": 0.0,
+            "t10": 0.041,
+            "t11": 0.0,
+            "t12": 0.0,
+            "t13": 0.0,
+            "t14": 0.0656,
+            "t15": 0.0492,
+            "t16": 0.0492,
+            "t17": 0.123,
+            "t18": 0.0574,
+            "t19": 0.041,
+            "t20": 0.0
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp6",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp8",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp3",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t6"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp5",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp10",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp2",
+          "font_trio": "t5"
+        }
+      ]
+    },
+    "gomoku": {
+      "orientation": "landscape",
+      "packs": 119,
+      "axes": {
+        "progression_meta": {
+          "total": 119,
+          "used_values": 5,
+          "unused_values": [
+            "wardrobe"
+          ],
+          "max_share": 0.3361,
+          "min_share_used": 0.0672,
+          "counts": {
+            "season-rank": 31,
+            "collection-album": 29,
+            "city-builder": 11,
+            "story-chapters": 40,
+            "wardrobe": 0,
+            "expedition-map": 8
+          },
+          "shares": {
+            "season-rank": 0.2605,
+            "collection-album": 0.2437,
+            "city-builder": 0.0924,
+            "story-chapters": 0.3361,
+            "wardrobe": 0.0,
+            "expedition-map": 0.0672
+          }
+        },
+        "store_presentation": {
+          "total": 119,
+          "used_values": 11,
+          "unused_values": [
+            "sp7"
+          ],
+          "max_share": 0.2017,
+          "min_share_used": 0.0084,
+          "counts": {
+            "sp1": 7,
+            "sp2": 4,
+            "sp3": 5,
+            "sp4": 1,
+            "sp5": 11,
+            "sp6": 16,
+            "sp7": 0,
+            "sp8": 19,
+            "sp9": 12,
+            "sp10": 3,
+            "sp11": 17,
+            "sp12": 24
+          },
+          "shares": {
+            "sp1": 0.0588,
+            "sp2": 0.0336,
+            "sp3": 0.042,
+            "sp4": 0.0084,
+            "sp5": 0.0924,
+            "sp6": 0.1345,
+            "sp7": 0.0,
+            "sp8": 0.1597,
+            "sp9": 0.1008,
+            "sp10": 0.0252,
+            "sp11": 0.1429,
+            "sp12": 0.2017
+          }
+        },
+        "font_trio": {
+          "total": 119,
+          "used_values": 12,
+          "unused_values": [
+            "t1",
+            "t2",
+            "t4",
+            "t6",
+            "t8",
+            "t11",
+            "t16",
+            "t18"
+          ],
+          "max_share": 0.2773,
+          "min_share_used": 0.0084,
+          "counts": {
+            "t1": 0,
+            "t2": 0,
+            "t3": 6,
+            "t4": 0,
+            "t5": 1,
+            "t6": 0,
+            "t7": 6,
+            "t8": 0,
+            "t9": 8,
+            "t10": 16,
+            "t11": 0,
+            "t12": 9,
+            "t13": 12,
+            "t14": 9,
+            "t15": 1,
+            "t16": 0,
+            "t17": 10,
+            "t18": 0,
+            "t19": 33,
+            "t20": 8
+          },
+          "shares": {
+            "t1": 0.0,
+            "t2": 0.0,
+            "t3": 0.0504,
+            "t4": 0.0,
+            "t5": 0.0084,
+            "t6": 0.0,
+            "t7": 0.0504,
+            "t8": 0.0,
+            "t9": 0.0672,
+            "t10": 0.1345,
+            "t11": 0.0,
+            "t12": 0.0756,
+            "t13": 0.1008,
+            "t14": 0.0756,
+            "t15": 0.0084,
+            "t16": 0.0,
+            "t17": 0.084,
+            "t18": 0.0,
+            "t19": 0.2773,
+            "t20": 0.0672
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp10",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp3",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp12",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp8",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp9",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp12",
+          "font_trio": "t10"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t9"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t19"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp1",
+          "font_trio": "t9"
+        }
+      ]
+    },
+    "puzzle": {
+      "orientation": "portrait",
+      "packs": 120,
+      "axes": {
+        "progression_meta": {
+          "total": 120,
+          "used_values": 6,
+          "unused_values": [],
+          "max_share": 0.3417,
+          "min_share_used": 0.0417,
+          "counts": {
+            "season-rank": 5,
+            "collection-album": 41,
+            "city-builder": 19,
+            "story-chapters": 30,
+            "wardrobe": 5,
+            "expedition-map": 20
+          },
+          "shares": {
+            "season-rank": 0.0417,
+            "collection-album": 0.3417,
+            "city-builder": 0.1583,
+            "story-chapters": 0.25,
+            "wardrobe": 0.0417,
+            "expedition-map": 0.1667
+          }
+        },
+        "store_presentation": {
+          "total": 120,
+          "used_values": 11,
+          "unused_values": [
+            "sp9"
+          ],
+          "max_share": 0.1583,
+          "min_share_used": 0.0417,
+          "counts": {
+            "sp1": 6,
+            "sp2": 11,
+            "sp3": 5,
+            "sp4": 16,
+            "sp5": 6,
+            "sp6": 15,
+            "sp7": 7,
+            "sp8": 14,
+            "sp9": 0,
+            "sp10": 13,
+            "sp11": 19,
+            "sp12": 8
+          },
+          "shares": {
+            "sp1": 0.05,
+            "sp2": 0.0917,
+            "sp3": 0.0417,
+            "sp4": 0.1333,
+            "sp5": 0.05,
+            "sp6": 0.125,
+            "sp7": 0.0583,
+            "sp8": 0.1167,
+            "sp9": 0.0,
+            "sp10": 0.1083,
+            "sp11": 0.1583,
+            "sp12": 0.0667
+          }
+        },
+        "font_trio": {
+          "total": 120,
+          "used_values": 14,
+          "unused_values": [
+            "t4",
+            "t6",
+            "t9",
+            "t10",
+            "t11",
+            "t19"
+          ],
+          "max_share": 0.225,
+          "min_share_used": 0.0083,
+          "counts": {
+            "t1": 5,
+            "t2": 4,
+            "t3": 1,
+            "t4": 0,
+            "t5": 14,
+            "t6": 0,
+            "t7": 13,
+            "t8": 13,
+            "t9": 0,
+            "t10": 0,
+            "t11": 0,
+            "t12": 7,
+            "t13": 9,
+            "t14": 5,
+            "t15": 5,
+            "t16": 3,
+            "t17": 8,
+            "t18": 6,
+            "t19": 0,
+            "t20": 27
+          },
+          "shares": {
+            "t1": 0.0417,
+            "t2": 0.0333,
+            "t3": 0.0083,
+            "t4": 0.0,
+            "t5": 0.1167,
+            "t6": 0.0,
+            "t7": 0.1083,
+            "t8": 0.1083,
+            "t9": 0.0,
+            "t10": 0.0,
+            "t11": 0.0,
+            "t12": 0.0583,
+            "t13": 0.075,
+            "t14": 0.0417,
+            "t15": 0.0417,
+            "t16": 0.025,
+            "t17": 0.0667,
+            "t18": 0.05,
+            "t19": 0.0,
+            "t20": 0.225
+          }
+        }
+      },
+      "sequence": [
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp3",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp4",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp11",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp5",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp1",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp7",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp12",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t2"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "wardrobe",
+          "store_presentation": "sp7",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp5",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp11",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp8",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp12",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "season-rank",
+          "store_presentation": "sp3",
+          "font_trio": "t1"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t15"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp1",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp4",
+          "font_trio": "t8"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp11",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp10",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp7",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp6",
+          "font_trio": "t20"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp8",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp6",
+          "font_trio": "t18"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t3"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp10",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp4",
+          "font_trio": "t5"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp10",
+          "font_trio": "t13"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp4",
+          "font_trio": "t14"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp6",
+          "font_trio": "t16"
+        },
+        {
+          "progression_meta": "collection-album",
+          "store_presentation": "sp2",
+          "font_trio": "t17"
+        },
+        {
+          "progression_meta": "story-chapters",
+          "store_presentation": "sp6",
+          "font_trio": "t7"
+        },
+        {
+          "progression_meta": "expedition-map",
+          "store_presentation": "sp8",
+          "font_trio": "t12"
+        },
+        {
+          "progression_meta": "city-builder",
+          "store_presentation": "sp11",
+          "font_trio": "t7"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "packs": 839
+  }
+}

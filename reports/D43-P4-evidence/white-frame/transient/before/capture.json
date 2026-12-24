@@ -1,0 +1,24 @@
+{
+  "source": "cocos-creator-preview",
+  "phase": "before",
+  "screen": {
+    "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-p4-cold-Hw4GfS/review-second/Lobby",
+    "scene": "assets/Lobby.scene",
+    "sceneUuid": "8a29b251-189c-4ec4-986d-dc8dd3fd3d64",
+    "state": "初始大厅，无玩家操作",
+    "viewport": [
+      960,
+      540
+    ],
+    "scriptSha256": "9f85a7c4d0069014460c6186b4e20cfa6e4d2fc02076fca155669c06857a9faf"
+  },
+  "issues": [
+    "船拱遮挡标题",
+    "Mode1 牌匾与 CtaBtn 重叠"
+  ],
+  "passCondition": "LOBBY 可完整阅读，MODE 1 与 PLAY 两块有可见间距。",
+  "sha256": "8f63d4436b2f089a694fae720a2b1b36205b2f375e97dc1c2e43b03fbc6174d8",
+  "screenshot": "screen.png",
+  "frameSamples": 7,
+  "firstRejectedReason": "游戏画布为全白"
+}

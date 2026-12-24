@@ -1,0 +1,14 @@
+{
+  "beforeItems": {
+    "shop": "passed",
+    "settings": "passed"
+  },
+  "before": "12e37ce37a86c90478a1dff1f30ea1e308c475c48bdc0df46d9c3e36d0ff24b6",
+  "after": "2b69b2eb5d0fdda096b99cee155ec08aed0a6ef4564a8a028ab9e8e61a2afbeb",
+  "beforeInstall": "3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52",
+  "afterInstall": "fbce2be37d8ab8a8a811aeb17ca902468d7e8fdc39d38369bf69b6913aa7655a",
+  "mismatch": "设备实际安装包与验收 APK 不符",
+  "oldRefRejected": [
+    "shop 正式引用不是本次安装的设备画面 'evidence/runtime/3799813f14c080f26f2832071f2dc091ba862fdf07b9e3fa8f2def5a0b08ea52/shop-before.png'"
+  ]
+}

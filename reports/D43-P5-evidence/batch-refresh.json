@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-01",
+  "baselineCommit": "20f082f44a821c37f5e19596932cdc7234c5f3e7",
+  "entry": "本机控制台正常入口，伪终端按 f，读取中央状态和任务页",
+  "terminal": {
+    "columns": 155,
+    "lines": 55
+  },
+  "intervalSeconds": 3,
+  "jobsPerSnapshot": 9,
+  "newOrders": 0,
+  "measurement": "下表按自动查询分组。绘制统计取每次定时器触发后的 450 毫秒，记录终端渲染器收到的每帧行数，包含这段时间内的首页重画。第一次自动查询结束半秒后，将任务表横向滚动 20 格。表的可见宽度在收到任务页、应用新数据前测量。",
+  "runs": {
+    "before": [
+      {
+        "elapsedSeconds": 0.0,
+        "tableVisibleWidth": 0,
+        "clears": 1,
+        "insertedRows": 9,
+        "scrollBefore": 0.0,
+        "scrollAfter": 0.0,
+        "paintedLinesPerFrame": [
+          26,
+          17,
+          1,
+          55,
+          55
+        ]
+      },
+      {
+        "elapsedSeconds": 3.0,
+        "tableVisibleWidth": 0,
+        "clears": 1,
+        "insertedRows": 9,
+        "scrollBefore": 20,
+        "scrollAfter": 0,
+        "paintedLinesPerFrame": [
+          26,
+          17,
+          1,
+          55,
+          55
+        ]
+      },
+      {
+        "elapsedSeconds": 6.0,
+        "tableVisibleWidth": 0,
+        "clears": 1,
+        "insertedRows": 9,
+        "scrollBefore": 0,
+        "scrollAfter": 0,
+        "paintedLinesPerFrame": [
+          26,
+          17,
+          1,
+          55,
+          55
+        ]
+      },
+      {
+        "elapsedSeconds": 9.0,
+        "tableVisibleWidth": 0,
+        "clears": 1,
+        "insertedRows": 9,
+        "scrollBefore": 0,
+        "scrollAfter": 0,
+        "paintedLinesPerFrame": [
+          26,
+          17,
+          1,
+          55,
+          55
+        ]
+      }
+    ],
+    "withoutTableRebuildAndHomeRepaint": [
+      {
+        "elapsedSeconds": 0.0,
+        "tableVisibleWidth": 0,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 0.0,
+        "scrollAfter": 0.0,
+        "paintedLinesPerFrame": [
+          17,
+          17,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 3.0,
+        "tableVisibleWidth": 0,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          17,
+          17,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 6.0,
+        "tableVisibleWidth": 0,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          17,
+          17,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 9.0,
+        "tableVisibleWidth": 0,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          17,
+          17,
+          1
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "elapsedSeconds": 0.0,
+        "tableVisibleWidth": 145,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 0.0,
+        "scrollAfter": 0.0,
+        "paintedLinesPerFrame": [
+          1,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 3.0,
+        "tableVisibleWidth": 145,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          1,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 6.0,
+        "tableVisibleWidth": 145,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          1,
+          1
+        ]
+      },
+      {
+        "elapsedSeconds": 9.0,
+        "tableVisibleWidth": 145,
+        "clears": 0,
+        "insertedRows": 0,
+        "scrollBefore": 20,
+        "scrollAfter": 20,
+        "paintedLinesPerFrame": [
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

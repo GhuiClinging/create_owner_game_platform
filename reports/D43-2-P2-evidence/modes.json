@@ -1,0 +1,120 @@
+{
+  "frames": [
+    {
+      "path": "evidence/runtime/7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6/opened-A.png",
+      "sha256": "7f08dc4b6fd48af3e33c80f148485bf8dbb2f6d44f3ff2e3b6d2d117e3811ccb",
+      "installation": "7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6",
+      "apkSha256": "3ec760986bdba1fe975e3e5b026085c4faca2de2c7ad5f8229f98c4da8eabc2a",
+      "serial": "emulator-5586",
+      "foreground": "org.linkcat.probe",
+      "desktop": false,
+      "size": [
+        1080,
+        2424
+      ],
+      "items": [
+        "entry-A"
+      ],
+      "timeNs": 1796116739368236000,
+      "action": "open-A",
+      "planSha256": "0b4c905acf7797ad713f1352ed03bf48a4d9391baccee28c29b2a969dfef6c5c",
+      "archive": "opened-A.png"
+    },
+    {
+      "path": "evidence/runtime/7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6/opened-B.png",
+      "sha256": "dbfe8165e2faed3a5406c67b86e98355f999e422ca4d47d45362951c12abf089",
+      "installation": "7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6",
+      "apkSha256": "3ec760986bdba1fe975e3e5b026085c4faca2de2c7ad5f8229f98c4da8eabc2a",
+      "serial": "emulator-5586",
+      "foreground": "org.linkcat.probe",
+      "desktop": false,
+      "size": [
+        1080,
+        2424
+      ],
+      "items": [
+        "entry-B"
+      ],
+      "timeNs": 1796116753215080000,
+      "action": "open-B",
+      "planSha256": "0b4c905acf7797ad713f1352ed03bf48a4d9391baccee28c29b2a969dfef6c5c",
+      "archive": "opened-B.png"
+    },
+    {
+      "path": "evidence/runtime/7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6/sound-on.png",
+      "sha256": "f919fae65cae49fd68ef4c6329b9fb3890139c365debe1ba6e3922638120ff8a",
+      "installation": "7c09c85570779bd5eaa8fef6a88ab0c422ec65744721aad8b39e5bc0c4d402f6",
+      "apkSha256": "3ec760986bdba1fe975e3e5b026085c4faca2de2c7ad5f8229f98c4da8eabc2a",
+      "serial": "emulator-5586",
+      "foreground": "org.linkcat.probe",
+      "desktop": false,
+      "size": [
+        1080,
+        2424
+      ],
+      "items": [
+        "sound"
+      ],
+      "timeNs": 1796116743884388000,
+      "action": "toggle",
+      "planSha256": "0b4c905acf7797ad713f1352ed03bf48a4d9391baccee28c29b2a969dfef6c5c",
+      "archive": "sound-on.png"
+    }
+  ],
+  "actions": {
+    "return": {
+      "tap": [
+        540,
+        416
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116745855890000
+    },
+    "enter-A": {
+      "tap": [
+        540,
+        290
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116734447690000
+    },
+    "open-A": {
+      "tap": [
+        540,
+        290
+      ],
+      "item": "entry-A",
+      "state": "sent",
+      "timeNs": 1796116736810650000
+    },
+    "enter-B": {
+      "tap": [
+        540,
+        416
+      ],
+      "item": null,
+      "state": "sent",
+      "timeNs": 1796116748341938000
+    },
+    "open-B": {
+      "tap": [
+        540,
+        290
+      ],
+      "item": "entry-B",
+      "state": "sent",
+      "timeNs": 1796116750684522000
+    },
+    "toggle": {
+      "tap": [
+        540,
+        290
+      ],
+      "item": "sound",
+      "state": "sent",
+      "timeNs": 1796116741339680000
+    }
+  }
+}

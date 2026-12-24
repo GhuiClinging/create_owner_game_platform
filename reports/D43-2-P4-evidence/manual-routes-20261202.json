@@ -1,0 +1,376 @@
+{
+  "auditDate": "2026-12-02",
+  "repoCommit": "addcb50a7fd5fa7b05116611433524fb47133b7c",
+  "deployedWorkerStatus": {
+    "label": "gui/501/com.linkcat.pi.fleet-worker",
+    "local": {
+      "observed": "2026-12-02T14:27:55+08:00",
+      "state": "running",
+      "spawn type": "background (5)"
+    },
+    "cocos-01": {
+      "observed": "2026-12-02T14:28:25+08:00",
+      "state": "running",
+      "spawn type": "background (5)"
+    }
+  },
+  "controlledRuns": {
+    "ordersStarted": 0,
+    "modelRequests": 0,
+    "method": "在隔离目录用固定命令代替模型决策。控制台新建和续跑调用真实的 DispatcherSupervisor，调度器入口调用真实 run_pi，终端直发跳过调度器。所有路径均经仓库 bin/pi 的离线 RPC bash 和真实本地命令执行器。仅重放目标工序。",
+    "unityHost": "local",
+    "unity": {
+      "at": "2026-12-02T14:08:30+08:00",
+      "cases": [
+        {
+          "route": "tui-new",
+          "operation": "unity",
+          "modelRequests": 0,
+          "startedFrom": "shell",
+          "measurement": {
+            "arm": "arm64",
+            "tag": "manual-route",
+            "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+            "elapsedSeconds": 33.652,
+            "userCpuSeconds": 251.664,
+            "systemCpuSeconds": 15.622,
+            "code": 0,
+            "stages": [
+              "ExitCode: 4 Duration: 0s452ms",
+              "ExitCode: 0 Duration: 0s0ms",
+              "ExitCode: 0 Duration: 30s"
+            ],
+            "nodes": [
+              "Build succeeded with 428 successful nodes and 0 failed ones"
+            ],
+            "libraryBytes": 27898432
+          }
+        },
+        {
+          "route": "tui-resume",
+          "operation": "unity",
+          "modelRequests": 0,
+          "startedFrom": "shell",
+          "measurement": {
+            "arm": "arm64",
+            "tag": "manual-route",
+            "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+            "elapsedSeconds": 34.525,
+            "userCpuSeconds": 250.629,
+            "systemCpuSeconds": 15.445,
+            "code": 0,
+            "stages": [
+              "ExitCode: 4 Duration: 0s366ms",
+              "ExitCode: 0 Duration: 0s0ms",
+              "ExitCode: 0 Duration: 29s"
+            ],
+            "nodes": [
+              "Build succeeded with 428 successful nodes and 0 failed ones"
+            ],
+            "libraryBytes": 27898832
+          }
+        },
+        {
+          "route": "cli-launcher",
+          "operation": "unity",
+          "modelRequests": 0,
+          "startedFrom": "shell",
+          "measurement": {
+            "arm": "arm64",
+            "tag": "manual-route",
+            "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+            "elapsedSeconds": 33.258,
+            "userCpuSeconds": 248.837,
+            "systemCpuSeconds": 15.251,
+            "code": 0,
+            "stages": [
+              "ExitCode: 4 Duration: 0s409ms",
+              "ExitCode: 0 Duration: 0s0ms",
+              "ExitCode: 0 Duration: 29s"
+            ],
+            "nodes": [
+              "Build succeeded with 428 successful nodes and 0 failed ones"
+            ],
+            "libraryBytes": 27898696
+          }
+        },
+        {
+          "route": "direct-pi",
+          "operation": "unity",
+          "modelRequests": 0,
+          "startedFrom": "shell",
+          "measurement": {
+            "arm": "arm64",
+            "tag": "manual-route",
+            "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+            "elapsedSeconds": 33.172,
+            "userCpuSeconds": 249.949,
+            "systemCpuSeconds": 14.924,
+            "code": 0,
+            "stages": [
+              "ExitCode: 4 Duration: 0s391ms",
+              "ExitCode: 0 Duration: 0s0ms",
+              "ExitCode: 0 Duration: 29s"
+            ],
+            "nodes": [
+              "Build succeeded with 428 successful nodes and 0 failed ones"
+            ],
+            "libraryBytes": 27898648
+          }
+        }
+      ]
+    },
+    "cocosHost": "cocos-01",
+    "cocos": {
+      "at": "2026-12-02T14:16:50+08:00",
+      "cases": [
+        {
+          "route": "tui-new",
+          "operation": "cocos",
+          "modelRequests": 0,
+          "startedFrom": "shell",
+          "measurement": {
+            "elapsedSeconds": 15.415,
+            "cold": true,
+            "sourceScriptSha256": "b58afa32cf2919fb5a6bcffd2d7947795a350d1f77fc5c2457a5f4af48d87df0",
+            "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+            "frameSamples": 1,
+            "readyControl": [
+              {
+                "original": true,
+                "status": "timeout",
+                "steps": [
+                  "ready-reached"
+                ],
+                "pageErrors": [
+                  "r is not a function"
+                ]
+              },
+              {
+                "original": false,
+                "status": "rendered",
+                "steps": [
+                  "ready-reached"
+                ],
+                "pageErrors": [],
+                "sha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cocosReadiness": {
+      "script": "output/26-12-01/slotsh109rhy03ozg/evidence/preview/action-probe3.json",
+      "sha256": "e50d594b1d3f8b524eee6519642e408cb97e9c989bbd8fceb9ff85d9605b43bf",
+      "original": "() => new Promise(r => setTimeout(r => r(true), 500))",
+      "control": "() => new Promise(r => setTimeout(() => r(true), 500))",
+      "diagnosticReadyTimeoutSeconds": 4,
+      "viewport": [
+        540,
+        960
+      ],
+      "method": "保留原场景和操作，共用一个 Creator 服务。仅将就绪步骤的诊断超时缩至 4 秒，并记录到达步骤和浏览器错误。"
+    },
+    "backgroundBaseline": {
+      "source": "reports/D43-2-P4-evidence/timeout-replay-20261202.json",
+      "sha256": "0eee9182d1bca91e5b68489e84b3ec46531d06bc5340601d4f25b76a7b24d101",
+      "unity": {
+        "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+        "elapsedSeconds": 492.583,
+        "reportedSpawnType": "background (5)",
+        "nodes": [
+          "Build succeeded with 428 successful nodes and 0 failed ones"
+        ]
+      },
+      "cocos": {
+        "requestedProcessType": "Background",
+        "reportedSpawnType": "background (5)",
+        "scriptSha256": "b58afa32cf2919fb5a6bcffd2d7947795a350d1f77fc5c2457a5f4af48d87df0",
+        "elapsedSeconds": 128.047,
+        "canvasReadySeconds": 126.055,
+        "samples": 1,
+        "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+        "pngBytes": 818727,
+        "cachesInitiallyEmpty": true
+      }
+    },
+    "scope": "Unity 的前次服务对照和本次手动入口重放分时运行。前次服务对照时本机还有 ATHANOR 单机任务。计时覆盖单条编译或冷预览，不提供整单倍数。"
+  },
+  "frozenFullProfiles": {
+    "cocos": {
+      "version": "3",
+      "scope": "full",
+      "localOrigin": "standalone",
+      "profileDiff": [
+        "origin"
+      ],
+      "template": "templates/d43-2/交付ZIP生产Prompt-v3.md",
+      "templateSha256": "d15c0fd720da53954909d2729b177870c8eec2d065c3d367b73c64b0cc0bcb13"
+    },
+    "unity": {
+      "version": "3",
+      "scope": "full",
+      "localOrigin": "standalone",
+      "profileDiff": [
+        "origin"
+      ],
+      "template": "templates/d43-2/交付ZIP生产Prompt-v3-unity.md",
+      "templateSha256": "932cc72332e277516fea9ea99cf2c294a9d5a1bed9b90d369903b8a1e251d488"
+    }
+  },
+  "consoleLogAudit": {
+    "glob": "state/console/runs/*.out.log",
+    "timezone": "Asia/Shanghai",
+    "stdoutFiles": 71,
+    "completeFinalReports": 69,
+    "distinctTasks": 64,
+    "firstIncluded": "20261013-165943-run-puzzle.out.log",
+    "lastIncluded": "20261202-101353-run-slots.out.log",
+    "finalEngine": {
+      "cocos": 41,
+      "not-recorded": 14,
+      "unity": 14
+    },
+    "finalStatus": {
+      "interrupted": 3,
+      "no_result": 1,
+      "partial": 4,
+      "pi_failed": 4,
+      "success": 57
+    },
+    "wallLimit21600": 69,
+    "finalWallTimeoutLogs": [],
+    "finalTimedOutLogs": [],
+    "recordedSupervisionAttempts": 101,
+    "recordedAttemptStatus": {
+      "interrupted": 3,
+      "no_result": 4,
+      "partial": 4,
+      "pi_failed": 33,
+      "success": 57
+    },
+    "noFinalAttempt": {
+      "20261019-144342-run-teen-patti.out.log": "DISPATCHER_INTERNAL_ERROR",
+      "20261020-142317-run-teen-patti.out.log": "DISPATCHER_INTERNAL_ERROR"
+    },
+    "earliestExplicitCocos": "20261026-111658-run-teen-patti.out.log",
+    "latestExplicitCocos": "20261118-115644-run-slots.out.log",
+    "sourcesSha256": "d6822a261a29a7de7eecddd8856353b7e0bfca9835e572555bad524e90999193",
+    "sourceDigestDefinition": "Sort by filename. SHA-256 of compact JSON array of {file,sha256} with ASCII encoding and sorted object keys."
+  },
+  "realStandaloneJobs": [
+    {
+      "task": "slotsuwjtx29asioy",
+      "nameFromZip": "Thunder Herd",
+      "engine": "unity",
+      "consoleLog": "state/console/runs/20261125-175115-run-slots.out.log",
+      "consoleLogSha256": "e35a782152f9fe2885aa6febbd3d6b4c8ed7da3cb0165dd149930f12ab8fc5e3",
+      "runSummary": "output/26-11-25/slotsuwjtx29asioy/evidence/run-summary.json",
+      "runSummarySha256": "f8c92e09f3cfdf69526c0e7a059abc710a82e176aa2d2dc15c1fc94bd72fd365",
+      "attempts": 1,
+      "phase": "run",
+      "status": "success",
+      "started": "2026-11-25T17:51:20.257+08:00",
+      "finished": "2026-11-25T21:05:23.330+08:00",
+      "elapsedSeconds": 11643.215,
+      "timeout": {
+        "idle_limit_seconds": 2700.0,
+        "idle_warnings": [],
+        "kind": null,
+        "non_bash_tool_limit_seconds": 1800.0,
+        "stuck_tool": null,
+        "timed_out": false,
+        "tool_limit_seconds": 7200.0,
+        "wall_limit_seconds": 21600.0
+      },
+      "zip": "output/26-11-25/slotsuwjtx29asioy/slotsuwjtx29asioy-unity.zip",
+      "zipBytes": 138552824,
+      "zipSha256": "fc2d5610ba679caf5e9da09c0c7c947dcec4c50b79ac77b5c3b409a83c89c58d",
+      "zipCrcBadMember": null
+    },
+    {
+      "task": "slotsu3v8m1tfp7f1",
+      "nameFromZip": "ATHANOR",
+      "engine": "unity",
+      "consoleLog": "state/console/runs/20261202-101353-run-slots.out.log",
+      "consoleLogSha256": "82c6d207a753f44ea86fd24f4857e2cb26a069b6b67217ea2400c1722196c97f",
+      "runSummary": "output/26-12-02/slotsu3v8m1tfp7f1/evidence/run-summary.json",
+      "runSummarySha256": "6e9219faf0efe1ae33a4044689cfd2426aff2ef7bdd177551eab4f13087a09d0",
+      "attempts": 1,
+      "phase": "run",
+      "status": "success",
+      "started": "2026-12-02T10:14:06.788+08:00",
+      "finished": "2026-12-02T13:55:25.778+08:00",
+      "elapsedSeconds": 13278.971,
+      "timeout": {
+        "idle_limit_seconds": 2700.0,
+        "idle_warnings": [],
+        "kind": null,
+        "non_bash_tool_limit_seconds": 1800.0,
+        "stuck_tool": null,
+        "timed_out": false,
+        "tool_limit_seconds": 7200.0,
+        "wall_limit_seconds": 21600.0
+      },
+      "zip": "output/26-12-02/slotsu3v8m1tfp7f1/slotsu3v8m1tfp7f1-unity.zip",
+      "zipBytes": 119672799,
+      "zipSha256": "d2704fffd318a7d20c94bc13848afdec66cd050d3c2df054f0a341f5d9a2bfab",
+      "zipCrcBadMember": null,
+      "acceptance": {
+        "version": "3",
+        "scope": "full",
+        "origin": "standalone"
+      },
+      "seal": "output/26-12-02/slotsu3v8m1tfp7f1/evidence/test-results/delivery-seal.json",
+      "sealMatchesActualZip": true,
+      "playthrough": {
+        "file": "output/26-12-02/slotsu3v8m1tfp7f1/evidence/test-results/playthrough-review.json",
+        "status": "passed",
+        "items": {
+          "passed": 22
+        },
+        "gameProblems": [],
+        "deliveryProblems": []
+      },
+      "finalGradleLogLines": {
+        "gradle-verify.log": {
+          "59": "ExitCode: 0 Duration: 48s",
+          "60": "Build succeeded with 410 successful nodes and 0 failed ones",
+          "72": "ExitCode: 0 Duration: 46s",
+          "73": "Build succeeded with 410 successful nodes and 0 failed ones",
+          "165": "BUILD SUCCESSFUL in 2m 2s"
+        },
+        "verify-bundle.log": {
+          "59": "ExitCode: 0 Duration: 47s",
+          "60": "Build succeeded with 410 successful nodes and 0 failed ones",
+          "72": "ExitCode: 0 Duration: 45s",
+          "73": "Build succeeded with 410 successful nodes and 0 failed ones",
+          "165": "BUILD SUCCESSFUL in 2m 1s"
+        }
+      }
+    }
+  ],
+  "historicalDirectCocosPromptsReferencingPreviewTool": {
+    "01-spin-mela.md": false,
+    "02-lucky-raja.md": false,
+    "03-golden-palace-spins.md": false
+  },
+  "recordedPreviewToolFirstCommit": "2d94c80 (2026-11-30)",
+  "regression": {
+    "pytestPassed": 5,
+    "pytestSubtestsPassed": 13,
+    "consoleUnittestPassed": 4,
+    "tests": [
+      "test_spawn_run_ok",
+      "test_spawn_resume_ok",
+      "test_wall_timeout_kills_and_records",
+      "test_wall_wins_over_tool",
+      "RetryDecisionTests.test_matrix",
+      "test_fleet_mode_submits_new_job_without_local_dispatcher",
+      "test_fleet_mode_resume_lists_orphaned_jobs",
+      "test_f_opens_automation_screen",
+      "test_two_tuis_race_then_both_batches_keep_their_orders"
+    ]
+  }
+}

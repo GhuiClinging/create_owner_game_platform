@@ -1,0 +1,126 @@
+{
+ "schema": "D24 samples",
+ "goldHueRange": [
+  35,
+  55
+ ],
+ "goldShareMin": 0.06,
+ "labelGoldShareMin": 0.05,
+ "contrastMin": 3.0,
+ "samples": [
+  {
+   "file": "d24-character-portrait-teenpatti.png",
+   "game": "teen-patti",
+   "iconComposition": "character-portrait",
+   "label": "3 PATTI",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.204,
+   "labelGoldShare": 0.3132,
+   "plateShare": 0.6656,
+   "contrast": 13.93,
+   "capHeightRatio": 0.1328,
+   "thumbnail48": "reports/D24-evidence/samples/thumbnails/d24-character-portrait-teenpatti-48.png",
+   "thumbnail96": "reports/D24-evidence/samples/thumbnails/d24-character-portrait-teenpatti-96.png"
+  },
+  {
+   "file": "d24-object-closeup-blackjack.png",
+   "game": "blackjack",
+   "iconComposition": "object-closeup",
+   "label": "BLACKJACK",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.0878,
+   "labelGoldShare": 0.271,
+   "plateShare": 0.6661,
+   "contrast": 15.48,
+   "capHeightRatio": 0.125,
+   "thumbnail48": "reports/D24-evidence/samples/thumbnails/d24-object-closeup-blackjack-48.png",
+   "thumbnail96": "reports/D24-evidence/samples/thumbnails/d24-object-closeup-blackjack-96.png"
+  },
+  {
+   "file": "d24-emblem-slots.png",
+   "game": "slots",
+   "iconComposition": "emblem",
+   "label": "SLOTS",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.1674,
+   "labelGoldShare": 0.1754,
+   "plateShare": 0.7048,
+   "contrast": 16.79,
+   "capHeightRatio": 0.1611,
+   "thumbnail48": "reports/D24-evidence/samples/thumbnails/d24-emblem-slots-48.png",
+   "thumbnail96": "reports/D24-evidence/samples/thumbnails/d24-emblem-slots-96.png"
+  },
+  {
+   "file": "d24-scene-miniature-blackjack.png",
+   "game": "blackjack",
+   "iconComposition": "scene-miniature",
+   "label": "BLACKJACK",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.1687,
+   "labelGoldShare": 0.2156,
+   "plateShare": 0.7576,
+   "contrast": 14.71,
+   "capHeightRatio": 0.1748,
+   "thumbnail48": "reports/D24-evidence/samples/thumbnails/d24-scene-miniature-blackjack-48.png",
+   "thumbnail96": "reports/D24-evidence/samples/thumbnails/d24-scene-miniature-blackjack-96.png"
+  }
+ ],
+ "checks": [
+  {
+   "task": "teenpattid24sample",
+   "ok": true,
+   "violations": [],
+   "warnings": [
+    {
+     "code": "ICON_APK_MISSING",
+     "message": "evidence/acceptance.apk is missing"
+    }
+   ]
+  },
+  {
+   "task": "blackjackd24sample",
+   "ok": true,
+   "violations": [],
+   "warnings": [
+    {
+     "code": "ICON_APK_MISSING",
+     "message": "evidence/acceptance.apk is missing"
+    }
+   ]
+  },
+  {
+   "task": "slotsd24sample",
+   "ok": true,
+   "violations": [],
+   "warnings": [
+    {
+     "code": "ICON_APK_MISSING",
+     "message": "evidence/acceptance.apk is missing"
+    }
+   ]
+  },
+  {
+   "task": "blackjackd24scenesample",
+   "ok": true,
+   "violations": [],
+   "warnings": [
+    {
+     "code": "ICON_APK_MISSING",
+     "message": "evidence/acceptance.apk is missing"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+  "_comment": "环境基线：供提示词渲染器与 dispatcher 引用。路径经实机核对，版本已固定。",
+  "generated_at": "2026-10-10",
+  "engines": {
+    "default": "cocos",
+    "available": [
+      "cocos",
+      "unity"
+    ]
+  },
+  "cocos": {
+    "version": "3.8.8",
+    "cli": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator",
+    "engine_native": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/resources/3d/engine/native"
+  },
+  "unity": {
+    "default_version": "2022.3.62f2",
+    "license_file": "/Users/openclaw/Library/Unity/licenses/UnityEntitlementLicense.xml",
+    "versions": {
+      "2022.3.62f2": {
+        "cli": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MacOS/Unity",
+        "android_player": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer",
+        "jdk_home": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/OpenJDK",
+        "android_sdk": "/Users/openclaw/Library/Android/sdk",
+        "ndk_version": "23.1.7779620",
+        "ndk_home": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/NDK",
+        "gradle": {
+          "mode": "launcher",
+          "version": "7.5.1",
+          "lib_dir": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Tools/gradle/lib",
+          "launcher_jar": "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Tools/gradle/lib/gradle-launcher-7.5.1.jar"
+        }
+      }
+    }
+  },
+  "android": {
+    "sdk": "/Users/openclaw/Library/Android/sdk",
+    "ndk": "28.1.13356709",
+    "jdk17_home": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
+    "avd": "Pixel_10",
+    "min_sdk": 24,
+    "compile_sdk": 36,
+    "target_sdk": 36,
+    "allowed_permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE"
+    ],
+    "version_code": 1,
+    "version_name": "1.0",
+    "google_api_key_path": "/Users/openclaw/Library/LinkCatLocalGameFactory/state/google-api-key"
+  },
+  "python": {
+    "conda": "/opt/homebrew/Caskroom/miniconda/base/bin/python3"
+  },
+  "assets": {
+    "font_library": "/Users/openclaw/Library/LinkCatLocalGameFactory/font-library",
+    "font_family_count": 18,
+    "font_library_lock": "/Users/openclaw/workspace/pi/config/font-library-lock.json",
+    "reference_images_lobby": "/Users/openclaw/Library/LinkCatLocalGameFactory/reference-images/lobby"
+  },
+  "fusion_script_dir": "/Users/openclaw/workspace/a-to-b/shell_cocos_core",
+  "pipeline": {
+    "path": "/Users/openclaw/workspace/pi/pipeline/cocos_android_pipeline.py",
+    "version": "1.3.0",
+    "sha256": "153a015bcb5092ca14eb78b8480bf8c1d98b56a1fce662bc32cbc7d99a1685ae",
+    "golden_agp_version": "8.10.1"
+  },
+  "unity_pipeline": {
+    "path": "/Users/openclaw/workspace/pi/pipeline/unity_android_pipeline.py",
+    "version": "1.5.0",
+    "required_abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "sha256": "719dee1b8aa728e8b6a336254aaec45e9ab587f4a3fa9fa53bd5167313e9d888"
+  },
+  "unity_variant": {
+    "path": "/Users/openclaw/workspace/pi/pipeline/vendor/csharp-variant/csharp-variant-darwin-arm64",
+    "sha256": "cabeb1609b9aa74e1ab05e15c201567753255ab938339708afec5ff4aca87dcc",
+    "platform": "darwin-arm64",
+    "contract": {
+      "path": "/Users/openclaw/workspace/pi/pipeline/unity/runtime/PlatformEvents.cs",
+      "sha256": "cd91fb14ee4e42e5d7731052687aa35d2ea924f36ae6cce170c92cbdbbf6f364"
+    }
+  },
+  "pi": {
+    "version": "0.86.1",
+    "agent_dir": "/Users/openclaw/.pi/agent",
+    "auth_file": "/Users/openclaw/.pi/agent/auth.json",
+    "_note": "准备阶段不升级 pi",
+    "runtime": "bin/pi",
+    "manifest": "agent/MANIFEST.sha256",
+    "manifest_sha256": "00fd244f2176fca718ea2b572f507369ac636a87f4d37ccd8733cc927d17df00",
+    "node_min_version": "22.19.0"
+  },
+  "extensions": {
+    "web_search": "/Users/openclaw/workspace/linkcat-agent/agent/extensions/web-search/index.ts",
+    "image_gen": "/Users/openclaw/workspace/linkcat-agent/agent/extensions/image-gen/dist/index.js",
+    "context_guard": "/Users/openclaw/workspace/linkcat-agent/agent/extensions/context-guard/index.ts"
+  },
+  "models": {
+    "main": "openrouter/deepseek/deepseek-v4.1-flash",
+    "main_thinking": "max",
+    "image_gen": "openrouter/openai/gpt-5.4-image-2",
+    "openrouter_routing": {
+      "_comment": "主模型在 OpenRouter 的 provider 路由基线；实际生效文件为 /Users/openclaw/.pi/agent/models.json（仓库外）。Novita 优先，上游限流/不可用时允许回退。2026-10-19 运维修复，详见 decisions/00 §22。",
+      "source": "/Users/openclaw/.pi/agent/models.json",
+      "order": [
+        "novita"
+      ],
+      "allow_fallbacks": true
+    }
+  },
+  "retry": {
+    "_comment": "D7 失败自愈：provider 抖动自动冷却重试（详见 decisions/00 §13b D7）。未提供本段时按单次（max_attempts=1）处理。",
+    "max_attempts": 5,
+    "no_result_extra": 2,
+    "short_fail_seconds": 300,
+    "cooldown_short_seconds": 1200,
+    "cooldown_long_seconds": 480,
+    "cooldown_cap_seconds": 2400,
+    "jitter": 0.1,
+    "budget_seconds": 43200
+  },
+  "workspace": {
+    "root": "/Users/openclaw/workspace/pi",
+    "output": "/Users/openclaw/workspace/pi/output"
+  }
+}

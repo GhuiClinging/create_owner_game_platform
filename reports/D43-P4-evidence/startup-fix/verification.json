@@ -1,0 +1,393 @@
+{
+  "moduleSha256": "9dd28ebe7d651c744c10c2328c0092fc3a4d52a1e2bfad36ae2f59ec82f889a3",
+  "pairs": {
+    "local": {
+      "archiveSha256": "474cb529f87901e6e638af61ff8e8444c3b2a7016a04e6513a104f713ba43e75",
+      "views": [
+        {
+          "before": {
+            "seconds": 18.57,
+            "sha256": "3777c3536070cb50a9bc438d84e843e2824109dedebd2cf3cd641fb0537b92c5",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 12.23,
+            "sha256": "8f63d4436b2f089a694fae720a2b1b36205b2f375e97dc1c2e43b03fbc6174d8",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 169
+          }
+        },
+        {
+          "before": {
+            "seconds": 18.56,
+            "sha256": "3777c3536070cb50a9bc438d84e843e2824109dedebd2cf3cd641fb0537b92c5",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 11.52,
+            "sha256": "8f63d4436b2f089a694fae720a2b1b36205b2f375e97dc1c2e43b03fbc6174d8",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 169
+          }
+        },
+        {
+          "before": {
+            "seconds": 18.04,
+            "sha256": "3777c3536070cb50a9bc438d84e843e2824109dedebd2cf3cd641fb0537b92c5",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 11.51,
+            "sha256": "8f63d4436b2f089a694fae720a2b1b36205b2f375e97dc1c2e43b03fbc6174d8",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 169
+          }
+        }
+      ]
+    },
+    "cocos-01": {
+      "archiveSha256": "3b8b17f8fa3533fe22537f9c94db93b097f8e87879aa6ea9c52c5a0bc83cfd28",
+      "views": [
+        {
+          "before": {
+            "seconds": 15.46,
+            "sha256": "65a232405a9910830398661a5bea3e2a7de34231d29a64cee546a0952f5afddc",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 10.09,
+            "sha256": "f9923d4c3f850ab705fb7e3ece1df040f7714b71e8542a51209bb9df4877dd96",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 168
+          }
+        },
+        {
+          "before": {
+            "seconds": 16.04,
+            "sha256": "65a232405a9910830398661a5bea3e2a7de34231d29a64cee546a0952f5afddc",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 10.13,
+            "sha256": "f9923d4c3f850ab705fb7e3ece1df040f7714b71e8542a51209bb9df4877dd96",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 168
+          }
+        },
+        {
+          "before": {
+            "seconds": 15.07,
+            "sha256": "65a232405a9910830398661a5bea3e2a7de34231d29a64cee546a0952f5afddc",
+            "samples": 1,
+            "blackGapPx": 0,
+            "titleTextBrightPixels": 0
+          },
+          "after": {
+            "seconds": 10.22,
+            "sha256": "f9923d4c3f850ab705fb7e3ece1df040f7714b71e8542a51209bb9df4877dd96",
+            "samples": 1,
+            "blackGapPx": 14,
+            "titleTextBrightPixels": 168
+          }
+        }
+      ]
+    }
+  },
+  "roleExperiments": {
+    "local": [
+      {
+        "case": "ordinary",
+        "editorPid": 62737,
+        "assetPidReportedByEditor": 62810,
+        "events": [
+          {
+            "t": 8.672793,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 17.019442,
+        "scriptMetaFirstAccessObservedSeconds": 15.831716,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      },
+      {
+        "case": "log-gate",
+        "editorPid": 63469,
+        "assetPidReportedByEditor": 63535,
+        "events": [
+          {
+            "t": 8.055396,
+            "kind": "identified",
+            "pid": 63535,
+            "source": "open-asset-log",
+            "file": "2026-11-30 17-36.log",
+            "engineAlreadySignalled": false
+          },
+          {
+            "t": 8.055418,
+            "kind": "held",
+            "pid": 63535
+          },
+          {
+            "t": 8.296597,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          },
+          {
+            "t": 8.296681,
+            "kind": "released",
+            "pid": 63535,
+            "engineSignalled": true
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 16.09629,
+        "scriptMetaFirstAccessObservedSeconds": 14.913731,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      },
+      {
+        "case": "writer-filter",
+        "editorPid": 63944,
+        "assetPidReportedByEditor": 64014,
+        "events": [
+          {
+            "t": 8.228769,
+            "kind": "lsof-identity",
+            "records": [
+              [
+                64014,
+                "CocosCreator Helper (Renderer)",
+                "aw"
+              ]
+            ]
+          },
+          {
+            "t": 8.228803,
+            "kind": "identified",
+            "pid": 64014,
+            "source": "open-asset-log",
+            "file": "2026-11-30 17-39.log",
+            "engineAlreadySignalled": false
+          },
+          {
+            "t": 8.228825,
+            "kind": "held",
+            "pid": 64014
+          },
+          {
+            "t": 8.39198,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          },
+          {
+            "t": 8.392036,
+            "kind": "released",
+            "pid": 64014,
+            "engineSignalled": true
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 15.930321,
+        "scriptMetaFirstAccessObservedSeconds": 14.769635,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      }
+    ],
+    "cocos-01": [
+      {
+        "case": "ordinary",
+        "editorPid": 66752,
+        "assetPidReportedByEditor": 66819,
+        "events": [
+          {
+            "t": 7.429359,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 8.42361,
+        "scriptMetaFirstAccessObservedSeconds": 8.198982,
+        "types": [
+          "*",
+          "*"
+        ],
+        "sceneAvailable": false
+      },
+      {
+        "case": "log-gate",
+        "editorPid": 67334,
+        "assetPidReportedByEditor": 67396,
+        "events": [
+          {
+            "t": 7.029178,
+            "kind": "identified",
+            "pid": 67396,
+            "source": "open-asset-log",
+            "file": "2026-11-30 17-36.log",
+            "engineAlreadySignalled": false
+          },
+          {
+            "t": 7.0292,
+            "kind": "held",
+            "pid": 67396
+          },
+          {
+            "t": 7.32097,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          },
+          {
+            "t": 7.32102,
+            "kind": "released",
+            "pid": 67396,
+            "engineSignalled": true
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 13.166476,
+        "scriptMetaFirstAccessObservedSeconds": 12.230423,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      },
+      {
+        "case": "log-gate-repeat",
+        "editorPid": 67573,
+        "assetPidReportedByEditor": 67647,
+        "events": [
+          {
+            "t": 7.168586,
+            "kind": "identified",
+            "pid": 67647,
+            "source": "open-asset-log",
+            "file": "2026-11-30 17-36.log",
+            "engineAlreadySignalled": false
+          },
+          {
+            "t": 7.168619,
+            "kind": "held",
+            "pid": 67647
+          },
+          {
+            "t": 7.38752,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          },
+          {
+            "t": 7.387577,
+            "kind": "released",
+            "pid": 67647,
+            "engineSignalled": true
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 13.259766,
+        "scriptMetaFirstAccessObservedSeconds": 12.333206,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      },
+      {
+        "case": "writer-filter",
+        "editorPid": 68007,
+        "assetPidReportedByEditor": 68070,
+        "events": [
+          {
+            "t": 7.272124,
+            "kind": "lsof-identity",
+            "records": [
+              [
+                68070,
+                "CocosCreator Helper (Renderer)",
+                "aw"
+              ]
+            ]
+          },
+          {
+            "t": 7.272174,
+            "kind": "identified",
+            "pid": 68070,
+            "source": "open-asset-log",
+            "file": "2026-11-30 17-39.log",
+            "engineAlreadySignalled": false
+          },
+          {
+            "t": 7.272207,
+            "kind": "held",
+            "pid": 68070
+          },
+          {
+            "t": 7.519409,
+            "kind": "editor",
+            "message": "[Package] engine-extends@1.0.0 enable"
+          },
+          {
+            "t": 7.519463,
+            "kind": "released",
+            "pid": 68070,
+            "engineSignalled": true
+          }
+        ],
+        "sceneFirstAccessObservedSeconds": 13.403804,
+        "scriptMetaFirstAccessObservedSeconds": 12.459227,
+        "types": [
+          "scene",
+          "typescript"
+        ],
+        "sceneAvailable": true
+      }
+    ]
+  },
+  "cancellationAndTimeout": [
+    {
+      "case": "cancel",
+      "pausedObserved": true,
+      "exit": 130,
+      "statusAfter": [
+        "",
+        ""
+      ],
+      "diagnostic": "Cocos 预览已取消",
+      "validImage": false,
+      "seconds": 1.32
+    },
+    {
+      "case": "timeout",
+      "pausedObserved": true,
+      "exit": 1,
+      "statusAfter": [
+        "",
+        ""
+      ],
+      "diagnostic": "Cocos 预览失败：Creator 冷启动超时，未等到引擎扩展 engine-extends 的启用消息",
+      "validImage": false,
+      "seconds": 6.1
+    }
+  ]
+}

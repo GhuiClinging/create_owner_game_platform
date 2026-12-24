@@ -1,0 +1,38 @@
+[
+  {
+    "bytes": 134182618,
+    "centralGame": "pending",
+    "commit": "a914ce3b45b4911e2cd9891fbb6b33ade0f6e5cd",
+    "engine": "unity",
+    "host": "Mac-mini.local",
+    "job": "slotsuwjtx29asioy",
+    "leaseEpoch": 1,
+    "pulledSha256": "6ad17ed95ed0f9976361eb021cb8691047aa38c09975b03f0a802962a7d84a8c",
+    "qualifiedFixture": false,
+    "receipt": "zip_verified",
+    "receiptManifestSha256": "56e7bbb829b27d12c6d1bb2bcf9a61ed10a1a7d749fafbebfc0c8ae06e4f656f",
+    "receivedAt": "2026-12-01T11:32:43Z",
+    "scope": "manual",
+    "sha256": "6ad17ed95ed0f9976361eb021cb8691047aa38c09975b03f0a802962a7d84a8c",
+    "workerArchiveProblems": [],
+    "workerGame": "pending"
+  },
+  {
+    "bytes": 74903107,
+    "centralGame": "passed",
+    "commit": "a914ce3b45b4911e2cd9891fbb6b33ade0f6e5cd",
+    "engine": "cocos",
+    "host": "linkcat-cocos-01",
+    "job": "slots4lx10s803sn6",
+    "leaseEpoch": 1,
+    "pulledSha256": "c6b937b1249b25ac779815c2ec36cb8b15edcee605239b5b389c4c05b42a9743",
+    "qualifiedFixture": true,
+    "receipt": "zip_verified",
+    "receiptManifestSha256": "2da96bb22c8c18fff1be31cd7e8eb0395516604bdd0b753bcea3c786c8c8f403",
+    "receivedAt": "2026-12-01T11:33:52Z",
+    "scope": "full",
+    "sha256": "c6b937b1249b25ac779815c2ec36cb8b15edcee605239b5b389c4c05b42a9743",
+    "workerArchiveProblems": [],
+    "workerGame": "passed"
+  }
+]

@@ -1,0 +1,11 @@
+# versions — 2026-11-04 14:20:53 +0800
+node=v22.22.0
+runtime_version=0.86.1
+@earendil-works/pi-coding-agent=0.86.1
+@tian.zuo/pi-web-search=0.8.1
+@earendil-works/chord=0.86.1
+typebox=1.3.27
+jiti=2.7.0
+manifest_sha256=07236e594f634691028b8be0d1cef6c02221635cd228659eecc578c5c399d4b9
+runtime_package_json_sha256=8e8e5cf99a033e9aae1db15e8455f819e1921b7c8351b1044acdab9525c14fd7
+web_search_package_json_sha256=47f5b0665cd62bac10d0ae95820dbd82c72e5c461fb897cf0353d67a4b1ef3f2

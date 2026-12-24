@@ -1,0 +1,15 @@
+date: 2026-11-04 13:53:14 +0800
+host: macOS 26.6.1 (arm64)
+node: v22.22.0
+pi: 0.86.1
+runtime_minimal_kb: 33816
+runtime_minimal_files: 2600
+packages:
+  - @earendil-works/pi-coding-agent 0.86.1
+  - jiti 2.7.0
+  - typebox 1.3.27
+  - @earendil-works/chord 0.86.1
+extension_entry_sha256:
+280a883aff1a8bca35dc168bb4a24816853ebe14bd7fab1a3f11842977f60294  .pi/agent/npm/node_modules/@tian.zuo/pi-web-search/index.ts
+ff50a1ce0f24a542b65d18fcdf29a712552aecba4d6b67537a81ee0e0acbf107  workspace/linkcat-agent/pi-extensions/pi-image-gen/dist/index.js
+854c8fa90df03b0facf022a2b50fb87950ab4ff48a3ee0908bafad9b01b4d422  workspace/linkcat-agent/pi-extensions/context-guard/index.ts

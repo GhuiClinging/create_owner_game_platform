@@ -1,0 +1,48 @@
+DATE=2026-10-26T12:43:40Z
+ANDROID_HOME=/Users/openclaw/Library/Android/sdk
+ADB=/Users/openclaw/Library/Android/sdk/platform-tools/adb
+EMU=/Users/openclaw/Library/Android/sdk/emulator/emulator
+APK=prep/scratch/unity-phase3/step5/evidence/acceptance.apk
+APK_SIZE= 8096263
+APK_SHA256=83188e0f66ced61d54f8880d672c9d397b26bf7017bf13fe1ecf65b0dfc8390d
+--- emulator list ---
+Pixel_10
+--- existing devices ---
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+
+--- starting Pixel_10 (headless) ---
+EMUPID=27886
+--- waiting for device/boot ---
+SERIAL=emulator-5554
+WAIT_ITERATIONS=6
+--- device props ---
+37
+17
+arm64-v8a
+sdk_gphone16k_arm64
+--- apk badging ---
+package: name='com.linkcat.phase3step5' versionCode='1' versionName='1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'preferExternal'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+APK_PACKAGE=com.linkcat.phase3step5
+--- install ---
+Performing Streamed Install
+Success
+--- package present ---
+package:com.linkcat.phase3step5
+--- launch monkey ---
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.linkcat.phase3step5"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+--- pid ---
+--- stopping emulator ---
+OK: killing emulator, bye bye
+OK
+STOPPED=1

@@ -1,0 +1,16 @@
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+ERROR: failed to copy trust settings of system certificate-25291
+Error: Failed to load extension "/Users/openclaw/.pi/agent/npm/node_modules/@tian.zuo/pi-web-search/index.ts": Failed to load extension: Cannot find module 'jiti'
+Require stack:
+- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js
+Error: Failed to load extension "/Users/openclaw/workspace/linkcat-agent/pi-extensions/pi-image-gen/dist/index.js": Failed to load extension: Cannot find module 'jiti'
+Require stack:
+- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js
+Error: Failed to load extension "/Users/openclaw/workspace/linkcat-agent/pi-extensions/context-guard/index.ts": Failed to load extension: Cannot find module 'jiti'
+Require stack:
+- /private/tmp/claude-501/d32/gate-without-jiti/runtime/dist/bundle/chunks/jiti-static-loader-E6ANQD5T.js
+Hint: Start without extensions using "pi -ne".

@@ -1,0 +1,92 @@
+{
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "outerMembers": [
+      "bundle.zip",
+      "icon.png",
+      "manifest.json",
+      "screenshots/01.png",
+      "screenshots/02.png",
+      "screenshots/03.png",
+      "screenshots/04.png",
+      "screenshots/05.png"
+    ],
+    "manifestFields": [
+      "category",
+      "code",
+      "defaultName",
+      "locales",
+      "orientation",
+      "platform",
+      "schemaVersion",
+      "targetPackageName",
+      "version"
+    ],
+    "iconSize": [
+      1024,
+      1024
+    ],
+    "outerHostPathHits": [],
+    "bundleHostPathHits": [
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/bee_backend/mac-arm64/bee_backend",
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/libSystem.Security.Cryptography.Native.OpenSsl.dylib",
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/libclrjit.dylib",
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/libcoreclr.dylib",
+      "unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/libmscordbi.dylib"
+    ],
+    "bundleFirstLevel": [
+      "build.gradle",
+      "gradle",
+      "gradle.properties",
+      "launcher",
+      "settings.gradle",
+      "unityLibrary"
+    ],
+    "apkBadging": {
+      "package": "net.app.rgomokubgza.jcgpxasktx",
+      "versionCode": 1,
+      "versionName": "1.0",
+      "compileSdk": 36,
+      "targetSdk": 36,
+      "minSdk": 24,
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.INTERNET"
+      ],
+      "nativeCode": "arm64-v8a",
+      "libil2cpp": true,
+      "billing": false
+    },
+    "il2cppHostBinaryPaths": {
+      "bee_backend": {
+        "bytes": 378920,
+        "localBuildMachinePaths": 0,
+        "upstreamUnityPaths": 2
+      },
+      "libcoreclr.dylib": {
+        "bytes": 6789728,
+        "localBuildMachinePaths": 0,
+        "upstreamUnityPaths": 4
+      },
+      "libclrjit.dylib": {
+        "bytes": 2417744,
+        "localBuildMachinePaths": 0,
+        "upstreamUnityPaths": 10
+      },
+      "libmscordbi.dylib": {
+        "bytes": 1873328,
+        "localBuildMachinePaths": 0,
+        "upstreamUnityPaths": 7
+      },
+      "libSystem.Security.Cryptography.Native.OpenSsl.dylib": {
+        "bytes": 227104,
+        "localBuildMachinePaths": 0,
+        "upstreamUnityPaths": 5
+      }
+    },
+    "localBuildMachinePathsInsideBundle": 0
+  },
+  "result": "pass"
+}

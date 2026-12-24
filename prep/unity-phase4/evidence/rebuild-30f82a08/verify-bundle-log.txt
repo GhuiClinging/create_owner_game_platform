@@ -1,0 +1,169 @@
+command: /Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/OpenJDK/bin/java -Dorg.gradle.native=false -classpath /Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/Tools/gradle/lib/* org.gradle.launcher.GradleMain assembleRelease --no-daemon --console=plain
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.5.1/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build
+
+> Configure project :launcher
+WARNING:The option setting 'android.aapt2FromMavenOverride=/Users/openclaw/Library/Android/sdk/build-tools/36.0.0/aapt2' is experimental.
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+WARNING:We recommend using a newer Android Gradle plugin to use compileSdk = 36
+
+This Android Gradle plugin (7.4.2) was tested up to compileSdk = 33
+
+This warning can be suppressed by adding
+    android.suppressUnsupportedCompileSdk=36
+to this project's gradle.properties
+
+The build will continue, but you are strongly encouraged to update your project to
+use a newer Android Gradle Plugin that has been tested with compileSdk = 36
+
+> Task :unityLibrary:preBuild UP-TO-DATE
+> Task :unityLibrary:preReleaseBuild UP-TO-DATE
+> Task :launcher:preBuild UP-TO-DATE
+> Task :launcher:preReleaseBuild UP-TO-DATE
+> Task :unityLibrary:compileReleaseAidl NO-SOURCE
+> Task :launcher:generateReleaseBuildConfig
+> Task :launcher:compileReleaseAidl NO-SOURCE
+> Task :launcher:generateReleaseResValues
+> Task :launcher:javaPreCompileRelease
+> Task :launcher:createReleaseCompatibleScreenManifests
+> Task :launcher:extractProguardFiles
+> Task :launcher:mergeReleaseJniLibFolders
+> Task :launcher:checkReleaseDuplicateClasses
+> Task :launcher:mergeReleaseShaders
+> Task :launcher:compileReleaseShaders NO-SOURCE
+> Task :launcher:generateReleaseAssets UP-TO-DATE
+> Task :launcher:processReleaseJavaRes NO-SOURCE
+> Task :launcher:collectReleaseDependencies
+> Task :launcher:sdkReleaseDependencyData
+> Task :launcher:validateSigningRelease
+> Task :launcher:writeReleaseAppMetadata
+> Task :launcher:writeReleaseSigningConfigVersions
+
+> Task :unityLibrary:BuildIl2CppTask
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please use android.ndkVersion or android.ndkPath in build.gradle to specify the NDK to use. https://developer.android.com/r/studio-ui/ndk-dir
+/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/il2cpp --compile-cpp --platform=Android --architecture=arm64 --outputpath=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/jniLibs/arm64-v8a/libil2cpp.so --baselib-directory=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/jniStaticLibs/arm64-v8a --incremental-g-c-time-slice=3 --configuration=Release --dotnetprofile=unityaot-linux --profiler-report --profiler-output-file=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_conv.traceevents --print-command-line --data-folder=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/Il2CppOutputProject/Source/il2cppOutput/data --generatedcppdir=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/Il2CppOutputProject/Source/il2cppOutput --cachedirectory=/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache --tool-chain-path=/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/NDK
+Starting: /private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/bee_backend/mac-arm64/bee_backend --verbose --threads=10 --profile="/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate/backend_profiler0.traceevents" --beedriver-listener --dagfile="/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate/bee.dag" --continue-on-failure FinalProgram
+WorkingDir: /private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate
+ExitCode: 4 Duration: 0s543ms
+Using Android NDK version 23.1.7779620 (Recommended version: 23.1)
+ found at path "/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/NDK"
+ExitCode: 0 Duration: 0s0ms
+Starting: /private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/Il2CppOutputProject/IL2CPP/build/deploy/bee_backend/mac-arm64/bee_backend --verbose --threads=10 --profile="/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate/backend_profiler1.traceevents" --beedriver-listener --dagfile="/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate/bee.dag" --continue-on-failure --dagfilejson="/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate/bee.dag.json" FinalProgram
+WorkingDir: /private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/build/il2cpp_arm64-v8a_Release/il2cpp_cache/buildstate
+
+> Task :launcher:desugarReleaseFileDependencies
+> Task :launcher:mergeExtDexRelease
+
+> Task :unityLibrary:BuildIl2CppTask
+ExitCode: 0 Duration: 1m:02s
+Build succeeded with 406 successful nodes and 0 failed ones
+
+
+> Task :unityLibrary:mergeReleaseJniLibFolders
+> Task :unityLibrary:compileReleaseRenderscript NO-SOURCE
+> Task :unityLibrary:generateReleaseResValues
+> Task :unityLibrary:extractDeepLinksForAarRelease
+> Task :unityLibrary:generateReleaseBuildConfig
+> Task :unityLibrary:generateReleaseResources
+> Task :unityLibrary:mergeReleaseNativeLibs
+> Task :unityLibrary:packageReleaseResources
+> Task :unityLibrary:stripReleaseDebugSymbols
+> Task :unityLibrary:javaPreCompileRelease
+> Task :unityLibrary:mergeReleaseShaders
+> Task :unityLibrary:compileReleaseShaders NO-SOURCE
+> Task :unityLibrary:copyReleaseJniLibsProjectAndLocalJars
+> Task :unityLibrary:generateReleaseAssets UP-TO-DATE
+> Task :unityLibrary:parseReleaseLocalResources
+
+> Task :unityLibrary:processReleaseManifest
+/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/AndroidManifest.xml:6:3-85 Warning:
+	uses-permission#com.android.vending.BILLING was tagged at AndroidManifest.xml:6 to remove other declarations but no other declaration present
+
+> Task :unityLibrary:packageReleaseAssets
+> Task :launcher:mergeReleaseAssets
+> Task :unityLibrary:packageReleaseRenderscript NO-SOURCE
+> Task :launcher:compileReleaseRenderscript NO-SOURCE
+> Task :unityLibrary:prepareLintJarForPublish
+> Task :launcher:compressReleaseAssets
+> Task :unityLibrary:prepareReleaseArtProfile
+> Task :launcher:mapReleaseSourceSetPaths
+> Task :launcher:generateReleaseResources
+> Task :unityLibrary:processReleaseJavaRes
+> Task :unityLibrary:generateReleaseRFile
+> Task :launcher:extractDeepLinksRelease
+> Task :unityLibrary:mergeReleaseJavaResource
+> Task :launcher:mergeReleaseArtProfile
+> Task :launcher:mergeReleaseResources
+> Task :unityLibrary:extractReleaseAnnotations
+
+> Task :unityLibrary:compileReleaseJavaWithJavac
+注: /private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/unityLibrary/src/main/java/com/unity3d/player/UnityPlayerActivity.java使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :unityLibrary:mergeReleaseGeneratedProguardFiles
+> Task :unityLibrary:mergeReleaseConsumerProguardFiles
+> Task :unityLibrary:syncReleaseLibJars
+> Task :unityLibrary:extractDeepLinksRelease
+> Task :unityLibrary:writeReleaseAarMetadata
+> Task :unityLibrary:compileReleaseLibraryResources
+
+> Task :launcher:processReleaseMainManifest
+/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/unity-bundle-verify-ea309bal/export/launcher/src/main/AndroidManifest.xml:11:5-13:31 Warning:
+	uses-permission#com.android.vending.BILLING was tagged at AndroidManifest.xml:11 to remove other declarations but no other declaration present
+
+> Task :launcher:checkReleaseAarMetadata
+> Task :launcher:processReleaseManifest
+> Task :unityLibrary:bundleReleaseLocalLintAar
+> Task :launcher:processReleaseManifestForPackage
+> Task :unityLibrary:bundleLibResRelease
+> Task :unityLibrary:bundleLibCompileToJarRelease
+> Task :unityLibrary:bundleLibRuntimeToJarRelease
+> Task :unityLibrary:writeReleaseLintModelMetadata
+> Task :unityLibrary:createFullJarRelease
+> Task :unityLibrary:bundleLibRuntimeToDirRelease
+> Task :unityLibrary:copyReleaseJniLibsProjectOnly
+> Task :launcher:mergeReleaseJavaResource
+> Task :launcher:processReleaseResources
+> Task :launcher:compileReleaseJavaWithJavac
+> Task :launcher:dexBuilderRelease
+> Task :launcher:optimizeReleaseResources
+> Task :unityLibrary:bundleReleaseAar
+> Task :unityLibrary:mapReleaseSourceSetPaths
+> Task :launcher:mergeReleaseNativeLibs
+> Task :unityLibrary:mergeReleaseResources
+> Task :launcher:stripReleaseDebugSymbols
+> Task :unityLibrary:verifyReleaseResources
+> Task :unityLibrary:assembleRelease
+
+> Task :launcher:extractReleaseNativeSymbolTables
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please use android.ndkVersion or android.ndkPath in build.gradle to specify the NDK to use. https://developer.android.com/r/studio-ui/ndk-dir
+
+> Task :launcher:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :launcher:mergeDexRelease
+> Task :launcher:compileReleaseArtProfile
+> Task :launcher:packageRelease
+> Task :launcher:createReleaseApkListingFileRedirect
+> Task :launcher:lintVitalAnalyzeRelease
+> Task :launcher:lintVitalReportRelease
+> Task :launcher:lintVitalRelease
+> Task :launcher:assembleRelease
+
+BUILD SUCCESSFUL in 1m 50s
+79 actionable tasks: 79 executed
+
+bundle: /Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/delivery-staging/bundle.zip
+sha256: 1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e
+sizeBytes: 92159948
+uncompressedBytes: 347328315
+entryCount: 2399
+topLevel: ["build.gradle","gradle","gradle.properties","launcher","settings.gradle","unityLibrary"]
+applicationId: net.app.rgomokubgza.jcgpxasktx
+appName: PANEXIA
+buildToolsVersion: 36.0.0
+buildToolsVersionUsed: 36.0.0
+permissions: ["android.permission.ACCESS_NETWORK_STATE","android.permission.ACCESS_WIFI_STATE","android.permission.INTERNET"]
+icons: {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+rebuild: ok
+rebuilt: {"apkSha256":"ba8aab87268efc81e42b7c1979e8742459a0b9e3c9b64326db48daaf044751ef","apkSizeBytes":31413863,"buildToolsVersion":"36.0.0","buildToolsPath":"/Users/openclaw/Library/Android/sdk/build-tools/36.0.0","badgingPaths":["/Users/openclaw/workspace/pi/prep/scratch/unity-phase4/verify-final/apk-badging.txt","/Users/openclaw/workspace/pi/prep/scratch/unity-phase4/verify-final/apk-badging.json","/Users/openclaw/workspace/pi/prep/scratch/unity-phase4/verify-final/apk-badging-raw.json"],"ndk":"/Applications/Unity/Hub/Editor/2022.3.62f2/PlaybackEngines/AndroidPlayer/NDK","gradleVersion":"7.5.1","javaVersion":"11.0.14.1","unityVersion":"2022.3.62f2","package":"net.app.rgomokubgza.jcgpxasktx","versionCode":1,"versionName":"1.0","compileSdk":36,"targetSdk":36,"minSdk":24,"permissions":["android.permission.ACCESS_NETWORK_STATE","android.permission.ACCESS_WIFI_STATE","android.permission.INTERNET"],"nativeCode":"arm64-v8a","libil2cpp":true,"billing":false}
+result: ok

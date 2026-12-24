@@ -1,0 +1,15 @@
+=== git log ===
+24acb19 (HEAD -> d32-agent-runtime) feat: D32 阶段 5 迁移扩展并重生成运行时清单
+368a8e9 Merge remote-tracking branch 'gitea/main' into d32-agent-runtime
+a8accb8 docs: 新增 D32 阶段 5 灰度试点切换实施方案
+544c94f fix: 修复 D32 审查发现并同步文档
+f58b97e feat: 新增 D32 阶段 3 agent 运行时测试与证据
+=== status ===
+?? reports/D32-evidence/phase5/
+=== extension counts ===
+image-gen: 41
+context-guard: 1
+=== pi-extensions exists? ===
+no
+=== manifest verify ===
+{"errors": [], "files": 7770, "manifest": "/Users/openclaw/workspace/linkcat-agent/agent/MANIFEST.sha256", "manifest_sha256": "00fd244f2176fca718ea2b572f507369ac636a87f4d37ccd8733cc927d17df00", "ok": true, "root": "/Users/openclaw/workspace/linkcat-agent/agent", "runtime_entry": "/Users/openclaw/workspace/linkcat-agent/agent/runtime/dist/bundle/cli.js", "runtime_entry_exists": true}

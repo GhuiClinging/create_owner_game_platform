@@ -1,0 +1,3 @@
+9d19fe951d4b56311d26f5571122f8d6347552051df1bcfa7e4d6178f0625591  /Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/teenpattie7tdrjnwtnaa.zip
+6fb8d3f784eeb7fb49f4b9c002e03bb5324afb6c0d85a69f1ac707be62860563  bundle.zip (inside outer)
+a0393db6eac0ff50928d922b26ea492185eebe2530d5e1fdd89749ce88db7c29  /Users/openclaw/workspace/pi/output/26-11-05/teenpattie7tdrjnwtnaa/evidence/acceptance.apk

@@ -1,0 +1,130 @@
+{
+  "ok": true,
+  "mode": "full-poster",
+  "task": "reports/D25-evidence/check-fixtures/arcade-d25fixture",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "COYOTE MESA 1849",
+      "tagline": "Seven posts on one dusty trail. Light them all."
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [
+        "KEEP OUT"
+      ],
+      "headline": "SWING, DROP, HAUL",
+      "tagline": "Tap to drop the hook. Heavy ore pays slow - pick your moment."
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "PROSPECTOR RUN",
+      "tagline": "Four claims, a clock on every one. Clear them all."
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [
+        "DOUBLE PAY"
+      ],
+      "headline": "ASSAY BLITZ",
+      "tagline": "One bell, one shaft, double pay and a fast hook."
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [
+        "HAUL ORDERS"
+      ],
+      "headline": "FIVE STANDING CAMPAIGNS",
+      "tagline": "Haul orders, supply rounds, vigils and the long survey."
+    }
+  ],
+  "violations": [],
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+# sizes — 2026-11-04 14:20:53 +0800
+runtime_files=2600
+web_search_files=5121
+manifest_lines=7721
+runtime_logical_bytes=27136908
+web_search_logical_bytes=68737628
+runtime_du_kb=33816
+web_search_du_kb=78672
+agent_du_kb=113548

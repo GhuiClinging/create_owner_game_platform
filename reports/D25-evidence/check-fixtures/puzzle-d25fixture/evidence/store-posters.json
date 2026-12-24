@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 3,
+  "mode": "full-poster",
+  "taskId": "puzzle-d25fixture",
+  "gameId": "puzzle",
+  "category": "PUZZLE",
+  "model": "openrouter/openai/gpt-5.4-image-2",
+  "canvas": {
+    "generated": [
+      1600,
+      784
+    ],
+    "final": [
+      1024,
+      500
+    ]
+  },
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "raw": "evidence/store-posters/raw/01.png",
+      "prompt": "evidence/store-posters/01-prompt.txt",
+      "composition": "portrait-01",
+      "sourceScreenshot": "evidence/runtime/01.png",
+      "sourceSha256": "a16b1c92b75093298fbaa038285cf1e686bc62ff7b2820a9201fd54fe11d9444",
+      "referenceImages": [
+        "evidence/runtime/01.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "PRISM RELIC",
+      "tagline": "Match the rune crystals, wake the vault",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "raw": "evidence/store-posters/raw/02.png",
+      "prompt": "evidence/store-posters/02-prompt.txt",
+      "composition": "portrait-02",
+      "sourceScreenshot": "evidence/runtime/02.png",
+      "sourceSha256": "30b8408d2af4ccabb0a9f84e7dd2aecc68401d149e6f29544d73eb698954d253",
+      "referenceImages": [
+        "evidence/runtime/02.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "RELIC RUN",
+      "tagline": "Score attack - reach 1200 points in 24 moves",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "raw": "evidence/store-posters/raw/03.png",
+      "prompt": "evidence/store-posters/03-prompt.txt",
+      "composition": "portrait-03",
+      "sourceScreenshot": "evidence/runtime/03.png",
+      "sourceSha256": "30d8e768a93dcc7417ccd210c32783394a501864ba9b0cbd41e8a86c5688529a",
+      "referenceImages": [
+        "evidence/runtime/03.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "STARFALL TRIAL",
+      "tagline": "Gather the rune order before the star sand runs out",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "raw": "evidence/store-posters/raw/04.png",
+      "prompt": "evidence/store-posters/04-prompt.txt",
+      "composition": "portrait-04",
+      "sourceScreenshot": "evidence/runtime/04.png",
+      "sourceSha256": "b9d85d4f645e0ad39a8bd0ca0f29f7a18c78b27828c99339a3719319b838d27d",
+      "referenceImages": [
+        "evidence/runtime/04.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "ASTRAL ALTAR",
+      "tagline": "Five local activities, real rewards",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "raw": "evidence/store-posters/raw/05.png",
+      "prompt": "evidence/store-posters/05-prompt.txt",
+      "composition": "portrait-05",
+      "sourceScreenshot": "evidence/runtime/05.png",
+      "sourceSha256": "f8f9db31a72c587266a4b8ec7e270e82da0cf709e9c65cba854c161640dfdcb0",
+      "referenceImages": [
+        "evidence/runtime/05.png"
+      ],
+      "generatedSize": [
+        1600,
+        784
+      ],
+      "headline": "ENDLESS DESCENT",
+      "tagline": "Descend as deep as the vault allows",
+      "textVerification": "read-back",
+      "screenshotVerification": "read-back",
+      "screenshotNotes": "人工 read-back：UI 布局/模式名/按钮/关键数值已核对；允许重绘但不接受错数值/假 UI。",
+      "extraText": [],
+      "thumbnailCheck": "256×125 可读，标题可辨，截图可辨。",
+      "categoryFirstRead": true
+    }
+  ],
+  "compliance": {
+    "currencySymbols": false,
+    "realMoneyCopy": false,
+    "realBrands": false,
+    "nonexistentGameplayProps": false
+  }
+}

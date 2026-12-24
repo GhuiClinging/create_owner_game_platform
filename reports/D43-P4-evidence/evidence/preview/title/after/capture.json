@@ -1,0 +1,23 @@
+{
+  "source": "cocos-creator-preview",
+  "phase": "after",
+  "screen": {
+    "project": "/private/tmp/d43-p4-lobby",
+    "scene": "assets/Lobby.scene",
+    "sceneUuid": "8a29b251-189c-4ec4-986d-dc8dd3fd3d64",
+    "state": "初始大厅，无玩家操作",
+    "viewport": [
+      960,
+      540
+    ],
+    "scriptSha256": "59e94837b86bbbd303949ba6b7ef29e54f347d1a5321c79b44afd5389300d9fa"
+  },
+  "issues": [
+    "船拱遮挡标题",
+    "Mode1 牌匾与 CtaBtn 重叠"
+  ],
+  "passCondition": "LOBBY 可完整阅读，MODE 1 与 PLAY 两块有可见间距。",
+  "sha256": "11a8710a96ec74bd847625b66276fda67d109c3597149a712ac85e013f9dbe7c",
+  "screenshot": "screen.png",
+  "beforeSha256": "3777c3536070cb50a9bc438d84e843e2824109dedebd2cf3cd641fb0537b92c5"
+}

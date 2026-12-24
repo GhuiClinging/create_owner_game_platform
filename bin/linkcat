@@ -1,0 +1,55 @@
+#!/bin/sh
+# 创游统一入口。保留调用目录以解析 --source 和 --library 的相对路径。
+set -u
+unset CDPATH  # 防 CDPATH 劫持 `cd`（还会把目录打印进 $(...)，污染路径变量）
+
+invoke_cwd=$(pwd) || exit 1
+
+# ---- 定位仓库根（解软链 + 物理化） -------------------------------------------
+script=$0
+hops=0
+while [ -L "${script}" ]; do
+    hops=$((hops + 1))
+    if [ "${hops}" -gt 40 ]; then  # 内核自身有 ELOOP 上限，这里是兜底而非主防线
+        echo "[linkcat] 软链层级过深或存在环：$0" >&2
+        exit 1
+    fi
+    dir=$(dirname "${script}")
+    if ! link=$(readlink "${script}"); then
+        echo "[linkcat] 无法读取软链：${script}" >&2
+        exit 1
+    fi
+    case "${link}" in
+        /*) script=${link} ;;
+        *) script=${dir}/${link} ;;
+    esac
+done
+# -P：按物理路径解析（`..` 不按文本回退，父目录是软链时也能回到正确仓库）
+script_dir=$(cd -P "$(dirname "${script}")" && pwd -P) || exit 1
+repo=$(cd -P "${script_dir}/.." && pwd -P) || exit 1
+cd "${repo}" || exit 1
+
+if [ ! -f pyproject.toml ] || [ ! -f uv.lock ]; then
+    echo "[linkcat] 不在 pi 仓库内或缺少 pyproject.toml / uv.lock：${repo}" >&2
+    exit 1
+fi
+# 所有 Python 子进程共用本仓库环境。保留额外安装的包，不更新锁文件。
+export UV_PROJECT_ENVIRONMENT="${repo}/.venv"
+if ! command -v uv >/dev/null 2>&1; then
+    echo "[linkcat] 请安装 uv 并将其加入 PATH" >&2
+    exit 1
+fi
+uv sync --locked --inexact --no-cache --quiet --no-dev || exit 1
+export VIRTUAL_ENV="${repo}/.venv"
+export PATH="${VIRTUAL_ENV}/bin:${PATH}"
+
+# ---- 选择入口 ---------------------------------------------------------------
+# 不生成 Python 字节码。
+PYTHONDONTWRITEBYTECODE=1
+export PYTHONDONTWRITEBYTECODE
+# 通过软链调用时保留命令名。
+PI_CONSOLE_PROG="${PI_CONSOLE_PROG:-$(basename "${script}")}"
+PI_CONSOLE_INVOKE_CWD="${invoke_cwd}"
+export PI_CONSOLE_PROG PI_CONSOLE_INVOKE_CWD
+
+exec .venv/bin/python -B -m pi_factory.game "$@"

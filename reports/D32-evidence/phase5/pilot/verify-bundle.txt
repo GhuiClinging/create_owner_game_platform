@@ -1,0 +1,19 @@
+===== verify-bundle.log (tail) =====
+/private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/cocos-bundle-reverify-wkfw_zac/project/build/android/proj/build/Pawprint/outputs/apk/release/Pawprint-release-unsigned.apk
+bundle.zip 独立解压校验通过
+===== verify-bundle-gradle-rebuild.log (tail) =====
+> Task :Pawprint:minifyReleaseWithR8
+> Task :Pawprint:compileReleaseArtProfile
+> Task :Pawprint:convertShrunkResourcesToBinaryRelease
+> Task :Pawprint:optimizeReleaseResources
+> Task :libcocos:lintVitalAnalyzeRelease
+> Task :Pawprint:lintVitalAnalyzeRelease
+> Task :Pawprint:lintVitalReportRelease
+> Task :Pawprint:lintVitalRelease
+> Task :Pawprint:packageRelease
+> Task :Pawprint:createReleaseApkListingFileRedirect
+> Task :Pawprint:assembleRelease
+[Incubating] Problems report is available at: file:///private/var/folders/s3/jkrq5q4s265gl0bt3r9k03440000gn/T/cocos-bundle-reverify-e1e1ckgg/project/build/android/proj/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 55s
+129 actionable tasks: 125 executed, 4 up-to-date

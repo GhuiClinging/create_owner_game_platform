@@ -1,0 +1,11 @@
+# D35 覆盖矩阵豁免清单（normalized_constraint<TAB>reason）
+不得复用历史产出的布局组合套路	已合并至 §2.4「命名套路与布局组合套路」，语义等价
+RES_PATHNATIVE_DIR使用相对工程根的路径融合脚本装配时会覆写为工作区内的路径不得写入制作机绝对路径	旧约束的相对基准写错：已按 docs/融合输入约定.md §4 与流水线校验改为相对 build/android/proj（RES_PATH=..、NATIVE_DIR=../../../native/engine/android）
+根build.gradle固定使用AndroidGradlePluginX并直接执行applyfromNATIVE_DIR+/build.gradle	合同改为固定值 8.10.1 并以公共脚本常量/构建校验为准（模板 §1 仍渲染 {{AGP版本}}），语义等价
+交付ExportProjecttargetSdk≥36minSdk≥22IL2CPPARMv7+ARM64两个ABI的jniLibs缺一不可无AAB/split	旧句 minSdk ≥22 与流水线不符：unity_android_pipeline.py 的 _check_sdk 要求恰好 24，合同已改为 minSdk=24（更严格）
+{schemaVersion2taskId<任务编号gameId<注册表游戏idcategoryCASINOiconComposition<character-portraitobject-closeupemblemscene-miniaturecharacter{presenttruegenderfemaleroledealerplayerhostexpressionbusthandsilhouetteminiature-figure}label{text<设计方向给定的玩法名称zonebottom-centerbbox[0.00.00.00.0]capHeightRatio0.0contrastRatio0.0fontRoleheadingsspellingVerifiedread-back}elements[playing-cardschipscoinscasino-light]gameMotifs[<本游戏store_motifs中的至少一项]goldShare0.0readability{subjectShare0.0safeMargin0.0thumbnail48readablethumbnail96readable}forbidden{realMoneyfalserealCurrencySymbolsfalserealBrandsfalsenonexistentGameplayPropsfalsegameTitleOrTaglinefalseotherTextfalserealPersonfalsesexualizedfalseminorfalsereligiousSymbolsfalsetobaccoAlcoholfalse}launcher{densities[mdpihdpixhdpixxhdpixxxhdpi]matchesIcontrueapkMatchesIcontrue}notes}	D37：casino-icon.json 由 v2 升 v3（signature/character.mode/48-128），旧 v2 证据块被 v3 替换；语义由 decisions/00 §35 冻结
+若icon品类元素小节逐项核对icon.png与casino-icon.json——构图与分配一致成年女性角色按构图表达≥3类品类元素且本玩法专属进入主视觉金色占比可读性48/96缩略图玩法名称标签文字与设计方向逐字一致底部居中96缩略图可辨禁止项全为false	D37：icon 自查改为签名/人物 mode/48–128，旧 48/96 与“成年女性角色必现”句被签名小节替换
+若含icon品类元素小节还须生成casino-icon.json含label文字/位置/字高/对比度与48/96缩略图	D37：icon 自查改为签名/人物 mode/48–128，旧 48/96 与“成年女性角色必现”句被签名小节替换
+完整禁止清单以历史产出摘要末行给出的JSON文件为准必须读取并逐项核对摘要内只列出部分	D38：模型不再读取完整清单；改为摘要末两行的 design namecheck 确定性校验 + dispatcher 硬门禁（判定更严格，审计快照仍落盘）
+确认游戏名模式名活动名均未命中历史产出摘要的禁止清单核心词与精确名按完整禁止清单文件逐项核对	D38：自查改为运行命名校验命令并把 stdout 贴入 reports/02；dispatcher 门禁按清单重算，不再要求逐项阅读清单
+生图模型已由系统固定为openrouter/openai/gpt-5.4-image-2image_generate工具不接受model参数不要尝试切换模型	负责人于 2026-12-03 将新单固定生图模型更换为 MiniMax H3 Image Highspeed，工具仍禁止传入 model。

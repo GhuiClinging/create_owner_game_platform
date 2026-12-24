@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 15%,#e5e2ff,transparent 70%)}
+.login form{width:min(400px,92vw);padding:36px;box-shadow:0 12px 62px #3822950c}
+.login h1{margin-top:18px}.login label{margin:20px 0}
+.login button,#createUser button{background:#6655e9;color:white;width:100%;margin:8px 0}
+#identity{margin-left:auto;overflow-wrap:anywhere}
+#team{background:white;padding:20px;border-radius:16px}
+#users input{margin:0;font-size:13px;min-width:80px}
+#users .line{margin:8px 0;gap:6px;flex-wrap:wrap}
+#users b{overflow-wrap:anywhere}
+#users form{display:flex;flex:1;gap:6px;padding:0;border:none}
+#users button{white-space:nowrap}
+.choice{margin:8px 0 12px;border-left:3px solid #c6c1ff;padding-left:10px}
+.choice select{font-size:13px}
+.choice .route{display:grid;grid-template-columns: minmax(118px, 1fr) minmax(0, 1.9fr);gap:6px}
+.choice .route select{min-width:0}
+.choice .warning{display:block;color:#965418;overflow-wrap:anywhere;margin-top:6px}
+@media(max-width:520px){.choice .route{grid-template-columns:1fr;gap:0}.choice .line{flex-wrap:wrap}}
+.choice .line{gap:6px}
+.choice .line select{width:auto;flex:1;min-width:70px}
+.choice .line button{padding:6px 9px;white-space:nowrap}
+#notice,#userState{color:#a63438;display:block}
+@media(max-width:480px){header div>span:nth-child(2){display:none}header b{white-space:nowrap}}
+body{margin:0;background:#f5f6fc;color:#24233f;font:14px/1.55 system-ui,"PingFang SC",sans-serif}
+header{background:white;border-bottom:1px solid #e3e5f2}
+header div,main{width:min(1220px,94%);margin:auto}
+header div,.line,.toggle{display:flex;align-items:center;gap:12px}
+header div{height:68px;color:#707492}
+header b{font-size:20px;color:#24233f}
+i{display:inline-block;background:#6655e9;border-radius:10px;color:white;font:26px/35px sans-serif;text-align:center;width:35px;vertical-align:middle}
+a{margin-left:auto;text-decoration:none}
+a,button,summary{color:#5d49dd}
+main{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;padding:26px 0 50px;align-items:start}
+form,article,.stats>div,#empty{background:white;border:1px solid #e2e4f1;border-radius:16px;padding:20px}
+form,section,fieldset,.pair>*,.trio>*{min-width:0}
+fieldset{padding:0;margin:0;border:none}
+.line{justify-content:space-between}
+h1,h2,article h3{margin:0;font-size:18px}h1{font-size:23px}article h3{font-size:15px;overflow-wrap:anywhere}
+p,small,#signal,output,#empty,article div{font-size:13px;color:#686d89}
+p{margin:6px 0 14px}
+#signal.live,article .live{color:#08765b}
+#signal.live:before{content:"● ";font-size:10px}
+.stats,.pair,.trio{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{margin:16px 0 26px;color:#676788;grid-template-columns:1fr 1fr 1.45fr}
+.stats strong{display:block;color:#272444;font-size:clamp(18px,2.2vw,30px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stats>div:first-child{color:white;background:#6755e9;border-color:transparent}.stats>div:first-child strong{color:white}
+.pair{grid-template-columns:repeat(2,1fr);row-gap:0}
+article{margin-bottom:10px;line-height:1.85}article span{flex-shrink:0}article small{display:block;overflow-wrap:anywhere}
+label{display:block;margin-top:13px;font-weight:550;font-size:13px}
+input,select,button{font:inherit;border:1px solid #dcdeec;border-radius:9px;background:white;padding:9px}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px;color:#24233f}
+input[type=checkbox]{width:17px;height:17px;accent-color:#6655e9;margin:0}
+button,summary{cursor:pointer;font-weight:600}
+#save{background:#6655e9;color:white;border:0;white-space:nowrap;padding:10px 16px}
+#save:disabled{opacity:.6}
+button:hover{filter:brightness(.94)}
+details{border-block:1px solid #ececf6;padding:14px 0;margin:15px 0}
+.toggle small{margin-left:auto}
+@media(max-width:880px){main{grid-template-columns:1fr}.stats>div{padding:12px}.stats{gap:6px}form,article{padding:14px}#runs{max-height:45vh;overflow:auto}}

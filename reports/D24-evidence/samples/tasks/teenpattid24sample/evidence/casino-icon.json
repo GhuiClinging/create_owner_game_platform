@@ -1,0 +1,68 @@
+{
+ "schemaVersion": 2,
+ "taskId": "teenpattid24sample",
+ "gameId": "teen-patti",
+ "category": "CASINO",
+ "iconComposition": "character-portrait",
+ "character": {
+  "present": true,
+  "gender": "female",
+  "role": "dealer",
+  "expression": "bust"
+ },
+ "label": {
+  "text": "3 PATTI",
+  "zone": "bottom-center",
+  "bbox": [
+   0.075,
+   0.816,
+   0.85,
+   0.14
+  ],
+  "capHeightRatio": 0.1328,
+  "contrastRatio": 13.93,
+  "fontRole": "headings",
+  "spellingVerified": "read-back"
+ },
+ "elements": [
+  "playing-cards",
+  "chips",
+  "coins",
+  "casino-light"
+ ],
+ "gameMotifs": [
+  "三张牌扇形（如三条 A）"
+ ],
+ "goldShare": 0.204,
+ "readability": {
+  "subjectShare": 0.62,
+  "safeMargin": 0.12,
+  "thumbnail48": "readable",
+  "thumbnail96": "readable"
+ },
+ "forbidden": {
+  "realMoney": false,
+  "realCurrencySymbols": false,
+  "realBrands": false,
+  "nonexistentGameplayProps": false,
+  "gameTitleOrTagline": false,
+  "otherText": false,
+  "realPerson": false,
+  "sexualized": false,
+  "minor": false,
+  "religiousSymbols": false,
+  "tobaccoAlcohol": false
+ },
+ "launcher": {
+  "densities": [
+   "mdpi",
+   "hdpi",
+   "xhdpi",
+   "xxhdpi",
+   "xxxhdpi"
+  ],
+  "matchesIcon": true,
+  "apkMatchesIcon": false
+ },
+ "notes": "D24 sample task (no APK): label geometry/contrast verified from pixels"
+}

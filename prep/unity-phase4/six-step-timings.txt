@@ -1,0 +1,57 @@
+task=gomokujp4mo3s3kjph
+engine=unity
+unity_version=2022.3.62f2
+game=gomoku
+category=STRATEGY
+orientation=LANDSCAPE
+package=net.app.rgomokubgza.jcgpxasktx
+app_name=PANEXIA
+started_at=2026-10-26T12:47:29Z
+finished_at=2026-10-26T14:31:14Z
+elapsed_seconds=6219.795
+attempt=1/3 (no retry)
+status=success
+cost_usd=1.2987927493600000117 (llm 0.66477474936 + image 0.634018)
+
+new-project=exit 0; completed 2026-10-26T12:49Z
+  project=production/panexia
+  ProjectVersion=2022.3.62f2
+  prepare=targetSdk 36 / minSdk 24 / IL2CPP / ARM64 / LANDSCAPE
+  testFramework=1.1.33
+
+test=exit 0; completed 2026-10-26T13:01Z
+  total=38 passed=38 failed=0 errors=0
+  results=evidence/test-results/unity-editmode.xml
+
+export=exit 0; completed 2026-10-26T14:22Z
+  buildResult=Succeeded
+  exportSizeBytes=347321599
+  buildToolsVersion=36.0.0 (rewrites=2)
+  permissions=3 (INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE)
+  icons=48/72/96/144/192
+
+build-verify=exit 0; completed 2026-10-26T14:23Z
+  acceptance.apk=31,414,195 B
+  sha256=ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73
+  D11=pass; exportUnchanged=true
+
+AVD runtime=2026-10-26T14:23Z-14:28Z
+  device=Pixel_10 (emulator-5554), arm64-v8a, Android 17 / API 37, 1080x2424 @420dpi
+  evidence/runtime=25 screenshots + gauntlet-session.log
+  three modes played; chapter claim; shop purchase; settings/restart; back/exit
+
+package=exit 0; completed 2026-10-26T14:28Z
+  bundle.zip=92,159,948 B
+  sha256=1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e
+  entries=2399; uncompressed=347,328,315 B
+  firstLevel=launcher/ unityLibrary/ gradle/ settings.gradle build.gradle gradle.properties
+
+verify-bundle=exit 0; completed 2026-10-26T14:29Z
+  agent rebuild APK=31,414,159 B; sha256=34eed75c8ec572ee6929e2607309032cab871574b7964e0d7ce87e4961d78804
+  independent host rebuild APK=31,413,803 B; sha256=471502fd8f840015f7f50958fffc27cea6b841764f79820e9c07266b50dda3c0
+  both D11=pass (compile/target 36, min 24, 3 permissions, arm64, libil2cpp, no BILLING)
+
+outer-zip=98,606,070 B
+  sha256=1a17f43eb8f115f408daece5c8214f3bb748949363ed4516eb9949cdbd6df180
+  files=manifest.json icon.png screenshots/01..05.png bundle.zip
+  manifest=platform unity / code panexia / targetPackageName matches / version 1.0

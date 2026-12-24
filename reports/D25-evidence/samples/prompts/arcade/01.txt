@@ -1,0 +1,40 @@
+Use case: mobile game store marketing poster.
+Asset type: ARCADE store listing poster, 1/5 for "Coyote Mesa 1849".
+Final output: 1024x500. Generate the full canvas at 1600x784; it will be center-cropped to 1024:500 and scaled afterward. Do not letterbox or add borders.
+
+Input images:
+- Image 1: the exact final-game screenshot for this poster. It is the only source of the game UI. Treat it as an edit target for the screen area, not as a style reference.
+
+Primary request:
+Create ONE single full-bleed marketing poster. The screen from Image 1 must be integrated into the poster as a flat, front-facing rectangle; do not build a separate layer, cutout, or collage.
+
+Screen handling (must hold):
+- Preserve the UI in Image 1 exactly: same layout, mode name, buttons, labels, numbers, icons, and visible text.
+- Do not redraw, restyle, translate, crop, rotate, warp, curve, tilt, mirror, or stretch the UI.
+- Do not add, remove, or rewrite any UI element; do not change any number; do not invent UI screens.
+- Keep the screen axis-aligned and flat, with clean straight edges. No perspective, no rounded screen corners unless present in Image 1.
+- If you cannot preserve the UI, leave the screen area flat and unadorned rather than inventing UI.
+- Place the screen as about 36% of the poster area; keep UI text legible.
+
+Composition:
+Screen on the left, about 36%, flat and front-facing, with a clean rectangular edge (no phone bezel). Right side: a painted lone prospector on a mesa at dusk, rope and pickaxe, dust haze.
+
+Art direction:
+thick painterly strokes, cinematic lighting, dramatic depth, oil finish; dune ochre, sand gold, terracotta, dusty haze.
+ARCADE direction: the painted gold-rush world is the main subject; the screen is a clean flat panel inside it. Include mining motifs: timber mine shaft, ore cart, iron hook/crane, lantern, gold ore, dust. No casino elements, no neon sci-fi.
+
+Lighting/mood:
+golden-hour dust haze, warm ochre key light, deep umber shadows, cinematic depth
+
+Text (verbatim, baked into this same image):
+- Headline: "COYOTE MESA 1849" — lower left, below the screen, large, readable, commercial game key art.
+- Tagline: "Seven posts on one dusty trail. Light them all." — directly below the headline, smaller, one line.
+- Use exactly these words, capitalization and punctuation. No other text, letters, or numbers anywhere in the poster. Do not add labels, badges, stats, version numbers, or watermarks.
+
+Constraints:
+- One poster, full bleed, no border, no letterbox, no frame around the whole canvas.
+- No fake UI, no extra screens, no duplicated screen, no collage of multiple screenshots.
+- No real currency symbols or banknotes; no real casino brands/logos; no real person likeness.
+- No watermark, signature, logo, or artist mark.
+- High-end commercial mobile-game store art, sharp, coherent lighting, no cutout halos.
+- Avoid: extra text, gibberish, badges, stats, watermark, logo, fake UI, invented buttons, duplicated screen, collage, tilted or curved screen, stretched UI, casino chips, neon sci-fi, photorealistic photo.

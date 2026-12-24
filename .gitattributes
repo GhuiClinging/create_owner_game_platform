@@ -1,0 +1,2 @@
+agent/runtime/**          linguist-vendored -diff
+agent/extensions/web-search/** linguist-vendored -diff

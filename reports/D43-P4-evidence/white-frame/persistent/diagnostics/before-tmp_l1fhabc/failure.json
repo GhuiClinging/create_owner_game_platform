@@ -1,0 +1,18 @@
+{
+  "phase": "before",
+  "screen": {
+    "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-cold-local-1g20v7vo/Lobby",
+    "scene": "assets/Lobby.scene",
+    "sceneUuid": "8a29b251-189c-4ec4-986d-dc8dd3fd3d64",
+    "state": "初始大厅，无玩家操作",
+    "viewport": [
+      960,
+      540
+    ],
+    "scriptSha256": "ada5702a3745f454c9c4223923f0c7995f5e3f7ddbcb1405135e52b0470c60eb"
+  },
+  "frameSamples": 84,
+  "reason": "等待可见画面超时，末帧：游戏画布为全白",
+  "screenshot": "last-frame.png",
+  "sha256": "425bfe9ee75613a836ceca9026d9d2a9cc3d71295dafade4ee241addc0d0bf96"
+}

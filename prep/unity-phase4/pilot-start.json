@@ -1,0 +1,29 @@
+{
+  "taskId": "gomokujp4mo3s3kjph",
+  "engine": "unity",
+  "engineVersion": "2022.3.62f2",
+  "game": "gomoku",
+  "category": "STRATEGY",
+  "orientation": "LANDSCAPE",
+  "startedAt": "2026-10-26T12:47:29.012655Z",
+  "launch": "cli",
+  "command": "/opt/homebrew/Caskroom/miniconda/base/bin/python3 -m pi_factory.dispatcher run --engine unity --unity-version 2022.3.62f2 --game gomoku --max-attempts 3 --retry-budget 43200 --timeout 28800",
+  "dispatcherShellPid": 28536,
+  "dispatcherPid": 28538,
+  "maxAttempts": 3,
+  "retryBudgetSeconds": 43200,
+  "wallTimeoutSeconds": 28800,
+  "taskDir": "output/26-10-26/gomokujp4mo3s3kjph",
+  "engineEvidence": {
+    "engine": "unity",
+    "engineVersion": "2022.3.62f2",
+    "pipeline": {
+      "path": "/Users/openclaw/workspace/pi/pipeline/unity_android_pipeline.py",
+      "sha256": "d1dace0daaf4831a7c8a38cd5ced308540c5c27fd9e2411b9185ec37f1fc78c9",
+      "version": "1.1.0"
+    },
+    "template": "templates/交付ZIP生产Prompt-v3-unity.md",
+    "templateSha256": "e11f6c2a02b96877ef0acf4fb95f7285a7f6f9af361088b096e330aaea5f95d6"
+  },
+  "note": "CLI backup path per docs/D26-Unity引擎接入Phase4实施方案.md §7 Step 1; TUI read-only attach/board acceptance still required in Phase 4 Step 3."
+}

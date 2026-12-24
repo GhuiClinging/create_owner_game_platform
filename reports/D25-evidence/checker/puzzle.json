@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "mode": "full-poster",
+  "task": "reports/D25-evidence/check-fixtures/puzzle-d25fixture",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "PRISM RELIC",
+      "tagline": "Match the rune crystals, wake the vault"
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "RELIC RUN",
+      "tagline": "Score attack - reach 1200 points in 24 moves"
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "STARFALL TRIAL",
+      "tagline": "Gather the rune order before the star sand runs out"
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "ASTRAL ALTAR",
+      "tagline": "Five local activities, real rewards"
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "headline": "ENDLESS DESCENT",
+      "tagline": "Descend as deep as the vault allows"
+    }
+  ],
+  "violations": [],
+  "warnings": []
+}

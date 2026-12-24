@@ -1,0 +1,20 @@
+{
+  "model": "~deepseek/deepseek-flash-latest",
+  "sourceFrames": [
+    "invalid-overlay.png",
+    "invalid-overlay-after.png",
+    "B-2.png",
+    "volume-detail.png"
+  ],
+  "detail": {
+    "source": "B-2.png",
+    "crop": [
+      300,
+      125,
+      705,
+      225
+    ],
+    "scale": 2
+  },
+  "observation": "**甲：待验。** 两帧均被“Viewing full screen”系统浮层遮挡，无法实际读取音乐及音效音量控件；不能因背景看似变化而判通过。\n\n**乙：** 音乐音量 **60%**；音效音量 **80%**。局部放大图可清晰核对，未推测持久化。"
+}

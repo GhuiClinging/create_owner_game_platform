@@ -1,0 +1,165 @@
+{
+  "host": "linkcat-cocos-01",
+  "workerRepoRevision": "1605529",
+  "workerPreviewSha256": "5fada599a67d2b2da78b0e0e6ab01d9f6e4b11324fc68c1c83c952a56a03d560",
+  "workerCommand": {
+    "host": "linkcat-cocos-01",
+    "launch": "worker CLI over SSH",
+    "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-ssh-observe-2iocck9v/Lobby",
+    "observedSeconds": 60.39,
+    "editorExitBeforeCleanup": null,
+    "transitions": [
+      {
+        "seconds": 0.0,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "editorOwnsPort": false,
+        "sceneAvailable": false,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 6.54,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "editorOwnsPort": true,
+        "sceneAvailable": false,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 8.68,
+        "importers": [
+          "*",
+          "*"
+        ],
+        "editorOwnsPort": true,
+        "sceneAvailable": false,
+        "sceneInProjectLog": false
+      }
+    ],
+    "editorLogMarkers": {
+      "runtime_bridge_loaded": 8.35
+    }
+  },
+  "systemLaunch": {
+    "host": "linkcat-cocos-01",
+    "launch": "macOS LaunchServices open -n -a --args --project from SSH",
+    "project": "/Users/openclaw/workspace/pi/prep/scratch/d43-ssh-observe-2iocck9v/DesktopLobby",
+    "asuserCheckExit": 1,
+    "asuserManager": null,
+    "openExit": 0,
+    "observedSeconds": 15.88,
+    "sawAnyCreatorPID": true,
+    "transitions": [
+      {
+        "seconds": 0.05,
+        "ownedEditor": true,
+        "ownedPreviewPort": false,
+        "sceneAvailable": false,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "projectLogExists": false,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 0.53,
+        "ownedEditor": true,
+        "ownedPreviewPort": false,
+        "sceneAvailable": false,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "projectLogExists": true,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 6.47,
+        "ownedEditor": true,
+        "ownedPreviewPort": true,
+        "sceneAvailable": false,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "projectLogExists": true,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 13.43,
+        "ownedEditor": true,
+        "ownedPreviewPort": true,
+        "sceneAvailable": true,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "projectLogExists": true,
+        "sceneInProjectLog": false
+      },
+      {
+        "seconds": 13.91,
+        "ownedEditor": true,
+        "ownedPreviewPort": true,
+        "sceneAvailable": true,
+        "importers": [
+          "scene",
+          "typescript"
+        ],
+        "projectLogExists": true,
+        "sceneInProjectLog": true
+      }
+    ]
+  },
+  "systemLaunchForCapture": {
+    "launcher": "macOS LaunchServices in isolated test process",
+    "opens": [
+      {
+        "openExit": 0,
+        "transitions": [
+          {
+            "seconds": 0.05,
+            "editor": true,
+            "port": false,
+            "sceneAvailable": false,
+            "importers": [
+              "scene",
+              "typescript"
+            ]
+          },
+          {
+            "seconds": 6.53,
+            "editor": true,
+            "port": true,
+            "sceneAvailable": false,
+            "importers": [
+              "scene",
+              "typescript"
+            ]
+          },
+          {
+            "seconds": 8.8,
+            "editor": true,
+            "port": true,
+            "sceneAvailable": false,
+            "importers": [
+              "*",
+              "*"
+            ]
+          }
+        ],
+        "elapsedSeconds": 60.06
+      }
+    ],
+    "steps": [],
+    "outcome": "failed",
+    "failedPhase": "before",
+    "error": "scene unavailable by deadline"
+  },
+  "scope": "通过 SSH 在临时小工程验证。系统入口使用 macOS LaunchServices。桌面手工点开及改后图均未验证。"
+}

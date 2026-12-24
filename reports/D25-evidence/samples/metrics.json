@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "games": {
+    "casino": {
+      "game": "Marwar Court",
+      "category": "CASINO",
+      "posters": [
+        {
+          "index": 1,
+          "source": "reports/D25-evidence/samples/sources/casino/01.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/01.png",
+          "final": "reports/D25-evidence/samples/final/casino/01.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Three cards decide the court",
+          "fit": {
+            "index": 1,
+            "raw": "reports/D25-evidence/samples/raw/casino/01.png",
+            "final": "reports/D25-evidence/samples/final/casino/01.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2049,
+            "lumaStd": 0.1735,
+            "sharpness": 0.051
+          },
+          "ocr": {
+            "headlineRatio": 0.0786,
+            "taglineRatio": 0.1892,
+            "headlineFound": false,
+            "textHead": "Ce ON - REE So mS Ve\nAs { & ie Jefe eis atic Yeh gaan |\noe Pf veer PSE NF noses\n\n© 1SsdE] ie geen Rt ma yak ee aan sts)\n\nSS. ae Il ae cae Oy ee\n\n> = \"mt Three cards decide the court Ih Pal. eres | a SO Oo Lee oe\n\n— =: an.) : [ee Youn IPAPRE 32 =\"\n\n__ ae = &/ ~"
+          },
+          "goldShare": 0.262,
+          "goldStrict": 0.0315,
+          "generation": {
+            "seconds": 39,
+            "attempts": 4,
+            "failures": 3,
+            "costUsd": 0.04702,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 1,
+            "fidelity": "A",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "Lobby/Stake/Hand/Pot/三家金额/按钮均保留；牌面 Q/A/6；重绘后文字略软但可读。旧图金币与筹码是抠图贴片，V1 一体化赌桌明显更完整。"
+          }
+        },
+        {
+          "index": 2,
+          "source": "reports/D25-evidence/samples/sources/casino/02.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/02.png",
+          "final": "reports/D25-evidence/samples/final/casino/02.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Rajasthan's royal card table",
+          "fit": {
+            "index": 2,
+            "raw": "reports/D25-evidence/samples/raw/casino/02.png",
+            "final": "reports/D25-evidence/samples/final/casino/02.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2336,
+            "lumaStd": 0.2184,
+            "sharpness": 0.0632
+          },
+          "ocr": {
+            "headlineRatio": 0.083,
+            "taglineRatio": 0.2179,
+            "headlineFound": false,
+            "textHead": "| / SL 3 ae NG iad |\nOA A [me 5 8 by BAe\n1 eked RAY 4 Ray. : \\ V4 O54)\n70 May y = ~, SS ion x @ Rajasthan’s royal card table @). “~\n/ { > ge 4 & @) G25 hacars u Copped Bakar 26 i, ON a |\nae | 8 =] 8 4s,\nSadie. > TIES <7] a — ae GS Sry 2\nse 7: =~ Re ‘3 ae ~~4 e"
+          },
+          "goldShare": 0.3392,
+          "goldStrict": 0.0493,
+          "generation": {
+            "seconds": 201,
+            "attempts": 3,
+            "failures": 2,
+            "costUsd": 0.046924,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 2,
+            "fidelity": "A",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "2,755 Mohurs、Chapter II·Copper Bazaar 2/6、Chapters/Shop、三种模式、PLAY 与 RULES 均保留。旧图金币巨大且压住界面，V1 层次清楚。"
+          }
+        },
+        {
+          "index": 3,
+          "source": "reports/D25-evidence/samples/sources/casino/03.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/03.png",
+          "final": "reports/D25-evidence/samples/final/casino/03.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Claim the mirrored hall prize",
+          "fit": {
+            "index": 3,
+            "raw": "reports/D25-evidence/samples/raw/casino/03.png",
+            "final": "reports/D25-evidence/samples/final/casino/03.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2845,
+            "lumaStd": 0.2183,
+            "sharpness": 0.0575
+          },
+          "ocr": {
+            "headlineRatio": 0.049,
+            "taglineRatio": 0.1144,
+            "headlineFound": true,
+            "textHead": "MARWAR COURT @25G° 5.8 4\nAVEC AN ADs ' AN SS a Aa AN | A W Gy. ( ai » a ¢)\nevewe 6 O ° RLYS2 RY s ws ‘ oe > Bikers\n“S~ Claim the mirrored hall prize *~¢ ‘. EO) ain > ) R\\ IK) Miss\no<of=/ DARBAR CLASSIC CLEARED J ee ~\\ é py . _ *\nYe Finish all 5 hands at the co"
+          },
+          "goldShare": 0.3931,
+          "goldStrict": 0.0723,
+          "generation": {
+            "seconds": 38,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046868,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 3,
+            "fidelity": "A",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "结算 Hands 5 / won 4 / chips 230·130 / High Card 14 / Purse 2,855 / Reward +400 全部保留。旧图有黄色几何碎片与漂浮筹码，V1 干净。"
+          }
+        },
+        {
+          "index": 4,
+          "source": "reports/D25-evidence/samples/sources/casino/04.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/04.png",
+          "final": "reports/D25-evidence/samples/final/casino/04.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Blind, see, raise, show",
+          "fit": {
+            "index": 4,
+            "raw": "reports/D25-evidence/samples/raw/casino/04.png",
+            "final": "reports/D25-evidence/samples/final/casino/04.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2208,
+            "lumaStd": 0.1696,
+            "sharpness": 0.071
+          },
+          "ocr": {
+            "headlineRatio": 0.0496,
+            "taglineRatio": 0.1078,
+            "headlineFound": false,
+            "textHead": "On PAIR ONS SSS Se eee »\nSP & hone LN ts WAI ASN\n\nVe, 8 8G =O Zo FERS SS fi\n| Sam Ces oe NS PANS REx | PSOE 22 7, Blind, see, raise, show >\nWawa AG Ife SL) am Spee BONS | yas i) Wo tw\n\nahaa Ba » M _ ees p See Be ae suey at GN a ai\n\nee (| Cay IE | Pees | 2 ee d"
+          },
+          "goldShare": 0.3031,
+          "goldStrict": 0.0105,
+          "generation": {
+            "seconds": 39,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.0469,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 4,
+            "fidelity": "A",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "牌桌按钮 FOLD/SEE CARDS/BLIND 20/RAISE 30/SHOW 与三家金额保留。旧图牌扇抠图边缘生硬，V1 自然。"
+          }
+        },
+        {
+          "index": 5,
+          "source": "reports/D25-evidence/samples/sources/casino/05.png",
+          "current": "reports/D25-evidence/samples/baseline/casino/05.png",
+          "final": "reports/D25-evidence/samples/final/casino/05.png",
+          "headline": "MARWAR COURT",
+          "tagline": "Five chapters of the durbar",
+          "fit": {
+            "index": 5,
+            "raw": "reports/D25-evidence/samples/raw/casino/05.png",
+            "final": "reports/D25-evidence/samples/final/casino/05.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.253,
+            "lumaStd": 0.191,
+            "sharpness": 0.0681
+          },
+          "ocr": {
+            "headlineRatio": 0.0539,
+            "taglineRatio": 0.1547,
+            "headlineFound": false,
+            "textHead": "(8 U/, — ( OY : Ay = \\ \\\ny (( A 4 Five chapters of the durbar \\ =) )) kaa\nC i ij S$ | ae ey Een) (7 fa, See\n\\ lala @ il : | Vs 1) M21) bes) |e lalla\n. = - 4 = SEB 3/6 0/2 0” 3255/00 ‘a  - =\n= 2 fe is faimed: -150 Moburs cece rere In progres reward 290 bn prope"
+          },
+          "goldShare": 0.4264,
+          "goldStrict": 0.0519,
+          "generation": {
+            "seconds": 45,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046868,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 5,
+            "fidelity": "B",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "五个章节名/进度/奖励保留；小字略软，属 B。旧图筹码塔像贴纸，V1 统一且章节面板更清楚。"
+          }
+        }
+      ],
+      "summary": {
+        "generated": 5,
+        "ocrAdvisoryOnly": true,
+        "headlineOcrBest": 0.083,
+        "taglineOcrBest": 0.2179,
+        "goldShareMin": 0.262,
+        "goldStrictMin": 0.0105
+      },
+      "manualSummary": {
+        "count": 5,
+        "fidelityAPlusB": 5,
+        "fidelityC": 0,
+        "aestheticMean": 5.0,
+        "betterThanCurrent": 5,
+        "headlineRead": 5,
+        "taglineRead": 5,
+        "extraTextItems": []
+      }
+    },
+    "arcade": {
+      "game": "Coyote Mesa 1849",
+      "category": "ARCADE",
+      "posters": [
+        {
+          "index": 1,
+          "source": "reports/D25-evidence/samples/sources/arcade/01.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/01.png",
+          "final": "reports/D25-evidence/samples/final/arcade/01.png",
+          "headline": "COYOTE MESA 1849",
+          "tagline": "Seven posts on one dusty trail. Light them all.",
+          "fit": {
+            "index": 1,
+            "raw": "reports/D25-evidence/samples/raw/arcade/01.png",
+            "final": "reports/D25-evidence/samples/final/arcade/01.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2546,
+            "lumaStd": 0.1784,
+            "sharpness": 0.035
+          },
+          "ocr": {
+            "headlineRatio": 0.0865,
+            "taglineRatio": 0.4206,
+            "headlineFound": false,
+            "textHead": "y = : Vi ae ; 7 ; y et\n: i ieee cence o Bacon of Oe seme 5, Wy, vi ) df ‘ + f\n: ea ie: aman | ee ff Pe (on\nee ee gee : 1\nLD i, Te Aw a QF . GF: | Se = x~\nSeven posts on one dusty trail. Light them all. ~-= a. ae ; ’"
+          },
+          "generation": {
+            "seconds": 51,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.04614,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 1,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "HUD、节点、金额、按钮保留；A-。旧图金框内截图偏小，V1 截图更大更清晰。"
+          }
+        },
+        {
+          "index": 2,
+          "source": "reports/D25-evidence/samples/sources/arcade/02.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/02.png",
+          "final": "reports/D25-evidence/samples/final/arcade/02.png",
+          "headline": "SWING, DROP, HAUL",
+          "tagline": "Tap to drop the hook. Heavy ore pays slow - pick your moment.",
+          "fit": {
+            "index": 2,
+            "raw": "reports/D25-evidence/samples/raw/arcade/02.png",
+            "final": "reports/D25-evidence/samples/final/arcade/02.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.214,
+            "lumaStd": 0.1915,
+            "sharpness": 0.0333
+          },
+          "ocr": {
+            "headlineRatio": 0.082,
+            "taglineRatio": 0.312,
+            "headlineFound": false,
+            "textHead": "me H as } ES PROSPECTOR RUN 475 /1250 Bee tg\n, ie xs PCRs Ya oe sain | a ' 2S, \\ »\n- A Vern as : ; 5 are os ( , aes ee\n2 hi T ayy, “ine Se ES SEPT: ASRS x ‘ « Za aS Z\nPi “Gs ves » a SO 3 ae 5 “in sees s i te, bye 7\nSe , i g . pen @ Pes er $\n= A os S tpi : eS o"
+          },
+          "generation": {
+            "seconds": 35,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046108,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 2,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [
+              "KEEP OUT"
+            ],
+            "notes": "HUD 55s/475-1250、钩子/矿石保留；A-。环境木牌 KEEP OUT 为额外文字，拼写正确、主题相符，但不是 UI 文本。"
+          }
+        },
+        {
+          "index": 3,
+          "source": "reports/D25-evidence/samples/sources/arcade/03.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/03.png",
+          "final": "reports/D25-evidence/samples/final/arcade/03.png",
+          "headline": "PROSPECTOR RUN",
+          "tagline": "Four claims, a clock on every one. Clear them all.",
+          "fit": {
+            "index": 3,
+            "raw": "reports/D25-evidence/samples/raw/arcade/03.png",
+            "final": "reports/D25-evidence/samples/final/arcade/03.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.1717,
+            "lumaStd": 0.156,
+            "sharpness": 0.0317
+          },
+          "ocr": {
+            "headlineRatio": 0.0334,
+            "taglineRatio": 0.2398,
+            "headlineFound": false,
+            "textHead": "Saeey x oF ~ (4m =\n“i PL bi 4 eS se th\n, YY == / a —— ||\n) |S ens ait = tee Ae Pie eo ‘nike Gx =\nes rea Sean SSeS eS SS A SE ees Ses a a ae \\ ‘ wa, 2 \\ (\na ee eee ee\n4 a Sas. OP ees Rea gpm Ct Bix a iy VA RNY ™ ae. Reg \\%\neS ee eo (Is Sala Sale ire: gS Rae AN\n"
+          },
+          "generation": {
+            "seconds": 30,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.030382,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 3,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "HUD 47s/190-950、按钮/矿石保留；A。V1 比旧图更有纵深，截图更大。"
+          }
+        },
+        {
+          "index": 4,
+          "source": "reports/D25-evidence/samples/sources/arcade/04.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/04.png",
+          "final": "reports/D25-evidence/samples/final/arcade/04.png",
+          "headline": "ASSAY BLITZ",
+          "tagline": "One bell, one shaft, double pay and a fast hook.",
+          "fit": {
+            "index": 4,
+            "raw": "reports/D25-evidence/samples/raw/arcade/04.png",
+            "final": "reports/D25-evidence/samples/final/arcade/04.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2074,
+            "lumaStd": 0.1817,
+            "sharpness": 0.0335
+          },
+          "ocr": {
+            "headlineRatio": 0.0828,
+            "taglineRatio": 0.4916,
+            "headlineFound": false,
+            "textHead": "is >) —e, a Th f Ta ahs Syste\n7) if eNOS EG ES a OS Rees ANS Sa ae Ye ig 2 >\ne bell, one shaft, double pay and a fast hook. #2 --°@ \\ 2. = pas pS aude ie ce"
+          },
+          "generation": {
+            "seconds": 86,
+            "attempts": 2,
+            "failures": 1,
+            "costUsd": 0.04602,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 4,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [
+              "DOUBLE PAY"
+            ],
+            "notes": "HUD 43s/562-1250、按钮/矿石保留；A-。钟面 DOUBLE PAY 为环境道具字，属额外文字。"
+          }
+        },
+        {
+          "index": 5,
+          "source": "reports/D25-evidence/samples/sources/arcade/05.png",
+          "current": "reports/D25-evidence/samples/baseline/arcade/05.png",
+          "final": "reports/D25-evidence/samples/final/arcade/05.png",
+          "headline": "FIVE STANDING CAMPAIGNS",
+          "tagline": "Haul orders, supply rounds, vigils and the long survey.",
+          "fit": {
+            "index": 5,
+            "raw": "reports/D25-evidence/samples/raw/arcade/05.png",
+            "final": "reports/D25-evidence/samples/final/arcade/05.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2377,
+            "lumaStd": 0.1928,
+            "sharpness": 0.0347
+          },
+          "ocr": {
+            "headlineRatio": 0.0769,
+            "taglineRatio": 0.2834,
+            "headlineFound": false,
+            "textHead": "\\ a a7 At\nasta} hey ae NN\n' a 4 Avi / | fsa Ws\n= 3 rea : ~~ Mesa Haul Orderesoe 2, zee if ie ,\nSe preny cxpeditign 10 the ledger counts here. BS Th tie pays o0 we Rrr date. GLB ad \\\nsate see mas Ceanrcana See en ee ed eee?\n; a ix a Le aig fl ae ri\na ey a ae  \\"
+          },
+          "generation": {
+            "seconds": 31,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046068,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 5,
+            "fidelity": "B",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [
+              "HAUL ORDERS"
+            ],
+            "notes": "Campaign 卡片、进度、奖励保留；B+，小字略软。账本 HAUL ORDERS 为环境道具字；旧图截图偏小。"
+          }
+        }
+      ],
+      "summary": {
+        "generated": 5,
+        "ocrAdvisoryOnly": true,
+        "headlineOcrBest": 0.0865,
+        "taglineOcrBest": 0.4916,
+        "goldShareMin": null,
+        "goldStrictMin": null
+      },
+      "manualSummary": {
+        "count": 5,
+        "fidelityAPlusB": 5,
+        "fidelityC": 0,
+        "aestheticMean": 4.0,
+        "betterThanCurrent": 5,
+        "headlineRead": 5,
+        "taglineRead": 5,
+        "extraTextItems": [
+          "KEEP OUT",
+          "DOUBLE PAY",
+          "HAUL ORDERS"
+        ]
+      }
+    },
+    "puzzle": {
+      "game": "Prism Relic",
+      "category": "PUZZLE",
+      "posters": [
+        {
+          "index": 1,
+          "source": "reports/D25-evidence/samples/sources/puzzle/01.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/01.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/01.png",
+          "headline": "PRISM RELIC",
+          "tagline": "Match the rune crystals, wake the vault",
+          "fit": {
+            "index": 1,
+            "raw": "reports/D25-evidence/samples/raw/puzzle/01.png",
+            "final": "reports/D25-evidence/samples/final/puzzle/01.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2485,
+            "lumaStd": 0.2022,
+            "sharpness": 0.0509
+          },
+          "ocr": {
+            "headlineRatio": 0.0613,
+            "taglineRatio": 0.25,
+            "headlineFound": false,
+            "textHead": "‘ LO gt EG\nt a %: > f . fi Ke y , - = = a = a, . : Ped % ‘ | yy\nMatch the runeg orm Sod ; “ i 4 hit he 5 \\ . \"4\nRURORA WAKE SERSON yr. * q <\n —— za a, | | eS he vault NGA ve\nWoh b : ‘ne , h crystals, wake the vai y\nF bot? ITE TAY ONT a eli | >) WY MN\npee a 4 *"
+          },
+          "generation": {
+            "seconds": 206,
+            "attempts": 3,
+            "failures": 2,
+            "costUsd": 0.046116,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 1,
+            "fidelity": "B",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "面板内 117/150 relics、157、1、PRISM RELIC、AURORA WAKE SEASON、三种模式、PLAY 保留；小字略软，B+。旧图屏幕倾斜，V1 竖直、无拉伸。"
+          }
+        },
+        {
+          "index": 2,
+          "source": "reports/D25-evidence/samples/sources/puzzle/02.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/02.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/02.png",
+          "headline": "RELIC RUN",
+          "tagline": "Score attack - reach 1200 points in 24 moves",
+          "fit": {
+            "index": 2,
+            "raw": "reports/D25-evidence/samples/raw/puzzle/02.png",
+            "final": "reports/D25-evidence/samples/final/puzzle/02.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2383,
+            "lumaStd": 0.244,
+            "sharpness": 0.0525
+          },
+          "ocr": {
+            "headlineRatio": 0.0732,
+            "taglineRatio": 0.3011,
+            "headlineFound": true,
+            "textHead": "P ~ RELIC RUN.)\noS UB ‘Score attack - reach 1200 points in 24 moves y,\n\\ | | SSSSeSS8 “ie. ite! Bo wa ‘, j *.\ny | SO2tSOS8% rad eee ~~ aw > ¢ “Ty ! 4 -\nen. PREROTOS C™ YC \\ KOEI > Ft\n. ss | |eeeseses|> “2 \\ ew A> ly eX\n~ “| |@69802029 GS, Wf ia FO.>\nPRREOLSS) "
+          },
+          "generation": {
+            "seconds": 34,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046068,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 2,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "RELIC RUN、24 moves、0/1200、棋盘、SHUFFLE/HINT 保留；A-。V1 与右侧宝石瀑布形成完整场景。"
+          }
+        },
+        {
+          "index": 3,
+          "source": "reports/D25-evidence/samples/sources/puzzle/03.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/03.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/03.png",
+          "headline": "STARFALL TRIAL",
+          "tagline": "Gather the rune order before the star sand runs out",
+          "fit": {
+            "index": 3,
+            "raw": "reports/D25-evidence/samples/raw/puzzle/03.png",
+            "final": "reports/D25-evidence/samples/final/puzzle/03.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.1704,
+            "lumaStd": 0.2028,
+            "sharpness": 0.056
+          },
+          "ocr": {
+            "headlineRatio": 0.069,
+            "taglineRatio": 0.1232,
+            "headlineFound": false,
+            "textHead": "i ST. L ‘Al ] ——— 9.\n g, |(Seeasesa)|, — LTA] eee |\nWe eseosess||* J q Ah) NS 2\naa j cecaeeces = ae ear ers ' 4 ») 4 Ka ) 4 :\n~ \\eegesaes|) gy | OIE),\n| | Seeeeses|) te eM ||P a\n. |eegseses) Oa. a. ae\n_||eeseesse)| . Ley © (| ae hs"
+          },
+          "generation": {
+            "seconds": 34,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.046076,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 3,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "STARFALL TRIAL、87S、0/3、0/14 等计数、棋盘、按钮保留；A-。沙漏与星砂主题贴合。"
+          }
+        },
+        {
+          "index": 4,
+          "source": "reports/D25-evidence/samples/sources/puzzle/04.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/04.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/04.png",
+          "headline": "ASTRAL ALTAR",
+          "tagline": "Five local activities, real rewards",
+          "fit": {
+            "index": 4,
+            "raw": "reports/D25-evidence/samples/raw/puzzle/04.png",
+            "final": "reports/D25-evidence/samples/final/puzzle/04.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.2119,
+            "lumaStd": 0.1964,
+            "sharpness": 0.0578
+          },
+          "ocr": {
+            "headlineRatio": 0.0305,
+            "taglineRatio": 0.0625,
+            "headlineFound": false,
+            "textHead": "- \\ *% - yY - .\nBe a eles or v S PAO LST ATD. “6X:\n; > A — Gr 0 I y A . i a P ys rds % / ie\n—e-  B ks in 8 single move. ( —\" ) iw Ni ot / y a -\n3 “a om Ree, a | ae 4| ps { . f > Z l d wi . © , = 5 a \\\ni ‘4 ° Sine LY CT — | es o=\\— nn vt Sekeenay) \\\nON & sateen"
+          },
+          "generation": {
+            "seconds": 104,
+            "attempts": 2,
+            "failures": 1,
+            "costUsd": 0.04602,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 4,
+            "fidelity": "B",
+            "aesthetic": 5,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "ASTRAL ALTAR 五个活动名/进度/奖励保留；B+，小字略软。旧图手机框倾斜且有透明角，V1 竖直、无变形。"
+          }
+        },
+        {
+          "index": 5,
+          "source": "reports/D25-evidence/samples/sources/puzzle/05.png",
+          "current": "reports/D25-evidence/samples/baseline/puzzle/05.png",
+          "final": "reports/D25-evidence/samples/final/puzzle/05.png",
+          "headline": "ENDLESS DESCENT",
+          "tagline": "Descend as deep as the vault allows",
+          "fit": {
+            "index": 5,
+            "raw": "reports/D25-evidence/samples/raw/puzzle/05.png",
+            "final": "reports/D25-evidence/samples/final/puzzle/05.png",
+            "rawSize": [
+              1600,
+              784
+            ],
+            "rawRatio": 2.040816,
+            "cropBox": [
+              0,
+              1,
+              1600,
+              782
+            ],
+            "cropSize": [
+              1600,
+              781
+            ],
+            "finalSize": [
+              1024,
+              500
+            ]
+          },
+          "image": {
+            "size": [
+              1024,
+              500
+            ],
+            "lumaMean": 0.1562,
+            "lumaStd": 0.1845,
+            "sharpness": 0.0427
+          },
+          "ocr": {
+            "headlineRatio": 0.0638,
+            "taglineRatio": 0.1429,
+            "headlineFound": true,
+            "textHead": "ENDLESS DESCENT Go . eet ol f rey ma\né y a — id ad I ‘ tt 4 ‘ ‘\npoe Ay Wid : ) Ei Mp /\ner RUN BANKED PN oe A ae\nod Banked by the keeper : q a == S Y ) = ox / Ss 4 > /b r%\n< rage. i . | } |, Descend as deep as the vault allows, {| °° —.! {\n- he Bost cascade x2 "
+          },
+          "generation": {
+            "seconds": 32,
+            "attempts": 1,
+            "failures": 0,
+            "costUsd": 0.04602,
+            "size": "1600x784",
+            "model": "openrouter/openai/gpt-5.4-image-2"
+          },
+          "manual": {
+            "index": 5,
+            "fidelity": "A",
+            "aesthetic": 4,
+            "betterThanCurrent": true,
+            "headlineRead": true,
+            "taglineRead": true,
+            "extraText": [],
+            "notes": "ENDLESS DESCENT、swaps 6/score 375/depth 2、RUN BANKED 统计保留；A-。纵向水晶深渊与标题呼应。"
+          }
+        }
+      ],
+      "summary": {
+        "generated": 5,
+        "ocrAdvisoryOnly": true,
+        "headlineOcrBest": 0.0732,
+        "taglineOcrBest": 0.3011,
+        "goldShareMin": null,
+        "goldStrictMin": null
+      },
+      "manualSummary": {
+        "count": 5,
+        "fidelityAPlusB": 5,
+        "fidelityC": 0,
+        "aestheticMean": 4.2,
+        "betterThanCurrent": 5,
+        "headlineRead": 5,
+        "taglineRead": 5,
+        "extraTextItems": []
+      }
+    }
+  },
+  "generation": {
+    "totalCostUsd": 0.679598
+  },
+  "manualNote": "人工 read-back 评级：A=UI布局/模式名/按钮/关键数值保留且可读；B=可辨认、轻微重采样/小字变软，但无错模式/错按钮/错关键数值；C=透视/弯曲/拉伸或 UI 被改写、数值变化、补出不存在的玩法。OCR 仅 advisory，不作为判据。"
+}

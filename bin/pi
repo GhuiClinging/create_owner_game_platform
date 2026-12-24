@@ -1,0 +1,33 @@
+#!/bin/sh
+# D32 阶段 2：仓库内 pi 唯一入口。
+# 默认使用 PATH 中的 node；PI_FACTORY_NODE 可覆盖（CI / 非登录 shell）。
+set -eu
+unset CDPATH  # 防 CDPATH 劫持 `cd`（还会把目录打印进 $(...)，污染路径变量）
+
+script=$0
+hops=0
+while [ -L "${script}" ]; do
+    hops=$((hops + 1))
+    if [ "${hops}" -gt 40 ]; then
+        echo "[pi] symlink loop or too deep: $0" >&2
+        exit 1
+    fi
+    dir=$(dirname "${script}")
+    if ! link=$(readlink "${script}"); then
+        echo "[pi] cannot read symlink: ${script}" >&2
+        exit 1
+    fi
+    case "${link}" in
+        /*) script=${link} ;;
+        *) script=${dir}/${link} ;;
+    esac
+done
+
+repo=$(cd -P "$(dirname "${script}")/.." && pwd -P) || exit 1
+entry="${repo}/agent/runtime/dist/bundle/cli.js"
+if [ ! -f "${entry}" ]; then
+    echo "[pi] vendored runtime not found: ${entry}" >&2
+    exit 1
+fi
+
+exec "${PI_FACTORY_NODE:-node}" "${entry}" "$@"

@@ -1,0 +1,112 @@
+{
+  "taskId": "gomokujp4mo3s3kjph",
+  "outerZip": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/gomokujp4mo3s3kjph-unity.zip",
+  "bundleZip": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/delivery-staging/bundle.zip",
+  "acceptanceApk": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/evidence/acceptance.apk",
+  "checks": {
+    "outerMembers": [
+      "manifest.json",
+      "icon.png",
+      "screenshots/",
+      "screenshots/01.png",
+      "screenshots/03.png",
+      "screenshots/02.png",
+      "screenshots/05.png",
+      "screenshots/04.png",
+      "bundle.zip"
+    ]
+  },
+  "errors": [],
+  "outerZipSizeBytes": 98606070,
+  "outerZipSha256": "1a17f43eb8f115f408daece5c8214f3bb748949363ed4516eb9949cdbd6df180",
+  "manifest": {
+    "schemaVersion": 1,
+    "code": "panexia",
+    "defaultName": "PANEXIA",
+    "category": "STRATEGY",
+    "orientation": "LANDSCAPE",
+    "platform": "unity",
+    "targetPackageName": "net.app.rgomokubgza.jcgpxasktx",
+    "version": "1.0",
+    "locales": {
+      "en": {
+        "name": "PANEXIA",
+        "description": "A coined ink-wuxia duel on a cold-silver stained-glass road: seal five stones in a row across three trials, light five story chapters and barter your shardmarks at the roadside outpost."
+      },
+      "zh": {
+        "name": "琉璃侠",
+        "description": "彩绘玻璃之路上的水墨武侠五子对决：三座试炼关卡连成五子，点亮五章剧情，在路旁哨站换取碎片印记。"
+      }
+    }
+  },
+  "iconSize": [
+    1024,
+    1024
+  ],
+  "screenshotSizes": [
+    [
+      1024,
+      500
+    ],
+    [
+      1024,
+      500
+    ],
+    [
+      1024,
+      500
+    ],
+    [
+      1024,
+      500
+    ],
+    [
+      1024,
+      500
+    ]
+  ],
+  "screenshotSha256": [
+    "0f969551f80c935ebb2887a1d012e51ffbc4a5cbb88357fc0833e9320e7882c8",
+    "d6dac78ce008d10a112b76f4109e5951d86c86540618abb3282a5e98d888f31a",
+    "873fb93000c8c765db4c9577b98e7f3762b9869752258ccf54601f945f7d57cb",
+    "c6b7f78e875b812c302907af36ded779ebb7c7ab0daba2bb5886eba732321511",
+    "c0a7a30a31c909a6eb6322c66ca59222bc728566c39838d4c2d3ea55acfba884"
+  ],
+  "bundleZipSizeBytes": 92159948,
+  "bundleZipSha256": "1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e",
+  "bundleZipSource": "outer ZIP member",
+  "stagedBundleZipSha256": "1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e",
+  "bundleFirstLevel": [
+    "build.gradle",
+    "gradle",
+    "gradle.properties",
+    "launcher",
+    "settings.gradle",
+    "unityLibrary"
+  ],
+  "il2cppMode": "0o755",
+  "beeBackendEntries": 1,
+  "apkPackage": "net.app.rgomokubgza.jcgpxasktx",
+  "apkVersionCode": "1",
+  "apkVersionName": "1.0",
+  "apkSdk": {
+    "min": "24",
+    "target": "36",
+    "compile": "36"
+  },
+  "apkPermissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.INTERNET"
+  ],
+  "apkNativeCode": "arm64-v8a",
+  "apkSizeBytes": 31414195,
+  "apkSha256": "ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73",
+  "apkNativeLibs": [
+    "lib/arm64-v8a/libil2cpp.so",
+    "lib/arm64-v8a/libmain.so",
+    "lib/arm64-v8a/libunity.so"
+  ],
+  "sha256sumsEntries": 52,
+  "ok": true
+}

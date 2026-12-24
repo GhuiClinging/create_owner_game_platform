@@ -1,0 +1,644 @@
+{
+  "batch": "c11634c2-bcf9-405e-942e-55d7cc2a116f",
+  "commit": "addcb50a7fd5fa7b05116611433524fb47133b7c",
+  "auditDate": "2026-12-02",
+  "historicalSources": [
+    "real-batch-20261202.json",
+    "wallclock-20261202.json"
+  ],
+  "attempts": {
+    "unity": {
+      "task": "teenpattiyvohxnbsfkzl",
+      "worker": "local",
+      "runSummarySha256": "772c6c10e16c67d02f8f6b176cb19c4fc4531738765634c818778c086c29c8dc",
+      "sourceSessionSha256": "adb6c4d94567714396cd98dfc28c9428ed5ee0d3b682969b47f25616bc941eda",
+      "limits": {
+        "costCapUsd": null,
+        "maxAttempts": 5,
+        "retryBudgetSeconds": 43200.0,
+        "timeoutSeconds": 21600.0
+      },
+      "lastAttempt": {
+        "phase": "resume",
+        "started": "2026-12-02T00:50:43.503+08:00",
+        "finished": "2026-12-02T06:50:43.944+08:00",
+        "elapsed": 21600.207,
+        "status": "timed_out",
+        "retry": {
+          "cooldown_seconds": null,
+          "planned": false,
+          "reason": "timed_out"
+        },
+        "timeout": {
+          "idle_limit_seconds": 2700.0,
+          "idle_warnings": [],
+          "kind": "wall",
+          "non_bash_tool_limit_seconds": 1800.0,
+          "stuck_tool": null,
+          "timed_out": true,
+          "tool_limit_seconds": 7200.0,
+          "wall_limit_seconds": 21600.0
+        }
+      },
+      "recomputedProjectSha256OnOriginalHost": "769cb2ccbfb510d65aa6ff34d663379ef7cfbe320a32d0a3664f5dd34638c293",
+      "exitCode": 143,
+      "groupTimes": {
+        "exportAndBuild": {
+          "allCalls": 10,
+          "allSeconds": 24042.83,
+          "lastAttemptCalls": 5,
+          "lastAttemptSeconds": 12152.745
+        }
+      },
+      "firstFrozenPlan": "2026-12-02T04:50:45.804+08:00",
+      "firstFinalFrame": "2026-12-02T05:51:28.082+08:00",
+      "workerZip": null,
+      "confirmedGamePassedAt": "2026-12-01T22:50:27.243Z",
+      "secondsFromPassedToNominalWall": 16.26,
+      "secondsFromPassedToEnd": 16.701
+    },
+    "cocos": {
+      "task": "slotsh109rhy03ozg",
+      "worker": "cocos-01",
+      "runSummarySha256": "708162ddc36f5de987547e384518c971ecb4b1c44b4e325e30553454ea4da2c2",
+      "sourceSessionSha256": "ef1fdb03167b2560df0fe0026a98dfec5196f0e01ba5c95ba0e45140da637ca4",
+      "limits": {
+        "costCapUsd": null,
+        "maxAttempts": 5,
+        "retryBudgetSeconds": 43200.0,
+        "timeoutSeconds": 21600.0
+      },
+      "lastAttempt": {
+        "phase": "run-prepared",
+        "started": "2026-12-01T19:50:38.435+08:00",
+        "finished": "2026-12-02T01:50:38.829+08:00",
+        "elapsed": 21600.3,
+        "status": "timed_out",
+        "retry": {
+          "cooldown_seconds": null,
+          "planned": false,
+          "reason": "timed_out"
+        },
+        "timeout": {
+          "idle_limit_seconds": 2700.0,
+          "idle_warnings": [],
+          "kind": "wall",
+          "non_bash_tool_limit_seconds": 1800.0,
+          "stuck_tool": null,
+          "timed_out": true,
+          "tool_limit_seconds": 7200.0,
+          "wall_limit_seconds": 21600.0
+        }
+      },
+      "recomputedProjectSha256OnOriginalHost": "d848217c4a88fe6b3dee101b73c407cd3a8fac8b7a7cec5744d15f3a88b81e82",
+      "exitCode": 143,
+      "groupTimes": {
+        "creatorPreview": {
+          "allCalls": 46,
+          "allSeconds": 8783.961,
+          "lastAttemptCalls": 46,
+          "lastAttemptSeconds": 8783.961
+        },
+        "completedAndroidBuild": {
+          "allCalls": 6,
+          "allSeconds": 6087.132,
+          "lastAttemptCalls": 6,
+          "lastAttemptSeconds": 6087.132
+        }
+      },
+      "firstFrozenPlan": "2026-12-02T01:36:55.899+08:00",
+      "firstFinalFrame": "2026-12-02T01:37:41.464+08:00",
+      "workerZip": null
+    }
+  },
+  "packagingGateReplay": {
+    "slotsh109rhy03ozg": {
+      "gameStatus": "pending",
+      "items": {
+        "passed": 7,
+        "pending": 30
+      },
+      "deliveryProblems": [
+        "商店五图 缺少 evidence/store-posters.json"
+      ],
+      "sealError": "封包前试玩或截图待补",
+      "reachedProjectDigest": false,
+      "onDiskEvidence": {
+        "slotsh109rhy03ozg.zip": false,
+        "evidence/store-posters.json": false,
+        "evidence/test-results/delivery-seal.json": false,
+        "evidence/test-results/delivery-rebuild.json": false
+      }
+    },
+    "teenpattiyvohxnbsfkzl": {
+      "gameStatus": "passed",
+      "items": {
+        "passed": 28
+      },
+      "deliveryProblems": [
+        "商店五图 缺少 evidence/store-posters.json"
+      ],
+      "sealError": "封包前试玩或截图待补",
+      "reachedProjectDigest": false,
+      "onDiskEvidence": {
+        "teenpattiyvohxnbsfkzl-unity.zip": false,
+        "evidence/store-posters.json": false,
+        "evidence/test-results/delivery-seal.json": false,
+        "evidence/test-results/delivery-rebuild.json": false
+      }
+    }
+  },
+  "unityNativeComparison": {
+    "scope": "one ARM64 IL2CPP invocation from the last real Gradle log, fresh cache per copy",
+    "frozenBuild": {
+      "taskId": "teenpattiyvohxnbsfkzl",
+      "engine": "unity",
+      "pipelineSha256": "719dee1b8aa728e8b6a336254aaec45e9ab587f4a3fa9fa53bd5167313e9d888",
+      "pipelineVersion": "1.5.0",
+      "projectSha256": "769cb2ccbfb510d65aa6ff34d663379ef7cfbe320a32d0a3664f5dd34638c293",
+      "apkSha256": "97073bb50ebd42fc0229a6df358133840ca8669433f83c05342941d438c1fc6f"
+    },
+    "originalBackendSeconds": {
+      "armv7": 929,
+      "arm64": 894
+    },
+    "productionService": {
+      "reportedSpawnType": "background (5)",
+      "startedLocal": "2026-12-01T19:40:33+08:00",
+      "workerLog": "state/workers/local/logs/launchd.err.log",
+      "jobStartLine": 2052,
+      "jobExitLine": 2680
+    },
+    "runs": {
+      "terminal": {
+        "arm": "arm64",
+        "tag": "terminal",
+        "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+        "elapsedSeconds": 36.878,
+        "userCpuSeconds": 256.265,
+        "systemCpuSeconds": 15.669,
+        "code": 0,
+        "stages": [
+          "ExitCode: 4 Duration: 1s904ms",
+          "ExitCode: 0 Duration: 0s0ms",
+          "ExitCode: 0 Duration: 31s"
+        ],
+        "nodes": [
+          "Build succeeded with 428 successful nodes and 0 failed ones"
+        ],
+        "libraryBytes": 27898688
+      },
+      "worker-background": {
+        "arm": "arm64",
+        "tag": "worker-background",
+        "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+        "elapsedSeconds": 492.583,
+        "userCpuSeconds": 1080.683,
+        "systemCpuSeconds": 76.922,
+        "code": 0,
+        "stages": [
+          "ExitCode: 4 Duration: 0s513ms",
+          "ExitCode: 0 Duration: 0s3ms",
+          "ExitCode: 0 Duration: 8m:02s"
+        ],
+        "nodes": [
+          "Build succeeded with 428 successful nodes and 0 failed ones"
+        ],
+        "libraryBytes": 27898752,
+        "reportedSpawnType": "background (5)",
+        "requestedProcessType": "Background"
+      },
+      "service-interactive": {
+        "arm": "arm64",
+        "tag": "service-interactive",
+        "normalizedCommandSha256": "feb1fa820eeedd6139eba503edb493bcef4353b0fedc1f97d212930774926288",
+        "elapsedSeconds": 34.085,
+        "userCpuSeconds": 250.52,
+        "systemCpuSeconds": 14.978,
+        "code": 0,
+        "stages": [
+          "ExitCode: 4 Duration: 0s377ms",
+          "ExitCode: 0 Duration: 0s0ms",
+          "ExitCode: 0 Duration: 30s"
+        ],
+        "nodes": [
+          "Build succeeded with 428 successful nodes and 0 failed ones"
+        ],
+        "libraryBytes": 27898672,
+        "reportedSpawnType": "interactive (4)",
+        "requestedProcessType": "Interactive"
+      }
+    }
+  },
+  "cocosReadinessComparison": {
+    "historicalCalls": [
+      {
+        "callLine": 499,
+        "resultLines": [
+          500
+        ],
+        "script": "spin-real-check.json",
+        "result": "Page.wait_for_function: Timeout 300000ms",
+        "seconds": 435.632
+      },
+      {
+        "callLine": 501,
+        "resultLines": [
+          502
+        ],
+        "script": "spin-real-check.json",
+        "result": "Page.wait_for_function: Timeout 300000ms",
+        "seconds": 434.793
+      },
+      {
+        "callLine": 503,
+        "resultLines": [
+          504
+        ],
+        "script": "play-tap-check.json",
+        "result": "Page.wait_for_function: Timeout 300000ms",
+        "seconds": 431.2
+      },
+      {
+        "callLine": 509,
+        "resultLines": [
+          510
+        ],
+        "script": "play-tap-check.json",
+        "result": "Page.wait_for_function: Timeout 300000ms",
+        "seconds": 375.416
+      },
+      {
+        "callLine": 511,
+        "resultLines": [
+          512
+        ],
+        "script": "play-tap-check2.json",
+        "result": "Page.wait_for_function: Timeout 120000ms",
+        "seconds": 194.741
+      },
+      {
+        "callLine": 513,
+        "resultLines": [
+          514
+        ],
+        "script": "play-tap-check3.json",
+        "result": "Page.wait_for_function: Timeout 180000ms",
+        "seconds": 251.685
+      },
+      {
+        "callLine": 515,
+        "resultLines": [
+          516
+        ],
+        "script": "action-probe.json",
+        "result": "Page.wait_for_function: Timeout 120000ms",
+        "seconds": 190.522
+      },
+      {
+        "callLine": 519,
+        "resultLines": [
+          520
+        ],
+        "script": "action-probe2.json",
+        "result": "Page.wait_for_function: Timeout 120000ms",
+        "seconds": 190.651
+      },
+      {
+        "callLine": 523,
+        "resultLines": [
+          524
+        ],
+        "script": "action-probe3.json",
+        "result": "Page.wait_for_function: Timeout 120000ms",
+        "seconds": 188.787
+      }
+    ],
+    "historicalCallSeconds": 2693.427,
+    "historicalSumOfReportedTimeoutSeconds": 1860.0,
+    "browserFieldOnly": {
+      "browser": "158.0.8127.89",
+      "mode": "offline about:blank",
+      "testedField": "ready",
+      "samples": [
+        {
+          "file": "action-probe.json",
+          "sha256": "9afb703c074f2bfc530515ebe4b05c31de27657d02473f85d7bf7dddf7ddfd35",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 500))",
+          "delayMs": 500,
+          "testTimeoutMs": 1700,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "action-probe2.json",
+          "sha256": "ef934a5a6ce902e86914cbc821a22d6ebba5125c1865c7368030904b7cc53090",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 500))",
+          "delayMs": 500,
+          "testTimeoutMs": 1700,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "action-probe3.json",
+          "sha256": "e50d594b1d3f8b524eee6519642e408cb97e9c989bbd8fceb9ff85d9605b43bf",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 500))",
+          "delayMs": 500,
+          "testTimeoutMs": 1700,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "play-tap-check.json",
+          "sha256": "0a9e2cc0dedef45f3aa36156a37bb3fb822988f2d73e535160211149437fa286",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 2500))",
+          "delayMs": 2500,
+          "testTimeoutMs": 3700,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "play-tap-check2.json",
+          "sha256": "fd02e58cee27a6baaf22cf210f7748f66e075d061adefe62aa023561b2cc4132",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 300))",
+          "delayMs": 300,
+          "testTimeoutMs": 1500,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "play-tap-check3.json",
+          "sha256": "06980230e4c306171728c75385bc28f96b589069964529b8c096e9b65cae08db",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 800))",
+          "delayMs": 800,
+          "testTimeoutMs": 2000,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        },
+        {
+          "file": "spin-real-check.json",
+          "sha256": "b60ac78a8e3607eabc21cc29a83b7afb93faf8244974337d00332cdcb13fddac",
+          "ready": "() => new Promise(r => setTimeout(r => r(true), 800))",
+          "delayMs": 800,
+          "testTimeoutMs": 2000,
+          "archived": {
+            "result": "timed_out",
+            "pageErrors": [
+              "r is not a function"
+            ]
+          },
+          "corrected": {
+            "result": "passed",
+            "pageErrors": []
+          }
+        }
+      ]
+    },
+    "actualCreatorScene": {
+      "scriptSha256": "e50d594b1d3f8b524eee6519642e408cb97e9c989bbd8fceb9ff85d9605b43bf",
+      "rows": [
+        {
+          "changed": false,
+          "steps": [
+            [
+              "engine/scene/frame",
+              "passed"
+            ],
+            [
+              "engine/scene/frame",
+              "passed"
+            ],
+            [
+              "constant action",
+              "passed"
+            ],
+            [
+              "ready",
+              "timeout"
+            ]
+          ],
+          "pageErrors": [
+            "r is not a function"
+          ],
+          "result": "timeout"
+        },
+        {
+          "changed": true,
+          "steps": [
+            [
+              "engine/scene/frame",
+              "passed"
+            ],
+            [
+              "engine/scene/frame",
+              "passed"
+            ],
+            [
+              "constant action",
+              "passed"
+            ],
+            [
+              "ready",
+              "passed"
+            ],
+            [
+              "engine/scene/frame",
+              "passed"
+            ]
+          ],
+          "pageErrors": [],
+          "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+          "frameSamples": 1,
+          "result": "rendered"
+        }
+      ]
+    },
+    "creatorCacheComparison": {
+      "script": "action-probe3.json with only ready corrected",
+      "rows": [
+        {
+          "mode": "cold-1",
+          "cacheExisted": [
+            false,
+            false
+          ],
+          "elapsedSeconds": 15.239,
+          "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+          "samples": 1
+        },
+        {
+          "mode": "warm",
+          "cacheExisted": [
+            true,
+            true
+          ],
+          "elapsedSeconds": 10.625,
+          "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+          "samples": 1
+        },
+        {
+          "mode": "cold-2",
+          "cacheExisted": [
+            false,
+            false
+          ],
+          "elapsedSeconds": 15.003,
+          "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+          "samples": 1
+        }
+      ]
+    }
+  },
+  "cocosServiceComparison": {
+    "productionSpawnType": "background (5)",
+    "productionStarted": "Tue Dec  1 19:40:33 2026",
+    "productionLog": {
+      "state/workers/cocos-01/logs/launchd.err.log": [
+        [
+          40293,
+          "2026-12-01 19:50:29,903 pi_factory.fleet_worker INFO job start: slotsh109rhy03ozg epoch=1"
+        ],
+        [
+          40654,
+          "2026-12-02 01:50:39,006 pi_factory.fleet_worker INFO job exit: slotsh109rhy03ozg code=1"
+        ]
+      ]
+    },
+    "script": "lobby-check.json",
+    "rows": [
+      {
+        "requestedProcessType": "Interactive",
+        "reportedSpawnType": "interactive (4)",
+        "scriptSha256": "b58afa32cf2919fb5a6bcffd2d7947795a350d1f77fc5c2457a5f4af48d87df0",
+        "elapsedSeconds": 15.111,
+        "canvasReadySeconds": 14.91,
+        "samples": 1,
+        "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+        "pngBytes": 818727,
+        "cachesInitiallyEmpty": true
+      },
+      {
+        "requestedProcessType": "Background",
+        "reportedSpawnType": "background (5)",
+        "scriptSha256": "b58afa32cf2919fb5a6bcffd2d7947795a350d1f77fc5c2457a5f4af48d87df0",
+        "elapsedSeconds": 128.047,
+        "canvasReadySeconds": 126.055,
+        "samples": 1,
+        "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+        "pngBytes": 818727,
+        "cachesInitiallyEmpty": true
+      },
+      {
+        "requestedProcessType": "Interactive",
+        "reportedSpawnType": "interactive (4)",
+        "scriptSha256": "b58afa32cf2919fb5a6bcffd2d7947795a350d1f77fc5c2457a5f4af48d87df0",
+        "elapsedSeconds": 15.002,
+        "canvasReadySeconds": 14.794,
+        "samples": 1,
+        "pngSha256": "44753f70e00c649bab18891e06e8791aa514916d22adbd9622e668b77f892cc1",
+        "pngBytes": 818727,
+        "cachesInitiallyEmpty": true
+      }
+    ],
+    "historicalMatchingScriptCaptures": [
+      "lobby-3",
+      "lobby-4",
+      "lobby-5",
+      "lobby-android-1",
+      "lobby-android-2",
+      "lobby-android-3",
+      "lobby-android-4",
+      "lobby-real-1",
+      "lobby-real-2",
+      "lobby-real-3",
+      "lobby-real-4"
+    ],
+    "captureCanonicalScriptSha256": "246dce7fccfc637e34cfab5311be26f10900fec70886b67badaf2e40c80bb345",
+    "historicalCleanLobbyCalls": [
+      {
+        "line": 272,
+        "seconds": 129.509
+      },
+      {
+        "line": 276,
+        "seconds": 127.73
+      },
+      {
+        "line": 280,
+        "seconds": 127.852
+      },
+      {
+        "line": 463,
+        "seconds": 133.726
+      },
+      {
+        "line": 467,
+        "seconds": 131.058
+      },
+      {
+        "line": 562,
+        "seconds": 124.77
+      },
+      {
+        "line": 566,
+        "seconds": 125.478
+      },
+      {
+        "line": 570,
+        "seconds": 124.305
+      },
+      {
+        "line": 574,
+        "seconds": 125.306
+      }
+    ]
+  }
+}

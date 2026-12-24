@@ -1,0 +1,18 @@
+{"at":"2026-11-30T16:34:58Z","attempt":1,"seq":75107,"text":"bash cd /Users/openclaw/workspace/pi/output/26-11-30/slotsmugwl2enr18u && ADB=/Users/openclaw/Library/Android/sdk/platform-tools/adb; for i in $(seq 1 25); do $ADB -s emulator-5554 shell input tap 600 2274; sleep 2.5; $ADB -s emulator-5554 exec-out screencap -p > evidence/runtime/final3-spin-$i.png; done; ls -lh evidence/runtime/final3-spin-25.png","type":"command"}
+{"at":"2026-11-30T16:36:16Z","attempt":1,"seq":75108,"text":"* daemon not running; starting now at tcp:5037\n","type":"build"}
+{"at":"2026-11-30T16:36:16Z","attempt":1,"seq":75109,"text":"* daemon started successfully\n","type":"build"}
+{"at":"2026-11-30T16:36:16Z","attempt":1,"seq":75110,"text":"adb: device offline\n","type":"build"}
+{"at":"2026-11-30T16:36:19Z","attempt":1,"seq":75111,"text":"* daemon not running; starting now at tcp:5037\n","type":"build"}
+{"at":"2026-11-30T16:36:19Z","attempt":1,"seq":75112,"text":"* daemon started successfully\n","type":"build"}
+{"at":"2026-11-30T16:36:19Z","attempt":1,"seq":75113,"text":"error: device offline\n","type":"build"}
+{"at":"2026-11-30T16:36:23Z","attempt":1,"seq":75114,"text":"* daemon not running; starting now at tcp:5037\n","type":"build"}
+{"at":"2026-11-30T16:36:23Z","attempt":1,"seq":75115,"text":"* daemon started successfully\n","type":"build"}
+{"at":"2026-11-30T16:36:23Z","attempt":1,"seq":75116,"text":"error: device offline\n* daemon not running; starting now at tcp:5037\n","type":"build"}
+{"at":"2026-11-30T16:36:23Z","attempt":1,"seq":75117,"text":"* daemon started successfully\n","type":"build"}
+{"at":"2026-11-30T16:36:23Z","attempt":1,"seq":75118,"text":"adb: device offline\n","type":"build"}
+{"at":"2026-11-30T16:39:28Z","attempt":1,"seq":75119,"text":"-rw-r--r--  1 openclaw  staff   3.1M Dec  1 00:39 evidence/runtime/final3-spin-25.png\n","type":"build"}
+{"at":"2026-11-30T16:39:28Z","attempt":1,"seq":75120,"text":"bash 完成","type":"result"}
+{"at":"2026-11-30T16:39:46Z","attempt":1,"seq":75121,"text":"bash cd /Users/openclaw/workspace/pi/output/26-11-30/slotsmugwl2enr18u && ADB=/Users/openclaw/Library/Android/sdk/platform-tools/adb; $ADB start-server >/dev/null 2>&1; sleep 2; $ADB devices; $ADB -s emulator-5554 exec-out screencap -p > evidence/runtime/current-state.png; ls -lh evidence/runtime/current-state.png","type":"command"}
+{"at":"2026-11-30T16:39:48Z","attempt":1,"seq":75122,"text":"List of devices attached\nemulator-5554\tdevice\n\n","type":"build"}
+{"at":"2026-11-30T16:39:57Z","attempt":1,"seq":75123,"text":"-rw-r--r--  1 openclaw  staff   3.1M Dec  1 00:39 evidence/runtime/current-state.png\n","type":"build"}
+{"at":"2026-11-30T16:39:57Z","attempt":1,"seq":75124,"text":"bash 完成","type":"result"}

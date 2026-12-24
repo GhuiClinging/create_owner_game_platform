@@ -1,0 +1,103 @@
+"""首次从模板导入，此后只读写管理库。"""
+
+import hashlib
+import os
+import sqlite3
+import tomllib
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from pi_factory.deployment import deployment
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT / "config/studio.toml"
+PI = {"pi": {"runtime": "bin/pi"}}
+
+
+class ModelChoice(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    # 旧管理库可能有已下架的模型，允许读取后改选。保存和执行时均核对本机目录。
+    model: str = Field(
+        pattern=r"^(openrouter/[a-zA-Z0-9_~.-]+|deepseek|openai)/[a-zA-Z0-9_.:-]+$", max_length=160
+    )
+    thinking: Literal["high", "max"]
+
+
+class Settings(ModelChoice):
+    fallbacks: list[ModelChoice] = Field(default_factory=list)
+    max_seconds: int = Field(ge=0)
+    max_tokens: int = Field(ge=0)
+    command_seconds: int = Field(ge=1, le=86400)
+    build_seconds: int = Field(ge=1, le=86400)
+    test_seconds: int = Field(ge=1, le=86400)
+    parallel_projects: int = Field(ge=1, le=16)
+    supervisor: bool
+    disabled_skills: list[str] = Field(max_length=100)
+
+    @model_validator(mode="after")
+    def validate_limits(self):
+        if not self.max_seconds and not self.max_tokens:
+            raise ValueError("至少设置一种总预算")
+        models = [self.model] + [m.model for m in self.fallbacks]
+        if len(set(models)) != len(models):
+            raise ValueError("主用和备用模型不能重复")
+        return self
+
+
+@contextmanager
+def database():
+    path = deployment().database
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not path.exists():
+        try:
+            os.close(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+        except FileExistsError:
+            pass
+    db = sqlite3.connect(path, timeout=5)
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
+
+
+def load() -> Settings:
+    with database() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS preferences (id INTEGER PRIMARY KEY, data TEXT NOT NULL)")
+        row = db.execute("SELECT data FROM preferences WHERE id=1").fetchone()
+        if not row:
+            seed = Settings.model_validate(tomllib.loads(PATH.read_text(encoding="utf-8")))
+            db.execute("INSERT OR IGNORE INTO preferences VALUES (1,?)", (seed.model_dump_json(),))
+            row = db.execute("SELECT data FROM preferences WHERE id=1").fetchone()
+        return Settings.model_validate_json(row[0])
+
+
+def version(cfg):
+    return hashlib.sha256(cfg.model_dump_json().encode()).hexdigest()
+
+
+class Change(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    version: str = Field(pattern=r"^[a-f0-9]{64}$")
+    settings: Settings
+
+
+def update(change: Change):
+    from pi_factory.models import catalog
+    from pi_factory.studio_skills import SKILLS
+
+    available = catalog()
+    for item in [change.settings, *change.settings.fallbacks]:
+        if item.thinking not in available.get(item.model, []):
+            raise ValueError("模型或推理等级未适配")
+    if not set(change.settings.disabled_skills) <= SKILLS.keys():
+        raise ValueError("技能不在目录内")
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT data FROM preferences WHERE id=1").fetchone()
+        if not row or version(Settings.model_validate_json(row[0])) != change.version:
+            raise ValueError("配置已变更，请重新加载")
+        db.execute("UPDATE preferences SET data=? WHERE id=1", (change.settings.model_dump_json(),))

@@ -1,0 +1,22 @@
+{
+  "taskId": "gomokujp4mo3s3kjph",
+  "engine": "unity",
+  "status": "success",
+  "zipPath": "/Users/openclaw/workspace/pi/output/26-10-26/gomokujp4mo3s3kjph/gomokujp4mo3s3kjph-unity.zip",
+  "packageName": "net.app.rgomokubgza.jcgpxasktx",
+  "category": "STRATEGY",
+  "orientation": "LANDSCAPE",
+  "unverifiedItems": [],
+  "blockers": [],
+  "notes": "PANEXIA (zh 琉璃侠) delivered as a Unity Export Project bundle with real device verification. Public pipeline 1.1.0 (sha256 d1dace0daaf4831a7c8a38cd5ced308540c5c27fd9e2411b9185ec37f1fc78c9): new-project -> test (38/38 EditMode) -> export -> build-verify (acceptance.apk sha256 ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73, 31,414,195 B) -> package (bundle.zip sha256 1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e) -> verify-bundle --rebuild from a fresh extraction of the delivered archive (rebuild APK sha256 34eed75c8ec572ee6929e2607309032cab871574b7964e0d7ce87e4961d78804). Three modes played on the emulator Pixel_10 through real touch events with natural settlements (SILVERSIGIL win +120 shards +25 rating; SHARDBLITZ run ended by the clock; LATTICEVEIL four-board gauntlet ended on lives, 200 score, +25 shards, +5 rating), a story chapter claimed on device (GLASSREACH -> 150 shards + Graphite Veil board, which the outpost then shows as EQUIPPED), settings sliders and toggles changed and verified to survive a full app restart, back key and exit-to-home confirmations exercised. Two project-level Editor additions were required and are documented in reports/03: the pipeline's custom main manifest removes Unity's launcher activity (the APK was unlaunchable until the project re-injects it during export) and Strip Engine Code had to be disabled for uGUI's BaseInput to exist at runtime (input was otherwise dead). One banned-name hit was found by the automated scan and fixed before the final build: the shop label WARDGLASS RELIC was renamed to WARDGLASS AMULET, and the final APK was rebuilt from that source. Deliverables outside the archive: source project production/panexia, acceptance APK and all evidence under evidence/, tools/ with the art, audio, poster and black-box verification scripts.",
+  "artifacts": {
+    "outerZipSha256": "1a17f43eb8f115f408daece5c8214f3bb748949363ed4516eb9949cdbd6df180",
+    "bundleZipSha256": "1a7190dcebe9311953d6f71c7ee33fb85b2d39570f3904ebc493a53445fccd8e",
+    "acceptanceApkSha256": "ad66a241e135ca2eae1ada691dccaa9e7eb706d13b75c8ada3472e8a8e85ec73",
+    "verifyBundleRebuildApkSha256": "34eed75c8ec572ee6929e2607309032cab871574b7964e0d7ce87e4961d78804",
+    "exportProjectBytes": 347321599,
+    "bundleEntries": 2399,
+    "editModeTests": {"total": 38, "passed": 38, "failed": 0}
+  },
+  "device": "emulator Pixel_10 (emulator-5554), arm64-v8a, Android 17 / API 37, 1080x2424 @420dpi"
+}

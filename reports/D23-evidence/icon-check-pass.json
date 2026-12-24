@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "task": "teenpattitest000000",
+  "category": "CASINO",
+  "gameId": "teen-patti",
+  "iconComposition": "emblem",
+  "metrics": {
+    "goldShare": 1.0,
+    "subjectShare": 0.66,
+    "safeMargin": 0.15
+  },
+  "launcher": {
+    "native": 5,
+    "apk": "ok"
+  },
+  "violations": [],
+  "warnings": []
+}

@@ -1,0 +1,234 @@
+"""创游本机管理应用。独立路由、端口和内存会话，凭据不使用跨端口共享的 Cookie。"""
+
+import secrets
+import threading
+import time
+from collections import deque
+from pathlib import Path
+from typing import Literal
+
+from argon2 import PasswordHasher
+from argon2.exceptions import VerificationError
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
+
+from pi_factory import models, studio_config, studio_runs, studio_skills
+from pi_factory.deployment import deployment
+
+WEB = Path(__file__).with_name("admin_web")
+
+
+class Login(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    username: str = Field(pattern=r"^[a-zA-Z0-9_.-]{1,48}$")
+    password: SecretStr
+
+
+class Account(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    username: str = Field(pattern=r"^[a-zA-Z0-9_.-]{1,48}$")
+    action: Literal["create", "disable", "enable", "reset"]
+    password: SecretStr | None = None
+
+
+class Accounts:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.sessions = {}
+        self.failed = deque()
+        self.hasher = PasswordHasher()
+        self.owner = deployment().ADMIN_USERNAME
+        self.owner_hash = self.hasher.hash(deployment().ADMIN_PASSWORD.get_secret_value())
+        with studio_config.database() as db:
+            db.execute("""CREATE TABLE IF NOT EXISTS managers(
+            name TEXT PRIMARY KEY, password TEXT NOT NULL, enabled INTEGER NOT NULL, revision INTEGER NOT NULL)""")
+            if db.execute("SELECT 1 FROM managers WHERE name=?", (self.owner,)).fetchone():
+                raise ValueError("超级管理员名称与现有管理员冲突，请检查 .env")
+
+    def lookup(self, name):
+        if name == self.owner:
+            return self.owner_hash, 1, 0
+        with studio_config.database() as db:
+            return db.execute(
+                "SELECT password,enabled,revision FROM managers WHERE name=?", (name,)
+            ).fetchone()
+
+    def login(self, body):
+        with self.lock:
+            now = time.monotonic()
+            while self.failed and self.failed[0] <= now - 60:
+                self.failed.popleft()
+            if len(self.failed) >= 10:
+                raise HTTPException(429, "尝试过多，请稍后重试")
+            row = self.lookup(body.username)
+            try:
+                self.hasher.verify(row[0] if row else self.owner_hash, body.password.get_secret_value())
+                valid = bool(row and row[1])
+            except VerificationError:
+                valid = False
+            if not valid:
+                self.failed.append(now)
+                raise HTTPException(401, "登录失败")
+            self.sessions = {k: v for k, v in self.sessions.items() if v[1] > now}
+            token = secrets.token_urlsafe(32)
+            self.sessions[token] = (body.username, now + 8 * 3600, row[2])
+            return {"token": token, "owner": body.username == self.owner, "username": body.username}
+
+    def authorize(self, token):
+        with self.lock:
+            session = self.sessions.get(token)
+            if session and session[1] > time.monotonic():
+                row = self.lookup(session[0])
+                if row and row[1] and row[2] == session[2]:
+                    return session[0]
+            self.sessions.pop(token, None)
+            return None
+
+    def change(self, body):
+        if body.username == self.owner:
+            raise HTTPException(403, "超级管理员由部署配置管理")
+        if body.action in ("create", "reset") and (
+            body.password is None or not body.password.get_secret_value().strip()
+        ):
+            raise HTTPException(422, "密码不能为空")
+        with self.lock, studio_config.database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            exists = db.execute("SELECT 1 FROM managers WHERE name=?", (body.username,)).fetchone()
+            if body.action == "create":
+                if exists:
+                    raise HTTPException(409, "账号已存在")
+                db.execute(
+                    "INSERT INTO managers VALUES(?,?,1,1)",
+                    (body.username, self.hasher.hash(body.password.get_secret_value())),
+                )
+            elif not exists:
+                raise HTTPException(404, "账号不存在")
+            elif body.action == "reset":
+                db.execute(
+                    "UPDATE managers SET password=?,revision=revision+1 WHERE name=?",
+                    (self.hasher.hash(body.password.get_secret_value()), body.username),
+                )
+            else:
+                db.execute(
+                    "UPDATE managers SET enabled=?,revision=revision+1 WHERE name=?",
+                    (body.action == "enable", body.username),
+                )
+
+
+def application(root, port):
+    studio_runs.initialize(root)
+    accounts = Accounts()
+    origin = f"http://127.0.0.1:{port}"
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request, exc):
+        # 不把包含密码的原始输入拼进校验响应。
+        detail = (
+            "请检查模型顺序和预算，模型不可重复，两个总上限不可同时为零"
+            if request.url.path == "/api/admin"
+            else "请检查账号和密码格式"
+        )
+        return JSONResponse({"detail": detail}, status_code=422)
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next):
+        h = request.headers
+        path = request.url.path
+        if (
+            request.scope["server"][1] != port
+            or h.getlist("host") != [f"127.0.0.1:{port}"]
+            or h.getlist("origin") not in ([], [origin])
+        ):
+            return Response(status_code=403)
+        if request.method != "GET":
+            size = h.get("content-length", "")
+            if (
+                request.method != "POST"
+                or h.getlist("origin") != [origin]
+                or h.getlist("content-type") != ["application/json"]
+                or not size.isdecimal()
+                or len(size) > 6
+                or int(size) > 64000
+            ):
+                return Response(status_code=403)
+        if path not in ("/", "/admin.css", "/admin.js", "/api/login"):
+            auth = h.get("authorization", "")
+            token = auth[7:] if auth.startswith("Bearer ") else ""
+            name = accounts.authorize(token)
+            if not name:
+                return Response(status_code=401)
+            if path.startswith("/api/accounts") and name != accounts.owner:
+                return Response(status_code=403)
+            request.state.token = token
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        )
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
+
+    @app.get("/")
+    def login_page():
+        return FileResponse(WEB / "login.html")
+
+    @app.get("/admin.css")
+    def css():
+        return FileResponse(WEB / "admin.css")
+
+    @app.get("/admin.js")
+    def js():
+        return FileResponse(WEB / "admin.js")
+
+    @app.get("/console")
+    def console():
+        return FileResponse(WEB / "admin.html")
+
+    @app.post("/api/login")
+    def login(body: Login):
+        return accounts.login(body)
+
+    @app.post("/api/logout")
+    def logout(request: Request):
+        with accounts.lock:
+            accounts.sessions.pop(request.state.token, None)
+        return {"ok": True}
+
+    @app.get("/api/accounts")
+    def managers():
+        with studio_config.database() as db:
+            return [
+                {"username": name, "enabled": bool(enabled)}
+                for name, enabled in db.execute("SELECT name,enabled FROM managers ORDER BY name")
+            ]
+
+    @app.post("/api/accounts")
+    def manage(body: Account):
+        accounts.change(body)
+        return managers()
+
+    @app.get("/api/admin")
+    def dashboard():
+        cfg = studio_config.load()
+        return {
+            "settings": cfg,
+            "version": studio_config.version(cfg),
+            "skills": studio_skills.catalog(),
+            "runs": studio_runs.recent(root),
+            "models": models.catalog(),
+            "providers": models.providers(),
+        }
+
+    @app.post("/api/admin")
+    def configure(body: studio_config.Change):
+        try:
+            studio_config.update(body)
+        except ValueError as exc:
+            raise HTTPException(409 if "变更" in str(exc) else 422, str(exc)) from None
+        return dashboard()
+
+    return app

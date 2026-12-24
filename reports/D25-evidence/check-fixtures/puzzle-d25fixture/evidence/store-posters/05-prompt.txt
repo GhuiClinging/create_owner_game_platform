@@ -1,0 +1,40 @@
+Use case: mobile game store marketing poster.
+Asset type: PUZZLE store listing poster, 5/5 for "Prism Relic".
+Final output: 1024x500. Generate the full canvas at 1600x784; it will be center-cropped to 1024:500 and scaled afterward. Do not letterbox or add borders.
+
+Input images:
+- Image 1: the exact final-game screenshot for this poster. It is the only source of the game UI. Treat it as an edit target for the screen area, not as a style reference.
+
+Primary request:
+Create ONE single full-bleed marketing poster. The screen from Image 1 must be integrated into the poster as a flat, front-facing rectangle; do not build a separate layer, cutout, or collage.
+
+Screen handling (must hold):
+- Preserve the UI in Image 1 exactly: same layout, mode name, buttons, labels, numbers, icons, and visible text.
+- Do not redraw, restyle, translate, crop, rotate, warp, curve, tilt, mirror, or stretch the UI.
+- Do not add, remove, or rewrite any UI element; do not change any number; do not invent UI screens.
+- Keep the screen axis-aligned and flat, with clean straight edges. No perspective, no rounded screen corners unless present in Image 1.
+- If you cannot preserve the UI, leave the screen area flat and unadorned rather than inventing UI.
+- Place the screen as about 30% of the poster width; keep UI text legible.
+
+Composition:
+Portrait screen as a phone-like vertical panel on the left, about 30% width. Right side: a vertical crystal cavern descending into depth, cyan/violet glow.
+
+Art direction:
+polished 3D fantasy game art, glossy crystal surfaces, glowing runes, cinematic depth; deep violet, magenta, cyan, warm gold accents.
+PUZZLE direction: the screen is a portrait phone-like panel on the left, never stretched. The right side is a vertical fantasy-crystal world: glowing rune crystals, vault architecture, magical depth. Keep the screen's portrait aspect; no horizontal stretch or rotation.
+
+Lighting/mood:
+magical violet/cyan rim light, glowing crystal bounce, deep space shadows, polished 3D
+
+Text (verbatim, baked into this same image):
+- Headline: "ENDLESS DESCENT" — right side, upper-middle, large, readable, commercial game key art.
+- Tagline: "Descend as deep as the vault allows" — directly below the headline, smaller, one line.
+- Use exactly these words, capitalization and punctuation. No other text, letters, or numbers anywhere in the poster. Do not add labels, badges, stats, version numbers, or watermarks.
+
+Constraints:
+- One poster, full bleed, no border, no letterbox, no frame around the whole canvas.
+- No fake UI, no extra screens, no duplicated screen, no collage of multiple screenshots.
+- No real currency symbols or banknotes; no real casino brands/logos; no real person likeness.
+- No watermark, signature, logo, or artist mark.
+- High-end commercial mobile-game store art, sharp, coherent lighting, no cutout halos.
+- Avoid: extra text, gibberish, badges, stats, watermark, logo, fake UI, invented buttons, duplicated screen, collage, tilted or curved screen, stretched UI, horizontal phone, low-poly, flat vector, muddy colors.

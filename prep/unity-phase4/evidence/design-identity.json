@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "taskId": "gomokujp4mo3s3kjph",
+  "gameId": "gomoku",
+  "names": {
+    "en": "PANEXIA",
+    "zh": "琉璃侠"
+  },
+  "theme": {
+    "id": "ink-wuxia",
+    "family": "wuxia"
+  },
+  "layout": {
+    "id": "overworld-map",
+    "applications": {
+      "start": "The highlighted station on the glass road carries the expansion card; its CTA (ENTER THE SIGIL / ENTER THE TRIAL / ENTER THE GAUNTLET / OPEN THE CAMP) is the only start entry.",
+      "modes": "Three level stations sit on the road as stained-glass node badges: station 1 SILVERSIGIL (art 0.755,0.855), station 3 SHARDBLITZ (0.573,0.652), station 5 LATTICEVEIL (0.425,0.418).",
+      "shop": "Roadside outpost landmark beside the road at art (0.245,0.42) with its own label plaque; opens the shard outpost screen.",
+      "activities": "Story camp landmark beside the road at art (0.858,0.802) plus five chapter stations on the road (stations 2/4/6/7/8) that open the same story-chapter screen.",
+      "settings": "Top-right corner gear medallion (96px) plus label, at canvas (-26,-22).",
+      "progress": "Path lighting: eight stations on a lead-came road, lit road tiles between lit stations, plus the PATH LIT n/8 readout and bar in the top bar.",
+      "exit": "Top-left corner gate medallion (96px) plus label, with a confirmation dialog before returning to the home screen."
+    }
+  },
+  "artStyle": {
+    "id": "stained-glass",
+    "howApplied": "Every generated asset is a stained-glass panel with lead came outlines, jewel-tone translucency and backlit glow. The runtime UI chrome is generated procedurally in the same language: rounded glass panels with silver lead borders and steel-cyan hairlines (Theme.Panel / PanelSoft / Chip / ButtonPrimary), lead-came diamond road tiles (Theme.RoadTile), lead rings for the last move and hints (Theme.Ring) and cyan bleeds for glows. No flat rectangles, no default template widgets."
+  },
+  "palette": {
+    "id": "cold-silver",
+    "colors": [
+      "#C9D3DC",
+      "#5AA9C4",
+      "#121822"
+    ]
+  },
+  "fontTrio": {
+    "id": "t20",
+    "families": {
+      "headings": "Cinzel",
+      "numerals": "JetBrains Mono",
+      "body": "Inter"
+    }
+  },
+  "namingStyle": {
+    "id": "coined"
+  },
+  "progression": {
+    "id": "story-chapters",
+    "howApplied": "Progression is a five chapter story (VEILWARD, GLASSREACH, SIGILBORNE, PANEFALL, SHARDLIGHT). Each chapter is an activity with its own objective, progress bar, completion condition and claim-once reward, and the same chapters light the road stations. Outpost goods are derived from the chapters as well: the chapter rewards unlock the Graphite Veil board, the Steelglint stones and the Rimeweave board that the outpost otherwise sells for shards."
+  },
+  "storePresentation": {
+    "id": "sp10",
+    "poster": "wide-cinematic",
+    "icon": "scene-miniature"
+  },
+  "modeNames": [
+    "SILVERSIGIL",
+    "SHARDBLITZ",
+    "LATTICEVEIL"
+  ],
+  "activityNames": [
+    "VEILWARD",
+    "GLASSREACH",
+    "SIGILBORNE",
+    "PANEFALL",
+    "SHARDLIGHT"
+  ],
+  "promptFragmentsUsed": {
+    "style": true,
+    "palette": true
+  },
+  "differentiationNotes": "Coined single-token naming (PANEXIA / SILVERSIGIL / SHARDBLITZ / LATTICEVEIL / VEILWARD / GLASSREACH / SIGILBORNE / PANEFALL / SHARDLIGHT) is deliberately different from the verb+noun and adjective+noun series used by the earlier packages, and none of the 32 banned core words or 170 banned exact names appear. The wuxia family is shared with earlier packages, so the places, props and story details are new: a glass road over ink-wash mountains, a roadside outpost that barters shardmarks, story-telling camps, and chapters named after veils, panes and shard light rather than any historical location. The lobby is an overworld road with station badges and an expansion card, not a card grid, list or wheel."
+}

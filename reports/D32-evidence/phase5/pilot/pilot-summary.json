@@ -1,0 +1,76 @@
+{
+  "task_id": "teenpattiflegx2fmb5cy",
+  "package_name": "iodev.app.xteenpattitdjq.mwoskxgsdjt",
+  "task_dir": "/Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy",
+  "engine": "cocos",
+  "game": "teen-patti",
+  "status": "success",
+  "started_at": "2026-11-04T13:39:59.547080Z",
+  "finished_at": "2026-11-04T15:31:58.845508Z",
+  "elapsed_seconds": 6719.205,
+  "attempts": 1,
+  "agent_runtime": {
+    "bin": "/Users/openclaw/workspace/linkcat-agent/bin/pi",
+    "manifest_sha256": "00fd244f2176fca718ea2b572f507369ac636a87f4d37ccd8733cc927d17df00",
+    "source": "repo",
+    "version": "0.86.1"
+  },
+  "outer_zip": {
+    "path": "/Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy/teenpattiflegx2fmb5cy.zip",
+    "bytes": 38295019,
+    "sha256": "97d69089cf9009b6e4fdaf34450d7f58739e0f82d61111fa58a5876b3d341b3f"
+  },
+  "bundle_zip_sha256": "3979af76cad993172df50970e7b0de8c1036b7f3afcb04b4e5ac29aa46d09f06",
+  "acceptance_apk": {
+    "path": "/Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy/evidence/acceptance.apk",
+    "bytes": 26035168,
+    "sha256": "df0084bddf1754f37a3137a33762497135a1128d885f3bf7d772ebde852af2e7"
+  },
+  "events": {
+    "agent_start": 2,
+    "agent_settled": 1,
+    "extension_error": 0,
+    "tool_execution_start": 381,
+    "stop_reason_error": 4,
+    "stop_reason_aborted": 0
+  },
+  "production_result": "/Users/openclaw/workspace/pi/output/26-11-04/teenpattiflegx2fmb5cy/evidence/production-result.json",
+  "cost_summary": {
+    "accounted_events_offset": 670645495,
+    "actual_usd": {
+      "image": "0.598384",
+      "llm": "0.72179234568000002103",
+      "other": "0",
+      "total": "1.32017634568000002103"
+    },
+    "counts": {
+      "byok": 0,
+      "image_estimated": 0,
+      "image_priced": 32,
+      "image_unpriced": 1,
+      "llm_priced": 332,
+      "llm_unpriced": 0,
+      "other_priced": 0,
+      "other_unpriced": 0
+    },
+    "currency": "USD",
+    "display_total_usd": "1.32017634568000002103",
+    "estimated_usd": {
+      "image": "0",
+      "llm": "0",
+      "other": "0",
+      "total": "0"
+    },
+    "quality": "lower_bound",
+    "runtime_state": "settled",
+    "source": {
+      "device": 16777232,
+      "file": "pi-events.jsonl",
+      "file_size": 670645495,
+      "inode": 54933647
+    },
+    "task_id": "teenpattiflegx2fmb5cy",
+    "updated_at": "2026-11-04T15:31:58.847701Z",
+    "version": 1
+  }
+}

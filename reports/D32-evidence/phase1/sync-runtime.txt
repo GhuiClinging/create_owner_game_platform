@@ -1,0 +1,3 @@
+runtime: @earendil-works/pi-coding-agent@0.86.1 -> agent/runtime
+  files=2600 bytes=27136908 externals=@earendil-works/chord,typebox,jiti
+manifest: agent/MANIFEST.sha256 lines=2600 sha256=1a1835ee71229f21052ddf351ef23e0dfbced9bb6ea914da6267738fd56b6eed

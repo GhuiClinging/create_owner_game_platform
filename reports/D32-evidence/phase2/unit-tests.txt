@@ -1,0 +1,6 @@
+$ /opt/homebrew/Caskroom/miniconda/base/bin/python3 -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 840 tests in 125.494s
+
+OK (skipped=60)
+EXIT=0

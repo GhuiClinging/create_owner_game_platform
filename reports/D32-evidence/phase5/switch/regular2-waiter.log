@@ -1,0 +1,4 @@
+[2026-11-05 05:47:38] regular2 waiter started; pid=78904
+[2026-11-05 05:47:38] factory.lock free; starting regular2 (teen-patti)
+[2026-11-05 08:13:18] regular2 exit=0
+[2026-11-05 08:13:18] done (non-lock exit); waiter exiting

@@ -1,0 +1,51 @@
+# D20 基线（改前实测）
+
+采集时间：2026-10-20（Asia/Shanghai）
+代码基线：5dd7e88 docs: 回填 2026-10-20 生产与 D19 真实使用，清理滞后文档
+
+## 1. git status
+```
+(clean)
+```
+
+## 2. state/factory.lock
+```
+持有者字段：{"phase": "resume", "task_id": "teenpattiwt8okrcv0bk1", "pid": 8022, "started_at": "2026-10-20T08:19:57.335883Z"}
+只读判活（pi_factory.console.probe.read_lock_status）：present=True parsed=True alive=False detail=持有者进程已退出（残留锁文件）→ describe=空闲（残留锁文件）
+结论：锁空闲（flock 型，进程已退出即释放），直接在 main 工作区开发，未使用 worktree。
+```
+
+## 3. pytest 基线
+```
+sssssssssssssssssssssssss............................................... [ 13%]
+........................................................................ [ 27%]
+................................................................... [ 40%]
+................................................ [ 49%]
+................................................................................................................ [ 71%]
+.................................................................................... [ 87%]
+.................................................................                                                     [100%]
+495 passed, 25 skipped, 148 subtests passed in 39.28s
+
+real	0m39.795s
+user	0m5.245s
+sys	0m3.199s
+```
+
+## 4. design show（旧池）
+```json
+{"command": "show", "fonts_available": ["baloo-2", "bebas-neue", "caveat", "chakra-petch", "cinzel", "inter", "jetbrains-mono", "limelight", "lora", "orbitron", "pirata-one", "playfair-display", "rajdhani", "rubik", "russo-one", "rye", "shojumaru", "space-grotesk"], "games": [{"id": "blackjack", "orientation": "LANDSCAPE", "remaining": 18, "themes": {"cruise-casino": 3, "deco-nightclub": 3, "gothic-manor": 3, "neon-casino": 3, "oriental-gate": 3, "west-saloon": 3}, "warn": false}, {"id": "slots", "orientation": "LANDSCAPE", "remaining": 17, "themes": {"candy-factory": 3, "deep-treasure": 3, "jungle-ruins": 3, "star-colony": 2, "steam-airship": 3, "volcano-treasure": 3}, "warn": false}, {"id": "teen-patti", "orientation": "LANDSCAPE", "remaining": 13, "themes": {"coast-resort": 2, "desert-caravan": 2, "gem-atelier": 3, "mumbai-neon": 2, "royal-chamber": 2, "spice-bazaar": 2}, "warn": false}, {"id": "gold-miner", "orientation": "LANDSCAPE", "remaining": 17, "themes": {"core-expedition": 3, "jurassic-vein": 3, "polar-drilling": 3, "space-mining": 3, "steam-mine-city": 3, "west-goldrush": 2}, "warn": false}, {"id": "ludo", "orientation": "LANDSCAPE", "remaining": 17, "themes": {"candy-board": 3, "fairytale-kingdom": 2, "pirate-route": 3, "silk-road-post": 3, "world-tour": 3, "zoo-tour": 3}, "warn": false}, {"id": "gomoku", "orientation": "LANDSCAPE", "remaining": 17, "themes": {"ancient-war": 3, "bamboo-gathering": 2, "cloud-terrace": 3, "ink-wuxia": 3, "minimalist-garden": 3, "star-battlefield": 3}, "warn": false}, {"id": "puzzle", "orientation": "PORTRAIT", "remaining": 18, "themes": {"biome-mystery": 3, "crystal-cavern": 3, "garden-paths": 3, "music-box": 3, "pirate-hoard": 3, "relic-vault": 3}, "warn": false}], "ok": true, "pools": {"path": "/Users/openclaw/workspace/pi/design-pools.json", "sha256": "36a5ba3d7fae82827ca17213d6192d656b3dc5aa31c7c6c366d3ceaa637cf375", "version": 1}, "state": {"path": "/Users/openclaw/workspace/pi/state/design-usage.json", "records": 12}}
+```
+
+## 5. 单玩法跑到耗尽（旧池，空历史 + 现有历史）
+```
+== single-game exhaustion (old pool) ==
+blackjack: 15 stop=DESIGN_ALLOCATION_EXHAUSTED
+slots: 17 stop=DESIGN_ALLOCATION_EXHAUSTED
+teen-patti: 12 stop=DESIGN_ALLOCATION_EXHAUSTED
+gold-miner: 16 stop=DESIGN_ALLOCATION_EXHAUSTED
+ludo: 14 stop=DESIGN_ALLOCATION_EXHAUSTED
+gomoku: 12 stop=DESIGN_ALLOCATION_EXHAUSTED
+puzzle: 17 stop=DESIGN_ALLOCATION_EXHAUSTED
+== interleaved 13-15 ==
+interleaved counts: {'blackjack': 15, 'slots': 15, 'teen-patti': 13, 'gold-miner': 15, 'ludo': 15, 'gomoku': 14, 'puzzle': 15} total 102
+```

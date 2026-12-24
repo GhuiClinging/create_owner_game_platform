@@ -1,0 +1,216 @@
+diff --git a/dist/core/agent-session.js b/dist/core/agent-session.js
+--- a/dist/core/agent-session.js
++++ b/dist/core/agent-session.js
+@@ -30,6 +30,7 @@
+ import { ExtensionRunner, wrapRegisteredTools, } from "./extensions/index.js";
+ import { emitSessionShutdownEvent } from "./extensions/runner.js";
+ import { ModelRegistry } from "./model-registry.js";
++import { nextModelRetry } from "./model-retry.js";
+ import { expandPromptTemplate } from "./prompt-templates.js";
+ import { exportSessionToJsonl } from "./session-export.js";
+ import { getLatestCompactionEntry } from "./session-manager.js";
+@@ -452,13 +453,11 @@
+         if (this._agentRunAbortRequested)
+             return false;
+         const settings = this.settingsManager.getRetrySettings();
+-        if (!settings.enabled || this._retryAttempt >= settings.maxRetries) {
+-            return false;
+-        }
+         for (let i = event.messages.length - 1; i >= 0; i--) {
+             const message = event.messages[i];
+             if (message.role === "assistant") {
+-                return this._isRetryableError(message);
++                return this._isRetryableError(message) &&
++                    !!nextModelRetry(settings, message, this._retryAttempt, retryDelayMs);
+             }
+         }
+         return false;
+@@ -2394,26 +2393,17 @@
+         });
+     }
+     /**
+-     * Prepare a retryable error for continuation with exponential backoff.
++     * Prepare a retryable error for continuation after the scheduled delay.
+      * @returns true if the caller should continue the agent, false otherwise
+      */
+     async _prepareRetry(message) {
+         const settings = this.settingsManager.getRetrySettings();
+-        if (!settings.enabled) {
+-            return false;
+-        }
+-        this._retryAttempt++;
+-        if (this._retryAttempt > settings.maxRetries) {
+-            // Preserve the completed attempt count so post-run handling can emit the final failure.
+-            this._retryAttempt--;
+-            return false;
+-        }
+-        const delayMs = retryDelayMs(settings, this._retryAttempt);
++        const step = nextModelRetry(settings, message, this._retryAttempt, retryDelayMs);
++        if (!step) return false;
++        this._retryAttempt = step.attempt;
+         this._emit({
+             type: "auto_retry_start",
+-            attempt: this._retryAttempt,
+-            maxAttempts: settings.maxRetries,
+-            delayMs,
++            ...step,
+             errorMessage: message.errorMessage || "Unknown error",
+         });
+         // Remove error message from agent state (keep in session for history)
+@@ -2421,10 +2411,10 @@
+         if (messages.length > 0 && messages[messages.length - 1].role === "assistant") {
+             this.agent.state.messages = messages.slice(0, -1);
+         }
+-        // Wait with exponential backoff (abortable)
++        // Start the abortable wait after the failed request has finished.
+         this._retryAbortController = new AbortController();
+         try {
+-            await sleep(delayMs, this._retryAbortController.signal);
++            await sleep(step.delayMs, this._retryAbortController.signal);
+         }
+         catch {
+             // Aborted during sleep - emit end event so UI can clean up
+diff --git a/dist/core/compaction/compaction.js b/dist/core/compaction/compaction.js
+--- a/dist/core/compaction/compaction.js
++++ b/dist/core/compaction/compaction.js
+@@ -4,8 +4,9 @@
+  * Pure functions for compaction logic. The session manager handles I/O,
+  * and after compaction the session is reloaded.
+  */
+-import { contentText, normalizeContext, retryAssistantCall, uuidv7, } from "@earendil-works/pi-ai";
+-import { completeSimple } from "@earendil-works/pi-ai/compat";
++import { contentText, normalizeContext, retryDelayMs, uuidv7, } from "@earendil-works/pi-ai";
++import { completeSimple, isRetryableAssistantError } from "@earendil-works/pi-ai/compat";
++import { retryModelCall } from "../model-retry.js";
+ import { convertToLlm } from "../messages.js";
+ import { buildSessionContext, sessionEntryToContextMessages, } from "../session-manager.js";
+ import { computeFileLists, createFileOps, extractFileOpsFromMessage, formatFileOperations, SUMMARIZATION_SYSTEM_PROMPT, serializeConversation, } from "./utils.js";
+@@ -445,10 +446,10 @@
+ }
+ /**
+  * Shared choke point for every compaction/branch-summary summarization call. Wraps the
+- * single LLM call in {@link retryAssistantCall} so transient stream drops (e.g.
++ * single LLM call in {@link retryModelCall} so transient stream drops (e.g.
+  * `terminated`, socket close) honor the configured retry policy instead of failing
+  * the whole compaction on the first attempt. Deterministic errors and aborts return
+- * immediately (see {@link retryAssistantCall}).
++ * immediately (see {@link retryModelCall}).
+  */
+ export async function completeSummarization(model, context, options, streamFn, retry, callbacks) {
+     // Avoid cache writes for one-off summaries. Reuse caller-supplied routing when available;
+@@ -461,7 +462,7 @@
+     const produce = async () => streamFn
+         ? (await streamFn(model, context, requestOptions)).result()
+         : completeSimple(model, context, requestOptions);
+-    return retryAssistantCall(produce, retry, requestOptions.signal, callbacks);
++    return retryModelCall(produce, retry, requestOptions.signal, callbacks, isRetryableAssistantError, retryDelayMs);
+ }
+ /**
+  * Generate a summary of the conversation using the LLM.
+diff --git a/docs/settings.md b/docs/settings.md
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -204,6 +204,8 @@
+ | `retry.provider.maxRetryDelayMs` | number | `60000` | Max server-requested delay before failing (60s) |
+
+ Agent-level retries use exponential backoff capped by `retry.maxAgentDelayMs`, so long retry runs stay responsive after prolonged outages.
++
++In this repository's runtime, a model `Connection error.` uses five fixed delays of 2, 10, 20, 20 and 20 seconds. Each wait starts after the failed request finishes. Five retries allow six requests and 72 seconds of scheduled waiting. Disabling retries with `retry.enabled: false` or `retry.maxRetries: 0` also disables connection retries.
+
+ When a provider requests a retry delay longer than `retry.provider.maxRetryDelayMs`, the request fails immediately with an informative error instead of waiting silently. Set it to `0` to disable the limit.
+
+diff --git a/dist/bundle/chunks/chunk-CMRUVXTE.js b/dist/bundle/chunks/chunk-CMRUVXTE.js
+index ce199edb501b37a1d8c7a4a83ddf4726f6f81e86..84c1d2f02a7d52471f2944a97064a29da1c301d1 100644
+GIT binary patch
+delta 1789
+zcmb_dL2nyH6qad2Q`0uIO=;R1cs9YTVZBZWOCiQVRVx7!kx)=2BveIH`#D~+o;5q;
+zlqfX@G*Zu;=0t^hLOFmCNICVug&&Y!xK*6^36YRcc(c3SbrKFeVENm%X5PGc?|a{S
+z{^pnc+z&tQ=RWkhy&#mZ1suPS%RvkM6_nwo4WW5O3)h+N!vNZ0(1nuY)acs`LacR-
+zbv3ecJ`<&S{wtMJPpM<-xSCK;s}pKcom6@Cj5?)Gt21g!J*&>DbLzaBRu|NB>Y|!a
+zm(*o-<=4XUclxLMg~nO()ergD)%y4Qh1r~~+4qG@XYA;z8|bsmWl_1e_n<&{p6~+U
+zMFJ3tgc9K;!YtusLYeRi!6KM*uM%D(*n}#<A=C(Sgn7d2goT~G2XFlI^%QL7A^CW1
+zu=L~i+=5$4*UVNDb({GD>*-E2;6j2xDLuX>paJ@~PbxF|;hsA+%&gi$2$qi$JhH$I
+z<kIP)5Nr*F<0D^_9jL;5owk=6Fh}odwK5ixxjw!qId#O#r{1mXHe*g%%v*`I69zs)
+zqtSp86T%acaalU--yG5tWw(4B%H_N+{(WV7SS%iti#5vAhQzfEvf~M7HLBS)DY4s=
+ziKs>uJQ&v?WiI=5l-WUkwe4~J?TUMG=cBT_zFin&<H;ybtR(h`tp7C)BaosX$CV?R
+z7#bGgKRBTn%n66Z6lI*m^kLVN)>cYQ<YTjki&U__3}SXyscxYx*$1o~$1#3Ki__8d
+zfMFPf%dx-~LI1p6pB}>9yHL8x*LiS<#|C4r29+$LS`AjP8*E@~HL7$x7)Y_4<Sv;+
+zu-1{t^*E`YR26VADkn9_Al%GaC(-T6MDEbge{Q(vb+7DB&ZemtN)tt;4Y34sq(snP
+z?z%G-(;l~;M8~Q36GP%W^(lO>iPoGA)%mehGYL}C9~*k9bO`J=%}REgdgc!EB(S!`
+zFxqG{&&L*3{qsIj*LRozlBp*;*mBZbMh&6=+I7zzqabvS=Pz8%2&REMre;$y7TqI!
+z;&Z`@bV4K7j6WOn<6ZZ%-ruz+$Hqw(cazCx=a4tb<(kQWB5n0U8cPs)CJK$r0C_7O
+zK_CLS`2jQ;ho+D8?Dx_nA_YdB9Vd95aeeB2_w<b{4P$b&bIocN9v!BCmBZ;qIV}(~
+zecnPc!B*xqJDd2HVLutSgZ#biM=s$_!d1dsgtrNcggW6JLW8ihv;FAZKPLVK99lUM
+
+delta 1747
+zcmbW1Pi)&%9LLqM^iRgpm8D&qHLDXwv8m%FT}>gL6IE<XOfTBB-au7w)0fu5wIjcm
+zjVSe^Aw7nKgeFbsomMf4!-Sw0gnF7-uLx=FjSFJjxp06BLgg1b|E6{laQGZ-|K9J<
+z_x-+pxV7K+(YO13w-G~q3>{(U1%{3?6k@2Kp#g>l85&|J%+N80US#MvLlK6C89Kqx
+z2tzM1bdsScL!%6hF?5QdafT)siZOKhJ2Y9iAGu+;!gWmD+M<PV<=$ptf>-{K2k-s1
+z6z2JoG89`_c3g^Al9K0X<*Hqxreh1F8O&pixy5MrupfEJbsd*`jk#*_urHD)*B!fr
+zvx&4PdHnZx<0tu-_a|qsT9^v!#)k`(;`It8dd0EKQZ27w+gP^nN<Mg2Af%br#3Y-R
+zjUaedPs^4;s9#SjJFci{{OK)ybg<$&E7cMf`IA&iMxB`HY2&70QlVs6*0NFhfaDd&
+z_D{cU+9p|pa*CM9bdxHrN|NkiQgLj8`EDw8ieEXN3O6Jd)2eF=|1o_}&j-_MW?5`c
+zm(zQ6+1N;!#Ba4J%K{-Lf3l?<<KOq43%~RK8aZT6p7>iC%Xg>M+P%!obVbqYt+(0s
+zR~a`izkmrbR&kbp@m6Y_KfXL4iFjJ`dRMSz)CxrBzr3%UIs3dTSS*45)#jBeB7gdW
+z8gF!jReJMF8Z2!+$l|Y~*vc;xbJaF1$txMOv?lszq<T}(e|71dVcKOIwP))FQwpX{
+zr~#YolzaTswSZKIk?Xw;XN$d0vZ5%kOw`lcE2Rb3S8sig33V#hu|W!solP1o7kVCD
+zbDf)lpUQjQL<@m27OCM<kP)ogaV~$nrNp@KP#e5c+?)jBz!_i)5P$@b1YQQt0<Qqm
+zz^i}=NWg2r3?Kt3KmpDHX&?j40_V4jn{#`&k2aO(yO-3-NXsaRjK2+h=Y*Q%UvH?x
+z{OYIbxJcJbq7*>`x7KPurxQ%6X|Iym9^dl^Oa0LSd;{B5S?9x_$g%#W)WSOdb>u=c
+zMBX!(G`{nf9Pg9(YC@e3dx5TrjJGW$)sMdl`Qgu&AG^|R4*EUV3oQP@m$}3GllY^I
+zI-$c4r!{DM?fua%1|ASQCl5(0X*~6#8t;ewa%qx3m{Lzma?d{?+d14Li`**1<9{ki
+z{^;`j$PrKCx9+MU|K_er`N*ys<GIh(C@=o3hDLjQbG~DoW>7K`_@*AHCh(n$>eP@|
+uHo;O>tsdn0Y=3T`qifo`b8SxrUI*rZH-I;RET91w03FC}U)#(76#550&XUal
+
+diff --git a/dist/core/model-retry.js b/dist/core/model-retry.js
+new file mode 100644
+--- /dev/null
++++ b/dist/core/model-retry.js
+@@ -0,0 +1,46 @@
++import { sleep } from "../utils/sleep.js";
++
++const CONNECTION_RETRY_DELAYS_MS = [2_000, 10_000, 20_000, 20_000, 20_000];
++
++/** Both the UI's willRetry and the actual retry must use the same remaining budget. */
++export function nextModelRetry(policy, message, completedRetries, exponentialDelay) {
++    if (!policy?.enabled || !(policy.maxRetries > 0)) return undefined;
++    const isConnectionError = /connection.?error/i.test(message.errorMessage);
++    const maxAttempts = isConnectionError ? CONNECTION_RETRY_DELAYS_MS.length : policy.maxRetries;
++    if (completedRetries >= maxAttempts) return undefined;
++    const attempt = completedRetries + 1;
++    const delayMs = isConnectionError
++        ? CONNECTION_RETRY_DELAYS_MS[completedRetries]
++        : exponentialDelay(policy, attempt);
++    return { attempt, maxAttempts, delayMs };
++}
++
++/** Apply the same policy to a model request made for compaction or a branch summary. */
++export async function retryModelCall(produce, policy, signal, callbacks, isRetryable, exponentialDelay) {
++    let completedRetries = 0;
++    for (;;) {
++        const response = await produce();
++        const step = isRetryable(response) && nextModelRetry(policy, response, completedRetries, exponentialDelay);
++        if (!step) {
++            if (completedRetries > 0) {
++                if (response.stopReason === "error") {
++                    await callbacks?.onRetryFinished?.(false, completedRetries, response.errorMessage);
++                } else {
++                    await callbacks?.onRetryFinished?.(response.stopReason !== "aborted", completedRetries);
++                }
++            }
++            return response;
++        }
++        completedRetries = step.attempt;
++        await callbacks?.onRetryScheduled?.(step.attempt, step.maxAttempts, step.delayMs, response.errorMessage);
++        try {
++            await sleep(step.delayMs, signal);
++        } catch (error) {
++            await callbacks?.onRetryFinished?.(false, step.attempt, response.errorMessage);
++            if (!signal?.aborted) throw error;
++            const { errorMessage, ...rest } = response;
++            return { ...rest, stopReason: "aborted" };
++        }
++        await callbacks?.onRetryAttemptStart?.();
++    }
++}

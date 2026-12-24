@@ -1,0 +1,209 @@
+{
+  "taskId": "gomokujp4mo3s3kjph",
+  "icon": {
+    "source": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "dictates": "scene-miniature, no rounded corners, no baked text"
+    },
+    "densities": {
+      "mdpi": {
+        "file": "launcher/src/main/res/mipmap-mdpi/app_icon.png",
+        "size": [
+          48,
+          48
+        ],
+        "maeVsIconScale": 9.48
+      },
+      "hdpi": {
+        "file": "launcher/src/main/res/mipmap-hdpi/app_icon.png",
+        "size": [
+          72,
+          72
+        ],
+        "maeVsIconScale": 8.52
+      },
+      "xhdpi": {
+        "file": "launcher/src/main/res/mipmap-xhdpi/app_icon.png",
+        "size": [
+          96,
+          96
+        ],
+        "maeVsIconScale": 8.18
+      },
+      "xxhdpi": {
+        "file": "launcher/src/main/res/mipmap-xxhdpi/app_icon.png",
+        "size": [
+          144,
+          144
+        ],
+        "maeVsIconScale": 7.9
+      },
+      "xxxhdpi": {
+        "file": "launcher/src/main/res/mipmap-xxxhdpi/app_icon.png",
+        "size": [
+          192,
+          192
+        ],
+        "maeVsIconScale": 7.38
+      }
+    },
+    "apkIcons": {
+      "120dpi": {
+        "entry": "res/Ut.png",
+        "size": [
+          36,
+          36
+        ],
+        "maeVsIconScale": 4.71
+      },
+      "160dpi": {
+        "entry": "res/W5.png",
+        "size": [
+          48,
+          48
+        ],
+        "maeVsIconScale": 9.48
+      },
+      "240dpi": {
+        "entry": "res/YA.png",
+        "size": [
+          72,
+          72
+        ],
+        "maeVsIconScale": 8.52
+      },
+      "320dpi": {
+        "entry": "res/l4.png",
+        "size": [
+          96,
+          96
+        ],
+        "maeVsIconScale": 8.18
+      },
+      "480dpi": {
+        "entry": "res/Iw.png",
+        "size": [
+          144,
+          144
+        ],
+        "maeVsIconScale": 7.9
+      },
+      "640dpi": {
+        "entry": "res/oj.png",
+        "size": [
+          192,
+          192
+        ],
+        "maeVsIconScale": 7.38
+      }
+    },
+    "exportVsApk": {
+      "160dpi": {
+        "density": "mdpi",
+        "maeExportVsApk": 0.0,
+        "identicalBytes": true
+      },
+      "240dpi": {
+        "density": "hdpi",
+        "maeExportVsApk": 0.0,
+        "identicalBytes": true
+      },
+      "320dpi": {
+        "density": "xhdpi",
+        "maeExportVsApk": 0.0,
+        "identicalBytes": true
+      },
+      "480dpi": {
+        "density": "xxhdpi",
+        "maeExportVsApk": 0.0,
+        "identicalBytes": true
+      },
+      "640dpi": {
+        "density": "xxxhdpi",
+        "maeExportVsApk": 0.0,
+        "identicalBytes": true
+      }
+    },
+    "exportAndApkShareSamePixels": true
+  },
+  "designIdentity": {
+    "layoutId": "overworld-map",
+    "requiredFeaturesPresent": [
+      "node path map with lead-came road and lit tiles",
+      "progress = path and node lighting (PATH LIT n / 8)",
+      "start entry = highlighted node expansion card CTA",
+      "three level stations for the three modes",
+      "roadside outpost landmark for the shop",
+      "roadside camp landmark for the activities",
+      "settings medallion in the top right corner",
+      "exit medallion in the top left corner"
+    ],
+    "forbiddenFormsAbsent": [
+      "grid cards",
+      "straight list",
+      "ring wheel"
+    ],
+    "palette": [
+      "#C9D3DC",
+      "#5AA9C4",
+      "#121822"
+    ],
+    "fontTrio": {
+      "headings": "Cinzel",
+      "numerals": "JetBrains Mono",
+      "body": "Inter"
+    },
+    "progression": "story-chapters: five chapters drive the activities, the outpost unlocks and the road lighting",
+    "storePresentation": {
+      "poster": "wide-cinematic",
+      "icon": "scene-miniature"
+    },
+    "namingStyle": "coined"
+  },
+  "storePosters": {
+    "count": 5,
+    "distinctSources": true,
+    "sources": [
+      "evidence/runtime/01-lobby.png",
+      "evidence/runtime/10-latticeveil-board.png",
+      "evidence/runtime/11-latticeveil-result.png",
+      "evidence/runtime/12-story-camps.png",
+      "evidence/runtime/14-outpost-shop.png"
+    ],
+    "finalIsPureCropAndScale": true,
+    "maxMae": 0.0,
+    "titlesVerbatim": [
+      "PANEXIA",
+      "SEAL FIVE STONES",
+      "THE VEIL CLOSES",
+      "STORY CAMPS",
+      "ROADSIDE OUTPOST"
+    ],
+    "taglinesVerbatim": [
+      "Walk the glass road",
+      "You move first, always",
+      "Every board pays shards",
+      "Five chapters of the veil",
+      "Spend the shards you earned"
+    ],
+    "extraMarketingText": false,
+    "compliance": {
+      "currencySymbols": false,
+      "realMoneyCopy": false,
+      "realBrands": false,
+      "nonexistentGameplayProps": false
+    },
+    "thumbnail256x125": "readable (headline and tagline legible, screenshot panels recognisable)"
+  },
+  "bannedNameCheck": "pass",
+  "fontDelivery": {
+    "apkHasAllSixFontFiles": true,
+    "bundleHasAllSixFontFiles": true,
+    "projectFontFiles": 6,
+    "onlyApprovedFamilies": true
+  }
+}

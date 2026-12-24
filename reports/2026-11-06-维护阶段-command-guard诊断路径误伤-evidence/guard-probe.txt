@@ -1,0 +1,15 @@
+BLOCK  find ~/Library -name "*.log"
+allow  find ~/Library -maxdepth 3 -name "*.log"
+allow  find ~/Library -maxdepth=3 -name "*.log"
+BLOCK  find ~/Library -maxdepth 4 -name "*.log"
+allow  find ~/Library -maxdepth 3 -name "*.log" | head -20
+BLOCK  find ~/Library -maxdepth 3 -name "*.log" | xargs rm
+BLOCK  find ~/Library -maxdepth 3 -name "*.log" | grep -r x ~/Documents
+BLOCK  find ~/Library -maxdepth 3 -name "*.log" &
+BLOCK  find ~/Library -maxdepth 3 -name "*.log"; find ~/Library -name libcocos.so
+BLOCK  find ~/Library -maxdepth 3 -name x -exec rm {} ;
+BLOCK  find ~ -maxdepth 3 -name x
+BLOCK  find / -maxdepth 3 -name x
+allow  find ~/Library/Logs/Unity -name "*.log"
+allow  find ~/Library/Logs/Unity -maxdepth 2 -type f
+allow comment heredoc

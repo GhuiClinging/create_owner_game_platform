@@ -1,0 +1,50 @@
+{
+ "schema": "D23 samples",
+ "goldHueRange": [
+  35,
+  55
+ ],
+ "goldShareMin": 0.06,
+ "samples": [
+  {
+   "file": "sample-character-portrait-teenpatti.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.1208,
+   "thumbnail48": "reports/D23-evidence/samples/thumbnails/sample-character-portrait-teenpatti-48.png",
+   "thumbnail96": "reports/D23-evidence/samples/thumbnails/sample-character-portrait-teenpatti-96.png"
+  },
+  {
+   "file": "sample-object-closeup-blackjack.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.0603,
+   "thumbnail48": "reports/D23-evidence/samples/thumbnails/sample-object-closeup-blackjack-48.png",
+   "thumbnail96": "reports/D23-evidence/samples/thumbnails/sample-object-closeup-blackjack-96.png"
+  },
+  {
+   "file": "sample-emblem-slots.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.1833,
+   "thumbnail48": "reports/D23-evidence/samples/thumbnails/sample-emblem-slots-48.png",
+   "thumbnail96": "reports/D23-evidence/samples/thumbnails/sample-emblem-slots-96.png"
+  },
+  {
+   "file": "sample-scene-miniature-blackjack.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "goldShare": 0.1567,
+   "thumbnail48": "reports/D23-evidence/samples/thumbnails/sample-scene-miniature-blackjack-48.png",
+   "thumbnail96": "reports/D23-evidence/samples/thumbnails/sample-scene-miniature-blackjack-96.png"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+design allocate failed: DESIGN_VALUE_INVALID: --commit requires --task-id
+design allocate failed: REGISTRY_UNKNOWN_GAME: unknown game id 'nope'; known: blackjack, slots, teen-patti, gold-miner, ludo, gomoku, puzzle
+design show failed: DESIGN_VALUE_INVALID: no registered game supports orientation PORTRAIT
+design audit failed: DESIGN_VALUE_INVALID: no registered game supports orientation PORTRAIT
+dispatcher run: design backfill flags: ['design-identity-missing']
+dispatcher: attempt 1/5 ended status=pi_failed (provider_error); cooling down 60s before the next attempt
+dispatcher run: design backfill flags: ['design-identity-missing']
+dispatcher: attempt 1/5 ended status=pi_failed (provider_error); cooling down 999s before the next attempt
+dispatcher: retry interrupted during cooldown after attempt 1/5
+----------------------------------------------------------------------
+Ran 889 tests in 159.274s
+
+OK (skipped=60)
+{
+  "ok": false,
+  "mode": "full-poster",
+  "task": "tmpu5_cyk3q",
+  "posters": [
+    {
+      "file": "delivery-staging/screenshots/01.png",
+      "ok": false,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 43.0923,
+      "tileMaeMax": 184.3333,
+      "violations": [
+        "final is not a pure resize of raw (global MAE 43.092, tile MAE 184.333); local layering/edit detected"
+      ]
+    },
+    {
+      "file": "delivery-staging/screenshots/02.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4279,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court"
+    },
+    {
+      "file": "delivery-staging/screenshots/03.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4279,
+      "characterPresent": true,
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court"
+    },
+    {
+      "file": "delivery-staging/screenshots/04.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4279,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court"
+    },
+    {
+      "file": "delivery-staging/screenshots/05.png",
+      "ok": true,
+      "rawSize": [
+        1600,
+        784
+      ],
+      "cropBox": [
+        0,
+        1,
+        1600,
+        782
+      ],
+      "finalSize": [
+        1024,
+        500
+      ],
+      "globalMae": 0.0,
+      "tileMaeMax": 0.0,
+      "extraText": [],
+      "goldShare": 0.4279,
+      "characterPresent": false,
+      "headline": "MARWAR COURT",
+      "tagline": "Three cards decide the court"
+    }
+  ],
+  "violations": [
+    {
+      "code": "POSTERS_LAYERED_EDIT",
+      "poster": "delivery-staging/screenshots/01.png",
+      "message": "final is not a pure resize of raw (global MAE 43.092, tile MAE 184.333); local layering/edit detected"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "POSTERS_CHARACTER_RECOMMENDED",
+      "poster": null,
+      "message": "character present on 1 poster(s) < recommended 2"
+    }
+  ]
+}
+{
+  "ok": false,
+  "task": "tmp6bw7mzh3",
+  "posters": [
+    {
+      "file": "screenshots/01.png",
+      "composition": "split-half",
+      "ok": false,
+      "metrics": {
+        "heroCoverage": 0.3025,
+        "heroToScreenshotRatio": 0.8605,
+        "screenshotCoverage": 0.3516,
+        "screenshotOcclusion": 0.0092,
+        "textCoverage": 0.0254,
+        "heroLumaRatio": 1.2404,
+        "heroSharpnessRatio": 6.8826,
+        "goldShare": 0.685,
+        "pixelMae": 0.0
+      },
+      "violations": [
+        "goldShare reported 0.9900 but recomputed 0.6850"
+      ]
+    },
+    {
+      "file": "screenshots/02.png",
+      "composition": "coin-rain-front",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.2986,
+        "heroToScreenshotRatio": 0.8492,
+        "screenshotCoverage": 0.3516,
+        "screenshotOcclusion": 0.0059,
+        "textCoverage": 0.0254,
+        "heroLumaRatio": 1.2391,
+        "heroSharpnessRatio": 7.0432,
+        "goldShare": 0.685,
+        "pixelMae": 0.0
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/03.png",
+      "composition": "jackpot-burst",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3054,
+        "heroToScreenshotRatio": 0.8687,
+        "screenshotCoverage": 0.3516,
+        "screenshotOcclusion": 0.0088,
+        "textCoverage": 0.0254,
+        "heroLumaRatio": 1.2379,
+        "heroSharpnessRatio": 7.0369,
+        "goldShare": 0.6823,
+        "pixelMae": 0.0
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/04.png",
+      "composition": "card-fan-stack",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3081,
+        "heroToScreenshotRatio": 0.8762,
+        "screenshotCoverage": 0.3516,
+        "screenshotOcclusion": 0.0111,
+        "textCoverage": 0.0254,
+        "heroLumaRatio": 1.2415,
+        "heroSharpnessRatio": 6.8247,
+        "goldShare": 0.6855,
+        "pixelMae": 0.0
+      },
+      "violations": []
+    },
+    {
+      "file": "screenshots/05.png",
+      "composition": "treasure-pedestal",
+      "ok": true,
+      "metrics": {
+        "heroCoverage": 0.3131,
+        "heroToScreenshotRatio": 0.8906,
+        "screenshotCoverage": 0.3516,
+        "screenshotOcclusion": 0.0116,
+        "textCoverage": 0.0254,
+        "heroLumaRatio": 1.2399,
+        "heroSharpnessRatio": 7.1461,
+        "goldShare": 0.6835,
+        "pixelMae": 0.0
+      },
+      "violations": []
+    }
+  ],
+  "violations": [
+    {
+      "code": "POSTERS_METRICS_MISMATCH",
+      "poster": "screenshots/01.png",
+      "message": "goldShare reported 0.9900 but recomputed 0.6850"
+    }
+  ]
+}

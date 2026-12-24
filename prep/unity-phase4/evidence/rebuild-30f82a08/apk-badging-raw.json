@@ -1,0 +1,16 @@
+{
+  "package": "net.app.rgomokubgza.jcgpxasktx",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "compileSdk": 36,
+  "targetSdk": 36,
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.INTERNET"
+  ],
+  "nativeCode": [
+    "arm64-v8a"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "teenpattiflegx2fmb5cy",
+  "runs": [
+    {
+      "phase": "run",
+      "status": "success",
+      "started_at": "2026-11-04T13:39:59.547080Z",
+      "finished_at": "2026-11-04T15:31:58.845508Z",
+      "elapsed_seconds": 6719.205,
+      "attempt": {
+        "index": 1,
+        "of": 5
+      },
+      "retry": {
+        "cooldown_seconds": null,
+        "planned": false,
+        "reason": "success"
+      },
+      "agent_runtime": {
+        "bin": "/Users/openclaw/workspace/linkcat-agent/bin/pi",
+        "manifest_sha256": "00fd244f2176fca718ea2b572f507369ac636a87f4d37ccd8733cc927d17df00",
+        "source": "repo",
+        "version": "0.86.1"
+      }
+    }
+  ]
+}
