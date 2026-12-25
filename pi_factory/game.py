@@ -93,7 +93,7 @@ def prepare(root: Path, brief: str, checks: list[str], actions: list[dict], *,
     return state
 
 
-def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None):
+def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None, *, images=None):
     """一次调用一个隔离的 RPC 进程。运行中可中断，不让半份输出进入工程。"""
     from pi_factory.studio_review import active
     supervisor = active.get() if on_tool else None
@@ -107,7 +107,7 @@ def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None):
 
         try:
             sel.register(proc.stdout, selectors.EVENT_READ)
-            send({"type": "prompt", "message": prompt})
+            send({"type": "prompt", "message": prompt, **({"images": images} if images else {})})
             deadline = float("inf")
             aborting = False
             pending = b""
@@ -156,7 +156,7 @@ class ProviderUnavailable(ValueError):
     """收到明确的暂时性失败回执，才允许考虑备用模型。"""
 
 
-def ask_pi(prompt: str, attempt: dict, *, worker=None) -> str:
+def ask_pi(prompt: str, attempt: dict, *, worker=None, images=None) -> str:
     settings = studio_config.load()
     chain = [settings, *settings.fallbacks]
     for index, choice in enumerate(chain):
@@ -164,7 +164,7 @@ def ask_pi(prompt: str, attempt: dict, *, worker=None) -> str:
         if cancelled and cancelled():
             raise ValueError("本次调用已取消")
         try:
-            return _request(prompt, attempt, worker, settings, choice)
+            return _request(prompt, attempt, worker, settings, choice, images)
         except ProviderUnavailable as exc:
             if index + 1 == len(chain):
                 raise
@@ -180,19 +180,20 @@ def ask_pi(prompt: str, attempt: dict, *, worker=None) -> str:
     raise ValueError("没有可用模型")
 
 
-def _request(prompt, attempt, worker, settings, choice):
+def _request(prompt, attempt, worker, settings, choice, images=None):
     studio_runs.check(force=True)
     node, _ = agent_runtime.node_version()
     binary = agent_runtime.default_pi_bin(studio_config.PI)
     if not binary or not node or not agent_runtime.node_version_ok(node):
         raise ValueError("请检查 bin/pi 和 Node.js 版本")
-    model = choice.model
     selected_key = models.request_env(choice)
     role = "开发" if worker else studio_runs.role.get()
-    if run := studio_runs.current.get():
-        run.count("calls")
-        if role != "监督":
-            run.record(role+"推理", model=model,thinking=choice.thinking)
+    with studio_runs.agent(role, choice):
+        return _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_key, role)
+
+
+def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_key, role):
+    model = choice.model
     provider, name = model.split("/", 1)
     env = {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG", "PI_FACTORY_NODE",
            "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY") if k in os.environ}
@@ -220,8 +221,9 @@ def _request(prompt, attempt, worker, settings, choice):
                      "-e", str(Path(__file__).with_name("project_tools.mjs"))]
             proc = rpc_turn([binary, "--mode", "rpc", *tools, *argv[5:]], cwd, env, prompt,
                             cancelled or (lambda: False), worker.checkpoint)
-        elif cancelled or studio_runs.current.get():
-            proc = rpc_turn([binary, "--mode", "rpc", *argv[4:]], cwd, env, prompt, cancelled or (lambda:False))
+        elif cancelled or studio_runs.current.get() or images:
+            proc = rpc_turn([binary, "--mode", "rpc", *argv[4:]], cwd, env, prompt, cancelled or (lambda:False),
+                            **({"images": images} if images else {}))
         else:
             proc = subprocess.run(argv, cwd=cwd, env=env, input=prompt, text=True,
                                   capture_output=True, timeout=settings.max_seconds or None, check=False)

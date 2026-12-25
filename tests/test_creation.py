@@ -11,7 +11,9 @@ import uuid
 import pytest
 
 from pi_factory import creation, game, game_preview
-from tests.test_studio import service, call, rejected
+from tests.test_studio import call, rejected
+
+pytest_plugins = ["tests.test_studio"]
 
 READY = dict(status="ready", reply="试试点亮星星。", intent="点击星星，不计时",
              design="点击后星星点亮，再点复原", assumptions=["蓝色夜空"],
@@ -56,6 +58,24 @@ def calls(monkeypatch):
     monkeypatch.setattr(game, "ask_pi", ask)
     monkeypatch.setattr(game_preview, "play", lambda *_: {})
     return prompts
+
+
+def test_author_attached_once_to_project_and_usage(service, calls, tmp_path):
+    from pi_factory import studio_runs
+
+    first = message()
+    key = call(service, "messages", first, **{"X-Studio-Author": "a"*32})["id"]
+    assert wait(service, key, "awaiting")["author"] == "a"*32
+    call(service, "messages", message("ask", "请问能单手玩吗", project=key, revision=1),
+         **{"X-Studio-Author": "b"*32})
+    call(service, "messages", message(text="调整大小", project=key, revision=1),
+         **{"X-Studio-Author": "b"*32})
+    wait(service, key, "awaiting")
+    runs = studio_runs.recent(tmp_path)
+    assert len(runs)==3
+    assert all(r["author"]=="a"*32 and r["project"]==key for r in runs)
+    assert all("a"*32 not in prompt for prompt in calls)
+    rejected(422, service, "messages", message(), **{"X-Studio-Author": "invalid"})
 
 
 def test_discuss_confirm_once_and_modify(service, calls, tmp_path):
@@ -253,6 +273,9 @@ def test_two_modes_with_real_pi_and_browser(service, tmp_path, monkeypatch):
                 page.get_by_role("button", name="确认制作").click()
             expect(page.locator("#status")).to_have_text("可试玩", timeout=60000)
             star = page.frame_locator("iframe").locator("button")
+            # 与正式游戏的跨源试玩一致，等浏览器完成首帧合成后只点击一次。
+            expect(star).to_be_visible()
+            star.evaluate("el => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
             star.click()
             expect(star).to_have_text("已点亮")
             page.reload()
@@ -260,6 +283,9 @@ def test_two_modes_with_real_pi_and_browser(service, tmp_path, monkeypatch):
             if mode == "先讨论":
                 assert "wrongColor" in prompts[2] and bad in prompts[2]
         assert len(prompts) == 5 and not errors
+        author = page.evaluate("localStorage.getItem('chuangyou.author')")
+        assert author and len(author) == 32
+        assert {job["author"] for job in game.studio_runs.recent(tmp_path)} == {author}
         assert len(list(tmp_path.glob("*/task.json"))) == 2
         browser.close()
 

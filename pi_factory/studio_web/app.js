@@ -30,8 +30,17 @@ function error(msg) {
   $('error').textContent=msg
 }
 async function api(path, body) {
+  const headers={'X-Studio-Request':'studio','Content-Type':'application/json'}
+  if((path==='messages'&&body&&!body.project)||body?.action==='fork'){
+    let author=localStorage.getItem('chuangyou.author')
+    if(!/^[a-f0-9]{32}$/.test(author)){
+      author=crypto.randomUUID().replaceAll('-','')
+      localStorage.setItem('chuangyou.author',author)
+    }
+    headers['X-Studio-Author']=author
+  }
   const response = await fetch('/api/'+path, {method:body?'POST':'GET',
-    headers:{'X-Studio-Request':'studio','Content-Type':'application/json'}, body:JSON.stringify(body)})
+    headers, body:JSON.stringify(body)})
   if (!response.ok) {
     const data = await response.json().catch(()=>({}))
     throw new Error(typeof data.detail==='string'?data.detail:'请检查输入内容，或刷新页面查看最新记录。')
@@ -318,6 +327,7 @@ function detailsPanel() {
   add(panel,'h3',project.sample?'样例方案':project.cli?'任务需求':'需求原文 · 第 '+project.revision+' 稿')
   add(panel,'p',project.brief)
   add(panel,'small','当前类型参考 · '+(project.genre.join(' / ')||'不限'))
+  if(project.author)add(panel,'small','本机匿名作者 · '+project.author.slice(0,10))
   const latest=project.messages.at(-1)
   if(latest?.target) {
     const view={auto:'自动',mobile:'手机优先',desktop:'PC 优先',both:'双端兼容',portrait:'竖屏',landscape:'横屏',adaptive:'自适应'}
@@ -351,9 +361,20 @@ function detailsPanel() {
   if(project.versions.length) add(panel,'h3','版本记录')
   project.versions.forEach((v,i)=>{
     add(panel,'p','V'+(i+1)+' · '+(v.kind==='project'?'正式工程 · ':v.kind==='prototype'?'原型 · ':'')+(v.name||statuses[v.status])+(v.tries?' · 尝试 '+v.tries+' 次':''))
-    const steps={preview:'浏览器检查',source:'准备原型',code:'编写工程',build:'独立构建与规则测试',package:'生成交付包'}
+    const steps={acceptance:'独立测试设计',visual:'视觉审查',preview:'浏览器检查',source:'准备原型',code:'编写工程',build:'独立构建与规则测试',package:'生成交付包'}
     if(v.step) add(panel,'small','最近步骤 · '+(steps[v.step]||v.step))
     if(v.error) add(panel,'p',v.error)
+    if(v.acceptance) {
+      const suite=v.acceptance
+      const checks=add(panel,'details','')
+      add(checks,'summary','独立验收 · '+suite.cases.length+' 条用例 · '+suite.manual.length+' 项待人工复核')
+      for(const [id,requirement] of Object.entries(suite.requirements)) add(checks,'p',id+' · '+requirement)
+      suite.cases.forEach((c,j)=>add(checks,'p','qa-'+(j+1)+' · '+c.name+'（'+c.covers.join('、')+'）'))
+      suite.manual.forEach(m=>add(checks,'p','待复核 · '+m.covers.join('、')+' · '+m.reason,'warning'))
+      const review=v.evidence.at(-1)?.visual
+      if(review?.feedback) add(checks,'p',(review.blocker?'视觉阻断':'截图抽查')+' · '+review.feedback)
+      else add(checks,'small',review?.skipped||'视觉审查尚未完成')
+    }
     if(v.baseline) add(panel,'small','基于 V'+(project.versions.findIndex(b=>b.id===v.baseline)+1)+' 修改')
     if(v.viewport) add(panel,'small','检查视口 · '+v.viewport.width+' × '+v.viewport.height+' · '+(v.viewport.input==='touch'?'触摸':'鼠标'))
     if(v.status==='sample' || v.status==='preview_ready') {
@@ -409,7 +430,9 @@ function detailsPanel() {
         for(const [key,m] of Object.entries(a.metrics||{})) {
           add(fold,'small',(key==='build'?'独立构建':'开发')+' · '+m.seconds+' 秒 · '+(m.peakBytes?Math.ceil(m.peakBytes/1048576)+' MiB 峰值':'内存未记录'))
         }
-        for(const test of a.tests||[]) add(fold,'small',test.view+' · 通过 '+test.steps.length+' 步')
+        if(a.qaPlan) receipt(fold,a.qaPlan)
+        if(a.visual) receipt(fold,a.visual)
+        for(const test of a.tests||[]) add(fold,'small',(test.case||'开发自测')+' · '+test.view+' · 通过 '+test.steps.length+' 步')
         if(a.error) add(fold,'p',a.error)
         if(a.status==='preview_ready') {
           add(fold,'code',info.library+'/'+v.id+'/'+a.source+'/site/index.html')

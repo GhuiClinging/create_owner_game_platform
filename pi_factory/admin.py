@@ -14,10 +14,30 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
-from pi_factory import models, studio_config, studio_runs, studio_skills
+from pi_factory import models, skill_uploads, studio_config, studio_runs, studio_skills
 from pi_factory.deployment import deployment
 
 WEB = Path(__file__).with_name("admin_web")
+
+
+def settings_error(error):
+    if error["type"] in ("extra_forbidden", "missing"):
+        return "页面与服务的设置项不一致，请重启创游并刷新管理页面"
+    message = str(error.get("ctx", {}).get("error", ""))
+    if message in (studio_config.BUDGET_ERROR, studio_config.DUPLICATE_ERROR):
+        return message
+    return {
+        "version": "配置版本无效，请刷新管理页面",
+        "model": "请重新选择模型",
+        "thinking": "请重新选择推理强度",
+        "fallbacks": "请检查备用模型",
+        "parallel_projects": "并行工程数应为 1 到 16 的整数",
+        "max_seconds": "每稿时长上限应为非负整数",
+        "max_tokens": "每稿 Token 上限应为非负整数",
+        "command_seconds": "命令时限应为 1 到 86400 秒的整数",
+        "build_seconds": "构建时限应为 1 到 86400 秒的整数",
+        "test_seconds": "测试时限应为 1 到 86400 秒的整数",
+    }.get(error["loc"][-1], "设置格式无效，请刷新管理页面后重试")
 
 
 class Login(BaseModel):
@@ -119,6 +139,7 @@ class Accounts:
 
 def application(root, port):
     studio_runs.initialize(root)
+    skill_uploads.initialize()
     accounts = Accounts()
     origin = f"http://127.0.0.1:{port}"
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -126,8 +147,10 @@ def application(root, port):
     @app.exception_handler(RequestValidationError)
     async def invalid(request, exc):
         # 不把包含密码的原始输入拼进校验响应。
+        if request.url.path == "/api/skills":
+            return JSONResponse({"detail": "请检查 Skill 名称、格式和文件大小"}, status_code=422)
         detail = (
-            "请检查模型顺序和预算，模型不可重复，两个总上限不可同时为零"
+            settings_error(exc.errors()[0])
             if request.url.path == "/api/admin"
             else "请检查账号和密码格式"
         )
@@ -145,13 +168,14 @@ def application(root, port):
             return Response(status_code=403)
         if request.method != "GET":
             size = h.get("content-length", "")
+            limit = skill_uploads.MAX_REQUEST if path == "/api/skills" else 64000
             if (
                 request.method != "POST"
                 or h.getlist("origin") != [origin]
                 or h.getlist("content-type") != ["application/json"]
                 or not size.isdecimal()
-                or len(size) > 6
-                or int(size) > 64000
+                or len(size) > len(str(limit))
+                or int(size) > limit
             ):
                 return Response(status_code=403)
         if path not in ("/", "/admin.css", "/admin.js", "/api/login"):
@@ -211,14 +235,30 @@ def application(root, port):
         accounts.change(body)
         return managers()
 
+    @app.post("/api/skills")
+    def upload_skill(body: skill_uploads.Upload):
+        try:
+            return skill_uploads.store(body)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+
+    @app.get("/api/skills/{key}")
+    def preview_skill(key: str):
+        doc = skill_uploads.documents([key]).get(key)
+        if not doc:
+            raise HTTPException(404, "找不到该 Skill")
+        return {"title": doc[0], "body": doc[1]}
+
     @app.get("/api/admin")
-    def dashboard():
+    def dashboard(all_runs: bool = False):
         cfg = studio_config.load()
         return {
             "settings": cfg,
             "version": studio_config.version(cfg),
-            "skills": studio_skills.catalog(),
-            "runs": studio_runs.recent(root),
+            "skills": skill_uploads.catalog() + studio_skills.catalog(),
+            "skillMaxMiB": skill_uploads.MAX_MIB,
+            "runs": studio_runs.recent(root, all_runs=all_runs),
+            "allRuns": all_runs,
             "models": models.catalog(),
             "providers": models.providers(),
         }

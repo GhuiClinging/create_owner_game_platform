@@ -7,7 +7,7 @@ export default function(pi) {
   if (!/^[a-f0-9]{64}$/.test(id)) throw Error('Invalid worker')
   const seconds = Number(process.env.CHUANGYOU_COMMAND_SECONDS)
   pi.registerTool({
-    name:'project_skill', label:'专业指南', description:'Read one entry by name from the supplied skill catalog.',
+    name:'project_skill', label:'Skill', description:'Read one entry by name from the supplied skill catalog.',
     parameters:{type:'object', properties:{name:{type:'string'}}, required:['name'], additionalProperties:false},
     async execute(_, {name}){
       const docs = JSON.parse(readFileSync('catalog.json','utf8'))

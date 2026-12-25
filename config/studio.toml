@@ -21,5 +21,7 @@ test_seconds = 90
 parallel_projects = 2
 # 正式开发时是否额外调用只读审查模型，开启后会增加推理用量。
 supervisor = false
+# 新正式工程独立设计验收用例并抽样审查多屏截图，计入本稿预算。关闭后仍执行开发自测和独立构建。
+independent_qa = true
 # 禁用的技能标识列表，空列表表示所有已审核的技能均可用。
 disabled_skills = []

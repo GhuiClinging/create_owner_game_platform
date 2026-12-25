@@ -7,6 +7,7 @@ import mimetypes
 import shutil
 import time
 from io import BytesIO
+from itertools import product
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -95,7 +96,6 @@ def play(files: dict[str, bytes], actions: list[dict], evidence: Path, viewport=
             context.route("**/*", route)
             context.route_web_socket("**/*", lambda ws: ws.close())
             page = context.new_page()
-            cdp = context.new_cdp_session(page) if touch else None
             page.set_default_timeout(5000)
             page.on("pageerror", lambda exc: errors.append(str(exc)[:200]))
             page.goto(ORIGIN + "/")
@@ -107,23 +107,10 @@ def play(files: dict[str, bytes], actions: list[dict], evidence: Path, viewport=
             for index, action in enumerate(actions, 1):
                 if action["kind"] == "key":
                     page.keyboard.press(action["key"])
-                elif touch:
-                    x, y = action["x"], action["y"]
-                    if action["kind"] == "click":
-                        page.touchscreen.tap(x, y)
-                    else:
-                        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
-                        for i in range(1, 13):
-                            point = {"x": x + (action["toX"] - x) * i / 12,
-                                     "y": y + (action["toY"] - y) * i / 12}
-                            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [point]})
-                        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                elif action["kind"] == "drag":
+                    gesture(page, touch, action["x"], action["y"], (action["toX"], action["toY"]), 0)
                 else:
-                    page.mouse.move(action["x"], action["y"])
-                    page.mouse.down()
-                    if action["kind"] == "drag":
-                        page.mouse.move(action["toX"], action["toY"], steps=12)
-                    page.mouse.up()
+                    (page.touchscreen.tap if touch else page.mouse.click)(action["x"], action["y"])
                 screen = page.screenshot(path=evidence / f"step-{index}.png")
                 changed |= screen != start
             if actions and not changed and not errors:
@@ -140,57 +127,148 @@ def play(files: dict[str, bytes], actions: list[dict], evidence: Path, viewport=
             "visualChange": changed if actions else None}
 
 
-def scenarios(raw):
+def scenarios(raw, *, minimum=2):
     try:
         actions = json.loads(raw)
-        if not isinstance(actions,list) or len(actions) < 2:
+        if not isinstance(actions, list) or len(actions) < minimum:
             raise ValueError
         for step in actions:
-            if not isinstance(step,dict) or not step.get("click"):
+            if not isinstance(step, dict) or len(set(step) & {"click", "drag", "hold"}) != 1:
                 raise ValueError
-            if set(step)-{"click","at"} not in ({"visible"},{"changed"},{"color"},{"target","text"},{"items","count"}):
+            fields = {"at", "reachable"}
+            if "drag" in step:
+                if not {"at", "to"} <= step.keys() or step["at"] == step["to"]:
+                    raise ValueError
+                fields.update(("drag", "to"))
+            elif "hold" in step:
+                if type(step.get("ms")) is not int or not 100 <= step["ms"] <= 5000:
+                    raise ValueError
+                fields.update(("hold", "ms"))
+            else:
+                fields.add("click")
+            if set(step) - fields not in (
+                {"visible"},
+                {"changed"},
+                {"color"},
+                {"target", "text"},
+                {"items", "count"},
+            ):
                 raise ValueError
             for key, value in step.items():
-                if key == "at":
-                    if not (isinstance(value,list) and len(value)==2 and all(type(v) in (int,float) and 0<v<1 for v in value)):
+                if key == "ms":
+                    continue
+                if key in ("at", "to"):
+                    if not (
+                        isinstance(value, list)
+                        and len(value) == 2
+                        and all(type(v) in (int, float) and 0 < v < 1 for v in value)
+                    ):
                         raise ValueError
                 elif key == "count":
                     if type(value) is not int or not 0 <= value <= 10000:
                         raise ValueError
-                elif not isinstance(value,str) or not value.strip() or len(value)>200:
+                elif not isinstance(value, str) or not value.strip() or len(value) > 200:
                     raise ValueError
         return actions
-    except (ValueError,TypeError) as exc:
+    except (ValueError, TypeError) as exc:
         raise PlayError("请按约定编写有效的 play.json 游戏行为检查") from exc
 
 
 def activate(page, step, touch):
     """动效按钮不会静止，叠牌只露出一角。实际命中可见区域，不能穿透遮挡。"""
-    trigger = page.locator(step["click"])
+    selector = step.get("click") or step.get("drag") or step["hold"]
+    trigger = page.locator(selector)
     trigger.wait_for(state="visible")
-    points = [step["at"]] if "at" in step else [[.5,.5],[.18,.3],[.82,.3],[.5,.15],[.5,.85]]
-    deadline = time.monotonic()+4
+    points = (
+        [step["at"]] if "at" in step else [[0.5, 0.5], [0.18, 0.3], [0.82, 0.3], [0.5, 0.15], [0.5, 0.85]]
+    )
+    deadline = time.monotonic() + 4
     while True:
-        point = trigger.evaluate("""(el,points)=>{
-          if (el.matches(':disabled,[aria-disabled=true]')) return null
+        point = trigger.evaluate(
+            """(el,points)=>{
+          if (el.matches(':disabled,[aria-disabled=true]') || getComputedStyle(el).opacity==='0') return null
           const box=el.getBoundingClientRect()
           for (const [rx,ry] of points) {
             const x=box.left+box.width*rx, y=box.top+box.height*ry
             if(x>=0 && x<innerWidth && y>=0 && y<innerHeight && el.contains(document.elementFromPoint(x,y)))
-              return [x,y]
+              return [x,y,box.left,box.top,box.width,box.height]
           }
           return null
-        }""", points)
+        }""",
+            points,
+        )
         if point:
-            (page.touchscreen.tap if touch else page.mouse.click)(*point)
+            x, y, left, top, width, height = point
+            if "click" in step:
+                (page.touchscreen.tap if touch else page.mouse.click)(x, y)
+                return
+            end = None
+            if "drag" in step:
+                end = (left + width * step["to"][0], top + height * step["to"][1])
+                if not page.evaluate("([x,y])=>x>=0 && x<innerWidth && y>=0 && y<innerHeight", end):
+                    raise PlayError(f"拖动终点超出屏幕 {selector}")
+            gesture(page, touch, x, y, end, step.get("ms", 0))
             return
-        if time.monotonic()>deadline:
-            raise PlayError(f"操作目标不可用、越界或被遮挡 {step['click']}")
+        if time.monotonic() > deadline:
+            raise PlayError(f"操作目标不可用、越界或被遮挡 {selector}")
+        page.wait_for_timeout(80)
+
+
+def gesture(page, touch, x, y, end, hold_ms):
+    """通过 Chromium 输入事件执行连续手势，保留浏览器命中检测。"""
+    cdp = page.context.new_cdp_session(page) if touch else None
+    try:
+        if cdp:
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        else:
+            page.mouse.move(x, y)
+            page.mouse.down()
+        if end:
+            for i in range(1, 13):
+                px, py = x + (end[0] - x) * i / 12, y + (end[1] - y) * i / 12
+                if cdp:
+                    cdp.send(
+                        "Input.dispatchTouchEvent",
+                        {"type": "touchMove", "touchPoints": [{"x": px, "y": py}]},
+                    )
+                else:
+                    page.mouse.move(px, py)
+        if hold_ms:
+            page.wait_for_timeout(hold_ms)
+        if cdp:
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        else:
+            page.mouse.up()
+    finally:
+        if cdp:
+            cdp.detach()
+
+
+def check_reachable(page, selector):
+    """允许叠放，逐个检查操作后仍应可用的控件是否还有可命中的位置。"""
+    targets = page.locator(selector)
+    until = time.monotonic() + 2
+    while True:
+        result = targets.evaluate_all("""nodes => nodes.map(el => {
+          if (el.matches(':disabled,[aria-disabled=true]') || getComputedStyle(el).opacity==='0') return false
+          const r = el.getBoundingClientRect()
+          for(const a of [.5,.15,.85,.05,.95]) for(const b of [.5,.15,.85,.05,.95]) {
+            const x=r.left+a*r.width, y=r.top+b*r.height
+            if(x>=0 && y>=0 && x<innerWidth && y<innerHeight && el.contains(document.elementFromPoint(x,y)))
+              return true
+          }
+          return false
+        })""")
+        if result and all(result):
+            return len(result)
+        if time.monotonic() >= until:
+            problem = f"第 {result.index(False) + 1} 个目标被遮挡、越界或禁用" if result else "没有找到目标"
+            raise PlayError(f"操作后 {selector} {problem}")
         page.wait_for_timeout(80)
 
 
 def observe(page, step, touch):
-    key = next(k for k in ("visible","changed","color","target","items") if k in step)
+    key = next(k for k in ("visible", "changed", "color", "target", "items") if k in step)
     target = page.locator(step[key])
 
     def value():
@@ -205,50 +283,78 @@ def observe(page, step, touch):
         return target.inner_text().strip()
 
     before = value()
-    activate(page,step,touch)
-    until = time.monotonic()+3
+    activate(page, step, touch)
+    until = time.monotonic() + 3
     while True:
         after = value()
-        if (after is not None and after != before and (key != "target" or after == step["text"])
-                and (key != "items" or after == step["count"])
-                and (key != "color" or before is not None)):
-            return {"action": step,"before": str(before)[:140],"after": str(after)[:140]}
-        if time.monotonic()>until:
-            raise PlayError(f"操作后未观察到预期变化 {step}，之前 {str(before)[:90]}，之后 {str(after)[:90]}")
+        if (
+            after is not None
+            and after != before
+            and (key != "target" or after == step["text"])
+            and (key != "items" or after == step["count"])
+            and (key != "color" or before is not None)
+        ):
+            result = {"action": step, "before": str(before)[:140], "after": str(after)[:140]}
+            if "reachable" in step:
+                result["reachable"] = check_reachable(page, step["reachable"])
+            return result
+        if time.monotonic() > until:
+            raise PlayError(
+                f"操作后未观察到预期变化 {step}，之前 {str(before)[:90]}，之后 {str(after)[:90]}"
+            )
         page.wait_for_timeout(80)
 
 
-def verify_game(files, actions, folder, viewport, cancelled):
-    sizes = [(viewport["width"],viewport["height"],viewport["input"]=="touch"),
-             (1280,720,False),(390,844,True),(360,800,True)]
+def verify_game(files, actions, folder, viewport, cancelled, *, cases=()):
+    sizes = [
+        (viewport["width"], viewport["height"], viewport["input"] == "touch"),
+        (1280, 720, False),
+        (390, 844, True),
+        (360, 800, True),
+    ]
     results = []
     evidence_size = 0
     with sync_playwright() as pw:
         try:
-            browser = pw.chromium.launch(executable_path=browser_path(),chromium_sandbox=True)
+            browser = pw.chromium.launch(executable_path=browser_path(), chromium_sandbox=True)
         except Error as exc:
             raise ValueError("无法启动隔离浏览器，请核对 Chromium") from exc
         try:
-            for width,height,touch in dict.fromkeys(sizes):
-                errors,loaded = [], set()
-                ctx = browser.new_context(service_workers="block",accept_downloads=False,is_mobile=touch,
-                                          has_touch=touch,viewport={"width": width,"height": height})
+            suites = [("", actions)] + [(f"qa-{i}", case["steps"]) for i, case in enumerate(cases, 1)]
+            for (width, height, touch), (case_id, operations) in product(dict.fromkeys(sizes), suites):
+                if cancelled():
+                    raise ValueError("试玩中断，保留工程")
+                errors, loaded = [], set()
+                ctx = browser.new_context(
+                    service_workers="block",
+                    accept_downloads=False,
+                    is_mobile=touch,
+                    has_touch=touch,
+                    viewport={"width": width, "height": height},
+                )
                 ctx.route("**/*", routing(files, errors, loaded))
-                ctx.route_web_socket("**/*", lambda ws:ws.close())
+                ctx.route_web_socket("**/*", lambda ws: ws.close())
                 page = ctx.new_page()
                 page.set_default_timeout(4000)
-                page.on("pageerror", lambda exc, errors=errors:errors.append(str(exc)[:150]))
-                page.goto(ORIGIN+"/")
-                prefix = f"{width}x{height}-{'touch' if touch else 'mouse'}"
-                page.screenshot(path=folder/f"{prefix}-0.png")
+                page.on("pageerror", lambda exc, errors=errors: errors.append(str(exc)[:150]))
+                page.goto(ORIGIN + "/")
+                view = f"{width}x{height}-{'touch' if touch else 'mouse'}"
+                prefix = f"{case_id}-{view}" if case_id else view
+                evidence_size += len(page.screenshot(path=folder / f"{prefix}-0.png"))
+                if page.evaluate("document.documentElement.scrollWidth > innerWidth+1"):
+                    raise PlayError(f"{prefix} 首屏横向溢出")
                 steps = []
-                for i,step in enumerate(actions,1):
+                for i, step in enumerate(operations, 1):
                     if cancelled():
                         raise ValueError("试玩中断，保留工程")
                     if errors:
                         raise PlayError("试玩报错 " + " ".join(errors[:3]))
-                    steps.append(observe(page,step,touch))
-                    image = page.screenshot(path=folder/f"{prefix}-{i}.png")
+                    try:
+                        steps.append(observe(page, step, touch))
+                    except (PlayError, Error) as exc:
+                        page.screenshot(path=folder / f"{prefix}-{i}-failure.png", timeout=2000)
+                        raise PlayError(f"{prefix} 第 {i} 步 {str(exc)[:500]}") from exc
+                    image = page.screenshot(path=folder / f"{prefix}-{i}.png")
                     evidence_size += len(image)
                     if evidence_size > 256 * 1024 * 1024:
                         raise ValueError("试玩截图超过 256 MiB，请精简重复动作")
@@ -256,9 +362,12 @@ def verify_game(files, actions, folder, viewport, cancelled):
                         raise PlayError(f"{prefix} 页面横向溢出")
                     if Image.open(BytesIO(image)).getcolors(1):
                         raise PlayError("游戏画面为空白")
-                if errors or page.url.split("#")[0]!=ORIGIN+"/" or len(ctx.pages)!=1:
-                    raise PlayError("试玩报错或游戏发生跳转 "+" ".join(errors[:3]))
-                results.append({"view": prefix,"steps": steps,"loaded": sorted(loaded)})
+                if errors or page.url.split("#")[0] != ORIGIN + "/" or len(ctx.pages) != 1:
+                    raise PlayError("试玩报错或游戏发生跳转 " + " ".join(errors[:3]))
+                result = {"view": view, "steps": steps, "loaded": sorted(loaded)}
+                if case_id:
+                    result["case"] = case_id
+                results.append(result)
                 ctx.close()
         except Error as exc:
             raise PlayError(f"试玩操作未完成 {str(exc)[:450]}") from exc

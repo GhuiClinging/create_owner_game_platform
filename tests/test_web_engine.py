@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 import pytest
 
-from pi_factory import engineering, game, game_preview, studio_runs, worker
+from pi_factory import engineering, game, game_preview, quality, studio_runs, worker
 from tests.test_creation import HTML, READY, message, wait
 from tests.test_studio import call, rejected
 
@@ -96,6 +96,11 @@ def test_invalid_play_contract():
             game_preview.scenarios(json.dumps(payload))
 
 
+QA = {"cases": [{"name": "颜色切换与恢复", "covers": ["R1"],
+                 "steps": [{"click": "button", "color": "button"}] * 2}]}
+VISUAL = {"blocker": False, "feedback": "主操作清晰", "evidence": ["390x844-touch-0.png"]}
+
+
 GAME = {
     "index.html": '<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><button>按我</button><script type="module" src="main.js"></script>',
     "style.css": "button{background:gold;width:90vw;height:90vh}",
@@ -116,7 +121,7 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
     real_rpc = game.rpc_turn
     original = game.ask_pi
 
-    def invoke(argv, cwd, env, prompt, cancelled, on_tool=None):
+    def invoke(argv, cwd, env, prompt, cancelled, on_tool=None, *, images=None):
         cwd = Path(cwd)
         env.pop("OPENROUTER_API_KEY", None)
         env["HOME"] = str(cwd)
@@ -132,6 +137,7 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
                                 {
                                     "id": "fixture",
                                     "name": "Fixture",
+                                "input": ["text", "image"],
                                     "contextWindow": 131072,
                                     "maxTokens": 4096,
                                 }
@@ -143,12 +149,23 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
         )
         provider = cwd / "local.mjs"
         if not on_tool:
-            assert "--no-tools" in argv and "独立的游戏审查员" in prompt
+            assert "--no-tools" in argv
             fixture = (Path(__file__).parent / "fixtures/pi-retry-provider.mjs").read_text()
-            reply = json.dumps({"blocker":False,"feedback":"review-feedback"})
+            if prompt.startswith(quality.PLAN):
+                assert "play.json" not in prompt and not images
+                reply = json.dumps(QA)
+            elif prompt.startswith(quality.VISUAL):
+                assert len(images) == 9 and images[0]["mimeType"] == "image/jpeg"
+                fixture = fixture.replace("globalThis.fetch = async () => {", """globalThis.fetch = async (_,opts) => {
+                    const input = JSON.parse(opts.body).messages.flatMap(m=>m.content)
+                    if(input.filter(x=>x.type==='image_url').length!==9) throw Error('missing screenshots')""")
+                reply = json.dumps(VISUAL)
+            else:
+                assert "独立的游戏审查员" in prompt
+                reply = json.dumps({"blocker":False,"feedback":"review-feedback"})
             provider.write_text(fixture.replace('content: "ok"', 'content: '+json.dumps(reply)))
             env.update(PI_TEST_CALLS=str(tmp_path / "review-calls"),PI_TEST_OUTCOMES='["ok"]')
-            return real_rpc([*argv, "-e", str(provider)], cwd, env, prompt, cancelled)
+            return real_rpc([*argv, "-e", str(provider)], cwd, env, prompt, cancelled, images=images)
         assert "--tools" in argv and argv[argv.index("--tools") + 1] == "project_shell,project_write,project_skill,project_playtest"
         provider.write_text("""export default function(){
         let i=0
@@ -199,13 +216,21 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
     v = p["versions"][-1]
     assert v["evidence"][-1]["metrics"]["development"]["tools"] == 9
     assert v["evidence"][-1]["reviews"][0]["feedback"] == "review-feedback"
-    assert len((tmp_path / "review-calls").read_text().splitlines())==1
+    assert len((tmp_path / "review-calls").read_text().splitlines())==3
+    assert v["acceptance"]["cases"] == QA["cases"]
+    assert v["evidence"][-1]["visual"]["feedback"] == VISUAL["feedback"]
     run=studio_runs.recent(tmp_path)[0]
-    assert run["calls"]==2 and run["skills"]==["touch-interaction"]
+    assert run["calls"]==4 and run["skills"]==["touch-interaction"]
+    agents={item["role"]:item for item in run["agents"]}
+    assert set(agents)=={"独立测试","视觉审查","监督","开发"}
+    assert agents["开发"]["tools"]==9 and agents["监督"]["tools"]==0
+    assert all(a["seconds"]>0 and not a["running"] for a in agents.values())
     rejected(404, service, f"projects/{v['id']}/versions/{v['id']}/download/web")
     from tools.verify_studio_delivery import verify
 
-    assert verify(service, key, tmp_path / "independent")["web"] == v["sha256"]
+    proof = verify(service, key, tmp_path / "independent")
+    assert proof["web"] == v["sha256"]
+    assert len([s for s in proof["steps"] if s.get("case") == "qa-1"]) == 3
     for kind in ("source", "web"):
         url = f"{service}/api/{path}/versions/{v['id']}/download/{kind}"
         with (
@@ -216,6 +241,8 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
             assert "index.html" in z.namelist()
             if kind == "source":
                 assert "TEST_REPORT.md" in z.namelist()
+                assert json.loads(z.read("acceptance.json")) == v["acceptance"]
+                assert VISUAL["feedback"] in z.read("TEST_REPORT.md").decode()
             else:
                 assert "main.js" in z.namelist()
 
@@ -245,6 +272,10 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
         with page.expect_download() as event:
             page.locator("#history").get_by_text("下载 Web 成品").click()
         assert event.value.suggested_filename.endswith("web.zip")
+        page.locator("#plan").click()
+        page.locator("#details summary").filter(has_text="独立验收").click()
+        expect(page.locator("#details")).to_contain_text("截图抽查 · 主操作清晰")
+        expect(page.locator("#details")).to_contain_text("qa-1 · 颜色切换与恢复")
         assert not errors
         browser.close()
 
@@ -380,10 +411,18 @@ def test_handoff_repair_and_restore(service, tmp_path, monkeypatch):
     from pi_factory import creation
 
     calls_log = []
+    suite = {"cases":[{"name":"可见文字随状态切换","covers":["R1"],
+                       "steps":[{"click":"button","target":"button","text":"已点亮"},
+                                {"click":"button","target":"button","text":"按我"}]}]}
 
     def invoke(prompt, receipt, **options):
         if prompt.startswith(creation.PLAN_PROMPT):
             return json.dumps(READY)
+        if prompt.startswith(quality.PLAN):
+            assert not calls_log
+            return json.dumps(suite)
+        if prompt.startswith(quality.VISUAL):
+            return json.dumps(VISUAL)
         if not options:
             return HTML
         w = options["worker"]
@@ -409,9 +448,13 @@ def test_handoff_repair_and_restore(service, tmp_path, monkeypatch):
             assert b"'bad'" in existing["src/main.ts"]
             assert "TS2322" in prompt
             w.seed({"src/main.ts": b"const n:number='another';"})
-        else:
+        elif len(calls_log) == 3:
             assert b"'another'" in existing["src/main.ts"] and "TS2322" in prompt
             w.seed({"src/main.ts": GAME["src/main.ts"].encode()})
+        else:
+            assert len(calls_log) == 4 and "qa-1-" in prompt and "已点亮" in prompt
+            w.seed({"src/main.ts": (GAME["src/main.ts"] + """
+b.addEventListener('click',()=>{b.textContent=b.style.background==='pink'?'已点亮':'按我'})""").encode()})
         w.checkpoint({"type": "tool_execution_end"})
         return "done"
 
@@ -432,8 +475,9 @@ def test_handoff_repair_and_restore(service, tmp_path, monkeypatch):
     call(service, url + "/confirm-prototype", before)
     result = finish()
     assert result["messages"][-1]["ai"]["stage"] == "ready", result
-    assert len(calls_log) == 3 and result["versions"][-1]["tries"] == 3
-    assert studio_runs.recent(tmp_path)[0]["repairs"] == 2
+    assert len(calls_log) == 4 and result["versions"][-1]["tries"] == 4
+    assert result["versions"][-1]["acceptance"]["cases"] == suite["cases"]
+    assert studio_runs.recent(tmp_path)[0]["repairs"] == 3
     assert result["versions"][0]["sha256"] == before["sha256"]
     assert result["messages"][-1]["ai"]["authorization"] == "prototype"
     task = result["versions"][-1]["id"]
@@ -444,7 +488,8 @@ def test_handoff_repair_and_restore(service, tmp_path, monkeypatch):
     restored = wait(service, copy, "ready")
     assert restored["versions"][0]["kind"] == "project"
     assert restored["versions"][0]["sha256"] == result["versions"][-1]["sha256"]
-    assert len(calls_log) == 3
+    assert len(calls_log) == 4
+    assert restored["versions"][0]["acceptance"]["cases"] == suite["cases"]
     rejected(409, service, url + "/confirm-prototype", confirmation(result))
 
 
@@ -455,6 +500,9 @@ def test_no_model_retest_after_lost_connection(service, tmp_path, monkeypatch):
     sent = []
 
     def disconnect(prompt, receipt, **kw):
+        if prompt.startswith(quality.PLAN):
+            assert not sent or len(sent) == 1
+            return json.dumps(QA)
         sent.append(prompt[:25])
         if "worker" not in kw:
             return json.dumps(READY)
@@ -477,4 +525,5 @@ def test_no_model_retest_after_lost_connection(service, tmp_path, monkeypatch):
     assert result["messages"][-1]["ai"]["stage"] == "ready", result
     assert len(sent) == 2
     assert result["versions"][-1]["tries"] == 2
+    assert result["versions"][-1]["evidence"][-1]["visual"]["skipped"]
     rejected(409, service, url + "/decision", action(p, "retest"))

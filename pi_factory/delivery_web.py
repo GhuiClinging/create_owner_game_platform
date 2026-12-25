@@ -30,8 +30,22 @@ def package(folder, state, files, site):
         "# 试玩报告",
         "独立 Linux 编译与规则测试已通过。以下记录仅覆盖自动执行的动作。其余需求请对照设计复核。",
     ]
+    suite = state.get("acceptance")
+    if suite:
+        report.append("## 独立验收")
+        report.extend(f"- {key} · {text}" for key, text in suite["requirements"].items())
+        for i, case in enumerate(suite["cases"], 1):
+            report.append(f"- qa-{i} · {case['name']} · {', '.join(case['covers'])}")
+        for item in suite["manual"]:
+            report.append(f"- 待人工复核 · {', '.join(item['covers'])} · {item['reason']}")
+        visual = attempt.get("visual") or {}
+        report.append("## 视觉抽查")
+        report.append(visual.get("feedback", "未执行，待人工复核"))
+        report.extend("- screenshots/" + name for name in visual.get("evidence", []))
+    else:
+        report.append("本版未执行独立玩法测试与视觉审查。")
     for test in attempt["tests"]:
-        report.append("## " + test["view"])
+        report.append("## " + test.get("case", "开发自测") + " · " + test["view"])
         for step in test["steps"]:
             report.append(f"- {step['action']}　{step['before']} → {step['after']}")
     report.extend(
@@ -54,6 +68,8 @@ def package(folder, state, files, site):
         "GAME_DESIGN.md": "\n\n".join(design).encode(),
         "TEST_REPORT.md": "\n\n".join(report).encode(),
     }
+    if suite:
+        docs["acceptance.json"] = json.dumps(suite, ensure_ascii=False, indent=2).encode()
     for png in folder.glob("*.png"):
         docs["screenshots/" + png.name] = png.read_bytes()
     provenance = {a["path"]: a["origin"] for a in state["spec"].get("assets", [])}

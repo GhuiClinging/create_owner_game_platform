@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-from pi_factory import game_preview, worker
+from pi_factory import game_preview, quality, worker
 
 
 def history(project):
@@ -102,12 +102,20 @@ def verify(origin, key, evidence):
     if rebuilt != archives["web"] or game_preview.fingerprint(rebuilt) != version["sha256"]:
         raise ValueError("源码的独立构建和 Web 成品不一致")
     proof["web"] = version["sha256"]
+    suite = version.get("acceptance")
+    if suite:
+        saved = json.loads(src["acceptance.json"])
+        if saved != suite:
+            raise ValueError("源码包中的独立用例与本稿不一致")
+        quality.validate({"cases": suite["cases"], "manual": suite["manual"]}, suite["requirements"])
+        proof["acceptance"] = suite
     proof["steps"] = game_preview.verify_game(
         archives["web"],
         game_preview.scenarios(src["play.json"]),
         evidence,
         version["viewport"],
         lambda: False,
+        cases=suite["cases"] if suite else (),
     )
     proof["attempts"] = version["evidence"]
     (evidence / "verification.json").write_text(json.dumps(proof, ensure_ascii=False, indent=2))

@@ -127,9 +127,19 @@ def version(root: Path, key: str) -> dict:
                 tries=len(data["attempts"]), error=last.get("error"),
                 files=snapshots[-1]["files"] if snapshots else [],
                 baseline=data.get("baseline", {}).get("id"),
+                acceptance=data.get("acceptance"),
                 evidence=[{k: a[k] for k in ("number", "source", "error", "usage", "model", "thinking",
-                                             "status","metrics","tests","reviews","switches") if k in a}
+                                             "status","metrics","tests","reviews","switches","qaPlan","visual") if k in a}
                           for a in data["attempts"]], **data["spec"])
+
+
+def bind_author(db, key, request):
+    # 本机匿名作者仅用于用量统计，不授予任何访问权限。只在新建作品时绑定。
+    author = request.headers.get("x-studio-author")
+    if author:
+        if not ID.fullmatch(author):
+            raise HTTPException(422, "作者标识无效")
+        db.execute("INSERT INTO project_authors VALUES (?,?)", (key, author))
 
 
 def load_project(db: sqlite3.Connection, root: Path, key: str) -> dict:
@@ -166,7 +176,9 @@ def load_project(db: sqlite3.Connection, root: Path, key: str) -> dict:
         v = next(v for v in versions if v["id"] == m["task"])
         if v["status"] == "preview_ready" and m["ai"]["stage"] != "ready":
             v["status"] = "unpublished"
-    return {"id": key, "title": messages[0]["text"][:22], "genre": messages[-1]["genre"],
+    author = db.execute("SELECT author FROM project_authors WHERE project=?", (key,)).fetchone()
+    return {"id": key, "author": author[0] if author else None,
+                "title": messages[0]["text"][:22], "genre": messages[-1]["genre"],
                 "messages": messages, "versions": versions, "checks": versions[-1].get("checks", []) if versions else [],
                 "revision": len(rows), "brief": "\n".join(m["text"] for m in messages)}
 
@@ -180,6 +192,8 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             project TEXT NOT NULL, revision INTEGER NOT NULL, body TEXT NOT NULL,
             genre TEXT NOT NULL, task TEXT UNIQUE, PRIMARY KEY(project, revision))""")
         creation.initialize(db)
+        db.execute("""CREATE TABLE IF NOT EXISTS project_authors (
+            project TEXT PRIMARY KEY, author TEXT NOT NULL)""")
         db.execute("""CREATE TABLE IF NOT EXISTS artwork (
             project TEXT NOT NULL, revision INTEGER NOT NULL, metadata TEXT NOT NULL, content BLOB NOT NULL)""")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -285,7 +299,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             return load_project(db, root, key)
 
     @app.post("/api/messages")
-    def record(msg: Draft, background: BackgroundTasks):
+    def record(msg: Draft, background: BackgroundTasks, request: Request):
         if msg.picture and msg.mode in ("ask","follow"):
             raise HTTPException(422,"请通过新稿上传图片")
         if not msg.text.strip() or (msg.genre and (msg.genre[0] not in GENRES or
@@ -323,6 +337,8 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                     creation.write(db, key, count, old)
             elif msg.mode in ("follow", "ask"):
                 raise HTTPException(409, "请先新建创作任务")
+            else:
+                bind_author(db, key, request)
             if (length or 0) + len(msg.text) > 24000:
                 raise HTTPException(422, "方案过长，请整理后新建作品")
             db.execute("INSERT INTO drafts VALUES (?,?,?,?,NULL)",
@@ -412,7 +428,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                         headers={"Content-Disposition":f'attachment; filename="game-{task[:8]}-{kind}.zip"'})
 
     @app.post("/api/projects/{key}/versions/{task}")
-    def version_action(key: str, task: str, body: VersionAction):
+    def version_action(key: str, task: str, body: VersionAction, request: Request):
         from pi_factory.engineering import source_files
         from pi_factory.worker import save_files
         with closing(sqlite3.connect(database)) as db, db:
@@ -445,6 +461,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                     return {"url": f"{player}/share/{token}/index.html"}
                 # 从历史稿恢复为独立作品，旧项目及其费用和授权保持不变。
                 new,copy=uuid.uuid4().hex,uuid.uuid4().hex
+                bind_author(db, new, request)
                 folder=root/copy/"1"
                 save_files(folder/"site",files)
                 evidence=root/task/str(int(state["attempts"][-1]["number"]))
@@ -464,7 +481,8 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                     source.update(number=1)
                 state.update(id=copy,approval={"project": new,"revision": 1,"source": "fork"},
                              attempts=[{"number": 1,"source": 1,"status": "preview_ready","step": "preview",
-                                            "tests": state["attempts"][-1].get("tests",[])}])
+                                            "tests": state["attempts"][-1].get("tests",[]),
+                                            "visual": state["attempts"][-1].get("visual",{})}])
                 candidate.update(number=1)
                 for k in ("baseline","preview","reference"):
                     state.pop(k,None)

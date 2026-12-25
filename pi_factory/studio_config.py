@@ -15,6 +15,8 @@ from pi_factory.deployment import deployment
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "config/studio.toml"
 PI = {"pi": {"runtime": "bin/pi"}}
+BUDGET_ERROR = "每稿时长上限和 Token 上限不能同时为 0"
+DUPLICATE_ERROR = "主用和备用模型不能重复"
 
 
 class ModelChoice(BaseModel):
@@ -35,15 +37,17 @@ class Settings(ModelChoice):
     test_seconds: int = Field(ge=1, le=86400)
     parallel_projects: int = Field(ge=1, le=16)
     supervisor: bool
+    independent_qa: bool = True
     disabled_skills: list[str] = Field(max_length=100)
+    enabled_uploads: list[str] = Field(default_factory=list, max_length=100)
 
     @model_validator(mode="after")
     def validate_limits(self):
         if not self.max_seconds and not self.max_tokens:
-            raise ValueError("至少设置一种总预算")
+            raise ValueError(BUDGET_ERROR)
         models = [self.model] + [m.model for m in self.fallbacks]
         if len(set(models)) != len(models):
-            raise ValueError("主用和备用模型不能重复")
+            raise ValueError(DUPLICATE_ERROR)
         return self
 
 
@@ -86,6 +90,7 @@ class Change(BaseModel):
 
 
 def update(change: Change):
+    from pi_factory import skill_uploads
     from pi_factory.models import catalog
     from pi_factory.studio_skills import SKILLS
 
@@ -95,9 +100,19 @@ def update(change: Change):
             raise ValueError("模型或推理等级未适配")
     if not set(change.settings.disabled_skills) <= SKILLS.keys():
         raise ValueError("技能不在目录内")
+    enabled = change.settings.enabled_uploads
+    if enabled and len(skill_uploads.documents(enabled)) != len(enabled):
+        raise ValueError("上传的 Skill 不存在或重复")
     with database() as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT data FROM preferences WHERE id=1").fetchone()
-        if not row or version(Settings.model_validate_json(row[0])) != change.version:
+        current = Settings.model_validate_json(row[0]) if row else None
+        if current is None or version(current) != change.version:
             raise ValueError("配置已变更，请重新加载")
-        db.execute("UPDATE preferences SET data=? WHERE id=1", (change.settings.model_dump_json(),))
+        settings = change.settings
+        if "enabled_uploads" not in settings.model_fields_set:
+            settings = settings.model_copy(update={"enabled_uploads": current.enabled_uploads})
+        if "independent_qa" not in settings.model_fields_set:
+            # 旧页面没有此开关，保留已保存的选择，避免意外开启额外模型调用。
+            settings = settings.model_copy(update={"independent_qa": current.independent_qa})
+        db.execute("UPDATE preferences SET data=? WHERE id=1", (settings.model_dump_json(),))

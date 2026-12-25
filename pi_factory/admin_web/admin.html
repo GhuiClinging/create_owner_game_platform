@@ -1,35 +1,202 @@
-<header><div><b><i>✦</i> 创游</b><span>管理后台</span><span id="identity"></span><button id="logout">退出</button></div></header>
-<main>
-<section><div class="line"><h1>运行概览</h1><span id="signal" role="status">正在连接</span></div>
-<div class="stats"><div>执行中<strong id="active">—</strong></div><div>监督中<strong id="reviews">—</strong></div><div>累计 Token<strong id="tokens">—</strong></div></div>
-<div class="line"><h2>任务动态</h2><small>本库最近 60 条 · 每 3 秒更新</small></div>
-<p>每稿累计用量含重试及监督。Token 以模型回执为准，可能延迟或不完整。</p>
-<div id="runs"></div>
-<details hidden id="team"><summary>管理员账号</summary>
-<form id="createUser"><label>用户名<input required maxlength="48" pattern="[a-zA-Z0-9_.\-]+" name="username" autocomplete="off"></label>
-<label>密码<input required type="password" name="password" autocomplete="new-password"></label>
-<button>创建管理员</button></form><output id="userState"></output><div id="users"></div></details>
-</section>
-<form id="config"><div class="line"><h2>开发设置</h2><button type="button" id="reload">重新加载</button></div>
-<fieldset disabled>
-<h3>供应商与模型顺序</h3>
-<p>主模型和每个备用模型可分别选择供应商。限流、网络或服务暂时不可用时按顺序切换，按实际渠道计费。密钥缺失或认证失败会暂停。</p>
-<div id="models"></div><button type="button" id="append">＋ 添加备用模型</button>
-<div class="pair">
-<label>并行工程数<input required type="number" name="parallel_projects" min="1" max="16"></label>
-<label>每稿时长上限（秒）<input required type="number" name="max_seconds" min="0"></label>
-<label>每稿 Token 上限<input required type="number" name="max_tokens" min="0"></label>
+<div class="shell">
+  <aside>
+    <div class="brand"><i>✦</i>创游<span>管理后台</span></div>
+    <nav aria-label="后台导航">
+      <button data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>运行概览</button>
+      <button data-view="monitor"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 12h5l2-4 4 8 2-4h5"/></svg>任务监控</button>
+      <button data-view="config"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>开发设置<span id="dirty" hidden aria-label="有未保存的更改"></span></button>
+      <button data-view="team" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1q0-5 7-5t7 5v1M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>账号管理</button>
+    </nav>
+    <div class="local"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg>本机工作区</div>
+  </aside>
+  <header>
+    <h1 id="heading">运行概览</h1>
+    <span id="signal" role="status">正在连接</span>
+    <span id="identity"></span>
+    <button id="logout">退出</button>
+  </header>
+  <main>
+    <section id="home" class="page scroll">
+      <div class="line intro"><h2>任务统计</h2><small>当前作品库 · 最近 60 条 · 每 3 秒刷新</small></div>
+      <div class="stats panel">
+        <div><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>任务记录<strong id="total">—</strong></div>
+        <div><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>执行中<strong id="active">—</strong></div>
+        <div><svg viewBox="0 0 24 24"><path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6"/></svg>监督中<strong id="reviews">—</strong></div>
+        <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></svg>累计 Token<strong id="tokens">—</strong></div>
+      </div>
+      <div class="overview">
+        <section class="panel recent">
+          <div class="line"><h2>最近任务</h2><button id="allRuns" class="link">查看全部 →</button></div>
+          <div id="latest"></div>
+          <div id="empty" class="empty" hidden>
+            <svg viewBox="0 0 160 102" aria-hidden="true">
+              <ellipse cx="80" cy="89" rx="49" ry="5" fill="#eeedfc" stroke="none"/>
+              <g transform="rotate(-9 80 54)" stroke="#7169db" stroke-width="2.6">
+                <path d="M59 26q-13 0-18 15L31 68c-6 18 9 22 18 13l13-14h36l13 14c9 9 24 5 18-13l-10-27q-5-15-18-15z" fill="#c2bffa"/>
+                <path d="M59 22q-13 0-18 15L31 64c-6 18 9 22 18 13l13-14h36l13 14c9 9 24 5 18-13l-10-27q-5-15-18-15z" fill="#f3f2ff"/>
+                <path d="M51 43h16m-8-8v16" stroke-width="6"/><circle cx="97" cy="46" r="4" fill="#7f77ee"/><circle cx="108" cy="37" r="4" fill="#85ddcb" stroke="#44bba4"/>
+              </g>
+              <path d="M26 10q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M139 35v12m-6-6h12" stroke="#aaa5f3"/>
+            </svg>
+            <h3>还没有任务记录</h3><p>在创作台发起制作后，这里会显示进度和用量。</p>
+          </div>
+        </section>
+        <section class="panel"><div class="line"><h2>当前配置</h2><button class="link" id="editSettings">修改设置 →</button></div><dl id="snapshot"></dl></section>
+      </div>
+    </section>
+    <section id="monitor" class="page" hidden>
+      <div class="tabs" role="group" aria-label="监控视图">
+        <button id="tasksTab" aria-pressed="true">任务列表</button>
+        <button id="agentsTab" aria-pressed="false">Agent 用量</button>
+        <small id="range">正在读取任务</small>
+      </div>
+      <div class="monitorBody scroll">
+      <div class="filters">
+        <input type="search" id="query" placeholder="搜索任务或模型" aria-label="搜索任务或模型">
+        <select id="authorFilter" aria-label="作品作者"><option value="">全部作者</option></select>
+        <select id="projectFilter" aria-label="作品"><option value="">全部作品</option></select>
+        <select id="taskFilter" aria-label="任务"><option value="">全部任务</option></select>
+        <select id="filter" aria-label="任务状态"><option value="all">全部状态</option><option value="active">执行中</option><option value="reviewing">监督中</option><option value="failed">失败或中断</option><option value="ready">可试玩</option></select>
+        <button id="clearFilters">重置筛选</button>
+      </div>
+      <section id="taskView">
+      <p>展开任务查看执行记录，或进入该任务的 Agent 用量。作者按作品首次创建时的本机浏览器标识统计。</p>
+      <div class="panel scroll" id="runList">
+        <div class="columns rowHead"><span>任务 / 模型</span><span>状态</span><span>耗时</span><span>Token</span><span>更新时间</span></div>
+        <div id="runs"></div>
+      </div>
+      <div class="line pager"><small id="matches"></small><button id="prev">上一页</button><span id="pageNumber"></span><button id="next">下一页</button></div>
+      </section>
+      <section id="agentView" hidden>
+        <div class="agentFilters">
+          <select id="modelFilter" aria-label="调用模型"><option value="">全部模型</option></select>
+          <select id="roleFilter" aria-label="Agent 角色"><option value="">全部角色</option></select>
+          <small id="coverage"></small>
+        </div>
+        <div class="panel usageSummary">
+          <div>Agent 调用<strong id="agentCalls">—</strong><small id="agentStatus"></small></div>
+          <div>累计用时<strong id="agentTime">—</strong><small>含工具等待，并行分别计时</small></div>
+          <div>Token 用量<strong id="agentTokens">—</strong><small id="agentTools"></small></div>
+          <div>参考费用（USD）<strong id="agentCost">—</strong><small id="costStatus"></small></div>
+        </div>
+        <div class="panel composition">
+          <div class="line"><h2>Token 构成</h2><small id="tokenNote"></small></div>
+          <svg id="tokenBar" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="legend"></div>
+        </div>
+        <div class="panel usagePanel">
+          <div class="line"><h2>用量明细</h2>
+            <select id="groupBy" aria-label="用量分组"><option value="model">按模型</option><option value="author">按作者</option><option value="project">按作品</option><option value="task">按任务</option><option value="role">按角色</option></select>
+          </div>
+          <div class="usageRow rowHead"><span id="groupLabel">模型</span><span>调用 / 未完成</span><span>累计用时</span><span>Token</span><span>参考费用（USD）</span></div>
+          <div id="groups"></div>
+        </div>
+        <p>一次 Agent 调用可包含多轮模型回复。金额取自 pi 的费用记录，可能是模型价目估算，实际扣费以供应商账单为准。缺失部分不计入金额。</p>
+      </section>
+      </div>
+    </section>
+    <form id="config" class="page" hidden novalidate>
+      <div class="tabs" role="group" aria-label="开发设置分组">
+        <button type="button" data-pane="routes" aria-pressed="true">模型与降级</button>
+        <button type="button" data-pane="limits">并发与预算</button>
+        <button type="button" data-pane="quality">测试与监督</button>
+        <button type="button" data-pane="guides">Skill</button>
+      </div>
+      <div class="scroll" id="editor">
+        <fieldset disabled>
+          <section id="routes" class="panel pane">
+            <h2>模型调用顺序</h2>
+            <p>优先使用主模型。限流、网络故障或服务暂时不可用时，重试后按顺序切换。缺少密钥、认证失败或余额不足时暂停。</p>
+            <div id="models"></div>
+            <button type="button" id="append">＋ 添加备用模型</button>
+            <p>推理强度 high 为高，max 为最高。更高强度可能增加耗时和费用。各渠道按实际调用计费，密钥在 .env 中配置。</p>
+          </section>
+          <section id="limits" class="pane stack" hidden>
+            <div class="panel">
+              <h2>并行开发与每稿预算</h2>
+              <p>一稿指同一作品的一次需求版本。时长与 Token 至少限制一项，任一达到上限后需调整预算再重试。</p>
+              <div class="fields">
+                <label>并行工程数<small id="hint_parallel_projects"></small>
+                  <input type="number" required name="parallel_projects" min="1" max="16">
+                  <span>同一作品库可同时开发的正式工程数，范围 1–16。超出的工程排队等待。调低后，已在执行的工程会继续运行。</span>
+                </label>
+                <label>每稿累计时长（分钟）<small id="hint_max_minutes"></small>
+                  <input type="number" required name="max_minutes" min="0" step="any">
+                  <span>包括排队、开发、修复和重试。暂停等待确认时不计时。可填小数，按秒取整，填 0 表示不限时。</span>
+                </label>
+                <label>每稿 Token 上限<small id="hint_max_tokens"></small>
+                  <input type="number" required name="max_tokens" min="0">
+                  <span>Token 是模型处理内容的计量单位。累计输入、输出、缓存、监督和重试用量。填 0 表示不限量，仍会产生费用。</span>
+                </label>
+              </div>
+              <p class="note">保存后，执行中的任务也会检查新预算。已发出的请求可能继续计费。</p>
+            </div>
+            <div class="panel">
+              <h2>单次操作超时</h2>
+              <p>用于中止卡住的步骤。每次操作单独计时，范围 1–86400 秒。超时后该步骤会报错。</p>
+              <div class="fields">
+                <label>单条开发命令（秒）<small id="hint_command_seconds"></small>
+                  <input type="number" required name="command_seconds" min="1" max="86400">
+                  <span>开发 Agent 在容器中执行一条命令最多等待多久，例如检查工程文件或运行调试脚本。</span>
+                </label>
+                <label>单次构建（秒）<small id="hint_build_seconds"></small>
+                  <input type="number" required name="build_seconds" min="1" max="86400">
+                  <span>将游戏源码编译成浏览器可以运行的网页文件时，允许等待的最长时间。</span>
+                </label>
+                <label>单次规则测试（秒）<small id="hint_test_seconds"></small>
+                  <input type="number" required name="test_seconds" min="1" max="86400">
+                  <span>运行一轮自动化测试，例如检查计分和胜负判定。不包含浏览器试玩及截图审查。</span>
+                </label>
+              </div>
+            </div>
+          </section>
+          <section id="quality" class="pane panel" hidden>
+            <h2>正式工程质量检查</h2>
+            <p>两项检查都需要额外调用模型，消耗本稿 Token。快速原型不受影响。</p>
+            <div class="option">
+              <label class="toggle"><input type="checkbox" name="independent_qa">独立玩法测试与视觉审查</label>
+              <p id="qaHelp">新工程开工前，根据需求和方案独立设计测试。构建后回放操作并把抽样截图发给模型检查。修复后重新验收。</p>
+              <p id="qaRestart" hidden>当前服务尚不支持独立验收。请重启创游并刷新页面后再设置此项。其他设置可以正常保存。</p>
+            </div>
+            <div class="option">
+              <label class="toggle"><input type="checkbox" name="supervisor">启用只读监督 Agent</label>
+              <p>下一轮开发时，另一个模型会话并行审查工程检查点中的源码。监督 Agent 提出问题，由开发 Agent 修改代码。</p>
+            </div>
+          </section>
+          <section id="guides" class="pane panel" hidden>
+            <div class="line"><h2>Skill</h2><small id="count"></small></div>
+            <p>上传后默认关闭。请先预览，确认来源和内容可信，再勾选并保存设置。启用后，开发 Agent 可按需读取，内容可能发送给模型供应商。</p>
+            <div id="uploadBox">
+              <input id="skillFile" type="file" accept=".md,.zip" aria-label="选择 Skill 文件">
+              <input id="skillTitle" maxlength="80" placeholder="名称与用途（可选）" aria-label="Skill 名称与用途">
+              <button id="uploadSkill" type="button" class="primary">上传 Skill</button>
+            </div>
+            <p id="uploadHelp">支持 Markdown 或包含一个 SKILL.md 的 ZIP。<span id="uploadLimit"></span>同时导入 references 下的 .md、.txt，跳过脚本和其他文件。</p>
+            <output id="uploadState" aria-live="polite"></output>
+            <dialog id="skillPreview"><div class="line"><h2 id="previewTitle"></h2><button type="button" id="closePreview">关闭</button></div><pre id="previewBody"></pre></dialog>
+            <div id="skills"></div>
+          </section>
+        </fieldset>
+      </div>
+      <footer class="line">
+        <output id="saveState"></output>
+        <button type="button" id="reload">重新加载</button>
+        <button id="save" class="primary" disabled>保存设置</button>
+      </footer>
+    </form>
+    <section class="page scroll" id="team" hidden>
+      <div class="panel">
+        <h2>创建管理员</h2>
+        <p>普通管理员可以查看任务和调整开发设置。只有超级管理员可管理账号。</p>
+        <form id="createUser">
+          <label>用户名<input required maxlength="48" pattern="[a-zA-Z0-9_.\-]+" name="username" autocomplete="off"></label>
+          <label>密码<input required type="password" name="password" autocomplete="new-password"></label>
+          <button class="primary">创建管理员</button>
+        </form>
+      </div>
+      <div class="panel"><div class="line"><h2>管理员账号</h2><output id="userState"></output></div>
+        <p>超级管理员由 .env 管理。重置密码或停用账号后，该账号需重新登录。</p><div id="users"></div>
+      </div>
+    </section>
+  </main>
 </div>
-<p>0 表示不限，至少保留一项。保存后运行中的任务也会检查新预算。已发出的请求可能继续计费。</p>
-<div class="trio">
-<label>命令（秒）<input required type="number" name="command_seconds" min="1" max="86400"></label>
-<label>构建（秒）<input required type="number" name="build_seconds" min="1" max="86400"></label>
-<label>测试（秒）<input required type="number" name="test_seconds" min="1" max="86400"></label>
-</div>
-<label class="toggle"><input type="checkbox" name="supervisor">启用只读监督 Agent</label>
-<p>将工程检查点发给同一模型审查，额外消耗 Token。监督建议由开发 Agent 处理。</p>
-<details><summary>专业指南 <span id="count"></span></summary><div id="skills"></div></details>
-<p>保存至本机管理库。模型、命令、监督和指南在下一次相应调用时读取。降低并发不会强制停止已有工程。</p>
-<div class="line"><output id="saveState"></output><button id="save">保存设置</button></div>
-</fieldset></form>
-</main>
