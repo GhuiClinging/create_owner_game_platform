@@ -140,7 +140,7 @@ $('image').onchange=()=>{
   const file=$('image').files[0]
   if(!file) return
   if(file.size>1500000) return error('请使用小于 1.5 MB 的图片。')
-  if(!confirm('仅供正式工程使用。请确认有权使用这张图片，且允许 AI 在工程中处理它。请勿上传隐私信息或违规内容。')) return clearPicture()
+  if(!confirm('上传后将进入全平台共享素材库，所有创作者和 Agent 均可复用及剪辑。请确认有权共享这张图片。请勿上传隐私信息或违规内容。')) return clearPicture()
   const reader=new FileReader(), turn=sequence
   reader.onload=()=>{
     if(turn!==sequence) return
@@ -642,3 +642,80 @@ document.addEventListener('pointermove',e=>{ if(e.buttons && e.target!==frame) l
 document.addEventListener('pointerup',leaveStage)
 window.addEventListener('blur',()=>{if(document.activeElement!==frame) leaveStage()})
 openProject(localStorage.getItem('project')||'cloud')
+function sharedMaterials(){
+  const dialog=$('materialPicker'),preview=$('materialPreview'),list=$('materialList')
+  const count=$('materialCount'),prev=$('materialPrev'),next=$('materialNext')
+  let url,offset=0,seq=0,player=0
+  function clear(){
+    player++
+    preview.querySelector('audio,video')?.pause()
+    preview.replaceChildren()
+    if(url)URL.revokeObjectURL(url)
+    url=null
+  }
+  async function inspect(item){
+    clear()
+    const id=player
+    preview.textContent='正在读取素材…'
+    try{
+      const response=await fetch('/api/materials/'+item.id,{headers:{'X-Studio-Request':'studio'}})
+      if(!response.ok)throw Error('素材暂时不可用')
+      const blob=await response.blob()
+      if(id!==player)return
+      preview.replaceChildren()
+      url=URL.createObjectURL(blob)
+      if(item.kind!=='resource'){
+        const media=add(preview,item.kind==='image'?'img':item.kind==='video'?'video':'audio','')
+        media.controls=true
+        media.src=url
+      }
+      const link=add(preview,'a','下载 · '+item.title)
+      link.href=url
+      link.download=item.title+'.'+item.ext
+      dialog.scrollTop=0
+    }catch(e){if(id===player)preview.textContent=e.message}
+  }
+  function select(item){
+    const text=$('text')
+    const ref='【素材库 '+item.id+'】'
+    const hint='请在正式工程中使用 '+item.title+' '+ref
+    if(!text.value.includes(ref)){
+      if(text.value.length+hint.length+1>text.maxLength)return count.textContent='请先缩短创意内容'
+      text.value+=(text.value?'\n':'')+hint
+      text.dispatchEvent(new Event('input',{bubbles:true}))
+    }
+    dialog.close()
+    tab(false)
+    text.focus()
+  }
+  async function search(start=0){
+    clear()
+    const id=++seq
+    list.replaceChildren()
+    prev.disabled=next.disabled=true
+    count.textContent='检索中…'
+    try{
+      const data=await api('materials?'+new URLSearchParams({query:$('materialQuery').value,kind:$('materialType').value,offset:start}))
+      if(id!==seq)return
+      offset=start
+      count.textContent=data.total?'共 '+data.total+' 项 · 第 '+(1+offset/20)+' 页':'暂无匹配素材'
+      prev.disabled=!offset
+      next.disabled=offset+20>=data.total
+      for(const item of data.items){
+        const row=add(list,'div','')
+        const title=add(row,'div',item.title)
+        add(title,'small',[item.ext.toUpperCase(),item.duration?item.duration+' 秒':'',item.tags,item.description].filter(Boolean).join(' · '))
+        button(row,item.kind==='resource'?'详情':'预览',()=>inspect(item))
+        button(row,'加入创意',()=>select(item),'primary')
+      }
+    }catch(e){if(id===seq)count.textContent=e.message}
+  }
+  $('materials').onclick=()=>{dialog.showModal();search()}
+  $('closeMaterials').onclick=()=>dialog.close()
+  dialog.onclose=()=>{seq++;clear()}
+  $('materialFilter').onsubmit=e=>{e.preventDefault();search()}
+  $('materialType').onchange=()=>search()
+  prev.onclick=()=>search(offset-20)
+  next.onclick=()=>search(offset+20)
+}
+sharedMaterials()

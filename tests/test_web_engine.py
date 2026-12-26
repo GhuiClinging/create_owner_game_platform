@@ -1,5 +1,6 @@
 """真实隔离工具链使用显式开关和离线模型，绝不读用户作品。"""
 
+import base64
 import json
 import os
 import time
@@ -27,6 +28,33 @@ def confirmation(p):
     }
 
 
+def test_retry_only_resends_validation_feedback_to_qa(service, monkeypatch):
+    from pi_factory import creation
+    from tests.test_creation import action
+
+    prompts = []
+
+    def reply(prompt, receipt):
+        prompts.append(prompt)
+        if prompt.startswith(creation.PLAN_PROMPT):
+            return json.dumps(READY)
+        assert prompt.startswith(quality.PLAN)
+        return json.dumps({"cases": [{
+            "name": "点击", "covers": ["R1"],
+            "steps": [{"click": "#private-value", "reachable": "#next"}],
+        }]})
+
+    monkeypatch.setattr(game, "ask_pi", reply)
+    key = call(service, "messages", message("full"))["id"]
+    failed = wait(service, key, "failed")
+    assert len(prompts) == 2 and "上次用例校验问题" not in prompts[-1]
+    call(service, "projects/" + key + "/decision", action(failed, "retry"))
+    wait(service, key, "failed")
+    assert len(prompts) == 3
+    assert "上次用例校验问题" in prompts[-1] and "第 1 条用例第 1 步" in prompts[-1]
+    assert "#private-value" not in prompts[-1]
+
+
 def test_only_confirm_current_approved_prototype(service, calls, tmp_path, monkeypatch):
     from tools.verify_studio_delivery import history
 
@@ -51,9 +79,10 @@ def test_only_confirm_current_approved_prototype(service, calls, tmp_path, monke
     assert job["plan"] == p["messages"][-1]["ai"]["plan"]
     assert job["reference"]["task"] == check["task"]
     assert job["kind"] == "project" and job["authorization"] == "prototype"
-    ref = tmp_path / ".confirmed" / job["reference"]["id"]
-    assert (ref / "index.html").read_text() == HTML
-    assert (ref / "preview.json").exists()
+    from pi_factory import project_storage
+    ref = project_storage.get(f"checkpoints/{job['reference']['id']}/confirmed")
+    assert ref["index.html"].decode() == HTML
+    assert "preview.json" in ref
     assert len(calls) == 2
     base = done["versions"][-1]["id"]
     done["messages"].append({"task": "patch", "ai": {"authorization": "direct"}})
@@ -96,6 +125,9 @@ def test_invalid_play_contract():
             game_preview.scenarios(json.dumps(payload))
 
 
+# 本地编码的 0.1 秒伪随机噪声，仅测试 MP3 解码和分片传输。
+MP3 = "//M4xAAL+AL+X0AQAGm4y64624ixafeXD74nBBzpQEHYIVv+CHLv4Y//KAgCGCDvE7/8H/lz/1/hj/BAMLW67VXK3Y/6RaB3MEyagu5glYVYQkIoioHouBCRKPKDRQuwigrHCyoI7sUbYIWI//M4xC8f2g8SU4lAACIdC52YSpN9QMWVKEgqxBhhkGxSSMVIg2ll14WdNHp/0nvWhw2kJWrquoS5uHGn3kQETVCzUhgUFwybLiyBOtvBOeAonVcE1nQaC4t/yH/CdbgiMPhIrsVddjMemXhh//M4xA4XqvsIAYMYAGX+rueep5qp24opQR3ZRRpKUYy6R/TtRswpSOfkW6NfbzlCc+F1MsjVq0hIWzNUgNvKGczuVjtftkmTD9DBxdx8ir0j+6jrBMeZB8Ps/0f8ujBJJGZE0kVgAAE6at/M//M4xA4Ykh8SU4ZAAJsaKNBNNqTYpgtzKwPWCx7DS8p2GQa9XRqEzS1CPN8lMzjX7WViY15njie5X/+Znmauvvt+f5qV/XVe/nrxkVaxumCtiCN61vJIUKoJvqt4//u/5apRZ8A4F7xSInyR//M4xAoXyy6AAYpoADQT78nDBAnokv+FxDaHcSxj/5eMzUkSCFu//DlEuYKLx3//uJ6O0eIW4dxSJIcX//5TJUxQXWyJkTS7///+gTSRPEkTj4no7SCJ8OItOJf////l0LdVTEFNRTQuMFVV"
+
 QA = {"cases": [{"name": "颜色切换与恢复", "covers": ["R1"],
                  "steps": [{"click": "button", "color": "button"}] * 2}]}
 VISUAL = {"blocker": False, "feedback": "主操作清晰", "evidence": ["390x844-touch-0.png"]}
@@ -116,8 +148,20 @@ test('toggle',()=>{assert.equal(next('gold'),'pink');assert.equal(next('pink'),'
 }
 
 
+def silent_clip(tmp_path):
+    from pi_factory import sound_edit, studio_image
+
+    # 部分无头浏览器在并发运行时可能返回空的 MediaRecorder 片段。
+    path = tmp_path / "offline.mp4"
+    sound_edit.ffmpeg("-f","lavfi","-i","color=s=90x160:d=0.6","-c:v","libx264",str(path))
+    data=path.read_bytes()
+    studio_image.check_video(data)
+    return base64.b64encode(data).decode()
+
+
 @pytest.mark.skipif(os.getenv("CHUANGYOU_TEST_ENGINE") != "1", reason="需要本机 Docker、编译镜像、Chrome")
-def test_pi_toolchain(service, tmp_path, monkeypatch):
+@pytest.mark.parametrize("with_image", [False, True])
+def test_pi_toolchain(service, tmp_path, monkeypatch, with_image):
     real_rpc = game.rpc_turn
     original = game.ask_pi
 
@@ -152,8 +196,15 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
             assert "--no-tools" in argv
             fixture = (Path(__file__).parent / "fixtures/pi-retry-provider.mjs").read_text()
             if prompt.startswith(quality.PLAN):
+                assert "--system-prompt" in argv and "--append-system-prompt" in argv
                 assert "play.json" not in prompt and not images
                 reply = json.dumps(QA)
+            elif prompt.startswith(quality.SOUND):
+                assert images and '"replay"' in prompt
+                reply = json.dumps({"music":"测试配乐", "effects":["操作反馈"], "checks":["核对听感"]})
+            elif prompt.startswith(quality.SOUND_REVIEW):
+                assert images and '"events"' in prompt
+                reply = json.dumps({"blocker":False,"feedback":"音画复核","evidence":["动作1"]})
             elif prompt.startswith(quality.VISUAL):
                 assert len(images) == 9 and images[0]["mimeType"] == "image/jpeg"
                 fixture = fixture.replace("globalThis.fetch = async () => {", """globalThis.fetch = async (_,opts) => {
@@ -166,19 +217,112 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
             provider.write_text(fixture.replace('content: "ok"', 'content: '+json.dumps(reply)))
             env.update(PI_TEST_CALLS=str(tmp_path / "review-calls"),PI_TEST_OUTCOMES='["ok"]')
             return real_rpc([*argv, "-e", str(provider)], cwd, env, prompt, cancelled, images=images)
-        assert "--tools" in argv and argv[argv.index("--tools") + 1] == "project_shell,project_write,project_skill,project_playtest"
+        allowed = "project_shell,project_write,project_skill,project_playtest"
+        from pi_factory.asset_tool import TOOLS
+        allowed += ","+",".join(TOOLS)
+        if with_image:
+            from PIL import Image
+
+            buf = BytesIO()
+            Image.new("RGB", (768, 1344), "teal").save(buf, "PNG")
+            env.update(OPENROUTER_API_KEY="offline", TEST_PNG=base64.b64encode(buf.getvalue()).decode())
+            env["TEST_MP4"] = clip
+            if env["CHUANGYOU_PHASE"]=="integrate":
+                env["TEST_MP3"] = MP3
+                assert "测试配乐" in prompt and "操作反馈" in prompt
+                allowed += ",project_sound_effect,project_music"
+            else:
+                assert env["CHUANGYOU_PHASE"]=="core" and "CHUANGYOU_MUSIC" not in env
+                allowed += ",media_specs,project_image,project_video"
+                fixture=cwd/"specs.py"
+                fixture.write_text("import sys,json\nprint(json.dumps("+repr({
+                    kind: game.models.media_options(fixture_config,kind) for kind in ("images","videos")
+                })+"[sys.argv[1]]))")
+                env["CHUANGYOU_MEDIA_SPECS"]=str(fixture)
+        env["EXPECTED"]=allowed
+        assert "--tools" in argv and argv[argv.index("--tools") + 1] == allowed
         provider.write_text("""export default function(){
-        let i=0
-        globalThis.fetch=async(_,opts)=>{
+        let i=0, attempts=0, needImage=!!process.env.TEST_PNG&&!process.env.TEST_MP3, needVideo=!!process.env.TEST_MP4&&!process.env.TEST_MP3
+        let needMusic=!!process.env.TEST_MP3,needSfx=!!process.env.TEST_MP3
+        let find=needMusic, reuse=null
+        globalThis.fetch=async(url,opts)=>{
+          const video='https://openrouter.ai/api/v1/videos'
+          if(url===video+'/job')return Response.json({status:'completed',unsigned_urls:[video+'/job/content']})
+          if(url===video+'/job/content')return new Response(Buffer.from(process.env.TEST_MP4,'base64'))
           const req=JSON.parse(opts.body)
-          if(req.tools.map(t=>t.function.name).sort().join()!=='project_playtest,project_shell,project_skill,project_write') throw Error('unsafe tools')
+          if(url==='https://openrouter.ai/api/v1/chat/completions'){
+            if(req.modalities.join()!=='audio,text'||!req.stream||opts.redirect!=='error'||
+               opts.headers.Authorization!=='Bearer offline')throw Error('music request')
+            if(req.model==='google/lyria-4')return new Response(null,{status:429})
+            if(req.model!=='google/lyria-3-pro-preview')throw Error('music fallback')
+            const mp3=Buffer.from(process.env.TEST_MP3,'base64')
+            const chunks=[mp3.subarray(0,25),mp3.subarray(25)].map(b=>({choices:[{delta:{audio:{data:b.toString('base64')}}}]}))
+            return new Response(chunks.map(c=>'data: '+JSON.stringify(c)+'\\r\\n\\r\\n').join('')+'data: [DONE]\\n\\n')
+          }
+          if(url===video){
+            if(req.aspect_ratio!=='9:16'||req.resolution!=='720p'||req.generate_audio!==false||req.duration!==6||
+               req.model!=='bytedance/seedance-2.6'||opts.headers.Authorization!=='Bearer offline')throw Error('video request')
+            return Response.json({status:'pending',polling_url:video+'/job'})
+          }
+          if(url==='https://openrouter.ai/api/v1/images'){
+            if(req.aspect_ratio!=='9:16'||req.resolution!=='1K'||req.size||req.n!==1||opts.headers.authorization!=='Bearer offline') throw Error('request')
+            if(++attempts===1)return Response.json({error:{message:'busy'}},{status:429})
+            return Response.json({data:[{b64_json:process.env.TEST_PNG}],usage:{cost:0.034,total_tokens:123}})
+          }
+          const expected=process.env.EXPECTED.split(',').sort().join()
+          if(req.tools.map(t=>t.function.name).sort().join()!==expected) throw Error('unsafe tools')
           const files=Object.entries(JSON.parse(process.env.FILES))
+          if(process.env.TEST_PNG&&!needImage){
+            const asset=JSON.stringify(req.messages).match(/assets[/]ai-[a-f0-9]+[.]webp/)
+            if(!asset)throw Error('missing image')
+            files.find(([path])=>path==='style.css')[1]+='body{background-image:url('+asset[0]+')}'
+          }
+          if(process.env.TEST_MP3&&!needSfx){
+            const sfx=JSON.stringify(req.messages).match(/assets[/]ai-[a-f0-9]+[.]wav/)
+            const song=JSON.stringify(req.messages).match(/assets[/]ai-[a-f0-9]+[.]mp3/)
+            if(!sfx||!song)throw Error('missing audio')
+            files.find(([path])=>path==='index.html')[1]+='<audio preload="auto" src="'+song[0]+'"></audio><audio preload="auto" src="'+sfx[0]+'"></audio>'
+          }
           const t=files[i++ - 1]
           const args=i===1 ? {name:'touch-interaction'} : i===files.length+3 ? {} : t ? {path:t[0],content:t[1]} : {command:'npm run build && npm test'}
           const done=i>files.length+3
-          if(done && !JSON.stringify(req.messages).includes('review-feedback')) throw Error('missing steer')
+          if(done && !process.env.TEST_MP3 && !JSON.stringify(req.messages).includes('review-feedback')) throw Error('missing steer')
           const delta=done? {role:'assistant',content:'done'} : {role:'assistant',tool_calls:[{
             index:0,id:'call_'+i,type:'function',function:{name:i===1?'project_skill':i===files.length+3?'project_playtest':t?'project_write':'project_shell',arguments:JSON.stringify(args)}}]}
+          if(find){
+            find=false
+            i=0
+            reuse='next'
+            delta.tool_calls[0].id='search'
+            delta.tool_calls[0].function={name:'asset_search',arguments:JSON.stringify({kind:'image'})}
+          }else if(reuse){
+            const item=req.messages.filter(m=>m.role==='tool').at(-1)
+            const output=JSON.parse(typeof item.content==='string'?item.content:item.content[0].text)
+            reuse=null
+            delta.tool_calls[0].id='inspect'
+            i=0
+            delta.tool_calls[0].function={name:'asset_inspect',arguments:JSON.stringify({id:output.items[0].id})}
+          }else if(needImage){
+            needImage=false
+            i=0
+            delta.tool_calls[0].id='image'
+            delta.tool_calls[0].function={name:'project_image',arguments:JSON.stringify({prompt:'青色',ratio:'9:16',resolution:'1K'})}
+          }else if(needVideo){
+            needVideo=false
+            i=0
+            delta.tool_calls[0].id='video'
+            delta.tool_calls[0].function={name:'project_video',arguments:JSON.stringify({prompt:'海面',ratio:'9:16',resolution:'720p',duration:6})}
+          }else if(needMusic){
+            needMusic=false
+            i=0
+            delta.tool_calls[0].id='music'
+            delta.tool_calls[0].function={name:'project_music',arguments:JSON.stringify({prompt:'测试背景',duration:60})}
+          }else if(needSfx){
+            needSfx=false
+            i=0
+            delta.tool_calls[0].id='sfx'
+            delta.tool_calls[0].function={name:'project_sound_effect',arguments:JSON.stringify({duration:0.15,layers:[{wave:'noise',startHz:3000,endHz:300}]})}
+          }
           const chunk={choices:[{index:0,delta,finish_reason:done?'stop':'tool_calls'}]}
           return new Response('data: '+JSON.stringify(chunk)+'\\n\\ndata: [DONE]\\n\\n',
           {headers:{'Content-Type':'text/event-stream'}})
@@ -186,6 +330,10 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
         }""")
         env["FILES"] = json.dumps(GAME)
         def checked(event):
+            if event["toolName"] in ("project_image", "project_video", "project_music", "project_sound_effect"):
+                assert event["result"]["details"].get("asset"), str(event)[:600]
+            if event["toolName"] == "asset_inspect":
+                assert event["result"]["details"]["metadata"]["height"] == 1344
             if event["toolName"] == "project_playtest":
                 assert event["result"]["details"]["views"] == 3, str(event)[:400]
                 assert any(c["type"] == "image" for c in event["result"]["content"])
@@ -196,6 +344,22 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
 
     monkeypatch.setattr(game, "rpc_turn", invoke)
     fixture_config = game.studio_config.load().model_copy(update={"model":"fixture/fixture","supervisor":True,"disabled_skills":[],"max_tokens":0,"max_seconds":120})
+    if with_image:
+        clip = silent_clip(tmp_path)
+        fixture_config.music_models = ["openrouter/google/lyria-4","openrouter/google/lyria-3-pro-preview"]
+        fixture_config.sound_design = True
+        fixture_config.image_models = list(game.models.IMAGE_MODELS)[-2:]
+        fixture_config.video_models = ["openrouter/bytedance/seedance-2.6"]
+        catalog = {name: {"supported_parameters": {
+            "aspect_ratio": {"values": ["9:16"]}, "resolution": {"values": ["1K"]},
+        }} for name in fixture_config.image_models}
+        catalog[fixture_config.video_models[0]] = dict(
+            supported_durations=[6], supported_aspect_ratios=["9:16"], supported_resolutions=["720p"],
+            generate_audio=True,
+        )
+        monkeypatch.setattr(game.models, "media_catalog", lambda *_: catalog)
+        monkeypatch.setenv("OPENROUTER_API_KEY", "offline")
+    fixture_config.local_sfx = with_image
     monkeypatch.setattr(game.studio_config, "load", lambda: fixture_config)
     monkeypatch.setattr(game.models, "request_env", lambda _: {})
 
@@ -207,23 +371,29 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
     monkeypatch.setattr(game, "ask_pi", ask)
     key = call(service, "messages", message("full"))["id"]
     path = "projects/" + key
-    for _ in range(600):
+    for _ in range(1100):
         p = call(service, path)
         if p["messages"][-1]["ai"]["stage"] in ("ready", "failed"):
             break
         time.sleep(0.1)
     assert p["messages"][-1]["ai"]["stage"] == "ready", p
     v = p["versions"][-1]
-    assert v["evidence"][-1]["metrics"]["development"]["tools"] == 9
+    assert v["evidence"][-1]["metrics"]["development"]["tools"] == 9 + 15 * with_image
     assert v["evidence"][-1]["reviews"][0]["feedback"] == "review-feedback"
-    assert len((tmp_path / "review-calls").read_text().splitlines())==3
+    assert len((tmp_path / "review-calls").read_text().splitlines())>=3 + 2 * with_image
     assert v["acceptance"]["cases"] == QA["cases"]
     assert v["evidence"][-1]["visual"]["feedback"] == VISUAL["feedback"]
     run=studio_runs.recent(tmp_path)[0]
-    assert run["calls"]==4 and run["skills"]==["touch-interaction"]
+    assert run["calls"]>=4 + 3 * with_image and run["skills"]==["touch-interaction"]
     agents={item["role"]:item for item in run["agents"]}
-    assert set(agents)=={"独立测试","视觉审查","监督","开发"}
-    assert agents["开发"]["tools"]==9 and agents["监督"]["tools"]==0
+    assert set(agents)=={"独立测试","视觉审查","监督","开发"} | ({"声音设计"} if with_image else set())
+    assert agents["开发"]["tools"]==9 + 15 * with_image and agents["监督"]["tools"]==0
+    if with_image:
+        first, second = run["imageUsage"]
+        assert first["images"] == 0 and second["images"] == 1
+        assert second["model"] == fixture_config.image_models[1]
+        assert second["usd"] == "0.034" and second["imageTokens"] == 123
+        assert run["tokens"] == sum(row["tokens"] for row in run["agents"])
     assert all(a["seconds"]>0 and not a["running"] for a in agents.values())
     rejected(404, service, f"projects/{v['id']}/versions/{v['id']}/download/web")
     from tools.verify_studio_delivery import verify
@@ -239,6 +409,19 @@ def test_pi_toolchain(service, tmp_path, monkeypatch):
         ):
             assert bool("src/main.ts" in z.namelist()) == (kind == "source")
             assert "index.html" in z.namelist()
+            if with_image:
+                asset = next(p for p in z.namelist() if p.endswith(".webp"))
+                assert z.read(next(p for p in z.namelist() if p.endswith(".mp4"))) == base64.b64decode(clip)
+                assert asset.encode() in z.read("style.css")
+                assert z.read(next(p for p in z.namelist() if p.endswith(".wav"))).startswith(b"RIFF")
+                assert z.read(next(p for p in z.namelist() if p.endswith(".mp3"))) == base64.b64decode(MP3)
+                if kind == "source":
+                    assert "核对听感" in z.read("TEST_REPORT.md").decode()
+                    assert fixture_config.music_models[1] in z.read("assets-manifest.json").decode()
+                    assert "本地程序合成" in z.read("assets-manifest.json").decode()
+                if kind == "source":
+                    assert fixture_config.image_models[1] in z.read("assets-manifest.json").decode()
+                    assert fixture_config.video_models[0] in z.read("assets-manifest.json").decode()
             if kind == "source":
                 assert "TEST_REPORT.md" in z.namelist()
                 assert json.loads(z.read("acceptance.json")) == v["acceptance"]

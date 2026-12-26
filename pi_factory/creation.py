@@ -403,11 +403,11 @@ def prepare_version(db, root, project, job):
     if base:
         task["baseline"] = base
     if formal:
-        from pi_factory import artwork, worker
+        from pi_factory import artwork, project_storage
         catalog = artwork.collect(db,project["id"],project["revision"])
         if catalog:
             task["spec"]["assets"] = [meta for meta,_ in catalog.values()]
-            worker.save_files(root/task["id"]/"provided",{k:v[1] for k,v in catalog.items()})
+            project_storage.put(f"checkpoints/{task['id']}/provided",{k:v[1] for k,v in catalog.items()})
         task.update(kind="project", plan=plan, reference=job.get("reference"))
         if plan.get("strategy") == "recheck":
             # 原工程复测沿用实际验收依据，不因本轮模型摘要变化丢失用例。

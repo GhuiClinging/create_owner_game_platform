@@ -29,6 +29,16 @@ def upload(data, filename="skill.zip"):
     return {"filename": filename, "content": base64.b64encode(data).decode()}
 
 
+def test_skill_readback_mismatch(management):
+    auth = test_studio_admin.login(management)
+    with studio_config.database() as db:
+        db.executescript("""
+            CREATE TRIGGER change_body AFTER INSERT ON uploaded_skills
+            BEGIN UPDATE uploaded_skills SET body='changed' WHERE id=NEW.id; END;
+        """)
+    rejected(409, management, "skills", upload(b"# Check", "test.md"), **auth)
+
+
 def sample():
     return pack(
         {
@@ -166,8 +176,13 @@ def test_usage_and_upload_web(management, tmp_path):
         page.locator("[name=password]").fill("test-owner-only")
         page.locator("#login button").click()
         expect(page.locator("#total")).to_have_text("60")
-        page.locator("[data-view=monitor]").click()
-        page.locator("#agentsTab").click()
+        expect(page.locator("#tokens")).to_have_text("1,200")
+        page.locator("#tokens").click()
+        expect(page.locator("#agentView")).to_be_visible()
+        expect(page.locator("#agentTokens")).to_have_text("1,200")
+        expect(page.locator("#groupBy")).to_have_value("task")
+        expect(page.locator("#groups button")).to_have_count(60)
+        page.locator("#expandRange").click()
         expect(page.locator("#agentCalls")).to_have_text("62")
         expect(page.locator("#agentCost")).to_have_text("$0.732 *")
         expect(page.locator("#legend")).to_contain_text("缓存读取 434")
@@ -208,6 +223,7 @@ def test_usage_and_upload_web(management, tmp_path):
         )
         page.locator("#uploadSkill").click()
         expect(page.locator("#uploadState")).to_contain_text("跳过 2 个文件")
+        expect(page.locator("#feedback")).to_have_text("Skill 上传成功")
         checkbox = page.locator("#skills input[data-custom]")
         expect(checkbox).not_to_be_checked()
         page.locator("#skills .link").click()
@@ -215,7 +231,7 @@ def test_usage_and_upload_web(management, tmp_path):
         page.locator("#closePreview").click()
         checkbox.check()
         page.locator("#save").click()
-        expect(page.locator("#saveState")).to_have_text("设置已保存")
+        expect(page.locator("#feedback")).to_have_text("保存成功")
         page.locator("#reload").click()
         expect(checkbox).to_be_checked()
         assert studio_config.load().enabled_uploads == [checkbox.input_value()]

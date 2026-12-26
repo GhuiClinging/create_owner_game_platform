@@ -180,6 +180,23 @@ def test_admin_permissions_and_hot_reload(management, tmp_path, monkeypatch):
             studio_runs.check(True)
 
 
+def test_post_commit_mismatch(management):
+    auth = login(management)
+    data = call(management, "admin", **auth)
+    with studio_config.database() as db:
+        db.executescript("""
+            CREATE TRIGGER ignore_change BEFORE UPDATE ON preferences
+            BEGIN SELECT RAISE(IGNORE); END;
+            CREATE TRIGGER wrong_account AFTER INSERT ON managers
+            BEGIN UPDATE managers SET enabled=0 WHERE name=NEW.name; END;
+        """)
+    settings = dict(data["settings"], max_tokens=999)
+    rejected(409, management, "admin", dict(version=data["version"], settings=settings), **auth)
+    assert studio_config.load().model_dump() == data["settings"]
+    rejected(409, management, "accounts", dict(action="create", username="staff", password="x"), **auth)
+    assert call(management, "accounts", **auth) == [{"username": "staff", "enabled": False}]
+
+
 def test_settings_validation_and_older_page(management):
     auth = login(management)
     update(independent_qa=False)
@@ -362,7 +379,7 @@ def test_save_openrouter_fallback(management, legacy):
         page.locator("[data-pane=quality]").click()
         page.locator("[name=supervisor]").check()
         page.locator("#save").click()
-        expect(page.locator("#saveState")).to_have_text("设置已保存")
+        expect(page.locator("#feedback")).to_have_text("保存成功")
         cfg = studio_config.load()
         assert cfg.supervisor and cfg.independent_qa
         assert cfg.fallbacks == [studio_config.ModelChoice(model=fallback, thinking="high")]
@@ -401,6 +418,112 @@ def test_monitor_paging_and_polling(management, tmp_path):
             page.locator("[data-view=home]").click()
             page.locator("#allRuns").click()
             expect(page.locator("#matches")).to_have_text("共 13 条")
+        browser.close()
+
+
+@pytest.mark.skipif(os.getenv("LINKCAT_TEST_BROWSER") != "1", reason="显式启用浏览器")
+def test_overview_shortcuts(management, tmp_path):
+    from playwright.sync_api import expect, sync_playwright
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=game_preview.browser_path(), chromium_sandbox=True)
+        page = browser.new_page(viewport={"width": 360, "height": 780})
+        page.set_default_timeout(7000)
+        page.goto(management)
+        page.locator("[name=username]").fill("admin")
+        page.locator("[name=password]").fill("test-owner-only")
+        page.locator("#login button").click()
+        expect(page.locator("#total")).to_have_text("0")
+        page.locator("#tokens").click()
+        expect(page.locator("#tokenHelp")).to_contain_text("暂无 Token")
+        page.keyboard.press("Escape")
+        page.locator("[data-stat=all]").press("Enter")
+        expect(page.locator("#matches")).to_have_text("共 0 条")
+        page.locator("#query").fill("旧筛选")
+        page.locator("[data-view=home]").click()
+        with studio_runs.scope(tmp_path, "finished", "已结束"):
+            studio_runs.record("结算", tokens=120)
+        with studio_runs.scope(tmp_path, "review", "复核任务"), studio_runs.scope(tmp_path, "dev", "开发任务"):
+            # 同时有执行任务和监督任务，检查筛选结果及历史用量回退。
+            studio_runs.current.get().record("检查", reviewing=True, tokens=80)
+            expect(page.locator("#active")).to_have_text("2")
+            expect(page.locator("#reviews")).to_have_text("1")
+            for card, status, count in [("active", "active", 2), ("reviews", "reviewing", 1), ("total", "all", 3)]:
+                page.locator("#" + card).click()
+                expect(page.locator("#taskView")).to_be_visible()
+                expect(page.locator("#filter")).to_have_value(status)
+                expect(page.locator("#query")).to_have_value("")
+                expect(page.locator("#matches")).to_have_text(f"共 {count} 条")
+                page.locator("[data-view=home]").click()
+            page.locator("#tokens").click()
+            expect(page.locator("#tokenTotal")).to_have_text("200 Token")
+            expect(page.locator("#tokenRows b")).to_have_text(["120", "80"])
+            page.locator("#tokenGroup").select_option("day")
+            assert sum(map(int, page.locator("#tokenRows b").all_text_contents())) == 200
+            assert page.locator("#tokenDetail").evaluate("e=>e.scrollWidth<=e.clientWidth")
+            page.locator("#closeTokens").click()
+            expect(page.locator("#tokenDetail")).to_be_hidden()
+        browser.close()
+
+
+@pytest.mark.skipif(os.getenv("LINKCAT_TEST_BROWSER") != "1", reason="显式启用浏览器")
+def test_admin_feedback(management, monkeypatch):
+    from playwright.sync_api import expect, sync_playwright
+
+    release = threading.Event()
+    save = studio_config.update
+
+    def slow_save(change):
+        assert release.wait(8)
+        return save(change)
+
+    monkeypatch.setattr(studio_config, "update", slow_save)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=game_preview.browser_path(), chromium_sandbox=True)
+        page = browser.new_page(viewport={"width": 390, "height": 780})
+        page.goto(management)
+        page.locator("[name=username]").fill("admin")
+        page.locator("[name=password]").fill("test-owner-only")
+        page.locator("#login button").click()
+        expect(page.locator("#signal")).to_have_text("已连接")
+        toast = page.locator("#feedback")
+        expect(toast).to_be_hidden()
+        page.locator("[data-view=config]").click()
+        page.locator("[data-pane=limits]").click()
+        minutes = page.locator("[name=max_minutes]")
+        minutes.fill("44")
+        page.locator("#editor").evaluate("e=>e.scrollTop=100")
+        page.locator("#save").click()
+        try:
+            expect(page.locator("#save")).to_have_attribute("aria-busy", "true")
+            expect(page.locator("#reload")).to_be_disabled()
+            expect(toast).to_be_hidden()
+            assert studio_config.load().max_seconds != 44 * 60
+        finally:
+            release.set()
+        expect(toast).to_have_text("保存成功")
+        expect(toast).to_be_in_viewport(ratio=1)
+        assert studio_config.load().max_seconds == 44 * 60
+        assert page.locator("#editor").evaluate("e=>e.scrollTop") == 100
+        assert toast.evaluate("e=>e.getBoundingClientRect().bottom") <= page.locator("#save").bounding_box()["y"]
+        expect(toast).to_be_hidden(timeout=3000)
+        update(max_seconds=29 * 60)
+        page.locator("#reload").click()
+        expect(toast).to_have_text("刷新成功")
+        expect(minutes).to_have_value("29")
+        expect(page.locator("#limits")).to_be_visible()
+        with studio_config.database() as db:
+            db.executescript("""
+                CREATE TRIGGER reject_save BEFORE UPDATE ON preferences
+                BEGIN SELECT RAISE(IGNORE); END;
+            """)
+        minutes.fill("33")
+        page.locator("#save").click()
+        expect(toast).to_contain_text("回读结果不一致")
+        expect(page.locator("#saveState")).to_contain_text("无法确认保存")
+        expect(page.locator("#dirty")).to_be_visible()
+        expect(minutes).to_have_value("33")
+        assert studio_config.load().max_seconds == 29 * 60
         browser.close()
 
 
@@ -460,7 +583,7 @@ def test_admin_web(management, tmp_path):
         page.locator("[data-view=config]").click()
         expect(page.locator("[value=card-game]")).not_to_be_checked()
         page.locator("#save").click()
-        expect(page.locator("#saveState")).to_have_text("设置已保存")
+        expect(page.locator("#feedback")).to_have_text("保存成功")
         expect(page.locator("#dirty")).to_be_hidden()
         page.reload()
         sign_in()
@@ -509,6 +632,7 @@ def test_admin_web(management, tmp_path):
         )
         page.locator("#createUser button").click()
         expect(page.locator("#users b")).to_have_text("teststaff")
+        expect(page.locator("#feedback")).to_have_text("管理员创建成功")
         assert page.locator("#users form button").evaluate("button=>button.scrollWidth<=button.clientWidth")
         page.locator("#users input").fill("a" * 512)
         expect(page.locator("#users input")).to_have_value("a" * 512)
@@ -524,4 +648,6 @@ def test_admin_web(management, tmp_path):
         expect(page.locator("#signal")).to_have_text("已连接")
         expect(page.locator("#team")).to_be_hidden()
         expect(page.locator("[data-view=team]")).to_be_hidden()
+        page.click("[data-view=config]")
+        expect(page.locator("[data-pane=storage]")).to_be_hidden()
         browser.close()

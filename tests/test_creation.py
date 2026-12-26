@@ -242,6 +242,7 @@ def test_two_modes_with_real_pi_and_browser(service, tmp_path, monkeypatch):
         if isinstance(argv, list) and argv[0] == str(repo / "bin/pi"):
             assert "--no-tools" in argv and "--no-extensions" in argv
             assert argv[1:3] == ["--mode", "rpc"]
+            assert ("--system-prompt" in argv) == prompt.startswith(creation.PLAN_PROMPT)
             prompts.append(prompt)
             reply = json.dumps(READY) if prompt.startswith(creation.PLAN_PROMPT) else (
                 bad if len(prompts) == 2 else HTML)

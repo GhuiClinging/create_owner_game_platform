@@ -1,6 +1,8 @@
 """在独立 Chromium 上下文中试玩本地静态作品，不开放本机目录或网络。"""
 from __future__ import annotations
 
+import base64
+import wave
 import hashlib
 import json
 import mimetypes
@@ -16,7 +18,7 @@ from playwright.sync_api import Error, Route, sync_playwright
 
 ORIGIN = "https://game.invalid"
 ASSETS = {
-    ".html", ".css", ".js", ".mjs", ".json", ".wasm", ".png", ".webp", ".gif",
+    ".html", ".css", ".js", ".mjs", ".json", ".wasm", ".png", ".webp", ".gif", ".mp4",
     ".jpg", ".jpeg", ".svg", ".avif", ".mp3", ".ogg", ".wav", ".m4a", ".woff",
     ".woff2", ".ttf", ".otf", ".atlas", ".bin",
 }
@@ -127,15 +129,38 @@ def play(files: dict[str, bytes], actions: list[dict], evidence: Path, viewport=
             "visualChange": changed if actions else None}
 
 
+def transition_steps(steps):
+    """首屏取值和防误触检查均不能抵扣实际玩法动作。序号与截图一致。"""
+    return [i for i, step in enumerate(steps, 1) if "state" not in step and "stableMs" not in step]
+
+
+def sample_steps(results):
+    """优先复核实际变化，不让开局静态检查占掉首张操作截图。"""
+    indices = transition_steps(step.get("action", {}) for step in results)
+    return sorted({indices[0], indices[-1]}) if indices else []
+
+
 def scenarios(raw, *, minimum=2):
+    position = ""
     try:
         actions = json.loads(raw)
         if not isinstance(actions, list) or len(actions) < minimum:
             raise ValueError
-        for step in actions:
-            if not isinstance(step, dict) or len(set(step) & {"click", "drag", "hold"}) != 1:
-                raise ValueError
-            fields = {"at", "reachable"}
+        for index, step in enumerate(actions, 1):
+            position = f"第 {index} 步"
+            if not isinstance(step, dict) or len(set(step) & {"click", "drag", "hold", "state"}) != 1:
+                raise PlayError(f"{position}无效，请指定一个 click、drag、hold 或 state")
+            fields = {"reachable"}
+            if "state" in step:
+                if step["state"] is not True:
+                    raise ValueError
+                fields.add("state")
+            else:
+                fields.add("at")
+                if "stableMs" in step:
+                    if type(step["stableMs"]) is not int or not 100 <= step["stableMs"] <= 5000:
+                        raise ValueError
+                    fields.add("stableMs")
             if "drag" in step:
                 if not {"at", "to"} <= step.keys() or step["at"] == step["to"]:
                     raise ValueError
@@ -144,8 +169,10 @@ def scenarios(raw, *, minimum=2):
                 if type(step.get("ms")) is not int or not 100 <= step["ms"] <= 5000:
                     raise ValueError
                 fields.update(("hold", "ms"))
-            else:
+            elif "click" in step:
                 fields.add("click")
+            if ("state" in step or "stableMs" in step) and ("color" in step or "changed" in step):
+                raise PlayError(f"{position}无效，状态检查仅支持 visible、target + text、items + count")
             if set(step) - fields not in (
                 {"visible"},
                 {"changed"},
@@ -153,9 +180,9 @@ def scenarios(raw, *, minimum=2):
                 {"target", "text"},
                 {"items", "count"},
             ):
-                raise ValueError
+                raise PlayError(f"{position}无效，需一项断言，reachable 仅为附加检查，不允许其他字段")
             for key, value in step.items():
-                if key == "ms":
+                if key in ("ms", "stableMs", "state"):
                     continue
                 if key in ("at", "to"):
                     if not (
@@ -169,9 +196,13 @@ def scenarios(raw, *, minimum=2):
                         raise ValueError
                 elif not isinstance(value, str) or not value.strip() or len(value) > 200:
                     raise ValueError
+        if len(transition_steps(actions)) < minimum:
+            raise PlayError(f"回放无效，至少需要 {minimum} 个实际产生变化的动作")
         return actions
+    except PlayError:
+        raise
     except (ValueError, TypeError) as exc:
-        raise PlayError("请按约定编写有效的 play.json 游戏行为检查") from exc
+        raise PlayError(f"{position}请按约定编写有效的游戏行为检查") from exc
 
 
 def activate(page, step, touch):
@@ -282,23 +313,38 @@ def observe(page, step, touch):
             return target.evaluate("e => getComputedStyle(e).backgroundColor")
         return target.inner_text().strip()
 
+    def matches(observed):
+        return (
+            observed is not None
+            and (key != "target" or observed == step["text"])
+            and (key != "items" or observed == step["count"])
+        )
+
     before = value()
-    activate(page, step, touch)
-    until = time.monotonic() + 3
+    stable = step.get("stableMs")
+    if stable and not matches(before):
+        raise PlayError(f"操作前状态不符合预期 {step}，实际 {str(before)[:90]}")
+    if "state" not in step:
+        activate(page, step, touch)
+    until = time.monotonic() + (stable / 1000 if stable else 3)
     while True:
         after = value()
-        if (
-            after is not None
-            and after != before
-            and (key != "target" or after == step["text"])
-            and (key != "items" or after == step["count"])
-            and (key != "color" or before is not None)
+        if stable:
+            if after != before:
+                raise PlayError(f"操作后状态意外改变 {step}，之前 {str(before)[:90]}，之后 {str(after)[:90]}")
+            if time.monotonic() < until:
+                page.wait_for_timeout(40)
+                continue
+        if matches(after) and (
+            stable or "state" in step or (after != before and (key != "color" or before is not None))
         ):
             result = {"action": step, "before": str(before)[:140], "after": str(after)[:140]}
             if "reachable" in step:
                 result["reachable"] = check_reachable(page, step["reachable"])
             return result
         if time.monotonic() > until:
+            if "state" in step:
+                raise PlayError(f"当前状态不符合预期 {step}，实际 {str(after)[:90]}")
             raise PlayError(
                 f"操作后未观察到预期变化 {step}，之前 {str(before)[:90]}，之后 {str(after)[:90]}"
             )
@@ -334,6 +380,8 @@ def verify_game(files, actions, folder, viewport, cancelled, *, cases=()):
                 )
                 ctx.route("**/*", routing(files, errors, loaded))
                 ctx.route_web_socket("**/*", lambda ws: ws.close())
+                if not results:
+                    ctx.add_init_script(path=Path(__file__).with_name("audio_probe.js"))
                 page = ctx.new_page()
                 page.set_default_timeout(4000)
                 page.on("pageerror", lambda exc, errors=errors: errors.append(str(exc)[:150]))
@@ -350,7 +398,10 @@ def verify_game(files, actions, folder, viewport, cancelled, *, cases=()):
                     if errors:
                         raise PlayError("试玩报错 " + " ".join(errors[:3]))
                     try:
+                        before = page.evaluate("Math.round(performance.now())")
                         steps.append(observe(page, step, touch))
+                        steps[-1]["ms"] = before
+                        steps[-1]["captured"] = page.evaluate("Math.round(performance.now())")
                     except (PlayError, Error) as exc:
                         page.screenshot(path=folder / f"{prefix}-{i}-failure.png", timeout=2000)
                         raise PlayError(f"{prefix} 第 {i} 步 {str(exc)[:500]}") from exc
@@ -365,6 +416,15 @@ def verify_game(files, actions, folder, viewport, cancelled, *, cases=()):
                 if errors or page.url.split("#")[0] != ORIGIN + "/" or len(ctx.pages) != 1:
                     raise PlayError("试玩报错或游戏发生跳转 " + " ".join(errors[:3]))
                 result = {"view": view, "steps": steps, "loaded": sorted(loaded)}
+                if not results:
+                    page.wait_for_timeout(220)
+                    sound = page.evaluate("window.__studioAudio()")
+                    pcm = base64.b64decode(sound.pop("pcm"), validate=True)
+                    if pcm and len(pcm) <= 480000 and len(pcm)%2 == 0:
+                        with wave.open(str(folder / "audio-sample.wav"), "wb") as wav:
+                            wav.setparams((1, 2, 16000, 0, "NONE", ""))
+                            wav.writeframes(pcm)
+                    result["sound"] = sound
                 if case_id:
                     result["case"] = case_id
                 results.append(result)

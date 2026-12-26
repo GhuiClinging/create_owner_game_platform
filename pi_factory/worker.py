@@ -15,7 +15,8 @@ from pi_factory import game, game_preview, studio_config
 IMAGE = "chuangyou-web:ts5.9.3"
 ENGINE = Path(__file__).with_name("web_engine")
 TEMPLATE = ("package.json", "package-lock.json", "tsconfig.json", "build.mjs", "serve.mjs")
-LIMIT = 16 * 1024 * 1024
+MIB = 1024 * 1024
+LIMIT = 96 * MIB  # 隔离容器与历史快照的安全边界，开发使用本次设置的额度。
 PUT = """
 const fs=require('node:fs');
 for (const [key,value] of Object.entries(JSON.parse(fs.readFileSync(0)))) {
@@ -32,7 +33,7 @@ function scan(dir) {
    const key=dir ? dir+'/'+name : name, s=fs.lstatSync(key);
    if (++count>600 || key.length>220 || name.startsWith('.') || name==='node_modules') throw Error('path');
    if(s.isDirectory()) {scan(key); continue}
-   if(!s.isFile() || s.nlink!==1 || (size+=s.size)>16777216) throw Error('size');
+   if(!s.isFile() || s.nlink!==1 || (size+=s.size)>Number(process.argv[1])) throw Error('size');
    out[key]=fs.readFileSync(key).toString('base64')
  }
 }
@@ -40,9 +41,9 @@ scan('');process.stdout.write(JSON.stringify(out))
 """
 
 
-def validate(files):
-    if len(files) > 600 or sum(map(len, files.values())) > LIMIT:
-        raise ValueError("单份工程最多 600 项，共 16 MiB")
+def validate(files, limit=LIMIT):
+    if len(files) > 600 or sum(map(len, files.values())) > limit:
+        raise ValueError(f"单份工程最多 600 项，共 {limit // MIB} MiB")
     seen = set()
     for key, data in files.items():
         parts = key.split("/")
@@ -111,9 +112,13 @@ def docker(*args, data=None, timeout=20, project=False):
 
 
 class Worker:
-    def __init__(self, on_save=None):
+    def __init__(self, on_save=None, *, limit=LIMIT):
+        if not MIB <= limit <= LIMIT:
+            raise ValueError("工作区额度不合法")
+        self.limit = limit
         self.on_save = on_save
         self.steps = 0
+        self.generated = {}
 
     def __enter__(self):
         self.id = (
@@ -132,7 +137,7 @@ class Worker:
                 "--memory=1g",
                 "--memory-swap=1g",
                 "--tmpfs=/tmp:rw,nosuid,nodev,size=96m",
-                "--tmpfs=/work:rw,nosuid,nodev,size=128m,uid=1000,gid=1000",
+                "--tmpfs=/work:rw,nosuid,nodev,size=320m,uid=1000,gid=1000",
                 "-e",
                 "HOME=/tmp",
                 "-e",
@@ -170,17 +175,47 @@ class Worker:
                 raise
 
     def seed(self, files):
-        data = {k: base64.b64encode(v).decode() for k, v in validate(files).items()}
+        data = {k: base64.b64encode(v).decode() for k, v in validate(files, self.limit).items()}
         docker("exec", "-i", self.id, "node", "-e", PUT, data=json.dumps(data).encode())
 
     def files(self, folder="/work"):
-        raw = docker("exec", "-w", folder, self.id, "node", "-e", GET)
-        return validate({k: base64.b64decode(v, validate=True) for k, v in json.loads(raw).items()})
+        raw = docker("exec", "-w", folder, self.id, "node", "-e", GET, str(self.limit))
+        return validate({k: base64.b64decode(v, validate=True) for k, v in json.loads(raw).items()}, self.limit)
 
     def checkpoint(self, event):
         self.steps += 1
         if not event.get("isError") and self.on_save:
-            self.on_save(self.files(), self.steps)
+            files = self.files()
+            tool = event.get("toolName")
+            if tool == "project_playtest":
+                self.last_trial = event["result"]
+            if tool in (
+                "project_image",
+                "project_video",
+                "project_music",
+                "project_sound_effect",
+                "asset_import",
+            ):
+                details = event["result"]["details"]
+                if asset := details.get("asset"):
+                    model = details.get("model") or details["attempts"][-1]["model"]
+                    self.generated[asset["sha256"]] = model
+                    if tool != "asset_import" and getattr(self, "library", None):
+                        from pi_factory import asset_library
+
+                        data = files[asset["path"]]
+                        if asset_library.digest(data) != asset["sha256"]:
+                            raise ValueError("生成素材与回执不一致")
+                        key = self.library.add(
+                            data,
+                            Path(asset["path"]).suffix[1:],
+                            self.project,
+                            self.task,
+                            model,
+                            details.get("label", ""),
+                        )
+                        self.library.record(key, self.project, self.task, "生成")
+            self.on_save(files, self.steps)
 
     def verify(self, *, limits: tuple[int, int] | None = None):
         if limits is None:

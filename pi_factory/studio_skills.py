@@ -21,6 +21,10 @@ SKILLS = {
     "card-game": ("genres", "玩法", "纸牌操作与对手策略"),
     "mahjong": ("genres", "玩法", "麻将规则与响应优先级"),
     "match-three": ("genres", "玩法", "消除与连锁"),
+    "game-sound-design": ("audio", "声音", "原创配乐、动态音效与混音验收"),
+    "build-game-audio-feedback": ("mengto", "声音", "网页操作反馈、音量和移动端激活"),
+    "author-game-foley": ("mengto", "声音", "动作拟音、触发时机和变体"),
+    "audio-and-sound": ("phaser", "声音", "仅供 Phaser 4 参考的声音管理与场景切换"),
     "delivery-review": ("delivery", "交付", "独立构建和交付复核"),
 }
 
@@ -31,7 +35,7 @@ def catalog():
             "id": name,
             "group": group,
             "title": title,
-            "origin": folder.split("/")[0] if folder in ("openai/skills", "anthropic") else "创游",
+            "origin": folder.split("/")[0] if folder in ("openai/skills", "anthropic", "mengto", "phaser") else "创游",
         }
         for name, (folder, group, title) in SKILLS.items()
     ]
@@ -88,7 +92,7 @@ def instructions(settings, role, cwd):
             + "\n".join(common)
             + "\n"
         )
-    selected = {"策划": ["game-spec"], "监督": ["quality-review"], "原型": ["touch-interaction"],
+    selected = {"声音设计": ["game-sound-design"], "策划": ["game-spec"], "监督": ["quality-review"], "原型": ["touch-interaction"],
                 "独立测试": ["quality-review"], "视觉审查": ["quality-review"]}.get(
         role, []
     )

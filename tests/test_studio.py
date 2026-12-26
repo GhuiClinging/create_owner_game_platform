@@ -136,7 +136,8 @@ def test_web_versions_reuse_cli_and_protect_files(service, tmp_path, monkeypatch
     rejected(404, service, prefix + task.name + "/index.html")
     game.execute(task, source=site, resume=True)
     assert call(service, path)["versions"][-1]["tries"] == 2
-    (task / "2/site/index.html").write_text("changed")
+    from pi_factory import project_storage as objects
+    (objects.local_location(objects.slot(task/"2","previews","site")) / "index.html").write_text("changed")
     rejected(404, service, prefix + task.name + "/index.html")
     assert len(call(service, "projects")["items"]) == 2
 
@@ -246,7 +247,12 @@ def test_studio_browser(service, tmp_path):
         argv = shlex.split(command)
         assert argv[:4] == ["uv", "run", "--locked", "python"]
         assert Path(argv[argv.index("--library")+1]) == tmp_path.resolve()
-        subprocess.run([sys.executable, *argv[4:-1], str(site)], check=True, timeout=40)
+        # 子进程也使用隔离配置，避免把样例写入本机真实存储。
+        from pi_factory import deployment
+        entry = ("import sys; from pathlib import Path; from pi_factory import deployment,game; "
+                 "deployment.ENV=Path(sys.argv[1]); sys.exit(game.main(sys.argv[2:]))")
+        assert argv[4:6] == ["-m","pi_factory.game"]
+        subprocess.run([sys.executable, "-c", entry, str(deployment.ENV), *argv[6:-1], str(site)], check=True, timeout=40)
         expect(page.locator("#status")).to_have_text("可试玩", timeout=8000)
         expect(page.frame_locator("iframe").locator("h1")).to_have_text("一池微光")
         page.click("#chat")

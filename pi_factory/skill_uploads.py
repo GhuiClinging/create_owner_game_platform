@@ -129,6 +129,8 @@ def store(upload):
         added = db.execute("INSERT OR IGNORE INTO uploaded_skills VALUES (?,?,?)", (key, title, text))
         if not added.rowcount:
             raise ValueError("相同内容的 Skill 已存在")
+    if documents([key]).get(key) != (title, text):
+        raise studio_config.SaveMismatch
     return {"id": key, "title": title, "references": refs, "ignored": ignored}
 
 

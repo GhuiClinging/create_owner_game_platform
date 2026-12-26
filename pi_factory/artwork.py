@@ -40,6 +40,7 @@ def store(db, key, revision, image):
         "sha256": hashlib.sha256(data).hexdigest(),
     }
     db.execute("INSERT INTO artwork VALUES (?,?,?,?)", (key, revision, json.dumps(info), data))
+    return info,data
 
 
 def collect(db, key, revision):

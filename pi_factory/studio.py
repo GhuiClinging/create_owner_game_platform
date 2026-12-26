@@ -26,9 +26,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from pi_factory import (
     artwork,
+    asset_capture,
+    asset_library,
     creation,
     game,
     game_preview,
+    project_storage as objects,
     studio_runs,
 )
 
@@ -196,6 +199,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             project TEXT PRIMARY KEY, author TEXT NOT NULL)""")
         db.execute("""CREATE TABLE IF NOT EXISTS artwork (
             project TEXT NOT NULL, revision INTEGER NOT NULL, metadata TEXT NOT NULL, content BLOB NOT NULL)""")
+    library = asset_library.Library(asset_library.location())
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     origin = f"http://127.0.0.1:{port}"
     player = f"http://127.0.0.1:{preview_port}"
@@ -208,7 +212,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
         folder = root / key / number
         if folder.is_symlink():
             raise ValueError
-        files = game_preview.read_site(folder / "site")
+        files = objects.site(folder)
         if game_preview.fingerprint(files) != digest:
             raise ValueError
         return files
@@ -257,9 +261,27 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             result.headers["Access-Control-Allow-Origin"] = "null"
         else:
             result.headers["Content-Security-Policy"] = (
-                f"default-src 'self'; img-src 'self' data:; frame-src {player}; object-src 'none'; "
+                f"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src {player}; object-src 'none'; "
                 "base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
         return result
+
+    @app.get("/api/materials")
+    def materials(query: str = "", kind: str = "", offset: int = 0):
+        if offset < 0 or len(query) > 160:
+            raise HTTPException(422, "请检查检索参数")
+        data = library.search(query, kind, project="studio", offset=offset)
+        data["items"] = [
+            {k: item[k] for k in ("id", "title", "kind", "ext", "size", "duration", "tags", "description")}
+            for item in data["items"]
+        ]
+        return data
+
+    @app.get("/api/materials/{key}")
+    def material(key: str):
+        try:
+            return library.response(library.get(key, project="studio"))
+        except ValueError as exc:
+            raise HTTPException(404, "素材暂时不可用") from exc
 
     @app.get("/")
     def index():
@@ -345,10 +367,21 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                        (key, count + 1, msg.text, json.dumps(msg.genre, ensure_ascii=False)))
             if msg.picture:
                 try:
-                    artwork.store(db,key,count+1,msg.picture)
-                    artwork.collect(db,key,count+1)
+                    meta, data = artwork.store(db, key, count + 1, msg.picture)
+                    artwork.collect(db, key, count + 1)
+                    media_id = library.add(
+                        data,
+                        "webp",
+                        asset_library.project_key(root, key),
+                        f"稿件-{count + 1}",
+                        "用户上传",
+                        msg.picture.name,
+                    )
+                    library.record(
+                        media_id, asset_library.project_key(root, key), f"稿件-{count + 1}", "上传"
+                    )
                 except ValueError as exc:
-                    raise HTTPException(422,str(exc)) from None
+                    raise HTTPException(422, str(exc)) from None
             settings = creation.target(msg.text, msg.device or settings.get("device", "auto"),
                                        msg.orientation or settings.get("orientation", "auto"))
             db.execute("INSERT INTO targets VALUES (?,?,?)", (key, count + 1, json.dumps(settings)))
@@ -430,7 +463,6 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
     @app.post("/api/projects/{key}/versions/{task}")
     def version_action(key: str, task: str, body: VersionAction, request: Request):
         from pi_factory.engineering import source_files
-        from pi_factory.worker import save_files
         with closing(sqlite3.connect(database)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             current = load_project(db,root,key)
@@ -452,7 +484,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                 location=root/task/str(int(candidate["number"]))
                 if location.is_symlink():
                     raise ValueError
-                files=game_preview.read_site(location/"site")
+                files=objects.site(location)
                 if game_preview.fingerprint(files)!=body.sha256:
                     raise ValueError
                 if body.action=="share":
@@ -463,22 +495,29 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                 new,copy=uuid.uuid4().hex,uuid.uuid4().hex
                 bind_author(db, new, request)
                 folder=root/copy/"1"
-                save_files(folder/"site",files)
+                folder.mkdir(parents=True)
+                objects.put(objects.slot(folder,"previews","site"),files)
                 evidence=root/task/str(int(state["attempts"][-1]["number"]))
                 if evidence.is_symlink():
                     raise ValueError
                 if state.get("kind")=="project":
                     from pi_factory.delivery_web import download as checked_download
                     for kind in ("source","web"):
-                        checked_download(root/task,state,kind)
-                for name in ["preview.json","source.zip","web.zip",*(p.name for p in evidence.glob("*.png"))]:
-                    path=evidence/name
-                    if path.is_file() and not path.is_symlink():
-                        shutil.copyfile(path,folder/name)
+                        objects.put(objects.slot(folder,"packages",kind+".zip"),checked_download(root/task,state,kind))
+                if media:=objects.evidence(evidence):
+                    objects.put(objects.slot(folder,"evidence","review"),media)
+                preview=evidence/"preview.json"
+                if preview.is_file() and not preview.is_symlink():
+                    shutil.copyfile(preview,folder/"preview.json")
                 if state.get("kind")=="project":
                     source=state["source"]
-                    save_files(folder/source["snapshot"],source_files(root/task,source))
+                    objects.put(objects.slot(folder,"checkpoints",source["snapshot"]),source_files(root/task,source))
+                    if provided:=objects.get(f"checkpoints/{task}/provided"):
+                        objects.put(f"checkpoints/{copy}/provided",provided)
                     source.update(number=1)
+                asset_capture.Capture(
+                    library, asset_library.project_key(root, new), copy, state.get("generated")
+                ).collect(files)
                 state.update(id=copy,approval={"project": new,"revision": 1,"source": "fork"},
                              attempts=[{"number": 1,"source": 1,"status": "preview_ready","step": "preview",
                                             "tests": state["attempts"][-1].get("tests",[]),
@@ -570,6 +609,7 @@ def serve(root: Path, port: int):
                 raise ValueError("管理服务启动失败")
             print(f"创游 · AI 小游戏创作平台 http://127.0.0.1:{port}/  ·  Ctrl+C 退出", flush=True)
             print(f"本机管理后台 http://127.0.0.1:{admin_port}/", flush=True)
+            threading.Thread(target=asset_capture.backfill, args=(root,), daemon=True).start()
             uvicorn.Server(config).run(sockets=[ui, preview])
         except KeyboardInterrupt:
             pass

@@ -4,8 +4,9 @@ import {extname, resolve, sep} from 'node:path'
 
 const root = resolve('dist')
 const mime = {html:'text/html', css:'text/css', js:'text/javascript', mjs:'text/javascript',
-  svg:'image/svg+xml', png:'image/png', jpg:'image/jpeg', webp:'image/webp', json:'application/json',
-  mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg', woff2:'font/woff2'}
+  svg:'image/svg+xml', png:'image/png', jpg:'image/jpeg', webp:'image/webp', mp4:'video/mp4', json:'application/json',
+  gif:'image/gif', avif:'image/avif', jpeg:'image/jpeg', mp3:'audio/mpeg', wav:'audio/wav', ogg:'audio/ogg',
+  m4a:'audio/mp4', woff2:'font/woff2', woff:'font/woff', ttf:'font/ttf', otf:'font/otf'}
 createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)

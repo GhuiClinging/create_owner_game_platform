@@ -15,6 +15,7 @@
     <path fill="#ffdf95" d="M26 4L28 9L33 11L28 13L26 18L24 13L19 11L24 9Z"/></svg>创游</div>
   <span class="brand-sub">AI 小游戏创作平台</span>
   <select id="projects" aria-label="切换作品"></select>
+  <button type="button" id="materials">素材库</button>
   <button id="new" class="primary"><span>＋</span> 新建作品</button>
 </header>
 <nav><button id="createTab">创作</button><button id="playTab">试玩</button></nav>
@@ -118,6 +119,21 @@
     </footer>
   </section>
 </main>
+<dialog id="materialPicker" aria-labelledby="materialTitle">
+  <div class="line"><strong id="materialTitle">共享素材库</strong><button id="closeMaterials">关闭</button></div>
+  <p>所有作品共享。选择后会把素材编号加入创意，正式开发时由 Agent 导入。</p>
+  <form id="materialFilter">
+    <select id="materialType" aria-label="素材分类">
+      <option value="">全部类型</option><option value="image">图片</option><option value="video">视频</option>
+      <option value="music">音乐</option><option value="effect">音效</option><option value="resource">其他资源</option>
+    </select>
+    <input id="materialQuery" placeholder="搜索名称、标签或场景" aria-label="素材搜索" type="search" maxlength="160">
+    <button class="primary">搜索</button>
+  </form>
+  <div id="materialPreview"></div>
+  <div class="line"><small id="materialCount" role="status"></small><button id="materialPrev">上一页</button><button id="materialNext">下一页</button></div>
+  <div id="materialList"></div>
+</dialog>
 <div role="alert" hidden id="error"></div>
 </body>
 </html>

@@ -60,6 +60,103 @@ def test_bad_input_action(step):
         game_preview.scenarios(json.dumps([step, HOLD]))
 
 
+STATE = {"state": True, "items": "#board button", "count": 2}
+STABLE = {"click": "#locked", "target": "#score", "text": "0", "stableMs": 300}
+
+
+@pytest.mark.parametrize(
+    "step",
+    [
+        dict(STATE, state=1),
+        dict(STATE, click="#x"),
+        dict(STATE, at=[0.2, 0.5]),
+        dict(STATE, stableMs=300),
+        {"state": True, "changed": "#x"},
+        dict(STABLE, stableMs=True),
+        dict(STABLE, stableMs=0),
+        dict(STABLE, stableMs=5001),
+        {"click": "#x", "stableMs": 300, "color": "#x"},
+        {"click": "#x", "reachable": "#board"},
+    ],
+)
+def test_reject_invalid_state_check(step):
+    with pytest.raises(game_preview.PlayError, match="第 2 步"):
+        game_preview.scenarios(json.dumps([DRAG, step, HOLD]))
+
+
+def test_no_static_replay_or_replacement_of_real_actions():
+    samples = [{"action": action} for action in [STATE, STABLE, DRAG, STATE, HOLD, STATE]]
+    assert game_preview.sample_steps(samples) == [3, 5]
+    for steps in ([STATE, STABLE], [STATE, DRAG, STABLE]):
+        with pytest.raises(game_preview.PlayError, match="真实|实际"):
+            game_preview.scenarios(json.dumps(steps))
+        with pytest.raises(ValueError):
+            quality.validate(
+                {"cases": [{"name": "复核", "covers": ["R1"], "steps": steps}]}, {"R1": "操作"}
+            )
+
+
+def test_feedback_is_scoped_to_the_bad_case_and_does_not_echo_model_output(monkeypatch):
+    state = {"spec": {"brief": "操作"}, "plan": {"checks": ["重开"]}}
+    case = {"name": "操作", "covers": ["R1"], "steps": [DRAG, HOLD]}
+    answers = iter(
+        [
+            "",
+            "<tool>secret</tool>",
+            json.dumps(
+                {"cases": [case], "manual": [{"covers": ["R1"], "reason": "观察", "steps": ["secret"]}]}
+            ),
+            json.dumps({"cases": [dict(case, steps=[DRAG, {"click": "secret"}])]}),
+            json.dumps({"cases": [case]}),
+        ]
+    )
+    prompts = []
+
+    def reply(prompt, receipt):
+        prompts.append(prompt)
+        return next(answers)
+
+    monkeypatch.setattr(game, "ask_pi", reply)
+    last = None
+    for issue in ["JSON", "JSON", "manual.0.steps", "第 1 条用例第 2 步"]:
+        receipt = {}
+        with pytest.raises(ValueError, match=issue):
+            quality.prepare(state, receipt, previous=last)
+        last = receipt["validationError"]
+        assert issue in last and "secret" not in last
+    assert quality.prepare(state, {}, previous=last)["cases"] == [case]
+    assert last in prompts[-1] and len(prompts) == 5
+
+
+@pytest.mark.skipif(os.getenv("LINKCAT_TEST_BROWSER") != "1", reason="需要 Chrome")
+def test_initial_state_wrong_input_and_real_reset(tmp_path):
+    view = {"width": 390, "height": 844, "input": "touch"}
+    html = """<meta name="viewport" content="width=device-width,initial-scale=1">
+    <div id="board"><button id="locked" onclick="BAD">locked</button>
+    <button id="add" onclick="document.querySelector('#score').textContent='1'">add</button></div>
+    <output id="score">0</output>
+    <button id="reset" onclick="document.querySelector('#score').textContent='0'">reset</button>"""
+    add = {"click": "#add", "target": "#score", "text": "1"}
+    reset = {"click": "#reset", "target": "#score", "text": "0"}
+    steps = [{"state": True, "visible": "#board"}, STATE, STABLE, add, reset]
+    actions = game_preview.scenarios(json.dumps(steps))
+
+    def check(bad="", operations=actions):
+        return game_preview.verify_game(
+            {"index.html": html.replace("BAD", bad).encode()}, operations, tmp_path, view, lambda: False
+        )
+
+    results = check()
+    assert len(results) == 3
+    assert all([s["after"] for s in r["steps"]] == ["True", "2", "0", "1", "0"] for r in results)
+    with pytest.raises(game_preview.PlayError, match="意外改变"):
+        check("setTimeout(()=>document.querySelector('#score').textContent='2', 90)")
+    with pytest.raises(game_preview.PlayError, match="操作前状态"):
+        check(operations=[add, STABLE, reset])
+    with pytest.raises(game_preview.PlayError, match="未观察到预期变化"):
+        check(operations=[reset, add])
+
+
 def test_visual_evidence_bound_to_candidate(tmp_path, monkeypatch):
     view = "390x844-touch"
     for name in (view + "-0", "qa-1-" + view + "-1"):

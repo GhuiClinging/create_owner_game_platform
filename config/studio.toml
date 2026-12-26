@@ -6,6 +6,28 @@ model = "openrouter/deepseek/deepseek-v4.1-flash"
 thinking = "max"
 # 备用模型及各自推理等级，按列表顺序降级。默认空列表，不自动启用其他付费模型。
 fallbacks = []
+# 正式工程生图的模型顺序，空列表表示关闭。启用后额外计费，使用 OPENROUTER_API_KEY。
+image_models = []
+# 允许 Agent 按素材用途自行选择的最高档位，4K 需主动开启。
+image_max_resolution = "2K"
+# 正式工程无声视频主备模型，空列表表示关闭。与生图共用 OPENROUTER_API_KEY。
+video_models = []
+# 每段视频最长秒数，实际片长、比例和分辨率由 Agent 按模型能力选择。
+video_max_seconds = 8
+# 背景音乐主备顺序。空列表关闭，启用后通过 OpenRouter 付费生成。
+music_models = []
+# 每段音乐导入时长上限（秒）。Clip 固定约 30 秒，长配乐时长按描述请求。
+music_max_seconds = 120
+# 启用开发容器的本地 WAV 音效工具，不调用外部音频接口。
+local_sfx = true
+# 本地生成的单个音效最长秒数。
+sfx_max_seconds = 5
+# 可选的 OpenRouter 音频试听模型，留空仅进行本地采样。开启会提交试玩音频并额外计费。
+audio_review_model = ""
+# 在核心玩法试玩后使用通用推理模型设计和复核声音，额外消耗推理用量。
+sound_design = false
+# 正式工程源码及静态资源的单份上限，单位 MiB。下次开始开发或复验时读取。
+project_mib = 48
 
 # 单稿累计执行上限，单位秒，含排队和修复。0 表示不限时。
 max_seconds = 10800

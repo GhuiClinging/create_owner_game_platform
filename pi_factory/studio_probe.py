@@ -17,16 +17,16 @@ if __name__ == "__main__":
 from pi_factory import engineering, game_preview, worker
 
 
-def probe(container, build_seconds, test_seconds):
+def probe(container, build_seconds, test_seconds, limit=worker.LIMIT):
     if not re.fullmatch("[a-f0-9]{64}", container):
         raise ValueError("工作区无效")
     parent = os.getppid()
-    reader = worker.Worker()
+    reader = worker.Worker(limit=limit)
     reader.id = container
     files = reader.files()
     files.update({name: (worker.ENGINE / name).read_bytes() for name in worker.TEMPLATE})
     actions = engineering.check_files(files)
-    with worker.Worker() as build:
+    with worker.Worker(limit=limit) as build:
         build.seed(files)
         # 试玩子进程仅接收超时参数，不读取宿主 .env 或管理库。
         site = build.verify(limits=(build_seconds, test_seconds))
@@ -46,7 +46,7 @@ def probe(container, build_seconds, test_seconds):
             }
         ]
         for test in tests:
-            for step in dict.fromkeys([1, len(actions)]):
+            for step in game_preview.sample_steps(test["steps"]):
                 key = f"{test['view']}-{step}"
                 data = io.BytesIO()
                 with Image.open(folder / (key + ".png")) as img:
@@ -62,11 +62,19 @@ def probe(container, build_seconds, test_seconds):
                         },
                     ]
                 )
-        return {"content": content, "details": {"views": len(tests), "steps": len(actions)}}
+        return {
+            "content": content,
+            "details": {
+                "views": len(tests),
+                "steps": len(actions),
+                "sha256": game_preview.fingerprint(files),
+                "replay": tests[0],
+            },
+        }
 
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(probe(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]))))
+        print(json.dumps(probe(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]))))
     except (ValueError, OSError, KeyError) as exc:
         print(json.dumps({"error": str(exc)[:1600]}))

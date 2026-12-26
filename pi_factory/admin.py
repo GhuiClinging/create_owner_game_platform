@@ -1,6 +1,7 @@
 """创游本机管理应用。独立路由、端口和内存会话，凭据不使用跨端口共享的 Cookie。"""
 
 import secrets
+import sqlite3
 import threading
 import time
 from collections import deque
@@ -14,7 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
-from pi_factory import models, skill_uploads, studio_config, studio_runs, studio_skills
+from pi_factory import asset_library, asset_storage, models, skill_uploads, studio_config, studio_runs, studio_skills
 from pi_factory.deployment import deployment
 
 WEB = Path(__file__).with_name("admin_web")
@@ -31,6 +32,11 @@ def settings_error(error):
         "model": "请重新选择模型",
         "thinking": "请重新选择推理强度",
         "fallbacks": "请检查备用模型",
+        "project_mib": "工程容量应为 1 到 96 MiB 的整数",
+        "music_max_seconds": "音乐时长上限应为 30 到 300 的整数",
+        "sfx_max_seconds": "音效时长上限应为 1 到 30 的整数",
+        "video_max_seconds": "视频时长上限应为 1 到 120 的整数",
+        "image_max_resolution": "请重新选择图片分辨率上限",
         "parallel_projects": "并行工程数应为 1 到 16 的整数",
         "max_seconds": "每稿时长上限应为非负整数",
         "max_tokens": "每稿 Token 上限应为非负整数",
@@ -115,26 +121,30 @@ class Accounts:
             raise HTTPException(422, "密码不能为空")
         with self.lock, studio_config.database() as db:
             db.execute("BEGIN IMMEDIATE")
-            exists = db.execute("SELECT 1 FROM managers WHERE name=?", (body.username,)).fetchone()
+            row = db.execute(
+                "SELECT password,enabled,revision FROM managers WHERE name=?", (body.username,)
+            ).fetchone()
             if body.action == "create":
-                if exists:
+                if row:
                     raise HTTPException(409, "账号已存在")
-                db.execute(
-                    "INSERT INTO managers VALUES(?,?,1,1)",
-                    (body.username, self.hasher.hash(body.password.get_secret_value())),
-                )
-            elif not exists:
+                expected = (self.hasher.hash(body.password.get_secret_value()), 1, 1)
+                db.execute("INSERT INTO managers VALUES(?,?,?,?)", (body.username, *expected))
+            elif not row:
                 raise HTTPException(404, "账号不存在")
-            elif body.action == "reset":
-                db.execute(
-                    "UPDATE managers SET password=?,revision=revision+1 WHERE name=?",
-                    (self.hasher.hash(body.password.get_secret_value()), body.username),
-                )
             else:
+                password, enabled, revision = row
+                if body.action == "reset":
+                    password = self.hasher.hash(body.password.get_secret_value())
+                else:
+                    enabled = int(body.action == "enable")
+                expected = (password, enabled, revision + 1)
                 db.execute(
-                    "UPDATE managers SET enabled=?,revision=revision+1 WHERE name=?",
-                    (body.action == "enable", body.username),
+                    "UPDATE managers SET password=?,enabled=?,revision=? WHERE name=?",
+                    (*expected, body.username),
                 )
+            db.commit()
+            if self.lookup(body.username) != expected:
+                raise studio_config.SaveMismatch
 
 
 def application(root, port):
@@ -144,9 +154,24 @@ def application(root, port):
     origin = f"http://127.0.0.1:{port}"
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
+    @app.exception_handler(studio_config.SaveMismatch)
+    async def mismatch(request, exc):
+        return JSONResponse(
+            {"detail": "数据库回读结果不一致，无法确认保存，请刷新后核对"}, status_code=409
+        )
+
+    @app.exception_handler(sqlite3.Error)
+    async def database_error(request, exc):
+        detail = "无法确认保存结果，请刷新后核对" if request.method == "POST" else "读取失败，请稍后刷新"
+        return JSONResponse({"detail": detail}, status_code=503)
+
     @app.exception_handler(RequestValidationError)
     async def invalid(request, exc):
         # 不把包含密码的原始输入拼进校验响应。
+        if request.url.path.startswith("/api/storage"):
+            return JSONResponse({"detail":"请检查存储类型、地址、目录和密钥格式"},status_code=422)
+        if request.url.path.startswith("/api/assets"):
+            return JSONResponse({"detail": "请检查素材名称、时间区间和剪辑参数"}, status_code=422)
         if request.url.path == "/api/skills":
             return JSONResponse({"detail": "请检查 Skill 名称、格式和文件大小"}, status_code=422)
         detail = (
@@ -184,13 +209,14 @@ def application(root, port):
             name = accounts.authorize(token)
             if not name:
                 return Response(status_code=401)
-            if path.startswith("/api/accounts") and name != accounts.owner:
+            request.state.manager = name
+            if path.startswith(("/api/accounts", "/api/storage")) and name != accounts.owner:
                 return Response(status_code=403)
             request.state.token = token
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+            "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
         )
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -206,7 +232,10 @@ def application(root, port):
 
     @app.get("/admin.js")
     def js():
-        return FileResponse(WEB / "admin.js")
+        return Response(
+            (WEB / "admin.js").read_bytes() + b"\n" + (WEB / "library.js").read_bytes(),
+            media_type="text/javascript",
+        )
 
     @app.get("/console")
     def console():
@@ -222,6 +251,76 @@ def application(root, port):
             accounts.sessions.pop(request.state.token, None)
         return {"ok": True}
 
+    library = asset_library.Library(asset_library.location())
+
+    @app.get("/api/storage")
+    def storage_settings():
+        return asset_storage.status(library)
+
+    @app.post("/api/storage")
+    def save_storage(body: asset_storage.Settings, response: Response):
+        try:
+            settings = asset_storage.save(library, body)
+        except ValueError as exc:
+            raise HTTPException(409 if "已变化" in str(exc) else 422, str(exc)) from None
+        except OSError:
+            raise HTTPException(503, "无法保存密钥，请核对素材库目录权限") from None
+        response.headers["X-Storage-Verified"] = "1"
+        return settings
+
+    @app.post("/api/storage/check")
+    def verify_storage():
+        try:
+            asset_storage.check_bucket(library)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        return {"ok":True}
+
+    @app.get("/api/assets")
+    def assets(query: str = "", kind: str = "", offset: int = 0):
+        if offset < 0 or len(query) > 160:
+            raise HTTPException(422, "无效检索参数")
+        return library.search(query, kind, offset=offset)
+
+    @app.post("/api/assets/history")
+    def archive(response: Response):
+        result = asset_library.archive_history(root, library)
+        response.headers["X-Storage-Verified"] = "1"
+        return result
+
+    @app.get("/api/assets/{key}")
+    def detail(key: str):
+        try:
+            return library.get(key)
+        except ValueError as exc:
+            raise HTTPException(404, str(exc)) from None
+
+    @app.get("/api/assets/{key}/content")
+    def content(key: str):
+        row = detail(key)
+        try:
+            return library.response(row)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
+
+    @app.post("/api/assets/{key}/update")
+    def update_asset(key: str, body: asset_library.Meta, request: Request, response: Response):
+        try:
+            saved = library.update(key, body, request.state.manager)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
+        response.headers["X-Storage-Verified"] = "1"
+        return saved
+
+    @app.post("/api/assets/{key}/edit")
+    def edit_asset(key: str, body: asset_library.Derive, response: Response):
+        try:
+            saved = library.derive(key, body)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
+        response.headers["X-Storage-Verified"] = "1"
+        return saved
+
     @app.get("/api/accounts")
     def managers():
         with studio_config.database() as db:
@@ -231,16 +330,19 @@ def application(root, port):
             ]
 
     @app.post("/api/accounts")
-    def manage(body: Account):
+    def manage(body: Account, response: Response):
         accounts.change(body)
+        response.headers["X-Storage-Verified"] = "1"
         return managers()
 
     @app.post("/api/skills")
-    def upload_skill(body: skill_uploads.Upload):
+    def upload_skill(body: skill_uploads.Upload, response: Response):
         try:
-            return skill_uploads.store(body)
+            result = skill_uploads.store(body)
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from None
+        response.headers["X-Storage-Verified"] = "1"
+        return result
 
     @app.get("/api/skills/{key}")
     def preview_skill(key: str):
@@ -249,9 +351,7 @@ def application(root, port):
             raise HTTPException(404, "找不到该 Skill")
         return {"title": doc[0], "body": doc[1]}
 
-    @app.get("/api/admin")
-    def dashboard(all_runs: bool = False):
-        cfg = studio_config.load()
+    def dashboard(cfg, all_runs=False):
         return {
             "settings": cfg,
             "version": studio_config.version(cfg),
@@ -260,15 +360,24 @@ def application(root, port):
             "runs": studio_runs.recent(root, all_runs=all_runs),
             "allRuns": all_runs,
             "models": models.catalog(),
+            "imageModels": models.IMAGE_MODELS,
+            "videoModels": models.VIDEO_MODELS,
+            "musicModels": models.MUSIC_MODELS,
+            "imageResolutions": studio_config.RESOLUTIONS,
             "providers": models.providers(),
         }
 
+    @app.get("/api/admin")
+    def read_dashboard(all_runs: bool = False):
+        return dashboard(studio_config.load(), all_runs)
+
     @app.post("/api/admin")
-    def configure(body: studio_config.Change):
+    def configure(body: studio_config.Change, response: Response):
         try:
-            studio_config.update(body)
+            saved = studio_config.update(body)
         except ValueError as exc:
             raise HTTPException(409 if "变更" in str(exc) else 422, str(exc)) from None
-        return dashboard()
+        response.headers["X-Storage-Verified"] = "1"
+        return dashboard(saved)
 
     return app

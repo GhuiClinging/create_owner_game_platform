@@ -167,6 +167,8 @@ def extract_cost_events(record: Mapping[str, Any]) -> list[CostEvent]:
     result = record.get("result")
     details = result.get("details") if isinstance(result, Mapping) else None
     model = str(details.get("model") or "") if isinstance(details, Mapping) else ""
+    if tool_name == "project_image":
+        return [cost for _, cost in image_attempts(record) if cost is not None]
     if tool_name == "image_generate":
         billing = details.get("billing") if isinstance(details, Mapping) else None
         if record.get("isError") is True and _is_unbilled_rejection(billing):
@@ -197,6 +199,17 @@ def extract_cost_events(record: Mapping[str, Any]) -> list[CostEvent]:
             )
         return events
     return []
+
+
+def image_attempts(record):
+    details = (record.get("result") or {}).get("details") or {}
+    if isinstance(details, Mapping) and isinstance(details.get("attempts"), list):
+        for item in details["attempts"]:
+            if not isinstance(item, Mapping):
+                continue
+            billing = item.get("billing")
+            cost = None if _is_unbilled_rejection(billing) else _image_billing_event(billing, str(item.get("model") or ""))
+            yield item, cost
 
 
 def extract_cost_event(record: Mapping[str, Any]) -> CostEvent | None:

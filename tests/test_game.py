@@ -10,7 +10,7 @@ import sys
 
 import pytest
 
-from pi_factory import game, game_preview
+from pi_factory import game, game_preview, project_storage as objects
 
 PROJECT = Path(__file__).resolve().parents[1]
 HTML = """<!doctype html><html><head><style>
@@ -99,7 +99,7 @@ def test_source_drift_and_repair(task, site, monkeypatch):
     with pytest.raises(KeyboardInterrupt):
         game.execute(task, source=site)
     assert json.loads((task / "task.json").read_text())["status"] == "interrupted"
-    (task / "1/site/index.html").write_text("changed")
+    (objects.local_location(objects.slot(task/"1","previews","site")) / "index.html").write_text("changed")
     result = game.execute(task, resume=True)
     assert "已变化" in result["attempts"][-1]["error"]
     monkeypatch.setattr(game_preview, "play", lambda *args: {})
@@ -185,5 +185,7 @@ def test_browser_end_to_end(task, site):
     (site / "index.html").write_text(HTML)
     result = game.execute(task, source=site, resume=True)
     assert result["status"] == "preview_ready"
-    assert (task / "2/start.png").read_bytes() != (task / "2/step-1.png").read_bytes()
+    images = objects.evidence(task / "2")
+    assert images["start.png"] != images["step-1.png"]
+    assert not list((task/"2").glob("*.png"))
     assert (task / "2/preview.json").is_file()

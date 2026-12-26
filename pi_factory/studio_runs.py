@@ -144,6 +144,34 @@ def agent(kind, choice):
             run.record(calls=run.job["calls"])
 
 
+def image_usage(job, event):
+    # 按实际尝试的渠道和尺寸累计。模型推理已包含工具等待，不重复累加生图时间。
+    rows = job.setdefault("imageUsage", [])
+    for item, cost in costs.image_attempts(event):
+        model, size = item["model"], item["size"]
+        requested = item["requested"]
+        row = next((r for r in rows if r["model"] == model and r["size"] == size and r["requested"] == requested), None)
+        if row is None:
+            row = dict(
+                role="图片生成", model=model, size=size, requested=requested, imageCalls=0, images=0, imageSeconds=0,
+                imageTokens=0, knownCost=0, unknownCost=0, usd="0",
+            )
+            rows.append(row)
+        row["imageCalls"] += 1
+        row["images"] += int(item["success"])
+        row["imageSeconds"] += item["seconds"]
+        billing = item.get("billing") or {}
+        row["imageTokens"] += billing.get("usage", {}).get("totalTokens", 0)
+        if cost is None:  # 供应商明确未计费的拒绝
+            row["knownCost"] += 1
+        else:
+            if cost.amount is not None:
+                row["knownCost"] += 1
+                row["usd"] = costs.decimal_text(Decimal(row["usd"]) + cost.amount)
+            if cost.byok or cost.amount is None:
+                row["unknownCost"] += 1
+
+
 class BudgetError(ValueError):
     pass
 
@@ -241,8 +269,13 @@ class Run:
                 self.job["tools"] += 1
                 if call in self.live:
                     call.row["tools"] += 1
+                from pi_factory.asset_tool import TOOLS as LIBRARY_TOOLS
+
                 tool = event.get("toolName", "")
-                if tool not in ("project_shell", "project_write", "project_skill", "project_playtest"):
+                if tool == "project_image":
+                    image_usage(self.job, event)
+                elif tool not in ("project_shell", "project_write", "project_skill", "project_playtest", "project_video",
+                                "project_music", "project_sound_effect", "media_specs") and tool not in LIBRARY_TOOLS:
                     tool = "工具"
                 if tool == "project_skill":
                     name = event.get("result", {}).get("details", {}).get("skill")
