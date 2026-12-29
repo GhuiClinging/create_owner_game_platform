@@ -104,6 +104,7 @@ export async function readMusic(response,limit){
 function registerMusic(pi,id,routes,max){
   const clip=model=>model.endsWith('/lyria-3-clip-preview')
   const submitted=new Map()
+  const unavailable=new Set()
   const short=clip(routes[0])
   pi.registerTool({
     name:'project_music',label:'生成原创游戏配乐',
@@ -117,11 +118,18 @@ function registerMusic(pi,id,routes,max){
       const fits=model=>clip(model)?duration===30:duration>=45&&duration<=max
       if(prompt.length>1200||!Number.isInteger(duration)||!fits(routes[0]))throw Error('请选择受支持的配乐时长和简短描述')
       const key=JSON.stringify([prompt.trim(),duration])
-      if(submitted.has(key))return result(submitted.get(key))
-      const failed='配乐未交付，请勿重复请求。保留其他声音，说明缺失项和待试听内容。'
-      submitted.set(key,failed)
-      for(const model of routes){
-        if(!fits(model)||signal?.aborted)continue
+      if(submitted.has(key))return submitted.get(key)
+      const failed='配乐未交付，禁止重复提交。请用 asset_search 查找相符的共享配乐，用 asset_import 导入，缺失时说明原因。'
+      const attempts=[]
+      const failure=result(failed,{attempts})
+      submitted.set(key,failure)
+      // 仅对明确尚未受理的限流与服务不可用做一次备用或原路重试。
+      const choices=routes.filter(model=>fits(model)&&!unavailable.has(model))
+      if(choices.length===1)choices.push(choices[0])
+      for(const model of choices){
+        if(signal?.aborted||unavailable.has(model))break
+        const receipt={model,status:0,phase:'request'}
+        attempts.push(receipt)
         try{
           const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{
             method:'POST',redirect:'error',signal:AbortSignal.any([AbortSignal.timeout(600000),...(signal?[signal]:[])]),
@@ -129,15 +137,31 @@ function registerMusic(pi,id,routes,max){
             body:JSON.stringify({model:model.slice('openrouter/'.length),stream:true,modalities:['audio','text'],
               messages:[{role:'user',content:'Original instrumental game score, no vocals, no existing melodies, about '+duration+' seconds. '+prompt}]})
           })
-          if([429,503].includes(res.status))continue
+          receipt.status=res.status
+          if([429,503].includes(res.status)){
+            if(choices[0]===choices[1]&&attempts.length===1)await new Promise(resolve=>setTimeout(resolve,2000))
+            continue
+          }
+          if(res.status===403){
+            const data=await res.json().catch(()=>null)
+            if(/region|country|territory/i.test(data?.error?.message||'')){
+              unavailable.add(model)
+              receipt.phase='region'
+              continue
+            }
+          }
           if(!res.ok)break
+          receipt.phase='stream'
           const bytes=await readMusic(res,Number(process.env.CHUANGYOU_PROJECT_LIMIT))
+          receipt.phase='import'
           const asset=await writeAsset(id,bytes,signal,{audio:'mp3',seconds:max})
-          submitted.set(key,'复用已有配乐 '+asset.path)
-          return result('已导入 '+asset.path+' · '+asset.seconds+' 秒，检查循环衔接和音量。',{model,asset})
+          receipt.phase='done'
+          submitted.set(key,result('复用已有配乐 '+asset.path,{model,asset,reused:true}))
+          return result('已导入 '+asset.path+' · '+asset.seconds+' 秒，检查循环衔接和音量。',{model,asset,attempts})
         }catch{break}
       }
-      return result(failed)
+      if(!attempts.length)attempts.push({model:routes[0],phase:'region',status:403})
+      return failure
     }
   })
 }

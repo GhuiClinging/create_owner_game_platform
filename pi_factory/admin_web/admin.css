@@ -41,6 +41,51 @@ body:has(#config:not([hidden])) #feedback{bottom:84px}
   @keyframes appear{from{opacity:0;transform:translateY(7px)}}
 }
 :focus-visible{outline:3px solid #9589ff;outline-offset:2px}
+/* 统一筛选、配置和弹窗里的单选框。保留原生表单校验和键盘操作。 */
+select{
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23616d83' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  appearance:none;color:var(--text);line-height:1.5;min-height:40px;
+  padding:8px 36px 8px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:white var(--chevron) right 11px center/16px no-repeat;
+  box-shadow:0 1px 2px #191d3608
+}
+select:enabled:hover{border-color:#a8a0e8}
+select:enabled:is(:focus-visible,:open){
+  outline:2px solid transparent;border-color:var(--accent);box-shadow:0 0 0 3px #5947d81c
+}
+select:disabled{cursor:not-allowed;background-color:#f5f6fa;color:#737d93;border-color:var(--line);box-shadow:none}
+@supports (appearance:base-select) and selector(::picker(select)){
+  select,select::picker(select){appearance:base-select}
+  select{display:block;position:relative;background-image:none}
+  select>button{all:unset;display:block;width:100%;pointer-events:none}
+  selectedcontent{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  select::picker-icon{content:"";position:absolute;right:11px;top:calc(50% - 8px);background:var(--chevron) center/contain no-repeat;width:16px;height:16px}
+  select:open::picker-icon{transform:rotate(180deg)}
+  select::picker(select){
+    margin-block:5px;padding:5px;border:1px solid var(--line);border-radius:12px;
+    background:white;color:var(--text);box-shadow:0 10px 30px #191d361a,0 2px 6px #191d360a;
+    max-width:max(anchor-size(width),min(22rem,80vw));max-height:min(320px,45dvh);overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:5px
+  }
+  select option{
+    display:flex;gap:10px;align-items:center;min-height:36px;padding:7px 10px;border-radius:7px;
+    white-space:normal;overflow-wrap:anywhere;font:inherit;line-height:1.5;cursor:pointer
+  }
+  select option:enabled:hover,select option:focus-visible{background:#f4f5fa}
+  select option:checked{background:var(--alt);color:var(--accent);font-weight:600}
+  select option:focus-visible{outline:2px solid #9589ff;outline-offset:-2px}
+  select option::checkmark{
+    content:"";order:1;margin-left:auto;flex:none;width:9px;height:5px;
+    border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)
+  }
+  select option:disabled{color:#929aae;cursor:not-allowed}
+  @media(prefers-reduced-motion:no-preference){
+    select{transition:border-color .15s,box-shadow .15s}
+    select::picker-icon{transition:transform .15s}
+    select:open::picker(select){animation:showOptions .12s ease-out}
+    @keyframes showOptions{from{opacity:0}}
+  }
+}
 label{display:block;font-weight:600;min-width:0}
 label input,label select{display:block;margin-top:8px;font-weight:400}
 input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
@@ -134,7 +179,6 @@ dd{text-align:right;overflow-wrap:anywhere;font-weight:550}
 .monitorBody{min-height:0;padding:var(--pad);flex:1;display:flex;flex-direction:column}
 #taskView{display:flex;flex-direction:column;min-height:300px;flex:1}
 .filters{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1.3fr 1fr auto;gap:10px}
-.filters select,.agentFilters select{text-overflow:ellipsis}
 .agentFilters,#legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .agentFilters{margin:12px 0 18px}
 .agentFilters select{width:clamp(150px,22%,310px)}
@@ -331,7 +375,8 @@ footer.line{border-top:1px solid var(--line);padding:14px var(--pad);gap:12px}
   #saveState:empty:before{content:'保存开发参数'}
   #saveState{font-size:12px}
   .filters{grid-template-columns:1fr 1fr;gap:8px}
-  .filters input,.filters select,.filters button,.agentFilters select{font-size:13px;padding:8px}
+  .filters input,.filters button{font-size:13px;padding:8px}
+  .filters select,.agentFilters select{font-size:13px;padding-left:8px}
   .agentFilters{gap:8px}
   .agentFilters select{width:calc(50% - 4px)}
   .agentFilters small{margin-left:0}
@@ -356,8 +401,31 @@ footer.line{border-top:1px solid var(--line);padding:14px var(--pad);gap:12px}
 #assetFilter{grid-template-columns:1fr auto}
 #assetInfo .clipGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #assetList{grid-template-columns:repeat(auto-fill,minmax(min(274px,100%),1fr));align-items:stretch}
-#assetList button{display:grid;gap:10px;white-space:normal;text-align:left;padding:18px;overflow-wrap:anywhere}
-#assetList button:hover{border-color:var(--accent);background:#fdfcff}
+.assetBar{background:#f4f6fb;position:sticky;top:0;z-index:1;padding:8px 0}
+.assetBar .toggle{cursor:pointer;white-space:nowrap}
+#assetSelected{color:var(--accent);font-weight:600}
+#library button.danger{border:1px solid #efc7cd;color:#b32940;background:white}
+#library button.danger:hover{background:#fff3f5}
+#library #confirmDelete{background:#bd3149;color:white;border-color:#bd3149}
+#library #confirmDelete:hover{background:#a32137}
+#deleteDialog{width:min(92vw,490px);padding:22px;border:0;border-radius:16px;color:var(--text)}
+#deleteDialog::backdrop{background:#181e395e}
+#deleteList{margin:16px 0;max-height:38dvh;overflow:auto;background:#f6f7fc;border-radius:10px;padding:6px 13px}
+#deleteList>div{padding:8px 0;overflow-wrap:anywhere}
+#deleteList>div+div{border-top:1px solid var(--line)}
+#deleteList small,#deleteStatus{display:block}
+#deleteStatus:not(:empty){margin-bottom:14px}
+#deleteList .problem,#deleteStatus{color:#a32137}
+#assetList .panel{position:relative;padding:0;display:flex;overflow:hidden}
+#assetList .panel:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#f9f8ff}
+#assetList .panel:hover{border-color:var(--accent)}
+#assetList label{position:absolute;top:9px;left:8px;padding:10px;display:flex;cursor:pointer}
+#assetList button{background:none;width:100%;border:0;display:grid;gap:9px;white-space:normal;text-align:left;padding:16px 18px;overflow-wrap:anywhere}
+#assetList button:focus-visible{outline-offset:-4px}
+#assetList label+button .line{padding-left:30px}
+#assetList .assetPreview{height:108px;border-radius:8px;background:repeating-conic-gradient(#f1f2f8 0 25%,#e5e8f2 0 50%) 50%/16px 16px;display:grid;place-items:center}
+#assetList img{width:100%;height:108px;object-fit:contain;padding:8px}
+#assetList .assetCode{font-family:ui-monospace,monospace;font-size:12px}
 #assetList b{color:var(--accent);background:var(--alt);padding:4px 10px;border-radius:6px;font-size:12px}
 #assetDialog{width:min(92vw,860px);max-height:90dvh;overflow:auto;border:0;border-radius:15px;padding:24px;color:var(--text);overflow-wrap:anywhere}
 #assetDialog::backdrop{background:#181e395e}

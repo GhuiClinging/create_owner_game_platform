@@ -19,6 +19,13 @@ PI = {"pi": {"runtime": "bin/pi"}}
 BUDGET_ERROR = "每稿时长上限和 Token 上限不能同时为 0"
 DUPLICATE_ERROR = "主用和备用模型不能重复"
 RESOLUTIONS = ("1K", "2K", "4K")
+LISTENERS = {
+    "xiaomi/mimo-v2.6-flash": "小米 MiMo-V2.6-Flash",
+    "xiaomi/mimo-v2.6-pro": "小米 MiMo-V2.6-Pro",
+    "qwen/qwen3.8-omni-flash": "Qwen3.8 Omni Flash",
+    "openai/gpt-audio-mini": "GPT Audio Mini",
+    "google/gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite",
+}
 
 
 class SaveMismatch(Exception):
@@ -43,7 +50,8 @@ class Settings(ModelChoice):
     local_sfx: bool = True
     sfx_max_seconds: int = Field(default=5, ge=1, le=30)
     sound_design: bool = False
-    audio_review_model: Literal["", "openai/gpt-audio-mini"] = ""
+    audio_review_model: str = ""
+    audio_review_fallback: str = ""
     project_mib: int = Field(default=48, ge=1, le=96)
     video_models: list[str] = Field(default_factory=list)
     video_max_seconds: int = Field(default=8, ge=1, le=120)
@@ -54,12 +62,19 @@ class Settings(ModelChoice):
     test_seconds: int = Field(ge=1, le=86400)
     parallel_projects: int = Field(ge=1, le=16)
     supervisor: bool
+    specialists: bool = False
     independent_qa: bool = True
     disabled_skills: list[str] = Field(max_length=100)
     enabled_uploads: list[str] = Field(default_factory=list, max_length=100)
+    trial_skill: str = Field(default="",max_length=100)
+    trial_arm: Literal["control","trial"] = "control"
 
     @model_validator(mode="after")
     def validate_limits(self):
+        if any(m and m not in LISTENERS for m in (self.audio_review_model, self.audio_review_fallback)):
+            raise ValueError("请选择支持音频输入的试听模型")
+        if self.audio_review_fallback and (not self.audio_review_model or self.audio_review_fallback == self.audio_review_model):
+            raise ValueError("请设置不同的主备试听模型")
         if not self.max_seconds and not self.max_tokens:
             raise ValueError(BUDGET_ERROR)
         models = [self.model] + [m.model for m in self.fallbacks]
@@ -142,6 +157,8 @@ def update(change: Change):
     if not set(change.settings.disabled_skills) <= SKILLS.keys():
         raise ValueError("技能不在目录内")
     enabled = change.settings.enabled_uploads
+    if cfg.trial_skill and cfg.trial_skill not in SKILLS and not skill_uploads.documents([cfg.trial_skill]):
+        raise ValueError("请选择目录中的试用 Skill")
     if enabled and len(skill_uploads.documents(enabled)) != len(enabled):
         raise ValueError("上传的 Skill 不存在或重复")
     with database() as db:
@@ -152,6 +169,9 @@ def update(change: Change):
             raise ValueError("配置已变更，请重新加载")
         # 旧页面没有这些字段，保留已保存的选择，避免意外开启或关闭额外付费能力。
         keep = (
+            "specialists",
+            "trial_skill",
+            "trial_arm",
             "enabled_uploads",
             "independent_qa",
             "image_models",
@@ -164,11 +184,15 @@ def update(change: Change):
             "sfx_max_seconds",
             "sound_design",
             "audio_review_model",
+            "audio_review_fallback",
             "project_mib",
         )
         settings = cfg.model_copy(
             update={k: getattr(current, k) for k in keep if k not in cfg.model_fields_set}
         )
+        if settings.audio_review_model != current.audio_review_model and "audio_review_fallback" not in cfg.model_fields_set:
+            settings.audio_review_fallback = ""
+        settings = Settings.model_validate(settings.model_dump())
         payload = settings.model_dump_json()
         db.execute("UPDATE preferences SET data=? WHERE id=1", (payload,))
     # 提交后另开连接核对。不能调用 load()，记录丢失时它会自动补入默认设置。

@@ -99,6 +99,24 @@ def test_staff_password(management):
     rejected(401, management, "login", {"username": "staff", "password": "x" * 256})
 
 
+def test_sessions_survive_restart_without_plaintext(monkeypatch):
+    accounts = admin.Accounts()
+    token = accounts.login(admin.Login(username="admin", password="test-owner-only"))["token"]
+    assert admin.Accounts().authorize(token) == "admin"
+    with studio_config.database() as db:
+        assert token not in str(db.execute("SELECT * FROM admin_sessions").fetchall())
+    with monkeypatch.context() as context:
+        context.setattr(admin, "deployment", lambda: studio_config.deployment().model_copy(
+            update={"ADMIN_PASSWORD": admin.SecretStr("changed")}))
+        assert admin.Accounts().authorize(token) is None
+    accounts.revoke(token)
+    assert admin.Accounts().authorize(token) is None
+    token = accounts.login(admin.Login(username="admin", password="test-owner-only"))["token"]
+    with studio_config.database() as db:
+        db.execute("UPDATE admin_sessions SET expires=0")
+    assert accounts.authorize(token) is None
+
+
 def test_separate_ports_and_roles(service, management):
     assert service != management
     for suffix in ("/admin", "/ui/admin.css", "/ui/admin.js", "/api/admin", "/api/login"):
@@ -287,6 +305,127 @@ def test_supervisor_feedback_and_block(tmp_path, monkeypatch):
         assert not studio_runs.recent(tmp_path)[0]["reviewing"]
 
 
+def test_shared_review_pool_resume_and_stale(tmp_path, monkeypatch):
+    seen=[]
+    def check(prompt,receipt):
+        key=studio_runs.current.get().job["project"]
+        assert key in prompt
+        seen.append(key)
+        return json.dumps({"blocker":False,"feedback":key})
+    monkeypatch.setattr(game,"ask_pi",check)
+    def exercise(key):
+        files={k:key.encode() for k in ("index.html","style.css","play.json","src/main.ts")}
+        with studio_runs.scope(tmp_path,key+"-1",key,project=key):
+            attempt={}
+            with Supervisor({},attempt,lambda:False) as s:
+                s.submit(files,"first")
+                s.submit(files,"second")
+                s.future.result(timeout=3)
+                assert not s.poll()
+                s.finish(files,"second")
+            assert attempt["reviews"][0]["stale"]
+            assert all(a["feedback"]==key for a in attempt["reviews"])
+        with studio_runs.scope(tmp_path,key+"-1",key,project=key):
+            other={}
+            with Supervisor({},other,lambda:False) as s:
+                s.finish(files,"second")
+            assert other["reviews"][0]["reused"]
+            assert other["reviews"][0]["event"]==attempt["reviews"][-1]["event"]
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(exercise,["puzzle","motion"]))
+    assert sorted(seen)==["motion","motion","puzzle","puzzle"]
+
+
+def test_slow_review_does_not_block_others_or_persist_cancellation(tmp_path, monkeypatch):
+    waiting = threading.Event()
+    cancel = threading.Event()
+    files = {k:b"test" for k in ("index.html","style.css","play.json","src/main.ts")}
+    def respond(prompt, receipt):
+        if not waiting.is_set():
+            waiting.set()
+            for _ in range(400):
+                if game.cancel_requested.get()():
+                    raise ValueError("cancelled")
+                time.sleep(.01)
+            pytest.fail("监督没有响应取消")
+        return json.dumps({"blocker":False,"feedback":"ok"})
+    monkeypatch.setattr(game,"ask_pi",respond)
+    with studio_runs.scope(tmp_path,"slow-1","慢",project="slow"):
+        run = studio_runs.current.get()
+        run.record(lastProgress=time.time()-125)
+        assert studio_runs.recent(tmp_path)[0]["quiet"]
+        run.observe({"type":"message_start"})
+        run.record(tokens=1)
+        assert not studio_runs.recent(tmp_path)[0].get("quiet")
+        with pytest.raises(ValueError, match="已取消监督"):
+            with Supervisor({}, {}, cancel.is_set) as slow:
+                slow.submit(files,"first")
+                assert waiting.wait(2)
+                with studio_runs.scope(tmp_path,"fast-1","快",project="fast"):
+                    with Supervisor({}, {}, lambda:False) as fast:
+                        fast.finish(files,"first")
+                        assert fast.result["feedback"]=="ok"
+                cancel.set()
+                slow.wait()
+        with Supervisor({}, {}, lambda:False) as resumed:
+            resumed.finish(files,"first")
+            assert not resumed.result.get("reused")
+
+
+def test_final_review_replaces_inflight_stale_review_and_still_blocks(tmp_path, monkeypatch):
+    started = threading.Event()
+    files = {k:b"test" for k in ("index.html","style.css","play.json","src/main.ts")}
+
+    def respond(prompt, receipt):
+        cancelled = game.cancel_requested.get()
+        if not started.is_set():
+            started.set()
+            for _ in range(200):
+                if cancelled():
+                    raise ValueError("过期请求已取消")
+                time.sleep(.01)
+            pytest.fail("仍在等待旧稿")
+        assert not cancelled() and "final-source" in prompt
+        return json.dumps({"blocker":True,"feedback":"最终稿未重置"})
+
+    monkeypatch.setattr(game, "ask_pi", respond)
+    attempt = {}
+    with studio_runs.scope(tmp_path,"new-1","结果",project="new"):
+        with Supervisor({}, attempt, lambda:False) as session:
+            session.submit(files, "old")
+            assert started.wait(2)
+            with pytest.raises(game_preview.PlayError, match="最终稿未重置"):
+                session.finish({**files, "src/main.ts":b"final-source"}, "new")
+    old, final = attempt["reviews"]
+    assert old["stale"] and not final["stale"] and final["blocker"]
+    assert attempt["supervisorBlock"] == "new"
+
+
+def test_design_team_is_read_only_and_concurrent(tmp_path, monkeypatch):
+    from pi_factory import studio_review
+    barrier=threading.Barrier(5,timeout=4)
+    def review(prompt,receipt):
+        assert "作品甲" in prompt
+        barrier.wait()
+        return studio_runs.role.get()+"建议"
+    monkeypatch.setattr(game,"ask_pi",review)
+    state=dict(plan={},spec={"brief":"作品甲"})
+    with studio_runs.scope(tmp_path,"p-1","作品甲",project="p"):
+        studio_review.prepare_team(state,{},lambda:False,barrier.wait)
+        assert state["designNotes"]=={role:role+"建议" for role in studio_review.ROLES}
+
+
+def test_skill_reports_count_failed_spend_and_incomplete_receipts():
+    def record(stage,cost,unknown=0):
+        return dict(experiment=dict(arm="trial",group="case",skill="test",version="abc"),
+                    stage=stage,active=False,seconds=2.5,defects=int(stage=="failed"),repairs=1,
+                    agents=[dict(knownCost=1,unknownCost=unknown,usd=cost)])
+    rows=[record("failed","0.20"),record("ready","0.25")]
+    row=studio_runs.comparisons(rows)[0]
+    assert row["perPass"]=="0.45" and row["passed"]==1 and row["defects"]==1 and row["repairs"]==2
+    assert studio_runs.comparisons([*rows,record("ready","0.12",1)])[0]["perPass"] is None
+
+
 def test_parallel_slots_and_budget(tmp_path, monkeypatch):
     update(parallel_projects=2, max_seconds=10, max_tokens=0)
     (tmp_path / ".locks").mkdir()
@@ -317,7 +456,60 @@ def test_tool_and_playtest_length_do_not_limit_development():
     assert game_preview.scenarios(json.dumps(actions)) == actions
 
 
+def test_skill_monitor_separates_attachment_and_tool_reads(tmp_path):
+    from types import SimpleNamespace
+    cfg = studio_config.load().model_copy(update={"disabled_skills":["touch-interaction"]})
+    dev = SimpleNamespace(engine="canvas", portrait=True, fresh_project=True, audio_phase="core")
+    with studio_runs.scope(tmp_path, "run", "test"):
+        studio_skills.instructions(cfg, "策划", tmp_path)
+        guide = studio_skills.instructions(cfg, "开发", tmp_path, worker=dev)
+        assert "Web Game Foundations" in guide
+        for _ in range(2):
+            studio_runs.current.get().observe({"type":"tool_execution_end","toolName":"project_skill",
+                "result":{"details":{"skill":"game-playtest"}}})
+    job = studio_runs.recent(tmp_path)[0]
+    assert job["skillLoads"]["策划"] == {"game-spec":1}
+    assert job["skillLoads"]["开发"] == {"motion-feedback":1,"portrait-layout":1,
+                                         "game-ui-frontend":1,"web-game-foundations":1}
+    assert job["skillReads"] == {"game-playtest":2}
+    assert job["skills"] == ["game-playtest"]
+
+
+def test_listener_evidence_does_not_guess_or_expose_errors(tmp_path):
+    import sqlite3
+    project, task = "a"*32, "b"*32
+    with sqlite3.connect(tmp_path/"studio.sqlite3") as db:
+        db.execute("CREATE TABLE drafts(project, revision INTEGER, task)")
+        db.execute("INSERT INTO drafts VALUES (?, 2, ?)", (project, task))
+    (tmp_path/task).mkdir()
+    name = "openai/gpt-audio-mini"
+    check = {"listener":name, "listenerError":{"http":403,"reason":"private"}}
+    (tmp_path/task/"task.json").write_text(json.dumps({"attempts":[{"audioReview":check},{"audioReview":{"listener":name}}]}))
+    row = dict(role="声音试听", model="openrouter/"+name, failed=2)
+    studio_runs.listener_evidence(tmp_path, [dict(id=project+"-2", agents=[row])])
+    assert row["failureReasons"] == {"HTTP 403 · 访问受限":1}
+
+
+def test_publish_guide_is_on_demand_only(tmp_path):
+    name = "ai-minigame-publisher"
+    item = next(s for s in studio_skills.catalog() if s["id"]==name)
+    assert item["source"]=="paipiange2/ai-minigame-publisher" and item["license"]=="MIT"
+    assert "只读" in item["tools"]
+    cfg = studio_config.load()
+    guide = studio_skills.instructions(cfg, "开发", tmp_path)
+    doc = json.loads((tmp_path / "catalog.json").read_text())[name]
+    assert name in guide and "逐渠道报告" in doc and "逐渠道报告" not in guide
+    assert "publish.mjs" not in doc
+    cfg.disabled_skills = [name]
+    assert name not in studio_skills.instructions(cfg, "开发", tmp_path)
+    assert name not in json.loads((tmp_path / "catalog.json").read_text())
+
+
 def test_skill_directory_is_explicit_and_lazy(tmp_path):
+    for item in studio_skills.catalog():
+        assert item["tools"] and item["source"] and item["license"]
+        if item["origin"] != "创游":
+            assert len(item["revision"]) == 40
     cfg = studio_config.load().model_copy(update={"disabled_skills": ["card-game"]})
     guide = studio_skills.instructions(cfg, "开发", tmp_path)
     docs = json.loads((tmp_path / "catalog.json").read_text())
@@ -378,12 +570,22 @@ def test_save_openrouter_fallback(management, legacy):
         page.get_by_label("备用 1", exact=True).select_option(fallback)
         page.locator("[data-pane=quality]").click()
         page.locator("[name=supervisor]").check()
+        page.locator("[name=specialists]").check()
+        page.locator("[data-pane=guides]").click()
+        publisher = page.locator('#skills input[value="ai-minigame-publisher"]')
+        expect(publisher).to_be_checked()
+        expect(page.locator("#skills")).to_contain_text("小游戏上架准备与渠道核对（仅指南）")
+        page.locator("#skillTest summary").click()
+        page.select_option("#trialSkill","touch-interaction")
+        page.select_option("#trialArm","trial")
         page.locator("#save").click()
         expect(page.locator("#feedback")).to_have_text("保存成功")
         cfg = studio_config.load()
-        assert cfg.supervisor and cfg.independent_qa
+        assert cfg.supervisor and cfg.independent_qa and cfg.specialists
+        assert cfg.trial_skill=="touch-interaction" and cfg.trial_arm=="trial"
         assert cfg.fallbacks == [studio_config.ModelChoice(model=fallback, thinking="high")]
-        sign_in()
+        page.reload()
+        expect(page.locator("#signal")).to_have_text("已连接")
         expect(page.get_by_label("备用 1", exact=True)).to_have_value(fallback)
         expect(page.locator("[name=supervisor]")).to_be_checked()
         browser.close()
@@ -395,6 +597,9 @@ def test_monitor_paging_and_polling(management, tmp_path):
 
     for i in range(12):
         with studio_runs.scope(tmp_path, f"job-{i}", f"测试工程 {i}") as result:
+            if i == 0:
+                studio_runs.record(None, skillLoads={"策划":{"game-spec":1}}, skills=["motion-feedback"],
+                                   skillReads={"motion-feedback":2}, media={"图片":"未请求"})
             result["status"] = "failed" if i == 0 else "ready"
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=game_preview.browser_path(), chromium_sandbox=True)
@@ -411,6 +616,12 @@ def test_monitor_paging_and_polling(management, tmp_path):
         page.locator("#filter").select_option("failed")
         expect(page.locator("#runs details")).to_have_count(1)
         page.locator("#runs summary").click()
+        expect(page.locator("#runs .detail")).to_contain_text("策划 · 自动附加 Skill · 需求拆解与验收 × 1")
+        expect(page.locator("#runs .detail")).to_contain_text("开发 · 主动读取 Skill · 操作手感、动画中断和音画同步 × 2")
+        page.locator("#runs .detail button").click()
+        expect(page.locator("#mediaRows")).to_contain_text("图片 · 未请求")
+        page.locator("#tasksTab").click()
+        page.locator("#projectFilter").select_option("")
         with studio_runs.scope(tmp_path, "new-job", "新增工程"):
             expect(page.locator("#total")).to_have_text("13", timeout=7000)
             expect(page.locator("#runs .detail")).to_be_visible()
@@ -577,16 +788,17 @@ def test_admin_web(management, tmp_path):
         page.get_by_label("备用 3供应商").select_option("openai")
         page.get_by_label("备用 3", exact=True).select_option("openai/gpt-5.4")
         page.locator("[data-pane=guides]").click()
-        page.locator("[value=card-game]").uncheck()
+        card_skill = page.locator("input[type=checkbox][value=card-game]")
+        card_skill.uncheck()
         page.locator("[data-view=home]").click()
         expect(page.locator("#dirty")).to_be_visible()
         page.locator("[data-view=config]").click()
-        expect(page.locator("[value=card-game]")).not_to_be_checked()
+        expect(card_skill).not_to_be_checked()
         page.locator("#save").click()
         expect(page.locator("#feedback")).to_have_text("保存成功")
         expect(page.locator("#dirty")).to_be_hidden()
         page.reload()
-        sign_in()
+        expect(page.locator("#identity")).to_have_text("admin")
         page.locator("[data-view=config]").click()
         expect(page.locator(".choice")).to_have_count(4)
         expect(page.get_by_label("备用 2供应商")).to_have_value("deepseek")
@@ -598,7 +810,7 @@ def test_admin_web(management, tmp_path):
         expect(page.locator("[name=max_minutes]")).to_have_value("72.5")
         assert studio_config.load().max_seconds == 4350
         expect(page.locator("[name=independent_qa]")).not_to_be_checked()
-        expect(page.locator("[value=card-game]")).not_to_be_checked()
+        expect(card_skill).not_to_be_checked()
         page.locator("[data-view=home]").click()
         with studio_runs.scope(tmp_path, "job", "测试牌局"):
             expect(page.locator("#active")).to_have_text("1", timeout=7000)

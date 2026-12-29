@@ -14,17 +14,26 @@ async function request(url,body){
   if(url.endsWith('/content'))return res.blob()
   return url==='/console'?res.text():res.json()
 }
-el('login').onsubmit=async e=>{
+async function enter(user){
+  token=user.token
+  el('login').reset()
+  // 仅插入经认证的本机静态模板，账号与模型数据均走 textContent。
+  document.body.innerHTML=await request('/console')
+  consolePage(user)
+}
+const loginForm=el('login')
+loginForm.hidden=true
+request('/api/session/'+location.port,'{}').then(enter).catch(()=>{
+  token=''
+  loginForm.hidden=false
+})
+loginForm.onsubmit=async e=>{
   e.preventDefault()
   const login=e.currentTarget
   login.querySelector('button').disabled=true
   try{
     const user=await request('/api/login',JSON.stringify(Object.fromEntries(new FormData(login))))
-    token=user.token
-    login.reset()
-    // 仅插入经认证的本机静态模板，账号与模型数据均走 textContent。
-    document.body.innerHTML=await request('/console')
-    consolePage(user)
+    await enter(user)
   }catch(err){
     token=''
     if(el('notice'))el('notice').textContent=err.message
@@ -32,7 +41,20 @@ el('login').onsubmit=async e=>{
   }
 }
 
+// 原生 selectedcontent 自动跟随选中项，给长名称留出独立的省略区域。
+function styleSelect(select){
+  if(!CSS.supports('appearance','base-select')||!window.HTMLSelectedContentElement)return
+  const trigger=document.createElement('button')
+  trigger.type='button'
+  trigger.append(document.createElement('selectedcontent'))
+  select.prepend(trigger)
+}
+function setOptions(select,...options){
+  select.replaceChildren(...options)
+  styleSelect(select)
+}
 function consolePage(user){
+document.querySelectorAll('select').forEach(styleSelect)
 el('identity').textContent=user.username
 el('logout').onclick=async()=>{try{await request('/api/logout','{}')}finally{location.reload()}}
 const form=el('devForm')
@@ -126,7 +148,7 @@ let overviewRuns=[],overviewScope=false
 function openMonitor(stat){
   const tokens=stat==='tokens'
   const usage=tokens||stat==='images'||stat==='cost'
-  if(tokens&&(!overviewRuns.some(r=>r.tokens)||overviewRuns.some(r=>r.tokens!==(r.agents||[]).reduce((n,a)=>n+a.tokens,0)))){
+  if(tokens&&(!overviewRuns.some(r=>r.tokens)||overviewRuns.some(r=>r.tokens!==r.rows.flatMap(x=>x.agents||[]).reduce((n,a)=>n+a.tokens,0)))){
     tokenDistribution(overviewRuns)
     return
   }
@@ -138,7 +160,7 @@ function openMonitor(stat){
   lastRuns=undefined
   resetFilters()
   if(!usage&&stat)el('filter').value=stat
-  el('groupBy').value=tokens?'task':'model'
+  el('groupBy').value=tokens?'project':'model'
   monitorTab(usage)
   if(stat==='images'){
     el('roleFilter').value='图片生成'
@@ -194,13 +216,13 @@ const badge=r=>node('span',state(r),'badge '+(r.active?'running':failed(r)?'fail
 function title(r){
   const cell=node('div','','title')
   const revision=/^[0-9a-f]{32}-(\d+)$/.exec(r.id)
-  const info=[revision?'第 '+revision[1]+' 稿':'',r.model,r.thinking].filter(Boolean)
+  const info=[r.rows?r.rows.length+' 条执行记录':revision?'第 '+revision[1]+' 稿':'',r.model,r.thinking].filter(Boolean)
   cell.append(node('b',r.title),node('small',info.join(' · ')))
   return cell
 }
 // 任务与 Agent 共用作者、作品、稿件和状态。模型与角色只过滤 Agent 的分项。
 const authorKey=r=>r.author||'unknown'
-const projectKey=r=>r.project||'unknown'
+const projectKey=r=>r.project||r.id
 const authorName=r=>r.author?'作者 '+r.author.slice(0,10):'未知作者'
 function taskName(r){
   const revision=/^[0-9a-f]{32}-(\d+)$/.exec(r.id)
@@ -223,9 +245,9 @@ function tokenDistribution(runs){
   function draw(){
     const daily=group.value==='day'
     el('tokenHelp').textContent=!total?'暂无 Token 用量记录，收到模型用量回执后会在这里显示。':
-      daily?'按任务最后更新日期归集累计用量，无法还原每天的实际消耗。':'最近 60 条任务中有用量缺少 Agent 明细，以下按任务累计值统计。'
+      daily?'按执行记录最后更新日期归集累计用量，无法还原每天的实际消耗。':'最近 60 个任务中有用量缺少 Agent 明细，以下按任务累计值统计。'
     const groups=new Map()
-    for(const r of runs){
+    for(const r of daily?runs.flatMap(t=>t.rows):runs){
       if(!r.tokens)continue
       const key=daily?new Date(r.updated*1000).toLocaleDateString('zh-CN'):r.id
       if(!groups.has(key))groups.set(key,{label:daily?key:taskName(r),tokens:0})
@@ -254,26 +276,20 @@ function options(id,values){
   const key=JSON.stringify([...entries])
   if(select.optionsKey===key)return
   select.optionsKey=key
-  select.replaceChildren(select.options[0],...Array.from(entries,([value,label])=>new Option(label,value)))
+  setOptions(select,select.options[0],...Array.from(entries,([value,label])=>new Option(label,value)))
   select.value=entries.has(previous)?previous:''
 }
 function taskSelection(){
   options('authorFilter',recent.map(r=>[authorKey(r),authorName(r)]))
   const byAuthor=recent.filter(r=>!el('authorFilter').value||authorKey(r)===el('authorFilter').value)
-  const projects=new Map()
-  for(const r of byAuthor){
-    if(!projects.has(projectKey(r))||r.id.startsWith(r.project+'-')){
-      projects.set(projectKey(r),r.project?r.title+' · '+r.project.slice(0,8):'未知作品')
-    }
-  }
-  options('projectFilter',projects)
-  const byProject=byAuthor.filter(r=>!el('projectFilter').value||projectKey(r)===el('projectFilter').value)
-  options('taskFilter',byProject.map(r=>[r.id,taskName(r)]))
+  options('projectFilter',byAuthor.map(t=>[t.id,taskName(t)]))
+  const byProject=byAuthor.filter(t=>!el('projectFilter').value||t.id===el('projectFilter').value)
+  options('taskFilter',byProject.flatMap(t=>t.rows.map(r=>[r.id,taskName(r)])))
   const query=el('query').value.trim().toLowerCase()
   const filter=el('filter').value
   return byProject.filter(r=>{
-    if(el('taskFilter').value&&el('taskFilter').value!==r.id)return false
-    if(query&&![r.title,r.model,r.id,...usageRows(r).map(a=>a.model)].some(s=>s?.toLowerCase().includes(query)))return false
+    if(el('taskFilter').value&&!r.executions.includes(el('taskFilter').value))return false
+    if(query&&![r.title,r.id,...r.rows.flatMap(x=>[x.id,x.title,x.model,...usageRows(x).map(a=>a.model)])].some(s=>s?.toLowerCase().includes(query)))return false
     if(filter==='failed')return failed(r)
     if(filter==='ready')return !r.active&&r.stage==='ready'
     return filter==='all'||r[filter]
@@ -379,6 +395,26 @@ function showImages(rows,onlyImages){
     return entry
   }))
 }
+function failures(rows){
+  const counts=new Map()
+  for(const row of rows){
+    if(!row.failed)continue
+    let unknown=row.failed
+    const record=(reason,n)=>{
+      const key=row.role+' · '+reason
+      counts.set(key,(counts.get(key)||0)+n)
+    }
+    for(const [reason,n] of Object.entries(row.failureReasons||{})){
+      record(reason,n)
+      unknown-=n
+    }
+    if(unknown>0)record('未记录详细原因',unknown)
+  }
+  return [...counts].map(([label,n])=>label+' × '+n).join(' / ')
+}
+function mediaSummary(entry){
+  return Object.entries(entry.media).map(([name,text])=>name+' · '+text).join(' / ')
+}
 function drawAgents(tasks){
   const rows=tasks.flatMap(r=>usageRows(r).map(a=>({...a,author:authorKey(r),project:projectKey(r),task:r.id})))
   options('modelFilter',rows.map(a=>[a.model,a.model]))
@@ -386,11 +422,17 @@ function drawAgents(tasks){
   const filtered=rows.filter(a=>(!el('modelFilter').value||a.model===el('modelFilter').value)&&
     (!el('roleFilter').value||a.role===el('roleFilter').value))
   const sum=totals(filtered)
+  const media=tasks.filter(r=>r.media)
+  el('mediaPanel').hidden=!media.length||!el('projectFilter').value||!!el('roleFilter').value||!!el('modelFilter').value
+  el('mediaRows').replaceChildren()
+  if(!el('mediaPanel').hidden){
+    for(const entry of media)el('mediaRows').append(node('p',taskName(entry)+' · '+mediaSummary(entry)))
+  }
   const onlyImages=el('roleFilter').value==='图片生成'||(sum.imageCalls>0&&!sum.calls)
   showImages(filtered,onlyImages)
   const legacy=tasks.filter(r=>r.calls>(r.agents||[]).reduce((n,a)=>n+a.calls,0)||r.tokens>(r.agents||[]).reduce((n,a)=>n+a.tokens,0))
-  el('coverage').textContent='覆盖 '+new Set(filtered.map(a=>a.task)).size+' 个任务'+
-    (legacy.length?' · '+legacy.length+' 个任务有历史用量无法拆分，已排除该部分':'')
+  el('coverage').textContent='覆盖 '+new Set(filtered.map(a=>a.project)).size+' 个任务'+
+    (legacy.length?' · '+legacy.length+' 条执行记录有历史用量无法拆分，已排除该部分':'')
   el('agentCalls').textContent=number(sum.calls)
   el('agentStatus').textContent=sum.running+' 进行中 · '+sum.failed+' 未完成'
   el('agentTime').textContent=agentTime(sum)
@@ -419,6 +461,7 @@ function drawAgents(tasks){
     link.title=label
     const cell=node('div','')
     cell.append(link)
+    if(g.failed)cell.append(node('small',failures(byKey.get(g.key))))
     if(g.calls)cell.append(shareBar(g.tokens,sum.tokens))
     if(g.imageCalls)cell.append(node('small','生图 '+g.images+' 张 / '+g.imageCalls+' 次'))
     row.append(cell,node('span',g.calls?g.calls+' / '+g.failed:'—'),node('span',agentTime(g)),
@@ -430,7 +473,8 @@ function drawAgents(tasks){
 
 function drawRuns(){
   const matches=taskSelection()
-  if(!el('agentView').hidden)drawAgents(matches)
+  const selected=el('taskFilter').value
+  if(!el('agentView').hidden)drawAgents(matches.flatMap(t=>t.rows).filter(r=>!selected||selected===r.id))
   const pages=Math.max(1,Math.ceil(matches.length/pageSize))
   page=Math.min(pages,Math.max(1,page))
   el('matches').textContent='共 '+matches.length+' 条'
@@ -446,11 +490,30 @@ function drawRuns(){
     const summary=node('summary','','columns')
     summary.append(title(r),badge(r),node('span',duration(r.seconds)),node('span',number(r.tokens)+(r.missing?'（回执缺失）':'')),node('time',when(r)))
     const detail=node('div','','detail')
-    detail.append(node('b','推理 '+r.calls+' 次 · 工具 '+r.tools+' 次 · 修复 '+r.repairs+' 次'),
-      node('p',r.history.map(h=>stages[h]||h).join(' → ')))
-    if(r.skills.length)detail.append(node('p','已读取 Skill · '+r.skills.map(key=>skillTitles.get(key)||key).join('、')))
+    detail.append(node('b','累计推理 '+r.calls+' 次 · 工具 '+r.tools+' 次 · 修复 '+r.repairs+' 次'))
+    for(const entry of r.rows){
+      if(selected&&selected!==entry.id)continue
+      if(entry.quiet)detail.append(node('p','超过 2 分钟没有新输出或步骤，任务仍在执行。'))
+      detail.append(node('p',taskName(entry)+' · '+duration(entry.seconds)+' · '+number(entry.tokens)+' Token'),
+        node('small',entry.history.map(h=>stages[h]||h).join(' → ')))
+      const guides=counts=>Object.entries(counts).map(([k,n])=>(skillTitles.get(k)||k)+' × '+n).join('、')
+      for(const [role,counts] of Object.entries(entry.skillLoads||{})){
+        detail.append(node('p',role+' · 自动附加 Skill · '+guides(counts)))
+      }
+      if(entry.skills?.length){
+        const reads=entry.skills.map(k=>(skillTitles.get(k)||k)+(entry.skillReads?.[k]?' × '+entry.skillReads[k]:'（次数未记录）'))
+        detail.append(node('p','开发 · 主动读取 Skill · '+reads.join('、')))
+      }
+      if(!entry.skillLoads&&!entry.skillReads)detail.append(node('small','未记录自动附加的 Skill，无法据此判断是否使用。'))
+      if(entry.visualTools)detail.append(node('small','最近一次画面开发可用渠道 · '+
+        Object.entries(entry.visualTools).map(([name,models])=>name+' '+(models.join(' → ')||'未启用')).join(' / ')))
+      if(entry.media)detail.append(node('p',mediaSummary(entry)))
+      if(entry.techniques?.length)detail.append(node('small','成品试玩观察 · '+entry.techniques.join('、')))
+      const failed=failures(entry.agents||[])
+      if(failed)detail.append(node('p','未完成 · '+failed))
+    }
     const usage=button('查看 Agent 用量 →',()=>{
-      el('taskFilter').value=r.id
+      el('projectFilter').value=r.id
       el('modelFilter').value=el('roleFilter').value=''
       el('groupBy').value='model'
       monitorTab(true)
@@ -471,7 +534,9 @@ el('prev').onclick=()=>changePage(page-1)
 el('next').onclick=()=>changePage(page+1)
 el('query').oninput=el('filter').onchange=()=>changePage(1)
 
-function overview({runs:records,settings,providers,skills,allRuns}){
+function overview({runs:entries,tasks,settings,providers,skills,allRuns}){
+  const byId=new Map(entries.map(r=>[r.id,r]))
+  let records=tasks.map(t=>({...t,rows:t.executions.map(id=>byId.get(id))}))
   const runs=records.slice(0,60)
   overviewRuns=runs
   const provider=settings.model.split('/')[0]
@@ -491,7 +556,7 @@ function overview({runs:records,settings,providers,skills,allRuns}){
   el('active').textContent=runs.filter(r=>r.active).length
   el('reviews').textContent=runs.filter(r=>r.reviewing).length
   el('tokens').textContent=number(runs.reduce((sum,r)=>sum+r.tokens,0))
-  const usage=totals(runs.flatMap(usageRows))
+  const usage=totals(runs.flatMap(t=>t.rows.flatMap(usageRows)))
   el('imageCount').textContent=number(usage.images)
   el('totalCost').textContent=money(usage)
   el('empty').hidden=runs.length>0
@@ -594,9 +659,24 @@ function renderRoutes(data){
   chain=[{model:s.model,thinking:s.thinking},...s.fallbacks]
   drawModels()
   modelMode(form.querySelector('[data-mode][aria-pressed=true]').dataset.mode)
-  el('audioReview').value=s.audio_review_model||''
+  const primary=el('audioReview'),backup=el('audioFallback')
+  backup.parentElement.hidden=!data.listeners
+  if(data.listeners){
+    for(const select of [primary,backup]){
+      setOptions(select,select.options[0],...Object.entries(data.listeners).map(([id,title])=>new Option('OpenRouter · '+title,id)))
+    }
+    el('listenerState').textContent=(data.unavailableListeners||[]).map(id=>data.listeners[id]+' 当前地区不可用').join('，')
+    backup.value=s.audio_review_fallback||''
+  }
+  primary.value=s.audio_review_model||''
+  primary.onchange=()=>{
+    if(!primary.value||backup.value===primary.value)backup.value=''
+    backup.disabled=!primary.value
+    for(const opt of backup.options)opt.disabled=!!opt.value&&opt.value===primary.value
+  }
+  primary.onchange()
   el('imageKey').textContent=providers.openrouter?.configured?'已配置 OPENROUTER_API_KEY，图片和视频共用此密钥。':'启用前请配置 OPENROUTER_API_KEY 并重启。'
-  el('imageMax').replaceChildren(...(data.imageResolutions||[]).map(v=>new Option(v,v)))
+  setOptions(el('imageMax'),...(data.imageResolutions||[]).map(v=>new Option(v,v)))
   el('imageMax').value=s.image_max_resolution||''
   el('videoMaxSeconds').value=s.video_max_seconds??''
   el('capacity').hidden=el('projectMiB').disabled=s.project_mib===undefined
@@ -614,7 +694,7 @@ function renderRoutes(data){
     if(!catalog)continue
     for(const [index,suffix] of ['Primary','Fallback'].entries()){
       const input=el(kind+suffix)
-      input.replaceChildren(input.options[0],...Object.entries(catalog).map(([key,name])=>new Option(name,key)))
+      setOptions(input,input.options[0],...Object.entries(catalog).map(([key,name])=>new Option(name,key)))
       input.value=s[kind+'_models'][index]||''
     }
     mediaOptions(kind)
@@ -664,6 +744,7 @@ function drawModels(){
     const move=to=>{chain.splice(to,0,...chain.splice(index,1));form.oninput();drawModels()}
     const field=(title,select)=>{
       const name=node('label',title)
+      styleSelect(select)
       name.append(select)
       return name
     }
@@ -696,6 +777,11 @@ function skillOption(s,enabled){
   text.append(node('small',s.group+' · '+s.origin))
   label.append(input,text)
   label.title=s.id
+  if(s.source){
+    text.append(node('small',[s.source,s.revision?.slice(0,8),s.license].filter(Boolean).join(' · ')))
+    text.append(node('small',s.tools))
+    label.title=[s.id,s.source,s.revision,s.license,s.tools].filter(Boolean).join('\n')
+  }
   card.append(label)
   if(s.custom){
     const preview=button('预览',async()=>{
@@ -735,6 +821,7 @@ el('uploadSkill').onclick=async()=>{
     })
     const data=await request('/api/skills',JSON.stringify({filename:file.name,title,content}))
     if(!Array.from(el('skills').querySelectorAll('input')).some(i=>i.value===data.id)){
+      el('trialSkill').add(new Option(data.title+' · '+data.id.slice(-8),data.id))
       el('skills').prepend(skillOption({...data,group:'开发',origin:'上传',custom:true},false))
     }
     status.textContent='已保存「'+data.title+'」及 '+data.references+' 份参考资料，跳过 '+data.ignored+' 个文件。请预览后勾选启用。'
@@ -750,9 +837,29 @@ el('uploadSkill').onclick=async()=>{
 function count(){
   el('count').textContent='已启用 '+document.querySelectorAll('#skills input:checked').length+' 项'
 }
+function comparisons(data){
+  const list=el('comparisons')
+  list.replaceChildren()
+  for(const r of data.comparisons||[]){
+    const row=node('div','','option')
+    row.append(node('strong',(skillTitles.get(r.skill)||r.skill)+' · '+r.version.slice(0,8)+' · 需求 '+r.group.slice(0,8)+' · '+(r.arm==='trial'?'试用':'对照')))
+    row.append(node('p','通过 '+r.passed+'/'+r.attempts+' · 读取 '+r.reads+' · 验收失败 '+r.defects+' · 返工 '+r.repairs+' · 共 '+r.seconds+' 秒 · 每个合格版本 '+(r.perPass===null?'暂无完整计费':'$'+Number(r.perPass).toFixed(6))))
+    list.append(row)
+  }
+  if(!list.children.length)list.textContent='当前范围暂无已结束的对照任务'
+}
+let showAllTrials=false
+el('allTrials').onclick=async()=>{
+  try{
+    showAllTrials=!showAllTrials
+    comparisons(await request('/api/admin'+(showAllTrials?'?all_runs=true':'')))
+    el('allTrials').textContent=showAllTrials?'只看近期对照':'查看全部对照'
+  }catch(e){el('uploadState').textContent=e.message}
+}
 function render(data,reset){
   const {settings,skills}=data
   skillTitles=new Map(skills.map(s=>[s.id,s.title]))
+  if(!showAllTrials||data.allRuns)comparisons(data)
   if(reset||!version){
     version=data.version
     form.elements.max_minutes.value=Number((settings.max_seconds/60).toFixed(6))
@@ -761,6 +868,10 @@ function render(data,reset){
     providers=data.providers
     renderRoutes(data)
     form.elements.supervisor.checked=settings.supervisor
+    form.elements.specialists.checked=!!settings.specialists
+    setOptions(el('trialSkill'),new Option('关闭试用',''),...skills.map(s=>new Option(s.title+' · '+(s.custom?s.id.slice(-8):s.id),s.id)))
+    el('trialSkill').value=settings.trial_skill||''
+    el('trialArm').value=settings.trial_arm||'control'
     // 静态页面可能先于 Python 服务更新，只提交当前服务支持的开关。
     const qa=form.elements.independent_qa
     qa.disabled=typeof settings.independent_qa!=='boolean'
@@ -875,6 +986,8 @@ form.onsubmit=e=>{
     fallbacks:choices.slice(1).map(({model,thinking})=>({model,thinking})),
     max_seconds:budgetSeconds(),
     supervisor:form.elements.supervisor.checked,
+    specialists:form.elements.specialists.checked,
+    trial_skill:el('trialSkill').value,trial_arm:el('trialArm').value,
     disabled_skills:Array.from(document.querySelectorAll('#skills input:not([data-custom]):not(:checked)'),n=>n.value)}
   if(uploadsSupported)settings.enabled_uploads=Array.from(document.querySelectorAll('#skills input[data-custom]:checked'),n=>n.value)
   if(!el('imageConfig').hidden){
@@ -892,6 +1005,7 @@ form.onsubmit=e=>{
     settings.local_sfx=el('localSfx').value==='on'
     if(settings.local_sfx)settings.sfx_max_seconds=el('sfxMaxSeconds').valueAsNumber
     settings.audio_review_model=el('audioReview').value
+    if(!el('audioFallback').parentElement.hidden)settings.audio_review_fallback=el('audioFallback').value
     settings.sound_design=el('soundDesign').checked
   }
   if(!form.elements.independent_qa.disabled)settings.independent_qa=form.elements.independent_qa.checked

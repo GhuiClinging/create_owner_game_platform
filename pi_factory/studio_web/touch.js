@@ -1,6 +1,6 @@
 // 仅注入请求模拟的 iframe，原始作品文件不变。鼠标模拟单指，不伪装系统或 UA。
 ;(() => {
-  if (!window.Touch || !window.TouchEvent) {
+  if (!window.PointerEvent) {
     parent.postMessage('touch-unavailable', '*')
     return
   }
@@ -8,7 +8,9 @@
   function dispatch(event, kind) {
     const {clientX, clientY, screenX, screenY, pageX, pageY, pointerId} = event
     const end = kind==='up' || kind==='cancel'
-    const point = new Touch({identifier:pointerId, target, clientX,clientY,screenX,screenY,pageX,pageY})
+    const init = {identifier:pointerId, target, clientX,clientY,screenX,screenY,pageX,pageY}
+    let point
+    try { point = new Touch(init) } catch { point = init }
     const active = end ? [] : [point]
     const node = target
     if (end) target = null
@@ -18,9 +20,15 @@
       pressure:end?0:.5, buttons:end?0:1, button:kind==='move'?-1:0
     }))
     const name = {down:'start',move:'move',up:'end',cancel:'cancel'}[kind]
-    const touched = node.dispatchEvent(new TouchEvent('touch'+name, {
-      ...options, touches:active, targetTouches:active, changedTouches:[point]
-    }))
+    const lists = {touches:active, targetTouches:active, changedTouches:[point]}
+    let simulated
+    try {
+      simulated = new TouchEvent('touch'+name, {...options,...lists})
+    } catch {
+      // 部分 WebKit 暴露了 Touch 接口但不允许构造。仅在显式模拟时派发兼容事件。
+      simulated = Object.assign(new Event('touch'+name, options),lists)
+    }
+    const touched = node.dispatchEvent(simulated)
     if (!ok || !touched) event.preventDefault()
   }
   for (const kind of ['down','move','up','cancel']) {

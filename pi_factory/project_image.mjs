@@ -97,6 +97,7 @@ export function registerImage(pi,id,routes=JSON.parse(process.env.CHUANGYOU_IMAG
           if(![429,503].includes(status)||signal?.aborted)break
         }finally{
           receipt.seconds=(performance.now()-started)/1000
+          receipt.status=status
         }
       }
       return result(failed,{attempts})

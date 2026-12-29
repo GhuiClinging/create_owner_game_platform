@@ -55,7 +55,7 @@ export default function(){
         return run(argv, **kwargs)
 
     monkeypatch.setattr(subprocess, "run", intercept)
-    with pytest.raises(ValueError, match="没有正常完成"):
+    with pytest.raises(ValueError, match="身份验证失败"):
         game.ask_pi("offline", {})
     assert json.loads(sent.read_text()) == {"host": host, "model": model, "authenticated": True}
 
@@ -142,6 +142,26 @@ def fake(monkeypatch, outcomes):
     return calls
 
 
+def test_structured_output_starts_fresh_then_moves_forward(monkeypatch, chain):
+    calls = fake(monkeypatch, [""]*6)
+    seen = []
+    receipt = {}
+    def ask(feedback):
+        seen.append(feedback)
+        answer = game.ask_pi("offline",receipt)
+        if len(seen)<6:
+            raise game.InvalidReply("缺少边界" if len(seen)==1 else "第 2 组不变量错误")
+        return answer
+    assert game.corrected("测试",receipt,ask,previous="旧稿反馈")=="done"
+    assert [m for m,_ in calls]==[chain[0]]*3+[chain[1]]*2+[chain[2]]
+    assert "缺少边界" in seen[2] and "不变量" in seen[2]
+    assert len(receipt["corrections"])==5 and "_modelStart" not in receipt
+    from pi_factory import engineering
+    cfg = studio_config.load()
+    assert engineering.next_repair_route(dict(model=chain[0]),cfg)==chain[1]
+    assert engineering.next_repair_route(dict(model=chain[-1]),cfg) is None
+
+
 def test_order_and_stop_on_success(monkeypatch, chain):
     calls = fake(monkeypatch, ["HTTP 429", "503 overloaded", ""])
     record = {}
@@ -152,13 +172,16 @@ def test_order_and_stop_on_success(monkeypatch, chain):
 
 
 @pytest.mark.parametrize(
-    "error",
-    ["401 unauthorized", "402 payment required", "content filter", "bad tool", "quota exceeded 429"],
+    ("error","diagnostic"),
+    [("401 unauthorized","身份验证失败"), ("402 payment required","额度不足"), ("content filter","内容限制"),
+     ("bad tool","没有正常完成"), ("quota exceeded 429","配额"), ("403 forbidden","模型权限")],
 )
-def test_permanent_failures_do_not_switch(monkeypatch, chain, error):
-    calls = fake(monkeypatch, [error])
-    with pytest.raises(ValueError):
-        game.ask_pi("offline", {})
+def test_permanent_failures_do_not_switch(monkeypatch, chain, error, diagnostic):
+    calls = fake(monkeypatch, [error+" private-data"])
+    receipt = {}
+    with pytest.raises(ValueError,match=diagnostic) as exc:
+        game.corrected("独立测试",receipt,lambda _:game.ask_pi("offline", receipt))
+    assert "private-data" not in str(exc.value)
     assert len(calls) == 1
 
 

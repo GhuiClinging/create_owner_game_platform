@@ -1,5 +1,6 @@
 """创游素材库。所有作品共享素材，按摘要复用文件并独立记录使用来源。"""
 
+import fcntl
 import hashlib
 import json
 import math
@@ -12,7 +13,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from pi_factory import sound_edit, studio_config, asset_storage
 
@@ -87,6 +88,18 @@ class Derive(BaseModel):
     edit: sound_edit.Edit
 
 
+class SelectedAsset(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    revision: int = Field(ge=1)
+
+
+class Removal(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    items: list[SelectedAsset] = Field(min_length=1, max_length=100)
+    confirmed: bool
+
+
 def location():
     db = studio_config.deployment().database.resolve()
     return db.parent / "assets" / db.stem
@@ -103,7 +116,9 @@ def project_key(root, project):
 
 
 class Library:
-    def __init__(self, folder):
+    def __init__(self, folder, *, exclude_task=None):
+        self.exclude_task = exclude_task
+        self.excluded = set()
         self.folder = Path(folder).resolve()
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
         with self.db() as db:
@@ -119,10 +134,17 @@ class Library:
               PRIMARY KEY(asset,project,task,action));
             CREATE TABLE IF NOT EXISTS decisions (
               asset TEXT, manager TEXT, scope TEXT, confirmed INTEGER, created REAL);
+            CREATE TABLE IF NOT EXISTS removed_digests (
+              sha TEXT PRIMARY KEY, manager TEXT NOT NULL, removed REAL NOT NULL);
             CREATE INDEX IF NOT EXISTS use_asset ON uses(asset);
             CREATE INDEX IF NOT EXISTS asset_digest ON assets(sha);
             UPDATE assets SET scope='public', revision=revision+1 WHERE scope!='public';
             """)
+            if exclude_task:
+                # 仅隔离本次正式开发的原型。去重入库的文件也按实际使用记录排除。
+                self.excluded = {row[0] for row in db.execute("""
+                    SELECT sha FROM assets WHERE task=? OR id IN
+                    (SELECT asset FROM uses WHERE task=?)""", (exclude_task, exclude_task))}
 
     @contextmanager
     def db(self):
@@ -143,11 +165,27 @@ class Library:
         media = mimetypes.guess_type("file." + row["ext"])[0] or "application/octet-stream"
         return Response(self.read(row), media_type=media, headers={"Content-Disposition": "attachment"})
 
-    def add(self, data, ext, project, task, model, title="", tags="", parents=(), params=None, kind=None):
+    @contextmanager
+    def mutation(self, sha):
+        # 后台和独立工具进程共用。按摘要分组互斥，OSS 等待期间不占用 SQLite 写锁。
+        if not re.fullmatch("[a-f0-9]{64}", sha):
+            raise ValueError("无效素材摘要")
+        with (self.folder / (".asset-" + sha[0] + ".lock")).open("ab") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    def add(self, data, ext, project, task, model, title="", tags="", parents=(), params=None, kind=None, *, historical=False):
         if ext not in KINDS or not data or (kind and kind not in LABELS):
             raise ValueError("素材为空或类型不支持")
-        kind = kind or KINDS[ext]
         sha = digest(data)
+        with self.mutation(sha):
+            if historical:
+                with self.db() as db:
+                    if db.execute("SELECT 1 FROM removed_digests WHERE sha=?", (sha,)).fetchone():
+                        return None
+            return self._add(sha, data, ext, project, task, model, title, tags, parents, params, kind or KINDS[ext])
+
+    def _add(self, sha, data, ext, project, task, model, title, tags, parents, params, kind):
         parents = json.dumps(parents)
         params = json.dumps(params or {}, sort_keys=True, ensure_ascii=False)
         values = (kind, sha, parents, params)
@@ -226,6 +264,8 @@ class Library:
             row = db.execute("SELECT * FROM assets WHERE id=?", (key,)).fetchone()
             if not row:
                 raise ValueError("素材不存在")
+            if row["sha"] in self.excluded:
+                raise ValueError("原型素材仅供验收对照，请选择其他素材")
             item = dict(row)
             for k in ("metadata", "params", "parents"):
                 item[k] = json.loads(row[k])
@@ -255,7 +295,7 @@ class Library:
         ranked = []
         with self.db() as db:
             rows = db.execute(
-                """SELECT id,project,kind,scope,title,tags,description,model,size,ext,created,
+                """SELECT id,project,kind,scope,title,tags,description,model,size,ext,created,sha,revision,
                     json_extract(metadata,'$.duration') AS duration,
                     COALESCE((SELECT json_extract(target,'$.backend') FROM storage_objects WHERE name=a.kind||'/'||a.sha||'.'||a.ext),'local') AS backend,
                     (SELECT count(*) FROM uses u WHERE u.asset=a.id AND action='导入') AS uses
@@ -263,20 +303,81 @@ class Library:
                 (kind, kind),
             )
             for row in rows:
+                if row["sha"] in self.excluded:
+                    continue
                 text = " ".join(
                     [row["title"], row["tags"], row["description"], LABELS[row["kind"]], row["model"]]
                 )
                 score = relevance(query, words, text)
+                if project is None and query.startswith("#"):
+                    score = 1 if row["sha"].startswith(query[1:].lower()) else 0
                 if score:
                     item = dict(row)
+                    fingerprint = item.pop("sha")[:10]
                     if project is not None:
                         item.pop("project")
+                        item.pop("revision")
+                    else:
+                        item["fingerprint"] = fingerprint
                     ranked.append((score, row["created"], item))
         ranked.sort(key=lambda x: x[:2], reverse=True)
         return dict(total=len(ranked), items=[r[2] for r in ranked[offset : offset + size]])
 
+    def remove(self, body, manager):
+        requested = {item.id: item.revision for item in body.items}
+        if not body.confirmed or len(requested) != len(body.items):
+            raise ValueError("请确认删除且不要重复选择素材")
+        deleted, failed = [], []
+        pending = set(requested)
+        while pending:
+            key = pending.pop()
+            group = {key}
+            try:
+                with self.db() as db:
+                    row = db.execute("SELECT * FROM assets WHERE id=?", (key,)).fetchone()
+                if not row:
+                    raise ValueError("素材已不存在，请刷新")
+                with self.mutation(row["sha"]):
+                    # 一个物理文件可以对应不同剪辑来源，只有所有引用都被确认才允许删除。
+                    with self.db() as db:
+                        refs = dict(db.execute(
+                            "SELECT id,revision FROM assets WHERE kind=? AND sha=? AND ext=?",
+                            (row["kind"], row["sha"], row["ext"]),
+                        ))
+                    if key not in refs:
+                        raise ValueError("素材已不存在，请刷新")
+                    group = refs.keys() & requested.keys()
+                    pending.difference_update(group)
+                    if group != refs.keys():
+                        raise ValueError("文件由多条素材共用，请同时选择相同内容编号的全部记录")
+                    if any(requested[k] != rev for k, rev in refs.items()):
+                        raise ValueError("素材已修改，请刷新后重新选择")
+                    name = asset_storage.name_for(row)
+                    asset_storage.remove(self, row)
+                    with self.db() as db:
+                        keys = [(k,) for k in group]
+                        db.executemany("DELETE FROM uses WHERE asset=?", keys)
+                        db.executemany("DELETE FROM decisions WHERE asset=?", keys)
+                        db.executemany("DELETE FROM assets WHERE id=?", keys)
+                        db.execute("DELETE FROM storage_objects WHERE name=?", (name,))
+                        db.execute("INSERT OR REPLACE INTO removed_digests VALUES(?,?,?)",
+                                   (row["sha"], manager, time.time()))
+                    with self.db() as db:
+                        if db.execute("SELECT 1 FROM storage_objects WHERE name=?", (name,)).fetchone() or any(
+                            db.execute("SELECT 1 FROM assets WHERE id=?", (k,)).fetchone() for k in group
+                        ):
+                            raise studio_config.SaveMismatch
+                    deleted.extend(group)
+            except (sqlite3.Error, studio_config.SaveMismatch, OSError):
+                failed.extend(dict(id=k, reason="删除结果未确认，请刷新并核对存储后重试") for k in group)
+            except ValidationError:
+                failed.extend(dict(id=k, reason="素材存储记录异常") for k in group)
+            except ValueError as exc:
+                failed.extend(dict(id=k, reason=str(exc)) for k in group)
+        return {"deleted": deleted, "failed": failed}
+
     def update(self, key, body, manager):
-        with self.db() as db:
+        with self.mutation(self.get(key)["sha"]), self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             old = db.execute("SELECT * FROM assets WHERE id=?", (key,)).fetchone()
             if not old or old["revision"] != body.revision:
@@ -294,7 +395,8 @@ class Library:
     def record(self, key, project, task, action):
         with self.db() as db:
             db.execute(
-                "INSERT OR IGNORE INTO uses VALUES(?,?,?,?,?)", (key, project, task, action, time.time())
+                "INSERT OR IGNORE INTO uses SELECT id,?,?,?,? FROM assets WHERE id=?",
+                (project, task, action, time.time(), key)
             )
 
     def derive(self, key, body, project=None, task=None):

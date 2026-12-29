@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import errno
+import base64
 import fcntl
 import json
 import mimetypes
@@ -14,14 +15,14 @@ import sqlite3
 import threading
 import time
 import uuid
-from contextlib import closing
+from contextlib import asynccontextmanager, closing
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
 import uvicorn
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from pi_factory import (
@@ -31,6 +32,9 @@ from pi_factory import (
     creation,
     game,
     game_preview,
+    mobile_preview,
+    studio_live,
+    studio_edits,
     project_storage as objects,
     studio_runs,
 )
@@ -62,17 +66,23 @@ class Draft(BaseModel):
     revision: int = Field(ge=0)
     text: str = Field(min_length=1, max_length=4000)
     genre: list[str] = Field(default_factory=list, max_length=2)
-    mode: Literal["draft", "discuss", "direct", "full", "follow", "ask"] = "draft"
+    mode: Literal["draft", "discuss", "direct", "full", "follow", "ask", "guide", "queue"] = "draft"
     device: Literal["auto", "mobile", "desktop", "both"] | None = None
     orientation: Literal["auto", "portrait", "landscape", "adaptive"] | None = None
     requestId: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
     picture: artwork.Picture | None = None
+    mark: studio_edits.Mark | None = None
+
+
+class ProjectName(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+    title: str = Field(min_length=1, max_length=48, pattern=r"^[^\x00-\x1f\x7f]+$")
 
 
 class Decision(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     revision: int = Field(ge=1)
-    action: Literal["confirm", "retry", "stop", "cancel", "pause", "resume", "retest"]
+    action: Literal["confirm", "retry", "stop", "cancel", "pause", "resume", "retest", "reassert"]
     token: str = Field(pattern=r"^[a-f0-9]{32}$")
 
 
@@ -94,7 +104,8 @@ class VersionAction(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     revision: int = Field(ge=1)
     sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    action: Literal["fork","share","revoke"]
+    action: Literal["fork","share","revoke","mobile","closeMobile"]
+    address: str | None = Field(default=None, max_length=15)
 
 
 def task_data(root: Path, key: str) -> dict:
@@ -122,17 +133,23 @@ def task_data(root: Path, key: str) -> dict:
 def version(root: Path, key: str) -> dict:
     data = task_data(root, key)
     last = (data["attempts"] or [{}])[-1]
-    snapshots = last.get("checkpoints", [])
+    snapshots = next((a["checkpoints"] for a in reversed(data["attempts"]) if a.get("checkpoints")), [])
     return dict(id=key, status=data["status"], step=last.get("step"),
+                engine=data.get("engine", "canvas") if data.get("kind") == "project" else None,
                 kind=data.get("kind", "prototype" if data.get("approval") else "static"),
                 sha256=(data.get("candidate") or {}).get("sha256"),
+                downloads=data.get("downloads", {}),
                 hasSource=bool(data.get("source") or data.get("candidate")),
                 tries=len(data["attempts"]), error=last.get("error"),
                 files=snapshots[-1]["files"] if snapshots else [],
+                sourceHash=(data.get("source") or {}).get("sha256"),
                 baseline=data.get("baseline", {}).get("id"),
                 acceptance=data.get("acceptance"),
+                designNotes=data.get("designNotes",{}),
                 evidence=[{k: a[k] for k in ("number", "source", "error", "usage", "model", "thinking",
-                                             "status","metrics","tests","reviews","switches","qaPlan","visual") if k in a}
+                                             "status","metrics","tests","reviews","switches","qaPlan","assertionReview","visual",
+                                             "defect","media","audioReview","retested","repairCases","repairAdvice","reviewRequired","retainedAudio",
+                                             "transitionReviews","feedbackReviews","reusedBuild","reusedPlayback","reusedSoundPlan","comparison") if k in a}
                           for a in data["attempts"]], **data["spec"])
 
 
@@ -143,6 +160,42 @@ def bind_author(db, key, request):
         if not ID.fullmatch(author):
             raise HTTPException(422, "作者标识无效")
         db.execute("INSERT INTO project_authors VALUES (?,?)", (key, author))
+
+
+def default_title(text: str) -> str:
+    prefix = "副本 · " if text.startswith("副本 · ") else ""
+    first = re.split(r"[，。！？,!?\n]", text.removeprefix(prefix).strip(), maxsplit=1)[0]
+    short = re.sub(r"^(?:我想|请|帮我|请帮我)?(?:制作|开发|做)(?:一个|一款|个)?", "", first)
+    return prefix + (short.strip() or text.strip())[:22]
+
+
+def legacy_copies(db, root):
+    # 旧副本没有来源 ID。只在同类型、同需求、同成品且来源唯一时提供返回入口。
+    copies = {key for key, payload in db.execute("""
+        SELECT d.project, c.payload FROM drafts d JOIN creation c USING(project, revision)
+        LEFT JOIN project_names n ON n.project=d.project
+        WHERE d.revision=1 AND d.body LIKE '副本 · %' AND n.source IS NULL
+    """) if json.loads(payload).get("saved") == "历史版本副本"}
+    if not copies:
+        return {}
+    origins, signatures = {}, {}
+    for key, rev, task in db.execute("SELECT project, revision, task FROM drafts WHERE task IS NOT NULL"):
+        try:
+            state = task_data(root, task)
+            if state["status"] != "preview_ready":
+                continue
+            signature = (state.get("kind", "prototype"), state["spec"]["brief"], state["candidate"]["sha256"])
+            if key in copies and rev == 1:
+                signatures[key] = signature
+            elif (state.get("approval") or {}).get("source") != "fork":
+                origins.setdefault(signature, []).append((key, task))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    result = {}
+    for key in copies:
+        matches = origins.get(signatures.get(key), [])
+        result[key] = matches[0] if len(matches) == 1 and matches[0][0] != key else (None, None)
+    return result
 
 
 def load_project(db: sqlite3.Connection, root: Path, key: str) -> dict:
@@ -180,8 +233,9 @@ def load_project(db: sqlite3.Connection, root: Path, key: str) -> dict:
         if v["status"] == "preview_ready" and m["ai"]["stage"] != "ready":
             v["status"] = "unpublished"
     author = db.execute("SELECT author FROM project_authors WHERE project=?", (key,)).fetchone()
+    name = db.execute("SELECT title FROM project_names WHERE project=?", (key,)).fetchone()
     return {"id": key, "author": author[0] if author else None,
-                "title": messages[0]["text"][:22], "genre": messages[-1]["genre"],
+                "title": name[0] if name and name[0] else default_title(messages[0]["text"]), "genre": messages[-1]["genre"],
                 "messages": messages, "versions": versions, "checks": versions[-1].get("checks", []) if versions else [],
                 "revision": len(rows), "brief": "\n".join(m["text"] for m in messages)}
 
@@ -197,15 +251,26 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
         creation.initialize(db)
         db.execute("""CREATE TABLE IF NOT EXISTS project_authors (
             project TEXT PRIMARY KEY, author TEXT NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS project_names (
+            project TEXT PRIMARY KEY, title TEXT, source TEXT, source_task TEXT)""")
+        old_copies = legacy_copies(db, root)
         db.execute("""CREATE TABLE IF NOT EXISTS artwork (
             project TEXT NOT NULL, revision INTEGER NOT NULL, metadata TEXT NOT NULL, content BLOB NOT NULL)""")
     library = asset_library.Library(asset_library.location())
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    mobile = mobile_preview.Shares()
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        try:
+            yield
+        finally:
+            mobile.shutdown()
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     origin = f"http://127.0.0.1:{port}"
     player = f"http://127.0.0.1:{preview_port}"
     prefix = f"/play/{secrets.token_urlsafe(24)}/"
     shares = {}
-    touch_script = (WEB / "touch.js").read_bytes()
 
     @lru_cache(maxsize=4)
     def site(key: str, number: str, digest: str):
@@ -253,11 +318,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             if sharing and request.path_params.get("share") not in shares:
                 return Response(status_code=404)
             scope = player + ("/share/" + request.path_params["share"] if sharing else prefix + key) + "/"
-            result.headers["Content-Security-Policy"] = (
-                f"sandbox allow-scripts; frame-ancestors {origin}; default-src 'none'; "
-                f"script-src {scope} 'unsafe-inline'; style-src {scope} 'unsafe-inline'; "
-                f"img-src {scope} data: blob:; media-src {scope} data: blob:; "
-                f"font-src {scope} data:; connect-src {scope}; form-action 'none'; base-uri 'none'")
+            result.headers["Content-Security-Policy"] = mobile_preview.policy(scope, origin)
             result.headers["Access-Control-Allow-Origin"] = "null"
         else:
             result.headers["Content-Security-Policy"] = (
@@ -291,15 +352,31 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
     def asset(name: str):
         if name not in ("app.js", "style.css"):
             raise HTTPException(404)
+        if name == "app.js" and hasattr(app.state, "dev_script"):
+            return Response((WEB / name).read_bytes() + app.state.dev_script(), media_type="text/javascript")
         return FileResponse(WEB / name)
 
     @app.get("/api/projects")
     def projects():
         items = [{"id": DEMO, "title": "揉散云朵 · 离线样例"}]
         with closing(sqlite3.connect(database)) as db:
-            rows = db.execute("SELECT project, body FROM drafts WHERE revision=1 ORDER BY rowid DESC")
-            items.extend({"id": key, "title": body[:22]} for key, body in rows)
-            linked = {row[0] for row in db.execute("SELECT task FROM drafts WHERE task IS NOT NULL")}
+            rows = db.execute("""
+                SELECT d.project, d.body, n.title, n.source, n.source_task,
+                    (SELECT count(task) FROM drafts WHERE project=d.project)
+                FROM drafts d LEFT JOIN project_names n ON d.project=n.project
+                WHERE d.revision=1 ORDER BY d.rowid DESC""")
+            for key, body, title, source, task, count in rows:
+                item = {"id": key, "title": title or default_title(body), "versions": count}
+                if source or key in old_copies:
+                    source, task = old_copies.get(key, (source, task))
+                    item.update(copy=True, source=source, sourceTask=task)
+                items.append(item)
+            linked = dict(db.execute("""
+                SELECT task, row_number() OVER (PARTITION BY project ORDER BY revision)
+                FROM drafts WHERE task IS NOT NULL"""))
+            for item in items:
+                if item.get("sourceTask"):
+                    item["sourceVersion"] = linked.get(item["sourceTask"])
         for path in sorted(root.glob("*/task.json")):
             key = path.parent.name
             if key in linked:
@@ -308,21 +385,46 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                 title = task_data(root, key)["spec"]["brief"][:22]
             except (ValueError, KeyError, OSError, TypeError):
                 continue
-            items.append({"id": key, "title": "命令行 · " + title})
+            items.append({"id": key, "title": "命令行 · " + title, "cli": True})
         custom = root.resolve() != game.ROOT.resolve()
         return {"items": items, "genres": GENRES, "play": player + prefix,
                 "library": str(root.resolve()) if custom else "output/games",
                 "libraryArg": " --library " + shlex.quote(str(root.resolve())) if custom else ""}
 
+    @app.post("/api/projects/{key}/rename")
+    def rename(key: str, body: ProjectName):
+        with closing(sqlite3.connect(database)) as db, db:
+            if not ID.fullmatch(key) or not db.execute("SELECT 1 FROM drafts WHERE project=?", (key,)).fetchone():
+                raise HTTPException(404, "未找到可改名的作品")
+            db.execute("""INSERT INTO project_names(project,title) VALUES (?,?)
+                ON CONFLICT(project) DO UPDATE SET title=excluded.title""", (key, body.title))
+        return {"id": key, "title": body.title}
+
     @app.get("/api/projects/{key}")
     def project(key: str):
         with closing(sqlite3.connect(database)) as db:
             db.execute("BEGIN")
-            return load_project(db, root, key)
+            data = load_project(db, root, key)
+        if data.get("revision"):
+            with closing(studio_runs.database(root)) as db:
+                row = db.execute("SELECT payload FROM runs WHERE id=?", (f"{key}-{data['revision']}",)).fetchone()
+            if row:
+                run = json.loads(row[0])
+                data.update(history=run["history"], timeline=studio_runs.timeline(run), tools=run["tools"])
+        return data
+
+    @app.get("/api/projects/{key}/events")
+    def events(key: str):
+        if not ID.fullmatch(key):
+            raise HTTPException(404)
+        return StreamingResponse(studio_live.events(root, key), media_type="text/event-stream",
+                                 headers={"X-Accel-Buffering": "no"})
 
     @app.post("/api/messages")
     def record(msg: Draft, background: BackgroundTasks, request: Request):
-        if msg.picture and msg.mode in ("ask","follow"):
+        if msg.mark and (not msg.project or msg.mode not in ("discuss","full")):
+            raise HTTPException(422, "标注请随讨论或正式开发提交")
+        if msg.picture and msg.mode in ("ask","follow","guide","queue"):
             raise HTTPException(422,"请通过新稿上传图片")
         if not msg.text.strip() or (msg.genre and (msg.genre[0] not in GENRES or
                 len(msg.genre) == 2 and msg.genre[1] not in GENRES[msg.genre[0]])):
@@ -345,19 +447,28 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             settings = {}
             if count:
                 current = load_project(db, root, key)
+                if msg.mark:
+                    studio_edits.version(root, current, msg.mark.task)
                 last = current["messages"][-1]
                 settings = last.get("target", {})
-                if msg.mode in ("follow", "ask") and creation.interact(db, root, current, msg, background):
+                old = last.get("ai")
+                # 仅明确的正式开发续做命令沿用原授权。讨论、附图或调整目标仍按新需求处理。
+                continuing = (msg.mode == "full" and old and old.get("kind") == "project"
+                              and old["stage"] in ("failed", "paused", "stopped")
+                              and not msg.mark and not msg.picture and msg.genre == current["genre"]
+                              and all(not getattr(msg,k) or getattr(msg,k) == settings.get(k,"auto")
+                                      for k in ("device","orientation"))
+                              and creation.continue_request(msg.text))
+                if (continuing or msg.mode in ("follow", "ask", "guide","queue")) and creation.interact(db, root, current, msg, background):
                     return {"id": key}
                 if msg.mode == "draft":
                     creation.ensure_idle(current)
-                old = last.get("ai")
                 if old and old["stage"] in creation.ACTIVE | {"paused"}:
                     if old["stage"] == "stopping":
                         raise HTTPException(409, "正在停止，请稍后发送新需求")
                     old["stage"] = "replaced"
                     creation.write(db, key, count, old)
-            elif msg.mode in ("follow", "ask"):
+            elif msg.mode in ("follow", "ask","guide","queue"):
                 raise HTTPException(409, "请先新建创作任务")
             else:
                 bind_author(db, key, request)
@@ -387,7 +498,7 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             db.execute("INSERT INTO targets VALUES (?,?,?)", (key, count + 1, json.dumps(settings)))
             if msg.mode != "draft":
                 creation.start(db, root, load_project(db, root, key), background,
-                               mode=msg.mode, request=msg.requestId)
+                               mode=msg.mode, request=msg.requestId, mark=msg.mark)
         return {"id": key}
 
     @app.post("/api/projects/{key}/decision")
@@ -425,6 +536,47 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                            handoff={"plan":job["plan"], "reference":ref})
         return {"id": key}
 
+    @app.get("/api/projects/{key}/versions/{task}/changes")
+    def compare_checkpoint(key: str, task: str):
+        with closing(sqlite3.connect(database)) as db:
+            project = load_project(db, root, key)
+        try:
+            return studio_edits.compare_checkpoint(root, project, task)
+        except (KeyError, OSError, ValueError) as exc:
+            raise HTTPException(409, "无法对比源码，请核对检查点和存储连接") from exc
+
+    @app.get("/api/projects/{key}/versions/{task}/edit")
+    def describe(key: str, task: str, frame: str = ""):
+        with closing(sqlite3.connect(database)) as db:
+            project = load_project(db, root, key)
+        try:
+            if frame:
+                state = studio_edits.version(root, project, task)
+                return Response(studio_edits.screenshot(root, state, frame), media_type="image/png")
+            return studio_edits.describe(root, project, task)
+        except (KeyError, OSError, ValueError, ArithmeticError) as exc:
+            raise HTTPException(409, "无法读取该版本，请核对存储和参数声明") from exc
+
+    @app.post("/api/projects/{key}/versions/{task}/edit")
+    def edit(key: str, task: str, body: studio_edits.Edit, background: BackgroundTasks):
+        with closing(sqlite3.connect(database)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            project = load_project(db, root, key)
+            creation.ensure_idle(project)
+            try:
+                update = studio_edits.prepare(root, project, task, body)
+            except (KeyError, OSError, ValueError, ArithmeticError) as exc:
+                raise HTTPException(422, "请核对参数范围和步长，保存时至少修改一项") from exc
+            if body.action == "preview":
+                return {"preview":f"{player}{prefix}{task}/~{update}/index.html"}
+            rev = project["revision"]+1
+            base = update["base"]
+            original = next(m for m in project["messages"] if m["task"] == base["id"])
+            db.execute("INSERT INTO drafts VALUES (?,?,?,?,NULL)", (key,rev,update["title"],json.dumps(original["genre"])))
+            db.execute("INSERT INTO targets VALUES (?,?,?)",(key,rev,json.dumps(original.get("target",{}))))
+            creation.start(db,root,load_project(db,root,key),background,mode="full",request=uuid.uuid4().hex,edit=update)
+        return {"id":key}
+
     @app.post("/api/projects/{key}/prepare")
     def prepare(key: str, body: Preparation):
         checks = [s.strip() for s in body.checks.splitlines() if s.strip()]
@@ -457,8 +609,22 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             data = archive(root/task,state,kind)
         except (ValueError,KeyError,OSError):
             raise HTTPException(404,"该版本没有可用的交付文件") from None
-        return Response(data,media_type="application/zip",
-                        headers={"Content-Disposition":f'attachment; filename="game-{task[:8]}-{kind}.zip"'})
+        # 保留已校验的同一份快照，分块发送，让慢连接能施加背压。
+        async def chunks():
+            for start in range(0, len(data), 65536):
+                yield data[start:start + 65536]
+
+        return StreamingResponse(chunks(), media_type="application/zip",
+            headers={"Content-Length": str(len(data)),
+                     "Content-Disposition":f'attachment; filename="game-{task[:8]}-{kind}.zip"'})
+
+    @app.get("/api/projects/{key}/versions/{task}/mobile")
+    def mobile_options(key: str, task: str):
+        with closing(sqlite3.connect(database)) as db:
+            current = load_project(db, root, key)
+        if not any(m["task"] == task and m.get("ai", {}).get("stage") == "ready" for m in current["messages"]):
+            raise HTTPException(404)
+        return mobile.options(task)
 
     @app.post("/api/projects/{key}/versions/{task}")
     def version_action(key: str, task: str, body: VersionAction, request: Request):
@@ -467,6 +633,10 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             db.execute("BEGIN IMMEDIATE")
             current = load_project(db,root,key)
             original = next((m for m in current["messages"] if m["task"]==task),None)
+            # 讨论或改稿可能已增加 revision，但旧版链接仍应允许撤销。
+            if body.action=="closeMobile" and original:
+                mobile.revoke(task)
+                return {"id": key}
             if (current["revision"]!=body.revision or not original or
                     original.get("ai",{}).get("stage")!="ready"):
                 raise HTTPException(409,"请选择本作品中已发布的版本")
@@ -487,6 +657,13 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                 files=objects.site(location)
                 if game_preview.fingerprint(files)!=body.sha256:
                     raise ValueError
+                if body.action=="mobile":
+                    try:
+                        return mobile.open(task, body.address, files)
+                    except ValueError as exc:
+                        raise HTTPException(422, str(exc)) from exc
+                    except OSError as exc:
+                        raise HTTPException(409, "无法启动手机试玩，请检查所选网络和防火墙") from exc
                 if body.action=="share":
                     token=next((t for t,v in shares.items() if v==task),secrets.token_urlsafe(24))
                     shares[token]=task
@@ -521,7 +698,9 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                 state.update(id=copy,approval={"project": new,"revision": 1,"source": "fork"},
                              attempts=[{"number": 1,"source": 1,"status": "preview_ready","step": "preview",
                                             "tests": state["attempts"][-1].get("tests",[]),
-                                            "visual": state["attempts"][-1].get("visual",{})}])
+                                            "visual": state["attempts"][-1].get("visual",{}),
+                                            **{k:v for k,v in state["attempts"][-1].items()
+                                               if k in ("media", "audioReview", "repairCases")}}])
                 candidate.update(number=1)
                 for k in ("baseline","preview","reference"):
                     state.pop(k,None)
@@ -536,16 +715,20 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
             job={"stage": "ready","mode": "draft","authorization": None,"calls": [],"token": uuid.uuid4().hex,
                      "saved": "历史版本副本","kind": state.get("kind","prototype"),"plan": original["ai"]["plan"]}
             db.execute("INSERT INTO creation VALUES (?,?,?,?)",(new,1,uuid.uuid4().hex,json.dumps(job)))
+            db.execute("INSERT INTO project_names VALUES (?,?,?,?)",
+                       (new, "副本 · " + current["title"][:43], key, task))
             return {"id": new}
 
     @app.get("/share/{share}/{name:path}")
     def shared(share: str,name: str):
+        if name.startswith("~"):
+            raise HTTPException(404)
         if key := shares.get(share):
             return play(key,name)
         raise HTTPException(404)
 
     @app.get(prefix + "{key}/{name:path}")
-    def play(key: str, name: str, touch: bool = False):
+    def play(key: str, name: str, touch: bool = False, debug: bool = False):
         try:
             if key in ("cloud1", "cloud2") and name in ("index.html", "cloud.js"):
                 content = (WEB / "cloud" / name).read_bytes()
@@ -560,10 +743,24 @@ def studio(root: Path, port: int, preview_port: int) -> FastAPI:
                         if not row or json.loads(row[0])["stage"] != "ready":
                             raise ValueError
                 candidate = data["candidate"]
-                content = site(key, str(int(candidate["number"])), candidate["sha256"])[name]
+                files = site(key, str(int(candidate["number"])), candidate["sha256"])
+                if name.startswith("~"):
+                    token, name = name[1:].split("/",1)
+                    if len(token)>4096 or data.get("kind")!="project":
+                        raise ValueError
+                    params = studio_edits.Edit(revision=1, sha256=candidate["sha256"], action="preview",
+                                              values=json.loads(base64.urlsafe_b64decode(token)))
+                    if name == studio_edits.PATH:
+                        return Response(json.dumps(studio_edits.parameters(files,params.values)),media_type="application/json")
+                content = files[name]
         except (ValueError, KeyError, TypeError, OSError):
             raise HTTPException(404, "无法加载此版本，请检查原文件和摘要") from None
-        if touch and name == "index.html":
+        if (touch or debug) and name == "index.html":
+            touch_script = (WEB / "touch.js").read_bytes() if touch else b""
+            if debug:
+                touch_script += b""";for(const kind of ['error','unhandledrejection'])addEventListener(kind,e=>{
+                  parent.postMessage({type:'preview-error',kind,message:String(e.message||e.reason||'').slice(0,150),line:e.lineno},'*')
+                });"""
             head = re.match(rb"(?:\xef\xbb\xbf)?\s*(?:<!doctype[^>]*>)?", content, re.IGNORECASE).end()
             content = content[:head] + b"<script>" + touch_script + b"</script>" + content[head:]
         return Response(content, media_type=mimetypes.guess_type(name)[0] or "application/octet-stream")
@@ -581,8 +778,8 @@ def _listener(port: int, name: str) -> socket.socket:
         raise ValueError(f"{name}端口 {port} 绑定失败，系统报告 {exc}") from exc
 
 
-def serve(root: Path, port: int):
-    from pi_factory import admin
+def serve(root: Path, port: int, *, reload=False):
+    from pi_factory import admin, dev_reload
     from pi_factory.deployment import deployment
 
     if not 0 <= port <= 65535:
@@ -598,7 +795,12 @@ def serve(root: Path, port: int):
         port = ui.getsockname()[1]
         app = studio(root, port, preview.getsockname()[1])
         config = uvicorn.Config(app, proxy_headers=False, access_log=False, ws="none", log_level="warning")
-        server=uvicorn.Server(uvicorn.Config(admin.application(root,admin_port),proxy_headers=False,
+        console = admin.application(root, admin_port)
+        watcher = dev_reload.Watcher() if reload else None
+        if watcher:
+            watcher.install(app, WEB)
+            watcher.install(console, admin.WEB)
+        server=uvicorn.Server(uvicorn.Config(console,proxy_headers=False,
                                             access_log=False,ws="none",log_level="warning"))
         thread=threading.Thread(target=server.run,args=([management],),daemon=True)
         thread.start()
@@ -609,10 +811,19 @@ def serve(root: Path, port: int):
                 raise ValueError("管理服务启动失败")
             print(f"创游 · AI 小游戏创作平台 http://127.0.0.1:{port}/  ·  Ctrl+C 退出", flush=True)
             print(f"本机管理后台 http://127.0.0.1:{admin_port}/", flush=True)
-            threading.Thread(target=asset_capture.backfill, args=(root,), daemon=True).start()
-            uvicorn.Server(config).run(sockets=[ui, preview])
+            indexing = threading.Thread(target=asset_capture.backfill, args=(root,), daemon=True)
+            indexing.start()
+            main = uvicorn.Server(config)
+            if watcher:
+                print("已开启开发热重载", flush=True)
+                threading.Thread(target=watcher.watch, args=(main, indexing), daemon=True).start()
+            main.run(sockets=[ui, preview])
         except KeyboardInterrupt:
             pass
         finally:
+            if watcher:
+                watcher.stop.set()
             server.should_exit=True
             thread.join(timeout=10)
+    if watcher:
+        watcher.restart()

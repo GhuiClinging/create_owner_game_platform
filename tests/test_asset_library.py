@@ -83,6 +83,19 @@ def test_library_permissions_and_edits(tmp_path, monkeypatch):
     assert lib.Library(tmp_path).get(key, "another")["scope"] == "public"
 
 
+def test_prototype_asset_excluded_from_formal_tools_only(tmp_path):
+    library = lib.Library(tmp_path)
+    key = library.add(noise(), "wav", "other", "older", "local/sfx", "点击")
+    library.record(key, "game", "prototype", "使用")
+    formal = lib.Library(tmp_path, exclude_task="prototype")
+    assert not formal.search(project="game")["items"]
+    for op in ["asset_inspect", "asset_import", "audio_trim"]:
+        with pytest.raises(ValueError, match="原型素材"):
+            asset_tool.run(formal, "game", "formal", "c", 123, op, True, {"id":key})
+    assert library.get(key)["title"] == "点击"
+    assert lib.Library(tmp_path, exclude_task="another").search()["total"] == 1
+
+
 def test_history_with_and_without_receipts(tmp_path):
     library = lib.Library(tmp_path / "lib")
     root = tmp_path / "projects"
@@ -182,7 +195,11 @@ osc.start();osc.stop(ctx.currentTime+.18)}""",
         {"width": 390, "height": 844, "input": "touch"},
         lambda: False,
     )
-    assert results[0]["sound"]["events"]
+    events = results[0]["sound"]["events"]
+    starts = [e["id"] for e in events if e["kind"] == "start"]
+    assert starts == [1, 2]
+    assert [e["id"] for e in events if e["kind"] == "stop"] == starts
+    assert any(e["kind"] == "ended" and e["id"] == 1 for e in events)
     sample = tmp_path / "audio-sample.wav"
     assert not sound_edit.analyze(sample.read_bytes(), "wav")["silent"]
     assert sound_review.montage(tmp_path, results[0])
@@ -218,3 +235,93 @@ def test_audio_listener(monkeypatch):
     monkeypatch.setattr(sound_review, "HTTPSConnection", Offline)
     monkeypatch.setattr(sound_review.models, "media_key", lambda: "offline")
     assert sound_review.listen("openai/gpt-audio-mini", noise()) == "ok"
+
+
+@pytest.mark.parametrize("status,body,expected", [
+    (401,b'{"error":{"message":"private","code":"invalid_api_key"}}',"invalid_api_key"),
+    (429,b'{"error":{"message":"private","code":429}}',"请求限流"),
+    (503,b"private","服务暂不可用"),
+    (200,b'{"error":{"code":"private","message":"private"}}',"未完成请求"),
+    (200,b'{"output":[null, {"type":"message","content":null}]}',"未返回试听意见"),
+    (200,b"private","响应格式异常"),
+    (0,None,"超时"),
+])
+def test_listener_failure_is_advisory_and_redacted(tmp_path,monkeypatch,status,body,expected):
+    class Offline:
+        def request(self,*args):
+            if not status:
+                raise TimeoutError("private")
+        def getresponse(self):
+            self.status = status
+            return self
+        def read(self,limit):
+            return body
+        def close(self):
+            pass
+    monkeypatch.setattr(sound_review,"HTTPSConnection",lambda *a,**k:Offline())
+    monkeypatch.setattr(sound_review.models,"media_key",lambda:"private")
+    monkeypatch.setattr(sound_review,"montage",lambda *a:[])
+    (tmp_path/"audio-sample.wav").write_bytes(noise())
+    cfg = studio_config.load().model_copy(update=dict(audio_review_model="openai/gpt-audio-mini",sound_design=True))
+    attempt = dict(tests=[{"sound":{"events":[]}}])
+    def review(role,prompt,*args):
+        assert "private" not in prompt and "听感待人工复核" in prompt
+        return dict(blocker=False,feedback="仅核对事件",evidence=["时间线"])
+    monkeypatch.setattr(quality,"ask",review)
+    quality.review_sound(tmp_path,dict(candidate={"sha256":"web"}),attempt,cfg,False)
+    audio = attempt["audioReview"]
+    assert expected in audio["warning"] and "listening" not in audio and audio["blocker"] is False
+    assert audio["listenerError"].get("http",0)==status
+    assert "private" not in json.dumps(audio)
+
+
+def test_audio_fallback_respects_budget_and_defects(tmp_path, monkeypatch):
+    from pi_factory import studio_runs
+    cfg = studio_config.load().model_copy(update=dict(audio_review_model="openai/gpt-audio-mini",sound_design=True))
+    state = dict(candidate={"sha256":"web"})
+    attempt = dict(tests=[{"sound":{"events":[]}}])
+    (tmp_path/"audio-sample.wav").write_bytes(noise())
+    monkeypatch.setattr(sound_review,"montage",lambda *a:[])
+    def fail(*args):
+        raise studio_runs.BudgetError("预算")
+    monkeypatch.setattr(sound_review,"listen",fail)
+    with pytest.raises(studio_runs.BudgetError):
+        quality.review_sound(tmp_path,state,attempt,cfg,False)
+    attempt["tests"][0]["sound"]["events"].append({"kind":"decodeError"})
+    with pytest.raises(game_preview.PlayError,match="解码失败"):
+        quality.review_sound(tmp_path,state,attempt,cfg,False)
+    attempt["tests"][0]["sound"]["events"].clear()
+    attempt["tests"][0]["sound"].update(truncated=True,decodeFailed=True)
+    with pytest.raises(game_preview.PlayError,match="解码失败"):
+        quality.review_sound(tmp_path,state,attempt,cfg,False)
+    attempt["tests"][0]["sound"].clear()
+    attempt["tests"][0]["sound"]["events"] = []
+    def unavailable(*args):
+        raise sound_review.ListeningError("连接失败")
+    monkeypatch.setattr(sound_review,"listen",unavailable)
+    monkeypatch.setattr(quality,"ask",lambda *a:dict(blocker=True,feedback="同时重复播放",evidence=["动作"]))
+    with pytest.raises(game_preview.PlayError,match="同时重复播放"):
+        quality.review_sound(tmp_path,state,attempt,cfg,False)
+    assert attempt["audioReview"]["blocker"]
+
+
+def test_resume_sound_review_reuses_only_identical_sample(tmp_path,monkeypatch):
+    cfg = studio_config.load().model_copy(update=dict(audio_review_model="openai/gpt-audio-mini",sound_design=True))
+    state = dict(candidate={"sha256":"web"})
+    attempt = dict(tests=[{"sound":{"events":[]}}])
+    (tmp_path/"audio-sample.wav").write_bytes(noise())
+    monkeypatch.setattr(sound_review,"montage",lambda *a:[])
+    calls = []
+    def listen(model, sample):
+        calls.append(model)
+        return "ok"
+    monkeypatch.setattr(sound_review,"listen",listen)
+    monkeypatch.setattr(quality,"ask",lambda *a:None)
+    with pytest.raises(ValueError,match="声音验收未返回有效结论"):
+        quality.review_sound(tmp_path,state,attempt,cfg,False)
+    prior = attempt["audioReview"]
+    monkeypatch.setattr(quality,"ask",lambda *a:dict(blocker=False,feedback="ok",evidence=["操作"]))
+    quality.review_sound(tmp_path,state,attempt,cfg,False,previous=prior)
+    assert len(calls)==1
+    quality.review_sound(tmp_path,state,attempt,cfg,False,previous=dict(prior,sampleSha256="other"))
+    assert len(calls)==2

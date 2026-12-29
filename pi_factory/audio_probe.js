@@ -2,9 +2,13 @@
 (()=>{
   const rate=16000, mix=new Float32Array(15*rate), events=[], taps=new WeakMap()
   const now=()=>Math.round(performance.now())
-  const log=(kind,extra={})=>{if(events.length<120)events.push({ms:now(),kind,...extra})}
+  const log=(kind,extra={})=>{
+    if(kind==='decodeError')decodeFailed=true
+    if(events.length<240)events.push({ms:now(),kind,...extra})
+    else truncated=true
+  }
   const connect=AudioNode.prototype.connect, disconnect=AudioNode.prototype.disconnect
-  let active=false,end=0
+  let active=false,end=0,sourceId=0,truncated=false,decodeFailed=false
   function tap(source,output=0){
     const ctx=source.context
     if(taps.has(source)||!(ctx instanceof AudioContext))return
@@ -41,19 +45,28 @@
     }
     return result
   }
-  const start=AudioScheduledSourceNode.prototype.start
-  AudioScheduledSourceNode.prototype.start=function(...args){
-    const value=start.apply(this,args)
-    log('start',{delay:Math.round(1000*Math.max(0,(args[0]||0)-this.context.currentTime)),loop:!!this.loop})
-    return value
-  }
-  for(const cls of [AudioBufferSourceNode,OscillatorNode]){
-    if(!Object.hasOwn(cls.prototype,'start'))continue
-    const begin=cls.prototype.start
-    cls.prototype.start=function(...args){
-      const value=begin.apply(this,args)
-      log('start',{delay:Math.round(1000*Math.max(0,(args[0]||0)-this.context.currentTime)),loop:!!this.loop})
-      return value
+  // 循环音源可以是短音效。区分音源、缓冲区和播放区间，不把每次 start 当成背景音乐。
+  const sources=new WeakMap(), buffers=new WeakMap()
+  let bufferId=0
+  for(const cls of [AudioScheduledSourceNode,AudioBufferSourceNode,OscillatorNode]){
+    for(const method of ['start','stop']){
+      if(!Object.hasOwn(cls.prototype,method))continue
+      const original=cls.prototype[method]
+      cls.prototype[method]=function(...args){
+        const value=original.apply(this,args)
+        const delay=Math.round(1000*Math.max(0,(args[0]||0)-this.context.currentTime))
+        if(method==='start' && !sources.has(this)){
+          const id=++sourceId, buffer=this.buffer
+          sources.set(this,id)
+          if(buffer&&!buffers.has(buffer))buffers.set(buffer,++bufferId)
+          log('start',{id,delay,loop:!!this.loop,buffer:buffers.get(buffer),
+            bufferMs:buffer?Math.round(buffer.duration*1000):undefined})
+          this.addEventListener('ended',()=>log('ended',{id}),{once:true})
+        }else if(method==='stop'){
+          log('stop',{id:sources.get(this),delay})
+        }
+        return value
+      }
     }
   }
   const play=HTMLMediaElement.prototype.play, observed=new WeakSet()
@@ -88,6 +101,6 @@
     for(let i=0;i<length;i++)view.setInt16(i*2,Math.max(-32768,Math.min(32767,Math.round(mix[i]*32768))),true)
     let binary=''
     for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192))
-    return {ms:now(),events,pcm:btoa(binary)}
+    return {ms:now(),events,truncated,decodeFailed,pcm:btoa(binary)}
   }})
 })()

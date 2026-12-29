@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import sqlite3
 import threading
 import time
 from urllib.error import HTTPError
@@ -30,6 +31,79 @@ def test_restart_while_browser_keeps_old_connection():
         assert browser.recv(1) == b""
         with studio._listener(port, "管理后台") as restarted:
             assert restarted.getsockname() == (host, port)
+
+
+@pytest.mark.skipif(os.getenv("LINKCAT_TEST_BROWSER") != "1", reason="需要本机 Chrome")
+def test_development_reload_keeps_login_and_waits_for_work(tmp_path):
+    import shutil
+    import subprocess
+    import sys
+
+    from playwright.sync_api import expect, sync_playwright
+    from pi_factory import admin, dev_reload
+
+    code = tmp_path / "code"
+    code.mkdir()
+    shutil.copy(dev_reload.ROOT / "dev_reload.js", code)
+    shutil.copytree(studio.WEB, code / "studio_web")
+    shutil.copytree(admin.WEB, code / "admin_web")
+    with studio._listener(0, "创作") as ui, studio._listener(0, "管理") as management:
+        port, other = ui.getsockname()[1], management.getsockname()[1]
+    (tmp_path / "test.env").write_text(
+        f"WEB_PORT={port}\nADMIN_PORT={other}\nDATABASE_PATH={tmp_path/'admin.db'}\n"
+        "ADMIN_USERNAME=admin\nADMIN_PASSWORD=offline\n"
+    )
+    entry = """
+import sys, time, threading
+from pathlib import Path
+from pi_factory import deployment, studio, admin, dev_reload, game, studio_runs
+tmp = Path(sys.argv[1])
+deployment.ENV = tmp / 'test.env'
+dev_reload.ROOT = tmp / 'code'
+studio.WEB = dev_reload.ROOT / 'studio_web'
+admin.WEB = dev_reload.ROOT / 'admin_web'
+game.ROOT = tmp / 'library'
+game.ROOT.mkdir(exist_ok=True)
+studio_runs.initialize(game.ROOT)
+def work():
+    with studio_runs.scope(game.ROOT, 'one', 'offline', project='a'*32):
+        while not (tmp / 'done').exists():
+            time.sleep(.05)
+threading.Thread(target=work,daemon=True).start()
+game.main(['web','--reload'])
+"""
+    process = subprocess.Popen([sys.executable, "-c", entry, str(tmp_path)])
+    try:
+        origin = f"http://127.0.0.1:{port}"
+        for _ in range(150):
+            try:
+                if call(origin, "projects"):
+                    break
+            except OSError:
+                time.sleep(.05)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=game_preview.browser_path(), chromium_sandbox=True)
+            page = browser.new_page()
+            page.goto(f"http://127.0.0.1:{other}")
+            page.fill("[name=username]", "admin")
+            page.fill("[name=password]", "offline")
+            page.click("#login button")
+            expect(page.locator("#identity")).to_have_text("admin")
+            with page.expect_event("domcontentloaded", timeout=7000):
+                (code / "admin_web" / "admin.css").touch()
+            expect(page.locator("#identity")).to_have_text("admin")
+            initial = call(origin, "projects")["play"]
+            (code / "change.py").touch()
+            page.wait_for_timeout(1400)
+            assert call(origin, "projects")["play"] == initial
+            with page.expect_event("domcontentloaded", timeout=10000):
+                (tmp_path / "done").touch()
+            expect(page.locator("#identity")).to_have_text("admin")
+            assert call(origin, "projects")["play"] != initial
+            browser.close()
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
 
 
 @pytest.fixture
@@ -62,6 +136,11 @@ def call(origin, path, body=None, **headers):
                                "Origin": origin, **headers})
     with urlopen(request, timeout=5) as response:
         return json.load(response)
+
+
+def choose_project(page, key):
+    page.click("#projects")
+    page.click(f'#projectList [data-project="{key}"]')
 
 
 def rejected(status, *args, **kwargs):
@@ -98,6 +177,43 @@ def test_free_text_and_only_current_genre(service, tmp_path, genre):
         assert genre[-1] in task["prompt"] and "冲突时忽略分类" in task["prompt"]
     else:
         assert "genreHint" not in task["prompt"]
+
+
+def test_rename_keeps_original_request_and_revision(service):
+    key = call(service, "messages", {"revision": 0, "text": "我想做一个星球花园，适合竖屏"})["id"]
+    path = "projects/" + key
+    before = call(service, path)
+    assert before["title"] == "星球花园"
+    for invalid in (" ", "a\nb", "x" * 49):
+        rejected(422, service, path + "/rename", {"title": invalid})
+    rejected(404, service, "projects/cloud/rename", {"title": "test"})
+    call(service, path + "/rename", {"title": "  星际花园  "})
+    assert call(service, path) == dict(before, title="星际花园")
+    assert call(service, "projects")["items"][1]["title"] == "星际花园"
+
+
+def test_legacy_copy_needs_unique_matching_version(tmp_path):
+    # 还原旧版的最小记录，缺失来源时不能按名字猜测或合并。
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE drafts(project, revision, body, task)")
+        db.execute("CREATE TABLE creation(project, revision, payload)")
+        db.execute("CREATE TABLE project_names(project, source)")
+        def record(key, number, source):
+            task = f"{number:032x}"
+            folder = tmp_path / task
+            folder.mkdir()
+            db.execute("INSERT INTO drafts VALUES (?,1,?,?)", (key, "副本 · 星河", task))
+            (folder / "task.json").write_text(json.dumps({
+                "id": task, "status": "preview_ready", "spec": {"brief": "星河"},
+                "approval": {"source": source}, "candidate": {"sha256": "a"*64}
+            }))
+            return task
+        original = record("main", 1, "direct")
+        record("copy", 2, "fork")
+        db.execute("INSERT INTO creation VALUES ('copy',1,?)", (json.dumps({"saved":"历史版本副本"}),))
+        assert studio.legacy_copies(db, tmp_path) == {"copy": ("main", original)}
+        record("other", 3, "direct")
+        assert studio.legacy_copies(db, tmp_path) == {"copy": (None, None)}
 
 
 def test_isolation(service):
@@ -171,12 +287,33 @@ def test_studio_browser(service, tmp_path):
         def sized(size):
             page.frames[1].wait_for_function("s=>innerWidth+'x'+innerHeight===s", arg=size)
 
+        expect(page.locator("#sizeButton")).to_contain_text("自适应")
+        page.click("#sizeButton")
+        choices = page.locator("#sizeMenu [role=option]")
+        expect(choices).to_have_count(10)
+        choices.filter(has_text="390 × 844").click()
+        sized("390x844")
+        expect(page.locator("#sizeMenu")).not_to_be_visible()
+        page.locator("#sizeButton").press("ArrowDown")
+        expect(page.locator("#sizeMenu [aria-selected=true]")).to_be_focused()
+        page.keyboard.press("Home")
+        page.keyboard.press("ArrowRight")
+        page.keyboard.press("Enter")
+        expect(page.locator("#width")).to_be_focused()
+        page.fill("#width","412")
+        sized("412x844")
+        page.click("#sizeButton")
+        page.keyboard.press("Escape")
+        expect(page.locator("#sizeMenu")).not_to_be_visible()
         for size in ["1366x768", "360x800", "390x844", "430x932", "768x1024"]:
-            page.select_option("#device", size)
+            page.click("#sizeButton")
+            choices.filter(has_text=size.replace("x"," × ")).click()
             sized(size)
         page.click("#rotate")
         sized("1024x768")
-        page.select_option("#device", "390x844")
+        expect(page.locator("#sizeButton")).to_contain_text("自定义")
+        page.click("#sizeButton")
+        choices.filter(has_text="390 × 844").click()
         sized("390x844")
         for simulate in (False, True):
             if simulate:
@@ -243,7 +380,8 @@ def test_studio_browser(service, tmp_path):
         import sys
         site = Path(__file__).parent / "fixtures" / "ripple"
         import shlex
-        command = page.locator("#details code").filter(has_text="--source /path/to/site").inner_text()
+        page.click("#manage")
+        command = page.locator("#releases code").filter(has_text="--source /path/to/site").inner_text()
         argv = shlex.split(command)
         assert argv[:4] == ["uv", "run", "--locked", "python"]
         assert Path(argv[argv.index("--library")+1]) == tmp_path.resolve()
@@ -268,7 +406,7 @@ def test_studio_browser(service, tmp_path):
         page.reload()
         expect(page.locator("#selected")).to_have_text("游戏类型")
         expect(page.frame_locator("iframe").locator("h1")).to_have_text("一池微光")
-        page.select_option("#projects", "cloud")
+        choose_project(page, "cloud")
         expect(page.locator("#title")).to_have_text("揉散云朵")
         page.set_viewport_size({"width": 375, "height": 720})
         page.click("#playTab")

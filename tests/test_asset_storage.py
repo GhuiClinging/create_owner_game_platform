@@ -161,8 +161,182 @@ def test_first_start_backfill(tmp_path, monkeypatch):
     asset_capture.backfill(root)
     library = lib.Library(lib.location())
     assert library.search(kind="image")["total"] == 1
+    row = library.search()["items"][0]
+    batch = lib.Removal(confirmed=True, items=[dict(id=row["id"], revision=row["revision"])])
+    assert library.remove(batch, "admin")["deleted"] == [row["id"]]
+    assert asset_capture.history(root, library) == {"indexed": 0, "skipped": 0}
+    assert (target / "index.html").read_bytes() == files["index.html"]
+    asset_capture.Capture(library, "game", "new").collect(files)
+    assert library.search()["total"] == 1
     monkeypatch.setattr(asset_capture, "history", lambda *_: pytest.fail("完整补录后不应重复扫描"))
     asset_capture.backfill(root)
+
+
+def test_confirmed_removal_and_shared_file(management):
+    auth = test_studio_admin.login(management)
+    library = lib.Library(lib.location())
+    key = library.add(b"{}", "json", "p", "t", "demo", "parameters")
+    shared = library.add(b"{}", "json", "p", "t", "demo", "parameters", params={"a":1})
+    other = library.add(b'{"x":1}', "json", "p", "t", "demo", "parameters")
+    library.record(key, "p", "t", "导入")
+    rows = call(management, "assets?kind=resource", **auth)["items"]
+    assert len(rows) == 3 and len({r["fingerprint"] for r in rows}) == 2
+    assert call(management, "assets?query=%23"+lib.digest(b"{}")[:10], **auth)["total"] == 2
+    local = library.folder / store.name_for(library.get(key))
+    def entry(k):
+        return dict(id=k, revision=1)
+    batch = dict(confirmed=True, items=[entry(key)])
+    rejected(401, management, "assets/delete", batch)
+    rejected(422, management, "assets/delete", dict(batch, confirmed=False), **auth)
+    rejected(422, management, "assets/delete", dict(batch, items=[entry("../test")]), **auth)
+    rejected(422, management, "assets/delete", dict(batch, items=[entry(key)]*2), **auth)
+    blocked = call(management, "assets/delete", batch, **auth)
+    assert not blocked["deleted"] and "共用" in blocked["failed"][0]["reason"] and local.exists()
+    library.update(other, lib.Meta(title="new", revision=1), "admin")
+    batch["items"].extend([entry(shared),entry(other)])
+    result = call(management, "assets/delete", batch, **auth)
+    assert set(result["deleted"]) == {key, shared} and result["failed"][0]["id"] == other
+    assert not local.exists() and library.read(library.get(other)) == b'{"x":1}'
+    rejected(404, management, "assets/"+key, **auth)
+    with library.db() as db:
+        assert not db.execute("SELECT * FROM uses WHERE asset=?", (key,)).fetchone()
+        assert db.execute("SELECT count(*) FROM storage_objects").fetchone()[0] == 1
+
+
+def test_remove_checks_original_storage_and_partial_failure(management, monkeypatch):
+    import alibabacloud_oss_v2 as oss
+
+    auth = test_studio_admin.login(management)
+    library = lib.Library(lib.location())
+    store.save(library, store.Settings(backend="local",local_dir="original",revision=0))
+    local = library.add(b"local", "bin", "p", "t", "demo")
+    path = library.folder/"original"/store.name_for(library.get(local))
+    store.save(library, store.Settings(backend="oss", revision=1, **CONFIG, **PAIR))
+    blobs = {}
+    def remote(lib, target, name, size, data=None):
+        if data is not None:
+            blobs[target.key_for(name)] = data
+        return blobs[target.key_for(name)]
+    monkeypatch.setattr(store, "remote", remote)
+    cloud = library.add(b"cloud", "bin", "p", "t", "demo")
+    name = library.get(cloud)["object_key"]
+    store.save(library, store.Settings(backend="local", revision=2))
+    class Client:
+        mode = "permission"
+        def get_object_meta(self, request):
+            assert request.key == name and request.bucket == CONFIG["bucket"]
+            return oss.GetObjectMetaResult(content_length=5, version_id="current")
+        def delete_object(self, request):
+            assert request.key == name and request.bucket == CONFIG["bucket"] and request.version_id=="current"
+            if self.mode == "permission":
+                raise PermissionError("private-error")
+            if self.mode == "ok":
+                blobs.pop(request.key)
+            return oss.DeleteObjectResult(version_id="current")
+        def is_object_exist(self, bucket, key, version_id):
+            assert version_id == "current"
+            return key in blobs
+    client = Client()
+    monkeypatch.setattr(store, "client", lambda *_:client)
+    def remove(*keys):
+        batch = dict(confirmed=True, items=[dict(id=k,revision=1) for k in keys])
+        return call(management, "assets/delete", batch, **auth)
+    result = remove(local, cloud)
+    assert result["deleted"] == [local] and result["failed"][0]["id"] == cloud
+    assert not path.exists() and "private-error" not in str(result)
+    client.mode = "unchanged"
+    assert remove(cloud)["failed"] and library.read(library.get(cloud)) == b"cloud"
+    client.mode = "ok"
+    assert remove(cloud) == {"deleted":[cloud], "failed":[]} and not blobs
+    assert library.search()["total"] == 0
+
+
+def test_delete_sdk_requests(tmp_path, monkeypatch):
+    import requests
+
+    library = lib.Library(tmp_path)
+    store.save(library, store.Settings(backend="oss", revision=0, **CONFIG, **PAIR))
+    calls = []
+    def transport(self, method, url, **options):
+        calls.append((method,url))
+        response = requests.Response()
+        deleted = any(m=="DELETE" for m,_ in calls)
+        response.status_code = 204 if method=="DELETE" else 404 if deleted else 200
+        response.headers["Date"] = "Mon, 28 Dec 2026 01:00:00 GMT"
+        response.headers["Content-Length"] = str(0 if deleted else 3)
+        response.raw = BytesIO(b"abc" if method=="GET" else b"")
+        return response
+    monkeypatch.setattr(requests.Session, "request", transport)
+    key = library.add(b"abc", "bin", "p", "t", "demo")
+    result = library.remove(lib.Removal(confirmed=True,items=[dict(id=key,revision=1)]), "admin")
+    assert result["deleted"] == [key], (calls, result)
+    assert [m for m,_ in calls] == ["PUT","GET","HEAD","DELETE","HEAD"]
+    assert calls[-2][1].endswith("/games/demo/others/"+lib.digest(b"abc")+".bin")
+
+
+@pytest.mark.skipif(os.getenv("LINKCAT_TEST_BROWSER") != "1", reason="需要本机浏览器")
+def test_select_asset_pages_and_delete(management, tmp_path):
+    from playwright.sync_api import sync_playwright, expect
+
+    library = lib.Library(lib.location())
+    for i in range(21):
+        svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="{i+4}" fill="#6557df"/></svg>'
+        library.add(svg.encode(), "svg", "p", "t", "工程素材", "内嵌矢量图")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=game_preview.browser_path(), chromium_sandbox=True)
+        page = browser.new_page(viewport={"width":1366,"height":820})
+        page.set_default_timeout(6000)
+        errors=[]
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        page.goto(management)
+        page.fill("[name=username]", "admin")
+        page.fill("[name=password]", "test-owner-only")
+        page.click("#login button")
+        page.click("[data-view=library]")
+        page.click("[data-kind=image]")
+        expect(page.locator("#assetList img").first).to_be_visible()
+        page.check("#selectAssets")
+        expect(page.locator("#assetSelected")).to_have_text("已选 20 项")
+        page.click("#clearAssets")
+        page.locator("#assetList input").first.check()
+        page.locator("#assetList input").nth(1).check()
+        page.screenshot(path=tmp_path/"selection.png")
+        page.click("#nextAssets")
+        expect(page.locator("#assetList input")).to_have_count(1)
+        page.check("#selectAssets")
+        expect(page.locator("#assetSelected")).to_have_text("已选 3 项")
+        page.click("#deleteAssets")
+        expect(page.locator("#deleteTitle")).to_contain_text("3 项")
+        page.click("#cancelDelete")
+        assert library.search()["total"] == 21
+        page.set_viewport_size({"width":390,"height":844})
+        page.click("#deleteAssets")
+        page.screenshot(path=tmp_path/"confirm.png")
+        assert page.locator("#library").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.click("#confirmDelete")
+        expect(page.locator("#assetCount")).to_contain_text("共 18 项")
+        expect(page.locator("#batchAssets")).to_be_hidden()
+        page.locator("#assetList button").first.click()
+        page.click("#deleteAsset")
+        page.click("#confirmDelete")
+        expect(page.locator("#assetCount")).to_contain_text("共 17 项")
+        assert len(list(library.folder.rglob("*.svg"))) == 17 and not errors
+        stale = library.search()["items"][0]
+        page.locator("#assetList input").first.check()
+        page.locator("#assetList input").nth(1).check()
+        page.click("#deleteAssets")
+        library.update(stale["id"], lib.Meta(title="已修改", revision=1), "admin")
+        page.click("#confirmDelete")
+        expect(page.locator("#deleteTitle")).to_contain_text("已删除 1 项，另有 1 项未确认")
+        expect(page.locator("#deleteList")).to_contain_text("素材已修改")
+        page.click("#cancelDelete")
+        expect(page.locator("#assetCount")).to_contain_text("共 16 项")
+        page.locator("#assetList input").first.check()
+        page.click("#deleteAssets")
+        page.click("#confirmDelete")
+        expect(page.locator("#assetCount")).to_contain_text("共 15 项")
+        assert len(list(library.folder.rglob("*.svg"))) == 15 and not errors
+        browser.close()
 
 
 def test_shared_upload_and_history(service, tmp_path):
@@ -257,4 +431,19 @@ def test_settings_and_picker(management, service):
         fits("#materialPicker")
         page.click("#materialList .primary")
         assert key in page.input_value("#text") and not errors
+        image=BytesIO()
+        Image.new("RGB",(96,64),"teal").save(image,"WEBP")
+        library.add(image.getvalue(),"webp","a","t","local/image","拼图")
+        page.click("#materials")
+        page.select_option("#materialType","image")
+        expect(page.locator("#materialList")).to_contain_text("拼图")
+        page.click("#materialList button:first-of-type")
+        page.get_by_text("添加到画布",exact=True).click()
+        expect(page.locator("#attachBoard")).to_be_enabled()
+        page.locator("#layers").click()
+        page.locator("#layerScale").press("ArrowDown")
+        fits("#materialPicker")
+        page.click("#attachBoard")
+        expect(page.locator("#picture")).to_contain_text("user-board-")
+        assert not errors
         browser.close()

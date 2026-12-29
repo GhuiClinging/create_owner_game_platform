@@ -73,11 +73,12 @@ def resources(name, data):
 
 
 class Capture:
-    def __init__(self, library, project, task, generated=None):
+    def __init__(self, library, project, task, generated=None, *, historical=False):
         self.library = library
         self.project = project
         self.task = task
         self.generated = generated if generated is not None else {}
+        self.historical = historical
         self.seen = set()
         self.keys = set()
         self.errors = set()
@@ -116,8 +117,11 @@ class Capture:
                             self.task,
                             model or ("用户上传" if name.startswith("assets/user-") else "工程素材"),
                             "" if title.startswith("ai-") else title,
+                            historical=self.historical,
                         )
                     )
+                    if key is None:
+                        continue
                     if model:
                         self.library.record(key, self.project, self.task, "生成")
                     self.library.record(key, self.project, self.task, action)
@@ -145,7 +149,7 @@ def history(root, library):
                         meta = json.loads(metadata)
                         if lib.digest(data) != meta["sha256"]:
                             raise ValueError
-                        capture = Capture(library, lib.project_key(root, project), "稿件-" + str(revision))
+                        capture = Capture(library, lib.project_key(root, project), "稿件-" + str(revision), historical=True)
                         capture.collect({meta["path"]: data}, "上传")
                         keys.update(capture.keys)
                         skipped += len(capture.errors)
@@ -160,7 +164,7 @@ def history(root, library):
             if state.get("status") == "running":
                 continue
             project = lib.project_key(root, state.get("approval", {}).get("project", task.name))
-            capture = Capture(library, project, task.name, state.get("generated"))
+            capture = Capture(library, project, task.name, state.get("generated"), historical=True)
             snapshots = {}
             for attempt in state.get("attempts", []):
                 for check in attempt.get("checkpoints", []):

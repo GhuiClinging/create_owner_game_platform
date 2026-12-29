@@ -61,23 +61,29 @@ export function registerVideo(pi,id,routes=JSON.parse(process.env.CHUANGYOU_VIDE
       submitted.set(key,failed)
       const headers={Authorization:'Bearer '+process.env.OPENROUTER_API_KEY}
       const timeout=AbortSignal.any([AbortSignal.timeout(1800000),...(signal?[signal]:[])])
+      const attempts=[]
       for(const route of routes){
         if(timeout.aborted||!supports(route,args))continue
+        const receipt={model:route.model,status:0,phase:'request'}
+        attempts.push(receipt)
         try{
           const res=await fetch(endpoint,{method:'POST',headers:{...headers,'Content-Type':'application/json'},
             body:JSON.stringify({model:route.model.slice('openrouter/'.length),
               prompt:'原创、适合全年龄的无声游戏短片，无文字、水印、暴力、裸露及已有 IP。'+prompt,
               aspect_ratio:ratio,resolution,duration,generate_audio:false}),signal:timeout,redirect:'error'})
+          receipt.status=res.status
           if([429,503].includes(res.status))continue
           if(!res.ok)break
+          receipt.phase='download'
           // 受理后的失败、取消或超时都不触发二次提交。
           const bytes=await download(await res.json(),headers,timeout)
           const asset=await writeAsset(id,bytes,signal,{video:true})
           submitted.set(key,'请复用 '+asset.path)
-          return result('已生成 '+asset.path+'，请在游戏中引用并检查播放。',{model:route.model,asset})
+          receipt.phase='done'
+          return result('已生成 '+asset.path+'，请在游戏中引用并检查播放。',{model:route.model,asset,attempts})
         }catch{break}
       }
-      return result(failed)
+      return result(failed,{attempts})
     }
   })
 }

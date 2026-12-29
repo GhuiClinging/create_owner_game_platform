@@ -1,5 +1,6 @@
-"""创游本机管理应用。独立路由、端口和内存会话，凭据不使用跨端口共享的 Cookie。"""
+"""创游本机管理应用。业务接口只接受 Bearer，会话恢复单独校验来源。"""
 
+import hashlib
 import secrets
 import sqlite3
 import threading
@@ -17,8 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 from pi_factory import asset_library, asset_storage, models, skill_uploads, studio_config, studio_runs, studio_skills
 from pi_factory.deployment import deployment
+from pi_factory import sound_review
 
 WEB = Path(__file__).with_name("admin_web")
+SESSION_SECONDS = 8 * 3600
 
 
 def settings_error(error):
@@ -62,7 +65,6 @@ class Account(BaseModel):
 class Accounts:
     def __init__(self):
         self.lock = threading.Lock()
-        self.sessions = {}
         self.failed = deque()
         self.hasher = PasswordHasher()
         self.owner = deployment().ADMIN_USERNAME
@@ -70,6 +72,8 @@ class Accounts:
         with studio_config.database() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS managers(
             name TEXT PRIMARY KEY, password TEXT NOT NULL, enabled INTEGER NOT NULL, revision INTEGER NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS admin_sessions(
+                digest TEXT PRIMARY KEY, name TEXT NOT NULL, expires REAL NOT NULL, revision INTEGER NOT NULL)""")
             if db.execute("SELECT 1 FROM managers WHERE name=?", (self.owner,)).fetchone():
                 raise ValueError("超级管理员名称与现有管理员冲突，请检查 .env")
 
@@ -97,19 +101,37 @@ class Accounts:
             if not valid:
                 self.failed.append(now)
                 raise HTTPException(401, "登录失败")
-            self.sessions = {k: v for k, v in self.sessions.items() if v[1] > now}
             token = secrets.token_urlsafe(32)
-            self.sessions[token] = (body.username, now + 8 * 3600, row[2])
+            with studio_config.database() as db:
+                db.execute("DELETE FROM admin_sessions WHERE expires<=?", (time.time(),))
+                db.execute("INSERT INTO admin_sessions VALUES(?,?,?,?)",
+                           (self.digest(token, body.username == self.owner), body.username,
+                            time.time() + SESSION_SECONDS, row[2]))
             return {"token": token, "owner": body.username == self.owner, "username": body.username}
 
+    def digest(self, token, owner):
+        # 绑定部署密码，修改 .env 并重启后原超级管理员会话失效。
+        suffix = deployment().ADMIN_PASSWORD.get_secret_value() if owner else ""
+        return hashlib.sha256((token + "\0" + suffix).encode()).hexdigest()
+
+    def revoke(self, token):
+        with self.lock, studio_config.database() as db:
+            db.execute("DELETE FROM admin_sessions WHERE digest IN (?,?)",
+                       (self.digest(token, True), self.digest(token, False)))
+
     def authorize(self, token):
-        with self.lock:
-            session = self.sessions.get(token)
-            if session and session[1] > time.monotonic():
+        if not token or len(token) != 43:
+            return None
+        with self.lock, studio_config.database() as db:
+            session = db.execute(
+                """SELECT name,revision FROM admin_sessions WHERE expires>? AND
+                   ((name=? AND digest=?) OR (name<>? AND digest=?))""",
+                (time.time(), self.owner, self.digest(token, True), self.owner, self.digest(token, False))
+            ).fetchone()
+            if session:
                 row = self.lookup(session[0])
-                if row and row[1] and row[2] == session[2]:
+                if row and row[1] and row[2] == session[1]:
                     return session[0]
-            self.sessions.pop(token, None)
             return None
 
     def change(self, body):
@@ -151,6 +173,7 @@ def application(root, port):
     studio_runs.initialize(root)
     skill_uploads.initialize()
     accounts = Accounts()
+    session_path = f"/api/session/{port}"
     origin = f"http://127.0.0.1:{port}"
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -170,6 +193,8 @@ def application(root, port):
         # 不把包含密码的原始输入拼进校验响应。
         if request.url.path.startswith("/api/storage"):
             return JSONResponse({"detail":"请检查存储类型、地址、目录和密钥格式"},status_code=422)
+        if request.url.path == "/api/assets/delete":
+            return JSONResponse({"detail":"请选择 1 至 100 项素材并确认删除"},status_code=422)
         if request.url.path.startswith("/api/assets"):
             return JSONResponse({"detail": "请检查素材名称、时间区间和剪辑参数"}, status_code=422)
         if request.url.path == "/api/skills":
@@ -203,9 +228,11 @@ def application(root, port):
                 or int(size) > limit
             ):
                 return Response(status_code=403)
-        if path not in ("/", "/admin.css", "/admin.js", "/api/login"):
+        if path not in ("/", "/admin.css", "/admin.js", "/api/login", "/_dev/version"):
             auth = h.get("authorization", "")
             token = auth[7:] if auth.startswith("Bearer ") else ""
+            if path == session_path and request.method == "POST":
+                token = request.cookies.get("cy_restore", "")
             name = accounts.authorize(token)
             if not name:
                 return Response(status_code=401)
@@ -233,7 +260,8 @@ def application(root, port):
     @app.get("/admin.js")
     def js():
         return Response(
-            (WEB / "admin.js").read_bytes() + b"\n" + (WEB / "library.js").read_bytes(),
+            (WEB / "admin.js").read_bytes() + b"\n" + (WEB / "library.js").read_bytes()
+            + getattr(app.state, "dev_script", bytes)(),
             media_type="text/javascript",
         )
 
@@ -242,13 +270,21 @@ def application(root, port):
         return FileResponse(WEB / "admin.html")
 
     @app.post("/api/login")
-    def login(body: Login):
-        return accounts.login(body)
+    def login(body: Login, response: Response):
+        user = accounts.login(body)
+        response.set_cookie("cy_restore", user["token"], path=session_path, httponly=True,
+                            max_age=SESSION_SECONDS, samesite="strict")
+        return user
+
+    @app.post(session_path)
+    def restore(request: Request):
+        return {"token": request.state.token, "username": request.state.manager,
+                "owner": request.state.manager == accounts.owner}
 
     @app.post("/api/logout")
-    def logout(request: Request):
-        with accounts.lock:
-            accounts.sessions.pop(request.state.token, None)
+    def logout(request: Request, response: Response):
+        accounts.revoke(request.state.token)
+        response.delete_cookie("cy_restore", path=session_path, httponly=True, samesite="strict")
         return {"ok": True}
 
     library = asset_library.Library(asset_library.location())
@@ -280,11 +316,20 @@ def application(root, port):
     def assets(query: str = "", kind: str = "", offset: int = 0):
         if offset < 0 or len(query) > 160:
             raise HTTPException(422, "无效检索参数")
-        return library.search(query, kind, offset=offset)
+        return dict(library.search(query, kind, offset=offset), canDelete=True)
 
     @app.post("/api/assets/history")
     def archive(response: Response):
         result = asset_library.archive_history(root, library)
+        response.headers["X-Storage-Verified"] = "1"
+        return result
+
+    @app.post("/api/assets/delete")
+    def delete_assets(body: asset_library.Removal, request: Request, response: Response):
+        try:
+            result = library.remove(body, request.state.manager)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
         response.headers["X-Storage-Verified"] = "1"
         return result
 
@@ -352,17 +397,23 @@ def application(root, port):
         return {"title": doc[0], "body": doc[1]}
 
     def dashboard(cfg, all_runs=False):
+        runs = studio_runs.recent(root, all_runs=all_runs)
+        studio_runs.listener_evidence(root, runs)
         return {
             "settings": cfg,
             "version": studio_config.version(cfg),
             "skills": skill_uploads.catalog() + studio_skills.catalog(),
+            "comparisons": studio_runs.comparisons(runs),
             "skillMaxMiB": skill_uploads.MAX_MIB,
-            "runs": studio_runs.recent(root, all_runs=all_runs),
+            "runs": runs,
+            "tasks": studio_runs.tasks(runs),
             "allRuns": all_runs,
             "models": models.catalog(),
             "imageModels": models.IMAGE_MODELS,
             "videoModels": models.VIDEO_MODELS,
             "musicModels": models.MUSIC_MODELS,
+            "listeners": studio_config.LISTENERS,
+            "unavailableListeners": sound_review.unavailable(),
             "imageResolutions": studio_config.RESOLUTIONS,
             "providers": models.providers(),
         }

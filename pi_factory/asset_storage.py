@@ -239,6 +239,58 @@ def target_for(library, name):
     return StoredTarget.model_validate_json(row[0]) if row else StoredTarget()
 
 
+def remove(library, row):
+    """仅允许删除该摘要对应的素材文件。沿用入库时的目录，兼容旧分类路径。"""
+    name = name_for(row)
+    target = target_for(library, name)
+    validate(target)
+    if row["kind"] not in OSS_DIRECTORIES:
+        raise ValueError("素材类别异常")
+    if target.backend == "local":
+        path = local_path(library, target, name)
+        try:
+            if path.exists():
+                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != row["sha"]:
+                    raise ValueError("本地文件与入库内容不同，已跳过")
+                path.unlink()
+            path.lstat()
+        except FileNotFoundError:
+            return
+        except OSError:
+            raise ValueError("本地文件删除失败，请检查目录权限") from None
+        raise ValueError("本地文件仍存在")
+
+    import alibabacloud_oss_v2 as oss
+
+    key = target.key_for(name)
+    folder = OSS_DIRECTORIES[row["kind"]]
+    allowed = {"/".join(filter(None, (target.prefix, part))) for part in (name, folder + "/" + name.split("/")[1])}
+    if key not in allowed:
+        raise ValueError("OSS 对象路径与素材不匹配")
+    try:
+        service = client(library, target)
+        meta = service.get_object_meta(oss.GetObjectMetaRequest(bucket=target.bucket, key=key))
+    except oss.exceptions.OperationError as exc:
+        cause = exc.unwrap()
+        if isinstance(cause, oss.exceptions.ServiceError) and (
+            cause.code == "NoSuchKey" or (cause.status_code == 404 and cause.code == "BadErrorResponse")
+        ):
+            return  # 已删除但索引未提交，允许重新核对。
+        raise ValueError("OSS 文件状态查询失败，请检查连接和读取权限") from None
+    except Exception:
+        raise ValueError("无法读取 OSS 文件信息，请检查连接与密钥") from None
+    if meta.content_length != row["size"]:
+        raise ValueError("OSS 文件大小与入库记录不同，已跳过")
+    try:
+        # 开启版本控制时必须指定版本，避免仅创建删除标记。不清理其他历史版本。
+        result = service.delete_object(oss.DeleteObjectRequest(bucket=target.bucket, key=key, version_id=meta.version_id))
+        remains = result.delete_marker or service.is_object_exist(target.bucket, key, version_id=meta.version_id)
+    except Exception:
+        raise ValueError("OSS 删除或回读失败，请检查连接和对象读取、删除权限") from None
+    if remains:
+        raise ValueError("未确认 OSS 文件已删除，请核对对象版本后重试")
+
+
 def remote(library, target, name, size, data=None):
     import alibabacloud_oss_v2 as oss
 

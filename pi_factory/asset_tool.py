@@ -66,7 +66,7 @@ def run(library, project, task, container, limit, op, ready, args):
 
         asset = studio_image.put_asset(container, library.read(row), row["ext"], limit)
         library.record(key, project, task, "导入")
-        return dict(asset=asset, model="library/" + key)
+        return dict(asset=asset, model="library/" + key, edited=row["model"] == "local/edit")
     edit = args.get("edit")
     if not isinstance(edit, dict) or not edit or not edit.keys() <= EDITS[op]:
         raise ValueError("剪辑参数不匹配")
@@ -81,9 +81,9 @@ if __name__ == "__main__":
         _, container, limit, config, op, ready = sys.argv
         if not re.fullmatch("[a-f0-9]{64}", container):
             raise ValueError("容器无效")
-        folder, project, task = json.loads(config)
+        folder, project, task, excluded = json.loads(config)
         result = run(
-            asset_library.Library(folder),
+            asset_library.Library(folder, exclude_task=excluded),
             project,
             task,
             container,

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>创游 · 匿名体验评审</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fc;color:#22283d;font:16px/1.6 system-ui}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100vh}
+section{display:flex;justify-content:safe center;align-items:center;gap:12px;overflow:auto;padding:12px}
+img{width:32%;max-height:90vh;object-fit:contain}
+iframe{background:white;border:0;width:100%;height:100%}
+aside{background:white;padding:24px;overflow:auto;border-left:1px solid #dee1ec}
+h1{font-size:19px;margin:0}p{font-size:14px;color:#505774}
+button,select,textarea{font:inherit;border:1px solid #d6daeb;border-radius:8px;padding:6px;width:100%}
+button{background:#5445d8;color:white;cursor:pointer}button:disabled{background:#a9acbc;cursor:default}
+label{display:block;margin:12px 0}textarea{resize:vertical}
+</style>
+<main>
+  <section></section>
+  <aside>
+    <h1></h1>
+    <p>先看首屏与操作截图，评前两项。再试玩两轮，检查连续操作、声音和重开。无法判断时选「未验证」。</p>
+    <form>
+      <button id="play" type="button" disabled>开始试玩</button>
+      <label>具体问题与复现步骤<textarea name="notes" maxlength="1200" rows="3"></textarea></label>
+      <button id="save" disabled>记录本组评价</button>
+    </form>
+  </aside>
+</main>
+<script>
+function setup({number,count,ratings,images}) {
+  document.querySelector('h1').textContent='匿名体验评审 · '+number+' / '+count
+  const area=document.querySelector('section'),form=document.querySelector('form')
+  const play=document.querySelector('#play'),save=document.querySelector('#save')
+  for(const [i,file] of images.entries()){
+    const image=new Image()
+    image.alt=['启动','首次操作','操作结果'][i]
+    image.src=file
+    area.append(image)
+  }
+  const controls=[]
+  for(const [key,title] of Object.entries(ratings)){
+    const label=document.createElement('label'), select=document.createElement('select')
+    select.name=key
+    select.required=true
+    select.disabled=controls.length>=2
+    for(const value of ['','需返工','合格','出色','未验证'])select.add(new Option(value||'请选择',value))
+    label.append(title,select)
+    form.insertBefore(label,controls.length<2?play:form.querySelector('textarea').parentNode)
+    controls.push(select)
+  }
+  form.onchange=()=>{play.disabled=!controls[0].value||!controls[1].value}
+  play.onclick=()=>{
+    const frame=document.createElement('iframe')
+    frame.setAttribute('sandbox','allow-scripts')
+    frame.title='试玩'
+    frame.src='https://game.invalid/index.html'
+    frame.onload=()=>{for(const el of controls)el.disabled=false;save.disabled=false}
+    area.replaceChildren(frame)
+    play.hidden=true
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    if(!save.disabled){
+      window.verdict=Object.fromEntries(new FormData(form))
+      form.dataset.complete='true'
+    }
+  }
+}
+</script>
+</html>

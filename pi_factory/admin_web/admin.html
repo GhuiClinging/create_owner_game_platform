@@ -18,7 +18,7 @@
   </header>
   <main>
     <section id="home" class="page scroll">
-      <div class="line intro"><h2>任务统计</h2><small>当前作品库 · 最近 60 条 · 每 3 秒刷新</small></div>
+      <div class="line intro"><h2>任务统计</h2><small>按作品计数 · 最近 60 个任务 · 每 3 秒刷新</small></div>
       <div class="stats panel">
         <button data-stat="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>任务记录</span><strong id="total">—</strong></button>
         <button data-stat="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span>执行中</span><strong id="active">—</strong></button>
@@ -66,13 +66,13 @@
       <div class="filters">
         <input type="search" id="query" placeholder="搜索任务或模型" aria-label="搜索任务或模型">
         <select id="authorFilter" aria-label="作品作者"><option value="">全部作者</option></select>
-        <select id="projectFilter" aria-label="作品"><option value="">全部作品</option></select>
-        <select id="taskFilter" aria-label="任务"><option value="">全部任务</option></select>
+        <select id="projectFilter" aria-label="任务"><option value="">全部任务</option></select>
+        <select id="taskFilter" aria-label="执行记录"><option value="">全部稿件与答疑</option></select>
         <select id="filter" aria-label="任务状态"><option value="all">全部状态</option><option value="active">执行中</option><option value="reviewing">监督中</option><option value="failed">失败或中断</option><option value="ready">可试玩</option></select>
         <button id="clearFilters">重置筛选</button>
       </div>
       <section id="taskView">
-      <p>展开任务查看执行记录，或进入该任务的 Agent 用量。作者按作品首次创建时的本机浏览器标识统计。</p>
+      <p>同一作品的改稿和答疑归为一个任务。列表显示任务累计耗时与用量，展开查看各次执行，选定执行记录可单独查看其 Agent 用量。</p>
       <div class="panel scroll" id="runList">
         <div class="columns rowHead"><span>任务 / 模型</span><span>状态</span><span>耗时</span><span>Token</span><span>更新时间</span></div>
         <div id="runs"></div>
@@ -91,6 +91,11 @@
           <div>推理 Token<strong id="agentTokens">—</strong><small id="agentTools"></small></div>
           <div>参考费用（USD）<strong id="agentCost">—</strong><small id="costStatus"></small></div>
         </div>
+        <div class="panel composition" id="mediaPanel" hidden>
+          <div class="line"><h2>素材工具</h2><small>按稿统计，含本地合成</small></div>
+          <div id="mediaRows"></div>
+          <p>工具记录与模型调用分开统计。声音试听只检查游戏输出，配乐和音效分别制作。</p>
+        </div>
         <div class="panel composition" id="imagePanel" hidden>
           <div class="line"><h2>图片生成</h2><small id="imageSummary"></small></div>
           <div id="imageRows"></div>
@@ -103,7 +108,7 @@
         </div>
         <div class="panel usagePanel">
           <div class="line"><h2>用量明细</h2>
-            <select id="groupBy" aria-label="用量分组"><option value="model">按模型</option><option value="author">按作者</option><option value="project">按作品</option><option value="task">按任务</option><option value="role">按角色</option></select>
+            <select id="groupBy" aria-label="用量分组"><option value="model">按模型</option><option value="author">按作者</option><option value="project">按任务</option><option value="task">按执行记录</option><option value="role">按角色</option></select>
           </div>
           <div class="usageRow rowHead"><span id="groupLabel">模型</span><span>调用 / 未完成</span><span>累计用时</span><span>Token</span><span>参考费用（USD）</span></div>
           <div id="groups"></div>
@@ -132,7 +137,7 @@
             </div>
             <div id="textModels" class="panel modelMode">
             <h2>文本与看图 · 全局主备顺序</h2>
-            <p>所有 Agent 共用同一套模型配置，按任务需要调用对应能力。优先使用主模型。限流、网络故障或服务暂时不可用时，重试后按顺序切换。缺少密钥、认证失败或余额不足时暂停。</p>
+            <p>所有 Agent 共用模型配置。文本和看图请求连续 20 秒没有有效输出时中断，等待 2 秒后重试，最多重试 2 次，再按顺序切换备用模型。限流、网络或服务故障也会重试。缺少密钥、认证失败或余额不足时暂停。</p>
             <div id="models"></div>
             <button type="button" id="append">＋ 添加备用模型</button>
             <p>推理强度 high 为高，max 为最高。更高强度可能增加耗时和费用。各渠道按实际调用计费，密钥在 .env 中配置。</p>
@@ -183,8 +188,12 @@
             <div class="panel">
               <label class="toggle"><input type="checkbox" id="soundDesign">启用声音设计 Agent</label>
               <p>核心玩法试玩后，结合画面、操作节奏和素材库规划声音。接入后再复核。使用全局文本与看图模型，额外消耗推理 Token，不自动启用配乐。</p>
-              <label>游戏音频试听<select id="audioReview"><option value="">仅本地检测</option><option value="openai/gpt-audio-mini">OpenRouter · GPT Audio Mini</option></select></label>
-              <p>启用模型试听会额外计费。仅提交首个视口最多 15 秒的游戏声音样本，不使用麦克风。</p>
+              <div class="fields">
+                <label>游戏音频试听<select id="audioReview"><option value="">仅本地检测</option><option value="openai/gpt-audio-mini">OpenRouter · GPT Audio Mini</option></select></label>
+                <label>备用试听模型<select id="audioFallback"><option value="">不启用备用</option></select></label>
+              </div>
+              <p>本地检测音量、削波、解码和播放事件。云端试听额外计费，仅提交首个视口最多 15 秒的游戏声音。地区不可用时暂停该模型 6 小时，按配置尝试备用，均不可用时保留本地检测并标记听感待复核。</p>
+              <p id="listenerState" class="warning"></p>
             </div>
             </section>
             <section class="panel" id="mediaNote" hidden>
@@ -238,7 +247,11 @@
           </section>
           <section id="quality" class="pane panel" hidden>
             <h2>正式工程质量检查</h2>
-            <p>两项检查都需要额外调用模型，消耗本稿 Token。快速原型不受影响。</p>
+            <p>以下选项需要额外调用模型，消耗本稿 Token。快速原型不受影响。</p>
+            <div class="option">
+              <label class="toggle"><input type="checkbox" name="specialists">并行设计评审</label>
+              <p>开工前由美术、交互、技术和数值设计分别审阅方案。只提供建议，由开发 Agent 统一改动工程。</p>
+            </div>
             <div class="option">
               <label class="toggle"><input type="checkbox" name="independent_qa">独立玩法测试与视觉审查</label>
               <p id="qaHelp">新工程开工前，根据需求和方案独立设计测试。构建后回放操作并把抽样截图发给模型检查。修复后重新验收。</p>
@@ -246,12 +259,21 @@
             </div>
             <div class="option">
               <label class="toggle"><input type="checkbox" name="supervisor">启用只读监督 Agent</label>
-              <p>下一轮开发时，另一个模型会话并行审查工程检查点中的源码。监督 Agent 提出问题，由开发 Agent 修改代码。</p>
+              <p>全局队列按作品调度，只读审查源码检查点。过期意见只留记录，最终版本有阻断问题时交回开发 Agent。</p>
             </div>
           </section>
           <section id="guides" class="pane panel" hidden>
             <div class="line"><h2>Skill</h2><small id="count"></small></div>
             <p>上传后默认关闭。请先预览，确认来源和内容可信，再勾选并保存设置。启用后，开发 Agent 可按需读取，内容可能发送给模型供应商。</p>
+            <details class="option" id="skillTest">
+              <summary>试用与效果对照</summary>
+              <p>仅覆盖新正式工程的开发角色。保存对照组后制作一次，切换试用组再用相同需求新建作品。试用期间覆盖该项勾选状态，其他 Skill 保持原设置。试用结束选择关闭，再决定是否长期启用。</p>
+              <label>试用 Skill<select id="trialSkill"><option value="">关闭试用</option></select></label>
+              <label>实验组别<select id="trialArm"><option value="control">对照 · 不提供</option><option value="trial">试用 · 按需读取</option></select></label>
+              <p>按需求、开发设置与版本分组。缺陷按验收失败次数统计，每个通过版本的成本包含失败任务，仅计已记录的推理和图片费用。回执不全或没有通过时不估算。</p>
+              <div id="comparisons"></div>
+              <button type="button" id="allTrials">查看全部对照</button>
+            </details>
             <div id="uploadBox">
               <input id="skillFile" type="file" accept=".md,.zip" aria-label="选择 Skill 文件">
               <input id="skillTitle" maxlength="80" placeholder="名称与用途（可选）" aria-label="Skill 名称与用途">
@@ -312,14 +334,37 @@
     </section>
     <section class="page scroll" id="library" hidden>
       <div class="line"><h2>共享素材</h2><button id="scanHistory">索引历史作品</button></div>
-      <p>所有创作者和 Agent 共用一个素材库。创建、上传或使用的游戏素材自动收录，剪辑后保留原件。</p>
+      <p>所有创作者和 Agent 共用素材。按文件内容去重，同名素材可通过预览和内容编号区分。</p>
       <div id="assetKinds" class="modelModes" role="group" aria-label="素材类型"></div>
       <form id="assetFilter">
-        <input id="assetQuery" type="search" maxlength="160" aria-label="搜索素材" placeholder="搜索名称、风格、动作或使用场景">
+        <input id="assetQuery" type="search" maxlength="160" aria-label="搜索素材" placeholder="搜索名称、风格、场景或 #内容编号">
         <button class="primary">搜索</button>
       </form>
-      <div class="line"><p id="assetCount" role="status"></p><div class="line"><button id="prevAssets">上一页</button><button id="nextAssets">下一页</button></div></div>
+      <div class="line assetBar">
+        <div class="line">
+          <label class="toggle" hidden><input type="checkbox" id="selectAssets">全选本页</label>
+          <small id="assetCount" role="status"></small>
+        </div>
+        <div class="line">
+          <div id="batchAssets" class="line" hidden>
+            <span id="assetSelected" role="status"></span>
+            <button id="clearAssets" class="link">清空选择</button>
+            <button id="deleteAssets" class="danger">删除所选</button>
+          </div>
+          <button id="prevAssets">上一页</button><button id="nextAssets">下一页</button>
+        </div>
+      </div>
       <div id="assetList"></div>
+      <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteHint">
+        <h2 id="deleteTitle"></h2>
+        <p id="deleteHint">将永久删除素材库文件和索引，所有创作者都将无法再从库中使用。已有工程、交付包和独立剪辑副本不受影响。此操作不可撤销。</p>
+        <div id="deleteList"></div>
+        <output id="deleteStatus" role="status"></output>
+        <div class="line">
+          <button id="cancelDelete" autofocus>取消</button>
+          <button id="confirmDelete" class="danger">确认永久删除</button>
+        </div>
+      </dialog>
       <dialog id="assetDialog" aria-labelledby="assetName">
         <div class="line"><h2 id="assetName"></h2><button id="closeAsset">关闭</button></div>
         <p id="assetSource"></p>
@@ -331,7 +376,7 @@
             <label>风格与场景标签<input name="tags" maxlength="240" placeholder="水滴、消除、轻快"></label>
           </div>
           <label>用途说明<input name="description" maxlength="600" placeholder="说明适用场景、节奏或来源，请勿包含私密信息"></label>
-          <div class="line"><button class="primary">保存信息</button></div>
+          <div class="line"><button class="primary">保存信息</button><button type="button" id="deleteAsset" class="danger" hidden>删除此素材</button></div>
         </form>
         <details id="assetEdit">
           <summary>剪辑与混音</summary>

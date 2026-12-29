@@ -24,6 +24,8 @@ local_sfx = true
 sfx_max_seconds = 5
 # 可选的 OpenRouter 音频试听模型，留空仅进行本地采样。开启会提交试玩音频并额外计费。
 audio_review_model = ""
+# 备用音频理解模型。需先启用主模型，留空不额外请求其他模型。
+audio_review_fallback = ""
 # 在核心玩法试玩后使用通用推理模型设计和复核声音，额外消耗推理用量。
 sound_design = false
 # 正式工程源码及静态资源的单份上限，单位 MiB。下次开始开发或复验时读取。
@@ -43,7 +45,13 @@ test_seconds = 90
 parallel_projects = 2
 # 正式开发时是否额外调用只读审查模型，开启后会增加推理用量。
 supervisor = false
+# 正式开发前并行征询美术、交互、技术和数值建议。共用通用模型并计入本稿预算。
+specialists = false
 # 新正式工程独立设计验收用例并抽样审查多屏截图，计入本稿预算。关闭后仍执行开发自测和独立构建。
 independent_qa = true
 # 禁用的技能标识列表，空列表表示所有已审核的技能均可用。
 disabled_skills = []
+# 正式开发角色试用的单个 Skill 标识。空字符串关闭试用，沿用正常启用列表。
+trial_skill = ""
+# control 从开发目录排除试用项，trial 将其加入目录供按需读取。未选择试用项时无效。
+trial_arm = "control"

@@ -14,7 +14,20 @@
     <path fill="white" d="M16 5Q18 17 30 19Q18 21 16 32Q14 21 3 19Q14 17 16 5Z"/>
     <path fill="#ffdf95" d="M26 4L28 9L33 11L28 13L26 18L24 13L19 11L24 9Z"/></svg>创游</div>
   <span class="brand-sub">AI 小游戏创作平台</span>
-  <select id="projects" aria-label="切换作品"></select>
+  <div id="switcher">
+    <button id="projects" aria-label="切换作品" aria-expanded="false" aria-controls="projectPanel" disabled>
+      <svg viewBox="0 0 24 24"><path d="M3 7h7l2-3h7q2 0 2 2v12q0 2-2 2H5q-2 0-2-2Z"/><path d="M3 10h18"/></svg>
+      <span id="projectName">选择作品</span>
+      <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+    <div id="projectPanel" hidden>
+      <label class="project-search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="findProject" type="search" placeholder="搜索作品或副本" aria-label="搜索作品或副本" autocomplete="off">
+      </label>
+      <div id="projectList"></div>
+      <button id="rename" hidden><svg viewBox="0 0 24 24"><path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1ZM14 6l4 4M13 21h8"/></svg>修改当前作品名称</button>
+    </div>
+  </div>
   <button type="button" id="materials">素材库</button>
   <button id="new" class="primary"><span>＋</span> 新建作品</button>
 </header>
@@ -23,11 +36,14 @@
   <section class="editor">
     <div class="tabs">
       <button id="chat" aria-pressed="true">创意对话</button>
-      <button id="plan" aria-pressed="false">当前方案</button>
+      <button id="plan" aria-pressed="false">游戏方案</button>
+      <button id="manage" aria-pressed="false">版本管理</button>
       <span class="local" id="connection">本地草稿</span>
     </div>
+    <div id="copyNotice" hidden></div>
     <div id="history" aria-live="polite"></div>
     <div id="details" hidden></div>
+    <div id="releases" hidden></div>
     <form id="composer">
       <div id="modes" role="group" aria-label="创作方式">
         <button type="button" data-mode="draft" aria-pressed="true">仅记录</button>
@@ -36,37 +52,21 @@
         <button type="button" data-mode="full" aria-pressed="false">全自动开发</button>
       </div>
       <div id="live" hidden>
-        <select id="intent" aria-label="跟进方式">
-          <option value="follow">跟进任务</option>
-          <option value="ask">只问问题</option>
-          <option value="discuss">改后先看</option>
-        </select>
+        <small id="liveHint" role="status"></small>
         <button id="pause" type="button">暂停任务</button>
-        <button id="stop" type="button">停止</button>
       </div>
       <div class="box">
+        <button id="clearMark" type="button" hidden>取消标注</button>
         <textarea id="text" rows="3" required maxlength="4000" aria-label="游戏创意" placeholder="描述想做的小游戏，或喜欢的操作手感…"></textarea>
         <div class="controls">
           <button type="button" id="genre" aria-expanded="false" aria-controls="picker">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
             <span id="selected">游戏类型</span>⌃</button>
-          <button type="button" id="target" aria-expanded="false" aria-controls="preferences">设备与方向</button>
           <button type="button" id="attach" title="正式工程图片素材" aria-label="正式工程图片素材">＋图</button>
           <input type="file" id="image" accept="image/png,image/webp,image/jpeg" hidden>
           <button id="send" class="primary" title="保存到本地" aria-label="保存创意"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
         </div>
-        <div id="preferences" hidden>
-          <label>目标设备<select id="platform">
-            <option value="auto">自动判断</option><option value="mobile">手机优先</option>
-            <option value="desktop">PC 优先</option><option value="both">双端兼容</option>
-          </select></label>
-          <label>屏幕方向<select id="orientation">
-            <option value="auto">自动判断</option><option value="portrait">竖屏优先</option>
-            <option value="landscape">横屏优先</option><option value="adaptive">横竖自适应</option>
-          </select></label>
-          <small>随需求一起发送。仅切换试玩尺寸不会改动方案。</small>
-          <button type="button" id="applyTarget" class="primary">完成</button>
-        </div>
+
         <div id="picker" hidden>
           <div class="line"><strong>游戏大类</strong><button type="button" id="clear">清空</button></div>
           <div id="groups"></div>
@@ -84,14 +84,17 @@
       <h1 id="title"></h1>
       <span id="status"></span>
       <div class="tools">
+        <button id="toggleBuild" hidden>返回开发</button>
         <select id="versions" aria-label="切换试玩版本"></select>
         <button id="reset" aria-label="重置游戏" title="重置游戏"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
         <button id="wide" aria-label="切换大屏" title="切换大屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
       </div>
     </div>
     <div class="sizes">
+      <strong id="viewSource" hidden></strong>
       <select id="device" aria-label="试玩尺寸">
         <option value="">自适应</option>
+        <option value="custom">自定义</option>
         <option value="1366x768">电脑 · 1366 × 768</option>
         <option value="1920x1080">电脑 · 1920 × 1080</option>
         <option value="360x800">手机 · 360 × 800</option>
@@ -100,8 +103,12 @@
         <option value="412x915">手机 · 412 × 915</option>
         <option value="430x932">手机 · 430 × 932</option>
         <option value="768x1024">平板 · 768 × 1024</option>
-        <option value="custom">自定义</option>
       </select>
+      <button id="sizeButton" hidden type="button" aria-haspopup="listbox" aria-controls="sizeMenu" aria-expanded="false" popovertarget="sizeMenu" title="切换试玩尺寸，不改动制作方案">
+        <span id="sizeIcon" aria-hidden="true"></span><span id="sizeName"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="sizeMenu" popover role="listbox" aria-label="试玩尺寸" hidden></div>
       <div id="custom" hidden><input id="width" type="number" aria-label="宽度" min="240" max="4096" value="390"> × <input id="height" type="number" aria-label="高度" min="240" max="4096" value="844"></div>
       <button id="rotate" title="旋转屏幕" aria-label="旋转屏幕"><svg viewBox="0 0 24 24"><path d="M3 8a9 9 0 0 1 9-6M2 4l1 4 4-1M21 16a9 9 0 0 1-9 6m10-2-1-4-4 1"/><rect x="8" y="5" width="8" height="14" rx="2" transform="rotate(-40 12 12)"/></svg></button>
       <label title="重新加载试玩，用鼠标模拟单指触摸"><input type="checkbox" id="touch">模拟触摸</label>
@@ -109,16 +116,63 @@
     </div>
     <div class="stage">
       <div id="empty"></div>
+      <div id="production" hidden>
+        <div class="workHead"><b id="workStage"></b><span id="elapsed"></span></div>
+        <div id="workStats"></div>
+        <div id="workBody">
+          <div id="waitingFrame"><strong>等待首帧</strong><small></small></div>
+          <div id="workLog"><h3>开发动态</h3><ol id="trace"></ol><small id="workFiles"></small></div>
+          <figure id="capture" hidden><img alt="当前稿浏览器检查截图"><figcaption></figcaption></figure>
+        </div>
+      </div>
       <iframe hidden sandbox="allow-scripts" title="小游戏试玩" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe>
     </div>
     <footer>
       <svg viewBox="0 0 24 24"><path d="M8 7h8q4 0 5 6l1 4q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-4q1-6 5-6Z"/><path d="M6 12h4m-2-2v4m7-1h.2m2-2h.2"/></svg>
       <span id="instruction"></span>
+      <button id="phone" hidden>扫码试玩</button>
+      <button id="editVersion" hidden>调整与标注</button>
       <button id="promote" class="primary" hidden>确认原型，开始正式开发</button>
-      <button id="evidence">版本记录</button>
+      <button id="evidence">版本管理</button>
     </footer>
   </section>
 </main>
+<dialog id="projectDialog" aria-labelledby="projectAction">
+  <form id="projectForm">
+    <h2 id="projectAction"></h2>
+    <p id="projectHint"></p>
+    <input id="renameValue" aria-label="作品名称" required maxlength="48" autocomplete="off">
+    <small role="alert" id="projectError"></small>
+    <div class="line"><button type="button" id="cancelAction">取消</button><button id="confirmAction" class="primary">保存</button></div>
+  </form>
+</dialog>
+<dialog id="phoneShare" aria-labelledby="phoneTitle">
+  <div class="line"><strong id="phoneTitle">手机试玩</strong><button id="closePhone">关闭</button></div>
+  <p>电脑和手机连接同一可信 Wi-Fi。持有链接的同网段设备可访问此版游戏，15 分钟后自动关闭。</p>
+  <label>电脑的局域网地址<select id="phoneHost"></select></label>
+  <div id="phoneLink" hidden>
+    <img alt="手机试玩二维码" id="phoneCode">
+    <input readonly id="phoneUrl" aria-label="手机试玩链接">
+  </div>
+  <p role="status" id="phoneStatus"></p>
+  <div class="line"><button id="revokePhone">撤销手机链接</button><button id="openPhone" class="primary">生成二维码</button></div>
+  <small>关闭窗口会保留链接。撤销后无法重新加载，已载入手机的内容仍可运行。</small>
+</dialog>
+<dialog id="edits" aria-labelledby="editTitle">
+  <div class="line"><strong id="editTitle">调整与标注</strong><button id="discardEdit">关闭</button></div>
+  <div id="editContent">
+    <div id="editFields"></div>
+    <div class="line" id="editOps"><button id="undoEdit">撤销</button><button id="redoEdit">重做</button><button id="tryEdit">预览草稿</button><button class="primary" id="saveEdit">保存新版本</button></div>
+    <small id="editState" role="status"></small>
+    <details id="feedbackBox"><summary>标注问题 · 选择验收截图</summary>
+      <select id="shot" aria-label="验收截图"></select>
+      <canvas id="annotate" aria-label="在截图上点选或框选区域"></canvas>
+      <button id="useNote" disabled>将标注加入对话</button>
+    </details>
+    <details><summary>与上一版的差异</summary><div id="changes"></div></details>
+    <details><summary>本版素材</summary><div id="usedAssets"></div></details>
+  </div>
+</dialog>
 <dialog id="materialPicker" aria-labelledby="materialTitle">
   <div class="line"><strong id="materialTitle">共享素材库</strong><button id="closeMaterials">关闭</button></div>
   <p>所有作品共享。选择后会把素材编号加入创意，正式开发时由 Agent 导入。</p>
@@ -131,6 +185,18 @@
     <button class="primary">搜索</button>
   </form>
   <div id="materialPreview"></div>
+  <details id="artboard">
+    <summary>素材画布 · 拼合图片</summary>
+    <p>预览库内图片后添加。拖动调整位置，点选后可缩放或置顶。提交创意时，合成图会作为可共享素材入库。</p>
+    <canvas id="layers" width="960" height="640" aria-label="素材排版"></canvas>
+    <div class="line">
+      <select id="layerName" aria-label="当前图层"></select>
+      <label>大小 <input id="layerScale" type="range" min="5" max="200" value="60"></label>
+      <button id="raiseLayer">置顶</button><button id="dropLayer">移出画布</button>
+      <button id="attachBoard" class="primary">附到创意</button>
+    </div>
+    <small id="layerNote"></small>
+  </details>
   <div class="line"><small id="materialCount" role="status"></small><button id="materialPrev">上一页</button><button id="materialNext">下一页</button></div>
   <div id="materialList"></div>
 </dialog>

@@ -12,6 +12,8 @@ dependencies = [
     "pillow>=11",
     "imageio-ffmpeg>=0.6,<0.7",
     "playwright>=1.50",
+    "psutil>=6,<8",
+    "qrcode>=8,<9",
     "uvicorn>=0.58.0",
 ]
 

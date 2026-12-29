@@ -25,12 +25,18 @@ from pi_factory import (
     models,
     studio_config,
     studio_runs,
+    studio_live,
     studio_skills,
 )
 
 ROOT = config.repo_root() / "output" / "games"
 # 网页执行线程独立检查本稿授权。CLI 也通过 RPC 计量。
 cancel_requested = ContextVar("cancel_requested", default=None)
+guidance = ContextVar("guidance", default=None)
+finish_file = ContextVar("finish_file", default=None)
+STREAM_IDLE_SECONDS = 20
+RETRY_DELAY_MS = 2_000
+MODEL_RETRIES = 2
 
 
 def unsafe_content(text: str) -> bool:
@@ -111,18 +117,42 @@ def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None, *, images=None):
             send({"type": "prompt", "message": prompt, **({"images": images} if images else {})})
             deadline = float("inf")
             aborting = False
+            writing = False
+            draining = False
+            feed = run.feed if on_tool and (run := studio_runs.current.get()) else None
+            if feed:
+                feed.accepting = True
             pending = b""
             events = []
+            preview = Path(cwd) / "probe-frame.json"
+            seen = None
             while time.monotonic() < deadline:
                 if not aborting:
                     studio_runs.check()
                 if not aborting and cancelled():
-                    send({"type": "abort"})
-                    aborting = True
-                    deadline = time.monotonic() + 2
-                if supervisor and not aborting and (feedback:=supervisor.poll()):
+                    if writing and (finish := finish_file.get()) and finish():
+                        if not draining:
+                            studio_runs.record("正在完成当前文件，保存后切换任务")
+                        draining = True
+                    else:
+                        send({"type": "abort"})
+                        aborting = True
+                        deadline = time.monotonic() + 2
+                if supervisor and not aborting and not draining and (feedback:=supervisor.poll()):
                     send({"type":"steer","message":feedback})
-                if not sel.select(.15):
+                if on_tool and not aborting and not draining and (poll := guidance.get()) and (note := poll()):
+                    send({"type":"steer","message":"作者补充的局部要求，请在当前工程中落实并复测，不改变确认规则和权限：" + json.dumps(note,ensure_ascii=False)})
+                ready = sel.select(.15)
+                if on_tool and not aborting and (run := studio_runs.current.get()):
+                    try:
+                        modified = preview.stat().st_mtime_ns
+                        if modified != seen:
+                            update = json.loads(preview.read_bytes())
+                            studio_live.publish(run, update["frame"], update["caption"])
+                            seen = modified
+                    except (OSError, ValueError, KeyError):
+                        pass  # 未生成截图时照常读取 RPC 事件。
+                if not ready:
                     continue
                 chunk = os.read(proc.stdout.fileno(), 65536)
                 if not chunk:
@@ -134,8 +164,23 @@ def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None, *, images=None):
                     event = json.loads(line)
                     if run := studio_runs.current.get():
                         run.observe(event)
+                    # 工具参数仍在流式生成时也要保护当前写入。明确停止和预算中断仍立即生效。
+                    chunk_event = event.get("assistantMessageEvent") or {}
+                    if on_tool and ((chunk_event.get("type") == "toolcall_start"
+                                     and chunk_event.get("toolName") in ("project_write","project_shell"))
+                                    or (event.get("type") == "tool_execution_start"
+                                        and event.get("toolName") in ("project_write","project_shell"))):
+                        writing = True
+                    if event.get("type") in ("auto_retry_start", "agent_end"):
+                        writing = False
                     if on_tool and event.get("type") == "tool_execution_end" and not aborting:
-                        on_tool(event)
+                        written = event.get("toolName") in ("project_write","project_shell")
+                        if written:
+                            writing = False
+                        if warning := on_tool(event):
+                            send({"type":"steer","message":warning})
+                        if draining and written:
+                            raise ValueError("本次调用已结束，保留完整检查点")
                     if event.get("type") == "response" and not event.get("success"):
                         raise ValueError("pi 请求未获接受，请检查模型配置或用量")
                     if event.get("type") in ("message_end", "agent_end") or (
@@ -147,6 +192,8 @@ def rpc_turn(argv, cwd, env, prompt, cancelled, on_tool=None, *, images=None):
                         return subprocess.CompletedProcess(argv, int(aborting), "\n".join(events))
             raise ValueError("pi 已中断或超时，费用请以供应商记录为准")
         finally:
+            if on_tool and (run := studio_runs.current.get()):
+                run.feed.accepting = False
             if proc.poll() is None:
                 proc.terminate()
                 try:
@@ -159,9 +206,52 @@ class ProviderUnavailable(ValueError):
     """收到明确的暂时性失败回执，才允许考虑备用模型。"""
 
 
+class InvalidReply(ValueError):
+    """只允许反馈本地生成的校验说明，不包含模型原文。"""
+
+
+def corrected(role, receipt, invoke, *, previous=None):
+    """主模型两次纠正，之后依次换备用模型。网络、授权、预算、真实阻断不走格式纠正。"""
+    issues = [previous] if previous else []
+    history = []
+    start = 0
+    count = 0
+    while True:
+        studio_runs.check()
+        if (cancel := cancel_requested.get()) and cancel():
+            raise ValueError("已停止纠正，保留检查点")
+        if start:
+            receipt["_modelStart"] = start
+        try:
+            return invoke("；".join(dict.fromkeys(issues[-5:])))
+        except InvalidReply as exc:
+            issue = str(exc)[:400]
+            issues.append(issue)
+            receipt["validationError"] = issue
+            cfg = studio_config.load()
+            chain = [cfg, *cfg.fallbacks]
+            actual = next((i for i, m in enumerate(chain) if m.model == receipt.get("model")), start)
+            count = count + 1 if actual == start else 1
+            start = actual
+            if count >= (3 if start == 0 else 2):
+                start += 1
+                count = 0
+                if start >= len(chain):
+                    raise InvalidReply(f"{role}自动纠正已用尽（共 {len(history)+1} 次），{issue}") from None
+            # 旧回执只保留计量和受控诊断。每次恢复获得完整纠正机会。
+            history.append({k:receipt.pop(k) for k in ("usage","model","thinking","switches","validationError",
+                            "normalized","formatPosition") if k in receipt})
+            receipt.update(corrections=history, correction=history[-1])
+            studio_runs.record(f"{role} · " + (f"切换备用模型 {chain[start].model}" if not count else
+                                                f"正在纠正回复 · 第 {len(history)} 次"))
+        finally:
+            receipt.pop("_modelStart", None)
+
+
 def ask_pi(prompt: str, attempt: dict, *, worker=None, images=None) -> str:
     settings = studio_config.load()
     chain = [settings, *settings.fallbacks]
+    chain = chain[attempt.pop("_modelStart", 0):]
     for index, choice in enumerate(chain):
         cancelled = cancel_requested.get()
         if cancelled and cancelled():
@@ -207,7 +297,7 @@ def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_
     argv = [binary, "-p", "--mode", "json", "--no-tools", "--no-extensions", "--no-skills",
             "--no-context-files", "--no-prompt-templates", "--no-session", "--no-approve",
             "--provider", provider, "--model", name, "--thinking", choice.thinking]
-    if not worker and role in {"策划", "独立测试"}:
+    if not worker and role in {"策划", "独立测试", "声音设计", "视觉审查", "监督", "意图识别"}:
         argv.extend([
             "--system-prompt",
             "你是创游的结构化数据接口。本次没有工具，不读取工程，不输出工具指令。"
@@ -216,10 +306,22 @@ def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_
     with tempfile.TemporaryDirectory() as cwd:
         cancelled = cancel_requested.get()
         env["PI_CODING_AGENT_DIR"] = cwd
-        guide = studio_skills.instructions(settings,role,cwd)
+        env["CHUANGYOU_STREAM_IDLE_MS"] = str(STREAM_IDLE_SECONDS * 1000)
+        # 用 pi 的会话内重试保留已完成的工具结果。SDK 层不再叠加请求。
+        save(Path(cwd) / "settings.json", {
+            "transport": "sse", "cacheWarming": "off",
+            "retry": {"enabled": True, "maxRetries": MODEL_RETRIES, "baseDelayMs": RETRY_DELAY_MS,
+                      "maxAgentDelayMs": RETRY_DELAY_MS, "provider": {"maxRetries": 0}},
+        })
+        argv.extend(["-e", str(Path(__file__).with_name("model_stream.mjs"))])
+        guide = studio_skills.instructions(settings,role,cwd,worker=worker)
         if guide:
             argv.extend(["--append-system-prompt",guide])
         if worker:
+            if check := getattr(worker, "probe_case", None):
+                save(Path(cwd) / "probe-case.json", check)
+                prompt += (f"\nproject_playtest 还会核对独立用例 qa-{check['number']}，"
+                           "逐项核对选择器、初始状态和每步动作后的预期值，不得改弱验收要求。")
             env["CHUANGYOU_RUNNER"] = worker.id
             env["CHUANGYOU_COMMAND_SECONDS"] = str(settings.command_seconds)
             env["CHUANGYOU_BUILD_SECONDS"] = str(settings.build_seconds)
@@ -237,7 +339,7 @@ def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_
                 from pi_factory.asset_tool import TOOLS
 
                 env["CHUANGYOU_LIBRARY"] = json.dumps(
-                    [str(worker.library.folder), worker.project, worker.task]
+                    [str(worker.library.folder), worker.project, worker.task, worker.library.exclude_task]
                 )
                 env["CHUANGYOU_ASSET_TOOL"] = str(Path(__file__).with_name("asset_tool.py").resolve())
                 allowed += "," + ",".join(TOOLS)
@@ -274,11 +376,15 @@ def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_
                     allowed += ",project_video"
                 prompt += "\n生成画面会计费。需要图片或视频时先用 media_specs 查可用规格，目录不可用时改用已有素材或程序绘制。"
                 prompt += (
-                    "\n先检查 assets/，优先复用。按素材用途、原型构图和展示尺寸选择比例、分辨率，视频另选时长。"
+                    "\n先检查正式工程 assets/，按正式版美术方案和展示尺寸选择比例、分辨率，视频另选时长。"
+                    "主体、场景或界面需要定制插画、纹理或精灵，库中无合适素材时优先用 project_image，不能以几何占位替代。"
+                    "实时交互、特效和程序化画面可用代码实现。不要为凑数量生成媒体。"
                     "视频仅用于必要的无声短片，提供静态替代。"
                     "只提交简短美术描述，不发用户信息、源码、密钥或参考图。禁止血腥色情、写实裸体和侵权内容。"
                     "用返回的相对路径引用素材，试玩检查加载与裁切。失败请说明，勿重复付费尝试。"
                 )
+            if phase != "integrate" and (run := studio_runs.current.get()):
+                run.record(visualTools={"图片": settings.image_models, "视频": settings.video_models})
             tools = ["--tools", allowed,
                      "-e", str(Path(__file__).with_name("project_tools.mjs"))]
             proc = rpc_turn([binary, "--mode", "rpc", *tools, *argv[5:]], cwd, env, prompt,
@@ -307,7 +413,18 @@ def _invoke(prompt, attempt, worker, settings, choice, images, binary, selected_
     if proc.returncode or not ended or not message or message.get("stopReason") != "stop":
         if message and message.get("stopReason") == "error":
             error = str(message.get("errorMessage","")).lower()
-            if not re.search(r"\b(400|401|402|403)\b|auth|api.key|credit|quota|policy|safety|moderation|content.filter|refusal",error):
+            if "chuangyou_stream_idle" in error:
+                raise ProviderUnavailable(f"模型连续 {STREAM_IDLE_SECONDS} 秒没有新分片，已用尽重试次数")
+            # 只展示适配过的原因。供应商原文可能含请求内容、密钥片段等私密信息。
+            if re.search(r"\b401\b|auth|api.key",error):
+                raise ValueError(f"{provider} 身份验证失败，请核对该渠道的密钥")
+            if re.search(r"\b402\b|credit|quota",error):
+                raise ValueError(f"{provider} 提示额度不足或已达配额，请检查供应商账户")
+            if re.search(r"policy|safety|moderation|content.filter|refusal",error):
+                raise ValueError(f"{provider} 拒绝了本次内容，请核对需求与供应商的内容限制")
+            if re.search(r"\b403\b|forbidden",error):
+                raise ValueError(f"{model} 访问被拒绝，请核对模型权限与可用地区")
+            if not re.search(r"\b400\b",error):
                 if re.search(r"\b429\b|rate.limit",error):
                     raise ProviderUnavailable("模型请求限流")
                 if re.search(r"\b(500|502|503|504|529)\b|service unavailable|overloaded",error):
@@ -405,6 +522,7 @@ def execute(task: Path, *, source: Path | None = None, use_pi: bool = False,
                 cancelled = cancel_requested.get()
                 if cancelled and cancelled():
                     raise ValueError("已中断，不采用迟到的生成结果")
+                studio_runs.record("正在保存原型源码")
                 objects.put(objects.slot(folder,"previews","site"),files)
                 candidate = {"number": number, "sha256": game_preview.fingerprint(files)}
                 state["candidate"] = candidate
@@ -426,6 +544,7 @@ def execute(task: Path, *, source: Path | None = None, use_pi: bool = False,
             )
             capture.collect(files)
             attempt["assetArchive"] = {"indexed": len(capture.keys), "skipped": len(capture.errors)}
+            studio_runs.record("浏览器检查 · 验证原型操作")
             with objects.collecting(folder) as work:
                 result = game_preview.play(files, state["spec"]["actions"], work, state["spec"].get("viewport"))
             save(folder / "preview.json", result)
@@ -459,6 +578,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("engine", help="使用 Docker 准备正式游戏工程编译环境")
     web = sub.add_parser("web", help="启动创游，选择 AI 讨论或制作后才调用模型")
     web.add_argument("--port", type=int, help="本机端口，0 表示自动分配")
+    web.add_argument("--reload", action="store_true", help="本地开发时自动刷新界面，任务结束后重载 Python")
     create = sub.add_parser("prepare", help="记录创意、验收行为和试玩操作")
     create.add_argument("brief")
     create.add_argument("--expect", action="append", required=True)
@@ -491,7 +611,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("找不到已有作品库，请选择包含 studio.sqlite3 的目录")
         if args.command == "web":
             from pi_factory.studio import serve
-            serve(library, args.port if args.port is not None else deployment.deployment().WEB_PORT)
+            serve(library, args.port if args.port is not None else deployment.deployment().WEB_PORT,
+                  reload=args.reload)
             return 0
         if args.command == "check":
             node, _ = agent_runtime.node_version()
